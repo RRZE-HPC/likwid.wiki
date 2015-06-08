@@ -28,6 +28,7 @@ Papers you may find useful while using LIKWID:
   * Best practices for HPM-assisted performance engineering on modern multicore processors: http://arxiv.org/pdf/1206.3738.pdf
   * LIKWID: Lightweight Performance Tools: http://arxiv.org/pdf/1104.4874.pdf
   * LIKWID: A lightweight performance-oriented tool suite for x86 multicore environments: http://arxiv.org/pdf/1004.4431.pdf
+  * Overhead Analysis of Performance Counter Measurements: http://dx.doi.org/10.1109/ICPPW.2014.34
 
 
 A demo for a root exploit involving the msr device files was published. As a consequence the security settings for access to the msr device files are tightened in recent kernels.
