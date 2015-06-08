@@ -1,8 +1,6 @@
-﻿#summary likwid-memsweeper - A tool to cleanup ccNUMA domains 
+﻿# likwid-memsweeper - A tool to cleanup ccNUMA domains 
 
-<wiki:toc max_depth="1" />
-
-# Introduction
+## Introduction
 
 To utilize the parallel memory bandwidth available on ccNUMA systems it is
 necessary to load data mainly from local memory seen from the threads point of view.
@@ -27,29 +25,32 @@ You can also allocate almost all of the physical memory and write to it which
 will also cause the file buffer cache to be dropped. This is exactly what
 likwid-memsweeper is doing. It allows you to clean up all or some of the ccNUMA
 domains on a compute node in a safe and convenient way. This functionality is
-also available as an option to likwid-pin.
+also available as an option (`-S`) to [[likwid-pin|likwid-pin]].
 
-# Options
+An advantage of likwid-memsweeper compared to numactl or other tools is the cleaning of the last level cache. This reduces the number of cache misses caused by cache lines loaded by other applications.
+
+## Options
 
 ```
--h Help message
--v Version information
--c specify NUMA domain ID to clean up
+-h		 Help message
+-v		 Version information
+-c <list>	 Specify NUMA domain ID to clean up
+
 ```
 
-# Usage
+## Usage
 
 You can get a help message with
 ```
- likwid-memsweeper -h
+$ likwid-memsweeper -h
 ```
 
 To cleanup all ccNUMA domains of a node call:
 ```
- likwid-memsweeper
+$ likwid-memsweeper
 ```
 
 To cleanup a specific ccNUMA domains call:
 ```
- likwid-memsweeper -c
+$ likwid-memsweeper -c 0
 ```
