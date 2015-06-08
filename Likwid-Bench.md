@@ -1,8 +1,6 @@
-# likwid-bench user manual.
+# likwid-bench: assembly microkernel benchmark suite
 
-<!-- No auto-Table of Contents support! -->
-
-# Introduction
+## Introduction
 
 likwid-bench is a benchmarking application together with a framework to enable
 rapid prototyping of multi-threaded assembly kernels. Adding a new benchmark is
@@ -10,7 +8,7 @@ nothing more than to create a simple text file and recompile. The framework
 cares for threaded execution and pinning, data allocation and placement, time
 measurement and result presentation.
 
-# Build
+## Build
 
 Because likwid-bench uses x86-64 instructions in its benchmarks kernels and to
 enable that the rest of likwid still compiles on a 32 bit architecture you need
@@ -26,7 +24,7 @@ likwid-bench supports up to 38 streams. Also notice that at them moment only
 plains streams are supported. This makes it not possible to emulate the
 behavior of multi dimensional data structures with their spatial locality. 
 
-# Usage
+## Usage
 
 likwid-bench out of the box has already a bunch of kernels included. You can
 use it as a basic bandwidth benchmarking tool as it is.
@@ -34,13 +32,13 @@ use it as a basic bandwidth benchmarking tool as it is.
 You can get a help message with
 
 ```
-likwid-bench -h
+$ likwid-bench -h
 ```
 
 A list with all available benchmark kernels is available when calling:
 
 ```
-likwid-bench -a
+$ likwid-bench -a
 ```
 
 You have to specify a benchmark kernel you want to use. This kernel will
@@ -59,7 +57,7 @@ These are:
 
 To output the properties of a test kernel call likwid-bench as:
 ```
-$ ./likwid-bench -l copy
+$ likwid-bench -l copy
 Name: copy
 Number of streams: 2
 Loop stride: 8
@@ -75,10 +73,10 @@ are running in, optionally you can place the memory in another domain. All
 vectors are per default page aligned.
 
 Lets try some examples to illustrate this.
-Get the default list of benchmark kernels:
+Get the default list of benchmark kernels (only a excerpt):
 
 ```
-% ./likwid-bench -a
+$ likwid-bench -a
 clcopy
 clload
 clstore
@@ -101,7 +99,7 @@ a NUMA domain.
 To get a list of thread domains call:
 
 ```
-$./likwid-bench  -p
+$ likwid-bench  -p
 Domain 0:
         Tag S0: 0 1 2 3 4 5
 Domain 1:
@@ -110,50 +108,53 @@ Domain 2:
         Tag C0: 0 1 2 3 4 5
 Domain 3:
         Tag C1: 6 7 8 9 10 11
+[...]
 ```
 
-This a Intel Westmere EP with two sockets. There is a shared L3 cache which is
+This a machine with two sockets and six CPUs per socket. There is a shared L3 cache which is
 equivalent to the socket domains. There are two socket groups S0 and S1 and two
-cache groups C0 and C1. Notice that likwid-bench at the moment only considers
-physical cores. SMT threads are ignored at the moment, this might change in the
-future. One further limitation is that only last level caches are considered.
+cache groups C0 and C1.
 
 The simplest form to run a benchmark is:
 
 ```
-$./likwid-bench  -t copy -g 1  -w S1:100kB
+$ likwid-bench  -t copy -w S1:100kB
 Allocate: Process running on core 6 - Vector length 6400 Offset 0
 Allocate: Process running on core 6 - Vector length 6400 Offset 0
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 LIKWID MICRO BENCHMARK
 Test: copy
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 Using 1 work groups
 Using 6 threads
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 Group: 0 Thread 5 Global Thread 5 running on core 11 - Vector length 1064 Offset 5320
 Group: 0 Thread 2 Global Thread 2 running on core 8 - Vector length 1064 Offset 2128
 Group: 0 Thread 4 Global Thread 4 running on core 10 - Vector length 1064 Offset 4256
 Group: 0 Thread 0 Global Thread 0 running on core 6 - Vector length 1064 Offset 0
 Group: 0 Thread 3 Global Thread 3 running on core 9 - Vector length 1064 Offset 3192
 Group: 0 Thread 1 Global Thread 1 running on core 7 - Vector length 1064 Offset 1064
-Cycles: 91272 
-Iterations: 100 
-Size: 6400 
-Vectorlength: 1064 
-Time: 3.111599e-05 sec
-MFlops/s:       0.00
-MByte/s:        329091.30
-Cycles per update:      0.857820
-Cycles per cacheline:   6.862556
--------------------------------------------------------------
+--------------------------------------------------------------------------------
+Cycles:			3211476582
+CPU Clock:		2999807232
+Time:			1.070561e+00 sec
+Iterations:		15852792
+Iterations per thread:	2642132
+Size:			99840
+Size per thread:	16640
+Number of Flops:	0
+MFlops/s:		0.00
+Data volume (Byte):	263790458880
+MByte/s:		246403.95
+Cycles per update:	0.194790
+Cycles per cacheline:	1.558316
+--------------------------------------------------------------------------------
 ```
 
-This example used the copy kernel and run it on socket 1 with all threads
-available there. The working set size is set to 100 kB (Unit can be either kB,
-MB or GB).You get a output where the streams are placed and how the threads are
-pinned and and on what part of the vector each thread operates. Per default 100
-iterations are performed. The tool reports beyond runtime the flop rate (if
+This example used the `copy` kernel and run it on socket 1 with all threads
+available there. The working set size is set to 100 kB (Unit can be either kB, KB,
+MB or GB). You get a output where the streams are placed and how the threads are
+pinned and and on what part of the vector each thread operates. The amount of iterations is determined automaically before running the actual benchmark to run the benchmark at least for one second. The tool reports beyond runtime the flop rate (if
 applicable) and the bandwidth in MB/s. Also reported is the cycles to perform
 one update and the cycles to update a cacheline.
 
@@ -166,65 +167,74 @@ frequency.
 Let try a single threaded example with the stream benchmark in L1 cache:
 
 ```
-$./likwid-bench  -t stream -g 1 -i 1000  -w S1:20kB:1
+$ likwid-bench  -t stream -w S1:20kB:1
 Allocate: Process running on core 6 - Vector length 853 Offset 0
 Allocate: Process running on core 6 - Vector length 853 Offset 0
 Allocate: Process running on core 6 - Vector length 853 Offset 0
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 LIKWID MICRO BENCHMARK
 Test: stream
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 Using 1 work groups
 Using 1 threads
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 Group: 0 Thread 0 Global Thread 0 running on core 6 - Vector length 848 Offset 0
-Cycles: 870227 
-Iterations: 1000 
-Size: 853 
-Vectorlength: 848 
-Time: 2.966629e-04 sec
-MFlops/s:       5750.64
-MByte/s:        69007.63
-Cycles per update:      1.026211
-Cycles per cacheline:   8.209689
--------------------------------------------------------------
+--------------------------------------------------------------------------------
+Cycles:			1849715976
+CPU Clock:		2999786262
+Time:			6.166159e-01 sec
+Iterations:		3408209
+Iterations per thread:	3408209
+Size:			19968
+Size per thread:	19968
+Number of Flops:	0
+MFlops/s:		0.00
+Data volume (Byte):	68055117312
+MByte/s:		110368.73
+Cycles per update:	0.434875
+Cycles per cacheline:	3.478998
+--------------------------------------------------------------------------------
 ```
 
-A workgroup is specified with `<domain>:<size>:[. The number of
-threads is optional. Time is measured by global thread 0. An efficient spin
-waiting loop based barrier is employed to keep the overhead low.
+A workgroup is specified with `<domain>:<size>:<nrThreads>`. The number of
+threads is optional. An efficient spin waiting loop based barrier is employed to keep the overhead low.
 
 The following example will do the same as above, but this time with two
 workgroups on two different sockets. Notice that also the memory is placed on
 each of the sockets according to the workgroups.
 
 ```
-$./likwid-bench  -t stream -g 2 -i 1000  -w S1:20kB:1 -w S0:20kB:1
+$ likwid-bench  -t stream -w S1:20kB:1 -w S0:20kB:1
 Allocate: Process running on core 6 - Vector length 853 Offset 0
 Allocate: Process running on core 6 - Vector length 853 Offset 0
 Allocate: Process running on core 6 - Vector length 853 Offset 0
 Allocate: Process running on core 0 - Vector length 853 Offset 0
 Allocate: Process running on core 0 - Vector length 853 Offset 0
 Allocate: Process running on core 0 - Vector length 853 Offset 0
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 LIKWID MICRO BENCHMARK
 Test: stream
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 Using 2 work groups
 Using 2 threads
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 Group: 0 Thread 0 Global Thread 0 running on core 0 - Vector length 848 Offset 0
 Group: 1 Thread 0 Global Thread 1 running on core 6 - Vector length 848 Offset 0
-Cycles: 931891 
-Iterations: 1000 
-Size: 853 
-Vectorlength: 848 
-Time: 3.176843e-04 sec
-MFlops/s:       10740.22
-MByte/s:        128882.66
-Cycles per update:      1.098928
-Cycles per cacheline:   8.791425
--------------------------------------------------------------
+--------------------------------------------------------------------------------
+Cycles:			2348851791
+CPU Clock:		2999805430
+Time:			7.830014e-01 sec
+Iterations:		5283062
+Iterations per thread:	2641531
+Size:			39936
+Size per thread:	19968
+Number of Flops:	8791015168
+MFlops/s:		11227.33
+Data volume (Byte):	105492182016
+MByte/s:		134727.96
+Cycles per update:	0.534376
+Cycles per cacheline:	4.275004
+--------------------------------------------------------------------------------
 ```
 
 There is also the possibility to further specify in more detail how the memory
@@ -233,32 +243,37 @@ aligned in the same domain the threads run in. You can change this with the
 following optional arguments:
 
 ```
-$./likwid-bench  -t copy -g 2 -i 60  -w S1:1GB:2-0:S0,1:S0  -w S0:1GB:2
+$ likwid-bench  -t copy -w S1:1GB:2-0:S0,1:S0  -w S0:1GB:2
 Allocate: Process running on core 0 - Vector length 67108864 Offset 0
 Allocate: Process running on core 0 - Vector length 67108864 Offset 0
 Allocate: Process running on core 0 - Vector length 67108864 Offset 0
 Allocate: Process running on core 0 - Vector length 67108864 Offset 0
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 LIKWID MICRO BENCHMARK
 Test: copy
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 Using 2 work groups
 Using 4 threads
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 Group: 0 Thread 1 Global Thread 1 running on core 1 - Vector length 33554432 Offset 33554432
 Group: 0 Thread 0 Global Thread 0 running on core 0 - Vector length 33554432 Offset 0
 Group: 1 Thread 1 Global Thread 3 running on core 7 - Vector length 33554432 Offset 33554432
 Group: 1 Thread 0 Global Thread 2 running on core 6 - Vector length 33554432 Offset 0
-Cycles: 41084567862 
-Iterations: 60 
-Size: 67108864 
-Vectorlength: 33554432 
-Time: 1.400605e+01 sec
-MFlops/s:       0.00
-MByte/s:        9199.52
-Cycles per update:      20.406926
-Cycles per cacheline:   163.255405
--------------------------------------------------------------
+--------------------------------------------------------------------------------
+Cycles:			6853695501
+CPU Clock:		2999786982
+Time:			2.284727e+00 sec
+Iterations:		76
+Iterations per thread:	19
+Size:			2000000000
+Size per thread:	500000000
+Number of Flops:	0
+MFlops/s:		0.00
+Data volume (Byte):	38000000000
+MByte/s:		16632.18
+Cycles per update:	2.885767
+Cycles per cacheline:	23.086132
+--------------------------------------------------------------------------------
 ```
 
 This example runs two reads per socket on the copy kernel but overrides the
@@ -277,18 +292,18 @@ correctly and using all threads with the kernel employing non temporal stores
 you get the peak memory bandwidth of this system:
 
 ```
-$./likwid-bench  -t copy_mem -g 2 -i 100  -w S1:1GB  -w S0:1GB  
+$ likwid-bench  -t copy_mem -w S1:1GB  -w S0:1GB  
 Allocate: Process running on core 6 - Vector length 67108864 Offset 0
 Allocate: Process running on core 6 - Vector length 67108864 Offset 0
 Allocate: Process running on core 0 - Vector length 67108864 Offset 0
 Allocate: Process running on core 0 - Vector length 67108864 Offset 0
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 LIKWID MICRO BENCHMARK
 Test: copy_mem
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 Using 2 work groups
 Using 12 threads
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 Group: 0 Thread 1 Global Thread 1 running on core 1 - Vector length 11184808 Offset 11184808
 Group: 1 Thread 2 Global Thread 8 running on core 8 - Vector length 11184808 Offset 22369616
 Group: 1 Thread 0 Global Thread 6 running on core 6 - Vector length 11184808 Offset 0
@@ -310,7 +325,7 @@ MFlops/s:       0.00
 MByte/s:        40375.03
 Cycles per update:      13.949469
 Cycles per cacheline:   111.595750
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 ```
 
 # Default benchmarks
@@ -320,19 +335,21 @@ out of the box.
 
 These are:
 
-   - **copy** Standard memcpy benchmark. `A[= B[i](i])`
+   - **copy** Standard memcpy benchmark. `A[i] = B[i]`
    - **copy_mem** The same as above but with non temporal store.
    - **load** One load stream. This one does some software prefetching you can experimenet with.
    - **store** One store stream.
    - **store_mem** The same as above but with non temporal store.
-   - **stream** Classical STREAM triad. `A[= B[i](i]) + a ** C[- *stream_mem* The same as above but with non temporal store.
-   - *triad* Full vector triad. `A[i](i]`.) = B[+ C[i](i]) ** D[- *triad_mem*  The same as above but with non temporal store.
+   - **stream** Classical STREAM triad. `A[i] = B[i] + a \* C[i]`
+   - **stream_mem** The same as above but with non temporal store.
+   - **triad** Full vector triad. `A[i] = B[i] + C[i] \* D[i]
+   - **triad_mem**  The same as above but with non temporal store.
 
 Apart from these standard benchmarks there are special cacheline versions for the basic data operations load, store and copy. These versions only execute one operation per cacheline. Thereby the runtime is as far as possible reduced to the time needed for the data transfers inside the memory hierarchy. Use this benchmarks to measure the raw bandwidth of different memory levels.
 
-   - *clcopy*
-   - *clload*
-   - *clstore*
+   - **clcopy**
+   - **clload**
+   - **clstore**
 
 
 # Using likwid-bench together with likwid-perfctr
@@ -349,49 +366,51 @@ INSTRUMENT_BENCH = true
 
 call `make distclean` and rebuild. Now you can use both tools together. Of
 course in likwid-perfctr you still have to specify the cores you want to
-measure explicitly. To indicate that likwid-bench was build with
+measure explicitly with `-c`. To indicate that likwid-bench was build with
 instrumentation it will output a message `Using likwid`.
 
 The following measurements shows a multi socket Uncore measurement for the L3
 cache with 2 threads running on each socket:
 
 ```
-$likwid-perfctr -c 0,1,6,7 -g L3CACHE likwid-bench  -t copy_mem -g 2 -i 100  -w S1:1GB:2  -w S0:1GB:2
-Speedstep is enabled!
-This produces inaccurate timing measurements.
-For reliable clock measurements disable speedstep.
--------------------------------------------------------------
+$ likwid-perfctr -c 0,1,6,7 -g L3CACHE likwid-bench -t copy_mem -w S1:1GB:2 -w S0:1GB:2
+--------------------------------------------------------------------------------
 CPU type:       Intel Core Westmere processor 
 CPU clock:      2.93 GHz 
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 Measuring group L3CACHE
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 Allocate: Process running on core 6 - Vector length 67108864 Offset 0
 Allocate: Process running on core 6 - Vector length 67108864 Offset 0
 Allocate: Process running on core 0 - Vector length 67108864 Offset 0
 Allocate: Process running on core 0 - Vector length 67108864 Offset 0
 Using likwid
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 LIKWID MICRO BENCHMARK
 Test: copy_mem
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 Using 2 work groups
 Using 4 threads
--------------------------------------------------------------
+--------------------------------------------------------------------------------
 Group: 1 Thread 1 Global Thread 3 running on core 7 - Vector length 33554432 Offset 33554432
 Group: 1 Thread 0 Global Thread 2 running on core 6 - Vector length 33554432 Offset 0
 Group: 0 Thread 1 Global Thread 1 running on core 1 - Vector length 33554432 Offset 33554432
 Group: 0 Thread 0 Global Thread 0 running on core 0 - Vector length 33554432 Offset 0
-Cycles: 31388820498 
-Iterations: 100 
-Size: 67108864 
-Vectorlength: 33554432 
-Time: 1.070056e+01 sec
-MFlops/s:       0.00
-MByte/s:        20068.89
-Cycles per update:      9.354597
-Cycles per cacheline:   74.836780
--------------------------------------------------------------
+--------------------------------------------------------------------------------
+Cycles:			5056904547
+CPU Clock:		2999809184
+Time:			1.685742e+00 sec
+Iterations:		68
+Iterations per thread:	17
+Size:			2000000000
+Size per thread:	500000000
+Number of Flops:	0
+MFlops/s:		0.00
+Data volume (Byte):	34000000000
+MByte/s:		20169.16
+Cycles per update:	2.379720
+Cycles per cacheline:	19.037758
+--------------------------------------------------------------------------------
 +-----------------------+-------------+-------------+-------------+-------------+
 |         Event         |   core 0    |   core 1    |   core 6    |   core 7    |
 +-----------------------+-------------+-------------+-------------+-------------+
@@ -405,18 +424,18 @@ Cycles per cacheline:   74.836780
 +-----------------+------------+--------+------------+--------+
 |     Metric      |   core 0   | core 1 |   core 6   | core 7 |
 +-----------------+------------+--------+------------+--------+
-| L2 request rate | 0.00707585 |   0    | 0.00921989 |   0    |
-|  L2 miss rate   |  0.31763   |   0    |  0.409117  |   0    |
-|  L2 miss ratio  |  44.8893   |   0    |  44.3733   |   0    |
+| L3 request rate | 0.00707585 |   0    | 0.00921989 |   0    |
+|  L3 miss rate   |  0.31763   |   0    |  0.409117  |   0    |
+|  L3 miss ratio  |  44.8893   |   0    |  44.3733   |   0    |
 +-----------------+------------+--------+------------+--------+
 ```
 
-For uncore events likwid-perfCtr will only measure on one core per socket.
+For Uncore events likwid-perfCtr will only measure on one core per socket.
 
 # Adding benchmarks
 
-To add new benchmarks you have to create test files the directory `./bench` . 
-The file must have the ending `.ptt`. Lets look on a copy benchmark `copy.ptt`.
+To add new benchmarks you have to create test files the directory `<LIKWID_SRC>/bench/<ARCH>` . 
+The file must have the ending `.ptt`. Lets look on a copy benchmark `bench/x86-86/copy.ptt`.
 Later the benchmark will be name according to the filename.
 
 ```
@@ -425,34 +444,34 @@ TYPE DOUBLE
 FLOPS 0
 BYTES 16
 LOOP 8
-movaps    FPR1, [STR0 + GPR1 * 8](i]`.)
-movaps    FPR2, [+ GPR1 * 8 + 16](STR0)
-movaps    FPR3, [+ GPR1 * 8 + 32](STR0)
-movaps    FPR4, [+ GPR1 * 8 + 48](STR0)
-movaps    [+ GPR1 * 8](STR1)     , FPR1
-movaps    [+ GPR1 * 8 + 16](STR1), FPR2
-movaps    [+ GPR1 * 8 + 32](STR1), FPR3
-movaps    [+ GPR1 * 8 + 48](STR1), FPR4
+movaps    FPR1, [STR0 + GPR1 * 8]
+movaps    FPR2, [STR0 + GPR1 * 8 + 16]
+movaps    FPR3, [STR0 + GPR1 * 8 + 32]
+movaps    FPR4, [STR0 + GPR1 * 8 + 48]
+movaps    [STR1 + GPR1 * 8], FPR1
+movaps    [STR1 + GPR1 * 8 + 16], FPR2
+movaps    [STR1 + GPR1 * 8 + 32], FPR3
+movaps    [STR1 + GPR1 * 8 + 48], FPR4
 ```
 
 The file consists of a header section and the actual loop kernel. The following header tags must be present (the order is arbitrary):
    - `STREAM`: The number of streams the benchmark needs.
    - `TYPE`: Can be one of DOUBLE, SINGLE or INT.
    - `FLOPS`: How many flops the kernel executes in for one update.
-   - `BYTES`: How many bytes need to be transfered per update.
+   - `BYTES`: How many bytes need to be transferred per update.
 
 Everything else before the `LOOP` tag are taken as instruction code and placed
 before the actual loop code. Everything after `LOOP` is placed inside the loop
 kernel. The argument behind `LOOP` indicates the stride of the loop, means how
 many updates are performed in one loop iteration. The instruction code must be
-in Intel syntax. You can write plain x86-64 instruction code, but likwid
+in Intel syntax. You can write plain x86-64 instruction code, but LIKWID
 provides some predefined labels to ease your job. For all registers special
 labels exist, e.g. you can access for all SSE floating point registers the
 label `FPR1-FPR16`, the same exists for the general purpose registers with
 `FPR1-FPR14`, `esp` and `ebp` are not mapped. The streams you ordered are
 accessible through special stream labels e.g. `STR0`. These stream labels are
 just labels for general purpose registers holding the address on the array. As
-loop index register `GPR1` is used which maps on `rax`. likwid also takes care
+loop index register `GPR1` is used which maps on `rax`. LIKWID also takes care
 if more than six arguments need to be passed to the function and moves the
 address to an appropriate register. Of course this approach limits the
 maximum number of streams by the number of available general purpose
@@ -470,7 +489,7 @@ likwid-bench.
 
 # Community Aspect
 
-One idea behind likwid-bench beyond the ability of rapid protyping and
+One idea behind likwid-bench beyond the ability of rapid prototyping and
 benchmarking of loop kernels is to enable a platform which helps to generate
 knowledge about what instructions code works on different platforms for certain
 algorithms. We want e.g. provide learning packages with collections of micro
