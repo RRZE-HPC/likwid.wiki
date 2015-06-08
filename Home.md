@@ -18,8 +18,8 @@ LIKWID includes the following tools:
  * likwid-pin : A tool to pin your threaded application without changing your code. Works for pthreads and OpenMP.
  * [[likwid-bench|likwid-bench]] : Benchmarking framework allowing rapid prototyping of threaded assembly kernels
  * [[likwid-mpirun|likwid-mpirun]] : Script enabling simple and flexible pinning of MPI and MPI/threaded hybrid applications. With integrated [[likwid-perfctr|likwid-perfctr]] support.
- * likwid-powermeter : Tool for accessing RAPL counters and query Turbo mode steps on Intel processor. RAPL counters are also available in likwid-perfctr.
- * likwid-memsweeper : Tool to cleanup ccNUMA domains.
+ * likwid-powermeter : Tool for accessing RAPL counters and query Turbo mode steps on Intel processor. RAPL counters are also available in [[likwid-perfctr|likwid-perfctr]].
+ * likwid-memsweeper : Tool to cleanup ccNUMA domains and last level caches.
   
 There was a BOF session on LIKWID at the ISC 13 conference. You can find the slides here: http://wiki.likwid.googlecode.com/hg/BOF-slides.pdf
 
