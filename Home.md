@@ -16,7 +16,7 @@ LIKWID includes the following tools:
  * [[likwid-topology|likwid-topology]] : A tool to display the thread and cache topology on multicore/multisocket computers
  * [[likwid-perfctr|likwid-perfctr]] : A tool to measure hardware performance counters on recent Intel and AMD processors. It can be used as wrapper application without modifying the profiled code or with a marker API to measure only parts of the code.
  * likwid-pin : A tool to pin your threaded application without changing your code. Works for pthreads and OpenMP.
- * likwid-bench : Benchmarking framework allowing rapid prototyping of threaded assembly kernels
+ * [[likwid-bench|likwid-bench]] : Benchmarking framework allowing rapid prototyping of threaded assembly kernels
  * likwid-mpirun : Script enabling simple and flexible pinning of MPI and MPI/threaded hybrid applications. With integrated likwid-perfctr support.
  * likwid-powermeter : Tool for accessing RAPL counters and query Turbo mode steps on Intel processor. RAPL counters are also available in likwid-perfctr.
  * likwid-memsweeper : Tool to cleanup ccNUMA domains.
