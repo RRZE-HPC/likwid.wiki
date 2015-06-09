@@ -1,4 +1,5 @@
 - [[Home|Home]]
+- [[Build instructions|Build]]
 - Applications
     - [[likwid-topology|likwid-topology]]
     - [[likwid-pin|likwid-pin]]
