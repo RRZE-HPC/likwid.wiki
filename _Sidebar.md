@@ -2,4 +2,16 @@
 - [[Build instructions|Build]]
 - Applications
     - [[likwid-topology|likwid-topology]]
+    - [[likwid-perfctr|likwid-perfctr]]
     - [[likwid-pin|likwid-pin]]
+    - [[likwid-bench|likwid-bench]]
+    - [[likwid-powermeter|likwid-powermeter]]
+    - [[likwid-memsweeper|likwid-memsweeper]]
+    - [[likwid-mpirun|likwid-mpirun]]
+    - [[likwid-perfscope|likwid-perfscope]]
+    - [[likwid-setFrequencies|likwid-setFrequencies]]
+    - [[likwid-genTopoCfg|likwid-genTopoCfg]]
+    - [[likwid-agent|likwid-agent]]
+- Architectures
+    - [[AMD K8|8]]
+    - [[AMD K10|10]]
