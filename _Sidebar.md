@@ -15,3 +15,11 @@
 - Architectures
     - [[AMD K8|8]]
     - [[AMD K10|10]]
+    - [[AMD Interlagos|Interlagos]]
+    - [[AMD Kabini|Kabini]]
+    - [[Intel Core2|Core2]]
+    - [[Intel Nehalem|Nehalem]]
+    - [[Intel NehalemEX|NehalemEX]]
+    - [[Intel Westmere|Westmere]]
+    - [[Intel WestmereEX|WestmereEX]]
+    - [[Intel SandyBridge|SandyBridge]]
