@@ -22,4 +22,4 @@
     - [[Intel NehalemEX|NehalemEX]]
     - [[Intel Westmere|Westmere]]
     - [[Intel WestmereEX|WestmereEX]]
-    - [[Intel SandyBridge|SandyBridge]]
+    - [[Intel SandyBridge|Sandy Bridge]]
