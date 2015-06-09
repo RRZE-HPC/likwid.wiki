@@ -23,3 +23,4 @@
     - [[Intel Westmere|Westmere]]
     - [[Intel WestmereEX|WestmereEX]]
     - [[Intel SandyBridge|Sandy Bridge]]
+    - [[Intel Xeon Phi|NC]]
