@@ -4,7 +4,7 @@
 > LIKWID supports a range of x86 CPU architectures but likely not all. We concentrated the development effort on Intel and AMD machines. Almost all architecture code is tested. For a list of architectures see section Architectures or call `likwid-perfctr -i`.
 
 2. Are all hardware events supported?
-> LIKWID offers almost all events that are defined in the [Intel&reg; Software Developer System Programming Manual](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html) and the [AMD&reg; BIOS and Kernel Developer’s Guides](http://developer.amd.com/resources/documentation-articles/developer-guides-manuals/). Some may be missing caused by special handling likely with additional registers. But, LIKWID also provides some events that are not documented but we do not guarantee that they count the right stuff.
+> LIKWID offers almost all events that are defined in the [Intel&reg; Software Developer System Programming Manual](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html), the Intel&reg; Uncore programming guides and the [AMD&reg; BIOS and Kernel Developer’s Guides](http://developer.amd.com/resources/documentation-articles/developer-guides-manuals/). Some may be missing caused by special handling likely with additional registers. But, LIKWID also provides some events that are not documented but we do not guarantee that they count the right stuff.
 
 3. Does LIKWID support Intel's PEBS?
 > No, PEBS is an interface that must be initialized at kernel level. Since LIKWID is a user-space tool, there is no possibility to maintain PEBS.
