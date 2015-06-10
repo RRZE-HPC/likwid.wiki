@@ -12,7 +12,7 @@ The LIKWID applications needing read/write access to MSRs and PCI devices ([[lik
 
 # Enable and Build
 
-To enable the communication with the daemon the variable `ACCESSDAEMON` in config.mk
+To enable the communication with the daemon the variable `ACCESSDAEMON` in `config.mk`
 has to be set to a valid absolute path to the likwid-accessD executable.
 The access daemon is not built if `BUILDDAEMON` is set to `false`. 
 The build process can be triggered explicitly with `make likwid-accessD`. The standard `make install` target will install the daemon with the other tools and set permissions.
