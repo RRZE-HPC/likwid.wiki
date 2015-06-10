@@ -36,7 +36,7 @@ Papers you may find useful while using LIKWID:
   * Overhead Analysis of Performance Counter Measurements: http://dx.doi.org/10.1109/ICPPW.2014.34
 
 
-A demo for a root exploit involving the msr device files was published. As a consequence the security settings for access to the msr device files are tightened in recent kernels.
+A demo for a root exploit involving the MSR device files was published. As a consequence the security settings for access to the MSR device files are tightened in recent kernels.
 
 Just setting the file access rights or using suid root on the access daemon is not sufficient anymore. You have to register your binary now to get access.
 
@@ -48,14 +48,14 @@ on the executables. This is only possible on local file systems.
 
 # Wiki Overview 
 
- * How to [Build] and install LIKWID.
- * KnownIssues for latest stable release
- * Be involved in the development of likwid on the [Ideapad].
- * Planning of upcoming releases on the ProjectPad.
+ * How to [[Build|Build]] and install LIKWID.
+ * [[KnownIssues|KnownIssues]] for latest stable release
+ * Be involved in the development of LIKWID on the [[Ideapad|Ideapad]].
+ * Planning of upcoming releases on the [[ProjectPad|ProjectPad]].
 
-# Acknowledgment
+# Acknowledgement
 
-If you use likwid for scientific work you can cite us as:
+If you use LIKWID for scientific work you can cite us as:
 
 J. Treibig, G. Hager and G. Wellein: LIKWID: A lightweight performance-oriented tool suite for x86 multicore environments. Proceedings of PSTI2010, the First International Workshop on Parallel Software Tools and Tool Infrastructures, San Diego CA, September 13, 2010. DOI: 10.1109/ICPPW.2010.38 Preprint: http://arxiv.org/abs/1004.4431
 
