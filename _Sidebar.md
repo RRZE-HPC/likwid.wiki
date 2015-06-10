@@ -13,7 +13,7 @@
     - [[likwid-genTopoCfg|likwid-genTopoCfg]]
     - [[likwid-agent|likwid-agent]]
 - Daemons
-    - [[likwid-accessD|SR Daemon]]
+    - [[likwid-accessD|likwid-accessD]]
 - Architectures
     - [[AMD K8|8]]
     - [[AMD K10|10]]
