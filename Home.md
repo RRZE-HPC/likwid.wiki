@@ -49,7 +49,8 @@ on the executables. This is only possible on local file systems.
 # Wiki Overview 
 
  * How to [[Build|Build]] and install LIKWID.
- * [[KnownIssues|KnownIssues]] for latest stable release
+ * [[Known Issues|Known Issues]] for latest stable release
+ * The [[Changelog|Changelog]] of the current release
  * Be involved in the development of LIKWID on the [[Ideapad|Ideapad]].
  * Planning of upcoming releases on the [[ProjectPad|ProjectPad]].
 
