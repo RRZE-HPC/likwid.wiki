@@ -17,8 +17,8 @@
     - [[likwid-accessD|likwid-accessD]]
     - [[likwid-setFreq|likwid-setFreq]]
 - Architectures
-    - [[AMD K8|8]]
-    - [[AMD K10|10]]
+    - [[AMD K8|K8]]
+    - [[AMD K10|K10]]
     - [[AMD Interlagos|Interlagos]]
     - [[AMD Kabini|Kabini]]
     - [[Intel Core2|Core2]]
@@ -27,7 +27,7 @@
     - [[Intel Westmere|Westmere]]
     - [[Intel WestmereEX|WestmereEX]]
     - [[Intel SandyBridge|Sandy Bridge]]
-    - [[Intel Xeon Phi|NC]]
+    - [[Intel Xeon Phi|KNC]]
 - Tutorials
     - [[NUMA|TutorialNUMA]]
     - [[Marker API with C/C++|TutorialMarkerC]]
