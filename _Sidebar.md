@@ -1,5 +1,6 @@
 - [[Home|Home]]
 - [[Build instructions|Build]]
+- [[FAQ|FAQ]]
 - Applications
     - [[likwid-topology|likwid-topology]]
     - [[likwid-perfctr|likwid-perfctr]]
@@ -14,6 +15,7 @@
     - [[likwid-agent|likwid-agent]]
 - Daemons
     - [[likwid-accessD|likwid-accessD]]
+    - [[likwid-setFreq|likwid-setFreq]]
 - Architectures
     - [[AMD K8|8]]
     - [[AMD K10|10]]
@@ -28,3 +30,5 @@
     - [[Intel Xeon Phi|NC]]
 - Tutorials
     - [[NUMA|TutorialNUMA]]
+    - [[Marker API with C/C++|TutorialMarkerC]]
+    - [[Marker API with Fortran90|TutorialMarkerF90]]
