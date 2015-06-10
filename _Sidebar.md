@@ -26,3 +26,5 @@
     - [[Intel WestmereEX|WestmereEX]]
     - [[Intel SandyBridge|Sandy Bridge]]
     - [[Intel Xeon Phi|NC]]
+- Tutorials
+    - [[NUMA|TutorialNUMA]]
