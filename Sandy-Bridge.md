@@ -9,6 +9,11 @@
 The input file for the events on Intel&reg; SandyBridge can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_sandybridge_events.txt). 
 
 ## Counters
+- [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#fixed-purpose-counters)
+- [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#general-purpose-counters)
+- [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#thermal-counter)
+- [Power counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#power-counters)
+
 ### Fixed-purpose counters
 Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event. They are core-local, hence each hardware thread has its own set of fixed counters.
 #### Counters
@@ -151,6 +156,7 @@ The Intel&reg; SandyBridge microarchitecture provides one register for the curre
   <TD>TEMP_CORE</TD>
 </TR>
 </TABLE>
+
 ### Power counters
 The Intel&reg; SandyBridge microarchitecture provides measurements of the current power consumption through the RAPL interface.
 #### Counters
