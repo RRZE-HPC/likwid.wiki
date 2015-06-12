@@ -144,27 +144,27 @@ The Intel&reg; Nehalem EX microarchitecture has 2 memory controllers, each with 
   <TH>Event name</TH>
 </TR>
 <TR>
-  <TD>MBOX<0,1>C0</TD>
+  <TD>MBOX&lt;0,1&gt;C0</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>MBOX<0,1>C1</TD>
+  <TD>MBOX&lt;0,1&gt;C1</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>MBOX<0,1>C2</TD>
+  <TD>MBOX&lt;0,1&gt;C2</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>MBOX<0,1>C3</TD>
+  <TD>MBOX&lt;0,1&gt;C3</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>MBOX<0,1>C4</TD>
+  <TD>MBOX&lt;0,1&gt;C4</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>MBOX<0,1>C5</TD>
+  <TD>MBOX&lt;0,1&gt;C5</TD>
   <TD>*</TD>
 </TR>
 </TABLE>
@@ -180,20 +180,20 @@ For the events DRAM_CMD_ALL and DRAM_CMD_ILLEGAL two counter options are availab
 <TR>
   <TD>match0</TD>
   <TD>34 bit address</TD>
-  <TD>Set bits 0-33 in MSR_M<0,1>_PMON_ADDR_MATCH register</TD>
+  <TD>Set bits 0-33 in MSR_M&lt;0,1&gt;_PMON_ADDR_MATCH register</TD>
   <TD></TD>
 </TR>
 <TR>
   <TD>mask0</TD>
   <TD>60 bit hex value</TD>
-  <TD>Extract bits 6-33 from address and set bits 0-27 in MSR_M<0,1>_PMON_ADDR_MASK register</TD>
+  <TD>Extract bits 6-33 from address and set bits 0-27 in MSR_M&lt;0,1&gt;_PMON_ADDR_MASK register</TD>
   <TD></TD>
 </TR>
 </TABLE>
 
-For the events THERM_TRP_DN and THERM_TRP_UP you cannot measure events for all and one specific DIMM simultaneously because they program the same filter register MSR_M<0,1>_PMON_MSC_THR and have contrary configurations.
+For the events THERM_TRP_DN and THERM_TRP_UP you cannot measure events for all and one specific DIMM simultaneously because they program the same filter register MSR_M&lt;0,1&gt;_PMON_MSC_THR and have contrary configurations.
 
-Although the events FVC_EV<0-3> are available to measure multiple memory events, some overlap and do not allow simultaneous measuring. That's because they program the same filter register MSR_M<0,1>_PMON_ZDP and have contrary configurations. One case are the FVC_EV<0-3>_BBOX_CMDS_READS and FVC_EV<0-3>_BBOX_CMDS_WRITES events that measure memory reads or writes but cannot be measured at the same time.
+Although the events FVC_EV&lt;0-3&gt; are available to measure multiple memory events, some overlap and do not allow simultaneous measuring. That's because they program the same filter register MSR_M&lt;0,1&gt;_PMON_ZDP and have contrary configurations. One case are the FVC_EV&lt;0-3&gt;_BBOX_CMDS_READS and FVC_EV&lt;0-3&gt;_BBOX_CMDS_WRITES events that measure memory reads or writes but cannot be measured at the same time.
 
 
 ### Home Agent counters
@@ -208,19 +208,19 @@ The memory traffic in an Intel&reg; Nehalem EX system is controller by the Home 
   <TH>Event name</TH>
 </TR>
 <TR>
-  <TD>BBOX<0,1>C0</TD>
+  <TD>BBOX&lt;0,1&gt;C0</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>BBOX<0,1>C1</TD>
+  <TD>BBOX&lt;0,1&gt;C1</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>BBOX<0,1>C2</TD>
+  <TD>BBOX&lt;0,1&gt;C2</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>BBOX<0,1>C3</TD>
+  <TD>BBOX&lt;0,1&gt;C3</TD>
   <TD>*</TD>
 </TR>
 </TABLE>
@@ -235,13 +235,13 @@ The memory traffic in an Intel&reg; Nehalem EX system is controller by the Home 
 <TR>
   <TD>match0</TD>
   <TD>60 bit hex value</TD>
-  <TD>Set bits 0-59 in MSR_B<0,1>_PMON_MATCH register</TD>
+  <TD>Set bits 0-59 in MSR_B&lt;0,1&gt;_PMON_MATCH register</TD>
   <TD>For register layout and valid settings see <A HREF="http://www.intel.com/Assets/en_US/PDF/designguide/323535.pdf">Intel&reg; Xeon&reg; Processor 7500 Series Uncore Programming Guide</A></TD>
 </TR>
 <TR>
   <TD>mask0</TD>
   <TD>60 bit hex value</TD>
-  <TD>Set bits 0-59 in MSR_B<0,1>_PMON_MASK register</TD>
+  <TD>Set bits 0-59 in MSR_B&lt;0,1&gt;_PMON_MASK register</TD>
   <TD>For register layout and valid settings see <A HREF="http://www.intel.com/Assets/en_US/PDF/designguide/323535.pdf">Intel&reg; Xeon&reg; Processor 7500 Series Uncore Programming Guide</A></TD>
 </TR>
 </TABLE>
@@ -258,35 +258,35 @@ The Intel&reg; Nehalem EX microarchitecture has two interfaces to the RBOX altho
   <TH>Event name</TH>
 </TR>
 <TR>
-  <TD>RBOX<0,1>C0</TD>
+  <TD>RBOX&lt;0,1&gt;C0</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>RBOX<0,1>C1</TD>
+  <TD>RBOX&lt;0,1&gt;C1</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>RBOX<0,1>C2</TD>
+  <TD>RBOX&lt;0,1&gt;C2</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>RBOX<0,1>C3</TD>
+  <TD>RBOX&lt;0,1&gt;C3</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>RBOX<0,1>C4</TD>
+  <TD>RBOX&lt;0,1&gt;C4</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>RBOX<0,1>C5</TD>
+  <TD>RBOX&lt;0,1&gt;C5</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>RBOX<0,1>C6</TD>
+  <TD>RBOX&lt;0,1&gt;C6</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>RBOX<0,1>C7</TD>
+  <TD>RBOX&lt;0,1&gt;C7</TD>
   <TD>*</TD>
 </TR>
 </TABLE>
@@ -304,27 +304,27 @@ The Intel&reg; Nehalem EX microarchitecture has 8 CBOX instances. Each CBOX offe
   <TH>Event name</TH>
 </TR>
 <TR>
-  <TD>CBOX<0-7>C0</TD>
+  <TD>CBOX&lt;0-7&gt;C0</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>CBOX<0-7>C1</TD>
+  <TD>CBOX&lt;0-7&gt;C1</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>CBOX<0-7>C2</TD>
+  <TD>CBOX&lt;0-7&gt;C2</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>CBOX<0-7>C3</TD>
+  <TD>CBOX&lt;0-7&gt;C3</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>CBOX<0-7>C4</TD>
+  <TD>CBOX&lt;0-7&gt;C4</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>CBOX<0-7>C5</TD>
+  <TD>CBOX&lt;0-7&gt;C5</TD>
   <TD>*</TD>
 </TR>
 </TABLE>
@@ -370,19 +370,19 @@ The Intel&reg; Nehalem EX microarchitecture has 2 SBOX instances. Each SBOX offe
   <TH>Event name</TH>
 </TR>
 <TR>
-  <TD>SBOX<0,1>C0</TD>
+  <TD>SBOX&lt;0,1&gt;C0</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>SBOX<0,1>C1</TD>
+  <TD>SBOX&lt;0,1&gt;C1</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>SBOX<0,1>C2</TD>
+  <TD>SBOX&lt;0,1&gt;C2</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>SBOX<0,1>C3</TD>
+  <TD>SBOX&lt;0,1&gt;C3</TD>
   <TD>*</TD>
 </TR>
 </TABLE>
@@ -425,13 +425,13 @@ Only for the TO_R_PROG_EV events two counter options are available:
 <TR>
   <TD>match0</TD>
   <TD>64 bit hex value</TD>
-  <TD>Set bit 0-63 in MSR_S<0,1>_PMON_MATCH register</TD>
+  <TD>Set bit 0-63 in MSR_S&lt;0,1&gt;_PMON_MATCH register</TD>
   <TD>For register layout and valid settings see <A HREF="http://www.intel.com/Assets/en_US/PDF/designguide/323535.pdf">Intel&reg; Xeon&reg; Processor 7500 Series Uncore Programming Guide</A></TD>
 </TR>
 <TR>
   <TD>mask0</TD>
   <TD>39 bit hex value</TD>
-  <TD>Set bit 0-38 in MSR_S<0,1>_PMON_MASK register</TD>
+  <TD>Set bit 0-38 in MSR_S&lt;0,1&gt;_PMON_MASK register</TD>
   <TD>For register layout and valid settings see <A HREF="http://www.intel.com/Assets/en_US/PDF/designguide/323535.pdf">Intel&reg; Xeon&reg; Processor 7500 Series Uncore Programming Guide</A></TD>
 </TR>
 </TABLE>
