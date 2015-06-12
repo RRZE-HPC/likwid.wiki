@@ -123,3 +123,44 @@ The Intel&reg; Silvermont microarchitecture provides measuring of offcore events
   <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and the event files at <A HREF="https://download.01.org/perfmon/SLM">https://download.01.org/perfmon/SLM</A>.</TD>
 </TR>
 </TABLE>
+
+### Thermal counter
+The Intel&reg; Silvermont microarchitecture provides one register for the current core temperature.
+#### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>TMP0</TD>
+  <TD>TEMP_CORE</TD>
+</TR>
+</TABLE>
+
+### Power counters
+The Intel&reg; Silvermont microarchitecture provides measurements of the current power consumption through the RAPL interface.
+#### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>PWR0</TD>
+  <TD>PWR_PKG_ENERGY</TD>
+</TR>
+<TR>
+  <TD>PWR1</TD>
+  <TD>PWR_PP0_ENERGY</TD>
+</TR>
+<TR>
+  <TD>PWR2*</TD>
+  <TD>PWR_PP1_ENERGY</TD>
+</TR>
+<TR>
+  <TD>PWR3*</TD>
+  <TD>PWR_DRAM_ENERGY</TD>
+</TR>
+</TABLE>
+*) The PWR2 and PWR3 counter is commonly not implemented by Intel&reg; Silvermont systems.
