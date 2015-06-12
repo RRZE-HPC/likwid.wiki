@@ -9,6 +9,23 @@
 The input file for the events on Intel&reg; SandyBridge EP/EN can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_sandybridgeEP_events.txt). 
 
 ## Counters
+- [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#fixed-purpose-counters)
+- [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#general-purpose-counters)
+- [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#thermal-counter)
+- [Power counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#power-counters)
+- [Memory controller fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#memory-controller-fixed-purpose-counters)
+- [Memory controller general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#memory-controller-general-purpose-counters)
+- [Last Level cache counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#last-Level-cache-counters)
+- [Uncore management fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#uncore-management-fixed-purpose-counters)
+- [Uncore management general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#uncore-management-general-purpose-counters)
+- [QPI Link Layer fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#qpi-link-layer-fixed-purpose-counters)
+- [QPI Link Layer general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#qpi-link-layer-general-purpose-counters)
+- [Home Agent counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#home-agent-counters)
+- [Power control unit general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#power-control-unit-general-purpose-counters)
+- [Power control unit fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#power-control-unit-fixed-purpose-counters)
+- [Ring-to-QPI counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#ring-to-qpi-counters)
+- [Ring-to-PCIe counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#ring-to-pcie-counters)
+
 ### Fixed-purpose counters
 Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event. They are core-local, hence each hardware thread has its own set of fixed counters.
 #### Counters
@@ -413,7 +430,7 @@ The Uncore management performance counters are exposed to the operating system t
 </TR>
 </TABLE>
 
-### Intel&reg; QPI Link Layer fixed-purpose counters
+### QPI Link Layer fixed-purpose counters
 The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the QPI Link layer (QPI) in the Uncore. The description from Intel&reg;:<BR>
 <I>The Intel&reg; QPI Link Layer is responsible for packetizing requests from the caching agent on the way out to the system interface. As such, it shares responsibility with the CBo(s) as the Intel&reg; QPI caching agent(s). It is responsible for converting CBo requests to Intel&reg; QPI messages (i.e. snoop generation and data response messages from the snoop response) as well as converting/forwarding ring
 messages to Intel&reg; QPI packets and vice versa.<BR>
@@ -432,26 +449,9 @@ The QPI hardware performance counters are exposed to the operating system throug
   <TD>QPI_RATE, QPI_SLOW_MODE</TD>
 </TR>
 </TABLE>
-### Intel&reg; QPI Link Layer fixed-purpose counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the QPI Link layer (QPI) in the Uncore. The description from Intel&reg;:<BR>
-<I>The Intel&reg; QPI Link Layer is responsible for packetizing requests from the caching agent on the way out to the system interface. As such, it shares responsibility with the CBo(s) as the Intel&reg; QPI caching agent(s). It is responsible for converting CBo requests to Intel&reg; QPI messages (i.e. snoop generation and data response messages from the snoop response) as well as converting/forwarding ring
-messages to Intel&reg; QPI packets and vice versa.<BR>
-The Intel&reg; QPI is split into two separate layers. The Intel&reg; QPI LL (link layer) is responsible for generating, transmitting, and receiving packets with the Intel&reg; QPI link.<BR>
-R3QPI provides the interface to the Ring for the Link Layer. It is also the point where VNA/VN0 link credits are acquired.
-</I><BR>
-The QPI hardware performance counters are exposed to the operating system through PCI interfaces. There are two of those interfaces for the QPI. If your system has not all interfaces but interface 0 does not work, try the other one. Each interface offers a fixed counter that exposes the QPI speed in GT/s. The name SBOX originates from the Nehalem EX Uncore monitoring where this functional unit is called SBOX.
-#### Counters
-<TABLE>
-<TR>
-  <TH>Counter name</TH>
-  <TH>Event name</TH>
-</TR>
-<TR>
-  <TD>SBOX&lt;0,1&gt;FIX</TD>
-  <TD>QPI_RATE, QPI_SLOW_MODE</TD>
-</TR>
-</TABLE>
-### Intel&reg; QPI Link Layer general-purpose counters
+
+
+### QPI Link Layer general-purpose counters
 The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the QPI Link layer (QPI) in the Uncore. The description from Intel&reg;:<BR>
 <I>The Intel&reg; QPI Link Layer is responsible for packetizing requests from the caching agent on the way out to the system interface. As such, it shares responsibility with the CBo(s) as the Intel&reg; QPI caching agent(s). It is responsible for converting CBo requests to Intel&reg; QPI messages (i.e. snoop generation and data response messages from the snoop response) as well as converting/forwarding ring
 messages to Intel&reg; QPI packets and vice versa.<BR>
@@ -705,6 +705,7 @@ The PCU performance counters are exposed to the operating system through the MSR
   <TD></TD>
 </TR>
 </TABLE>
+
 ### Ring-to-QPI counters
 The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the Ring-to-QPI (R3QPI) interface in the Uncore. The description from Intel&reg;:<BR>
 <I>R3QPI is the interface between the Intel&reg; QPI Link Layer, which packetizes requests, and the Ring.<BR>
@@ -757,6 +758,7 @@ The R3QPI performance counters are exposed to the operating system through PCI i
   <TD></TD>
 </TR>
 </TABLE>
+
 ### Ring-to-PCIe counters
 The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the Ring-to-PCIe (R2PCIe) interface in the Uncore. The description from Intel&reg;:<BR>
 <I>R2PCIe represents the interface between the Ring and IIO traffic to/from PCIe.
