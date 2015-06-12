@@ -9,6 +9,7 @@
 The input file for the events on Intel&reg; Silvermont can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_silvermont_events.txt). 
 
 ## Counters
+
 ### Fixed-purpose counters
 Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event. They are core-local, hence each hardware thread has its own set of fixed counters.
 #### Counters
