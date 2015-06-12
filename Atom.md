@@ -1,4 +1,4 @@
-# Architecture specific notes for AMD K8
+# Architecture specific notes for Intel Atom
 
 ## Performance groups
 [Intel Atom Performance groups](https://github.com/rrze-likwid/likwid/tree/master/groups/atom)
@@ -46,7 +46,7 @@ The Intel&reg; Atom microarchitecture provides 3 fixed-purpose counters. They ar
 </TABLE>
 
 ### General-purpose counters
-The Intel&reg; Atom microarchitecture provides 2 general-purpose counters consiting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
+The Intel&reg; Atom microarchitecture provides 2 general-purpose counters consisting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
 #### Counters
 <TABLE>
 <TR>
