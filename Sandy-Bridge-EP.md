@@ -15,7 +15,7 @@ The input file for the events on Intel&reg; SandyBridge EP/EN can be found [here
 - [Power counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#power-counters)
 - [Memory controller fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#memory-controller-fixed-purpose-counters)
 - [Memory controller general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#memory-controller-general-purpose-counters)
-- [Last Level cache counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#last-Level-cache-counters)
+- [Last Level cache counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#last-level-cache-counters)
 - [Uncore management fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#uncore-management-fixed-purpose-counters)
 - [Uncore management general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#uncore-management-general-purpose-counters)
 - [QPI Link Layer fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#qpi-link-layer-fixed-purpose-counters)
