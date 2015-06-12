@@ -144,7 +144,7 @@ The Intel&reg; Silvermont microarchitecture provides one register for the curren
 </TABLE>
 
 ### Power counters
-The Intel&reg; Silvermont microarchitecture provides measurements of the current power consumption through the RAPL interface.
+The Intel&reg; Silvermont microarchitecture provides measurements of the current power consumption through the RAPL interface. The RAPL counters are available for one hardware thread per CPU socket.
 #### Counters
 <TABLE>
 <TR>
