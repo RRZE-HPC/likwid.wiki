@@ -36,7 +36,7 @@ Activates the output to system log using logger.
 Set the priority for the system log. The default priority is 'local0.notice'. 
 
 ## Group files
-The group files are adapted performance group files as used by [[likwid-perfctr|likwid-perfctr]]. This makes it easy to uses the predefined and often used performance groups as basis for the monitoring. The folder structure of for the groups is <GROUPPATH>/<SHORT_ARCH_NAME>/ with <SHORT_ARCH_NAME> similar to the ones for the performance groups, like 'sandybridge' or 'haswellEP'.
+The group files are adapted performance group files as used by [[likwid-perfctr|likwid-perfctr]]. This makes it easy to use the predefined and often used performance groups as basis for the monitoring. The folder structure of for the groups is <GROUPPATH>/<SHORT_ARCH_NAME>/ with <SHORT_ARCH_NAME> similar to the ones for the performance groups, like 'sandybridge' or 'haswellEP'.
 ```
 SHORT <string>
 
