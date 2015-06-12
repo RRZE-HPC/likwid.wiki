@@ -26,7 +26,7 @@ LIKWID includes the following tools:
  * [[likwid-perfscope|likwid-perfscope]] : Tool to perform live plotting of performance data using [gnuplot](http://www.gnuplot.info/).
  
   
-There was a BOF session on LIKWID at the ISC 13 conference. You can find the slides here: http://wiki.likwid.googlecode.com/hg/BOF-slides.pdf
+There was a BOF session on LIKWID at the ISC 13 conference. You can find the slides here: [BOF-slides](../BOF-slides.pdf)
 
 Papers you may find useful while using LIKWID:
 
