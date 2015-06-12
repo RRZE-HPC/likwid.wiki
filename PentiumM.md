@@ -1,0 +1,62 @@
+# Architecture specific notes for Intel Pentium M
+
+## Performance groups
+
+[Intel Pentium M Performance groups](https://github.com/rrze-likwid/likwid/tree/master/groups/pentiumm)
+
+
+## Events
+The input file for the events on Intel Pentium M can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_pm_events.txt). 
+
+
+## Counters
+### General-purpose counters
+The Intel&reg; Pentium M microarchitecture provides 2 general-purpose counters consisting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
+#### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>PMC0</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>PMC1</TD>
+  <TD>*</TD>
+</TR>
+</TABLE>
+#### Available Options
+<TABLE>
+<TR>
+  <TH>Option</TH>
+  <TH>Argument</TH>
+  <TH>Description</TH>
+  <TH>Comment</TH>
+</TR>
+<TR>
+  <TD>edgedetect</TD>
+  <TD>N</TD>
+  <TD>Set bit 18 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>kernel</TD>
+  <TD>N</TD>
+  <TD>Set bit 17 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>threshold</TD>
+  <TD>8 bit hex value</TD>
+  <TD>Set bits 24-31 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>invert</TD>
+  <TD>N</TD>
+  <TD>Set bit 23 in config register</TD>
+  <TD></TD>
+</TR>
+</TABLE>
