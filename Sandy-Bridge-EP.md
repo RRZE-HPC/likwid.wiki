@@ -155,7 +155,7 @@ The Intel&reg; SandyBridge EP/EN microarchitecture provides measureing of offcor
 </TR>
 </TABLE>
 
-### Thermal counters
+### Thermal counter
 The Intel&reg; SandyBridge EP/EN microarchitecture provides one register for the current core temperature.
 #### Counters
 <TABLE>
