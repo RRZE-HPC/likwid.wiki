@@ -1,13 +1,4 @@
-# Architecture specific notes for Intel Xeon Phi
-
-# Introduction
-
-Intel Xeon Phi processors support the P6 HPM interface.
-
-It has the following support for performance monitoring:
-
- - Two general purpose performance counter registers (40 bit wide)
- - Most events can be measured per SMT thread
+# Architecture specific notes for Intel&reg; Xeon Phi
 
 If you want to use LIKWID on a Xeon Phi you have to use set MIC as COMPILER in config.mk.
 This build of LIKWID will not be binary compatible with other X86 processors.
@@ -20,40 +11,70 @@ At the end of this file the power management is configured. The following
 configuration worked:
 
 ```
-    PowerManagement "cpufreq_off;corec6_off;pc3_off;pc6_off"
+PowerManagement "cpufreq_off;corec6_off;pc3_off;pc6_off"
 ```
+## Performance groups
 
 
-# Build
+[Intel&reg; Xeon Phi Performance groups](https://github.com/rrze-likwid/likwid/tree/master/groups/phi)
 
-To compile LIKWID for Phi set the following  in `config.mk`:
+## Events
+The input file for the events on Intel&reg; Xeon Phi can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_phi_events.txt). 
 
-```
-COMPILER = MIC#NO SPACE
-BUILDDAEMON = false#NO SPACE
-ACCESSMODE = direct#NO SPACE
-```
-
-Then build and install as usual.
-
-# Performance groups
-
-For an exact documentation of the performance groups call likwid-perfctr with
-the -g GROUP_TAG -H switch. This will output a detailed documentation of the
-performance group. Please note that because of the limited number of counters
-on this architectures the groups are very limited. Future releases will add
-multiplexing to allow for more meaningful performance groups.
-
-Supported Groups: 
-
-This is still not settled. You can find out about supported groups with
-likwid-perfctr -a .
-
-# Counters
-
-2 General Purpose Counters: PMC0, PMC1.
-
-# Events
-
-This architecture has 59 events.
-For a recent list of supported events execute likwid-perfctr with the -e switch.
+## Counters
+### General-purpose counters
+The Intel&reg; Xeon Phi microarchitecture provides 2 general-purpose counters consisting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
+#### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>PMC0</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>PMC1</TD>
+  <TD>*</TD>
+</TR>
+</TABLE>
+#### Available Options
+<TABLE>
+<TR>
+  <TH>Option</TH>
+  <TH>Argument</TH>
+  <TH>Description</TH>
+  <TH>Comment</TH>
+</TR>
+<TR>
+  <TD>edgedetect</TD>
+  <TD>N</TD>
+  <TD>Set bit 18 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>kernel</TD>
+  <TD>N</TD>
+  <TD>Set bit 17 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>anythread</TD>
+  <TD>N</TD>
+  <TD>Set bit 21 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>threshold</TD>
+  <TD>8 bit hex value</TD>
+  <TD>Set bits 24-31 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>invert</TD>
+  <TD>N</TD>
+  <TD>Set bit 23 in config register</TD>
+  <TD></TD>
+</TR>
+</TABLE>
