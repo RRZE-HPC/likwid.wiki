@@ -1,0 +1,186 @@
+# Architecture specific notes for Intel&reg; IvyBridge
+
+## Performance groups
+
+
+[Intel&reg; IvyBridge Performance groups](https://github.com/rrze-likwid/likwid/tree/master/groups/ivybridge)
+
+## Events
+The input file for the events on Intel&reg; IvyBridge can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_ivybridge_events.txt). 
+
+## Counters
+- [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Ivy-Bridge#fixed-purpose-counters)
+- [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Ivy-Bridge#general-purpose-counters)
+- [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Ivy-Bridge#thermal-counter)
+- [Power counters](https://github.com/rrze-likwid/likwid/wiki/Ivy-Bridge#power-counters)
+
+### Fixed-purpose counters
+Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event. They are core-local, hence each hardware thread has its own set of fixed counters.
+#### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>FIXC0</TD>
+  <TD>INSTR_RETIRED_ANY</TD>
+</TR>
+<TR>
+  <TD>FIXC1</TD>
+  <TD>CPU_CLK_UNHALTED_CORE</TD>
+</TR>
+<TR>
+  <TD>FIXC2</TD>
+  <TD>CPU_CLK_UNHALTED_REF</TD>
+</TR>
+</TABLE>
+#### Available Options
+<TABLE>
+<TR>
+  <TH>Option</TH>
+  <TH>Argument</TH>
+  <TH>Description</TH>
+  <TH>Comment</TH>
+</TR>
+<TR>
+  <TD>anythread</TD>
+  <TD>N</TD>
+  <TD>Set bit 2+(index*4) in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>kernel</TD>
+  <TD>N</TD>
+  <TD>Set bit (index*4) in config register</TD>
+  <TD></TD>
+</TR>
+</TABLE>
+
+### General-purpose counters
+The Intel&reg; IvyBridge microarchitecture provides 4 general-purpose counters consisting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
+#### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>PMC0</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>PMC1</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>PMC2</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>PMC3</TD>
+  <TD>*</TD>
+</TR>
+</TABLE>
+#### Available Options
+<TABLE>
+<TR>
+  <TH>Option</TH>
+  <TH>Argument</TH>
+  <TH>Description</TH>
+  <TH>Comment</TH>
+</TR>
+<TR>
+  <TD>edgedetect</TD>
+  <TD>N</TD>
+  <TD>Set bit 18 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>kernel</TD>
+  <TD>N</TD>
+  <TD>Set bit 17 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>anythread</TD>
+  <TD>N</TD>
+  <TD>Set bit 21 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>threshold</TD>
+  <TD>8 bit hex value</TD>
+  <TD>Set bits 24-31 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>invert</TD>
+  <TD>N</TD>
+  <TD>Set bit 23 in config register</TD>
+  <TD></TD>
+</TR>
+</TABLE>
+#### Special handling for events
+The Intel&reg; IvyBridge microarchitecture provides measuring of offcore events in PMC counters. Therefore the stream of offcore events must be filtered using the OFFCORE_RESPONSE registers. The Intel&reg; IvyBridge microarchitecture has two of those registers. LIKWID defines some events that perform the filtering according to the event name. Although there are many bitmasks possible, LIKWID natively provides only the ones with response type ANY. Own filtering can be applied with the OFFCORE_RESPONSE_0_OPTIONS and OFFCORE_RESPONSE_1_OPTIONS events. Only for those events two more counter options are available:
+<TABLE>
+<TR>
+  <TH>Option</TH>
+  <TH>Argument</TH>
+  <TH>Description</TH>
+  <TH>Comment</TH>
+</TR>
+<TR>
+  <TD>match0</TD>
+  <TD>16 bit hex value</TD>
+  <TD>Input value masked with 0x8FFF and written to bits 0-15 in the OFFCORE_RESPONSE register</TD>
+  <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and the event files at <A HREF="https://download.01.org/perfmon/IVB">https://download.01.org/perfmon/IVB</A>.</TD>
+</TR>
+<TR>
+  <TD>match1</TD>
+  <TD>22 bit hex value</TD>
+  <TD>Input value is written to bits 16-37 in the OFFCORE_RESPONSE register</TD>
+  <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and the event files at <A HREF="https://download.01.org/perfmon/IVB">https://download.01.org/perfmon/IVB</A>.</TD>
+</TR>
+</TABLE>
+
+### Thermal counter
+The Intel&reg; IvyBridge microarchitecture provides one register for the current core temperature.
+#### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>TMP0</TD>
+  <TD>TEMP_CORE</TD>
+</TR>
+</TABLE>
+
+### Power counters
+The Intel&reg; IvyBridge microarchitecture provides measurements of the current power consumption through the RAPL interface. The counters are available for one hardware thread per CPU socket.
+#### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>PWR0</TD>
+  <TD>PWR_PKG_ENERGY</TD>
+</TR>
+<TR>
+  <TD>PWR1</TD>
+  <TD>PWR_PP0_ENERGY</TD>
+</TR>
+<TR>
+  <TD>PWR2*</TD>
+  <TD>PWR_PP1_ENERGY</TD>
+</TR>
+<TR>
+  <TD>PWR3</TD>
+  <TD>PWR_DRAM_ENERGY</TD>
+</TR>
+</TABLE>
+*) The PWR2 counter is often not implemented by Intel&reg; IvyBridge systems.
