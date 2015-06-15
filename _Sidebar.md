@@ -17,6 +17,7 @@
     - [[likwid-accessD|likwid-accessD]]
     - [[likwid-setFreq|likwid-setFreq]]
 - Architectures
+    - [[Available counter options|DescOptions]]
     - AMD
         - [[AMD K8|K8]]
         - [[AMD K10|K10]]
