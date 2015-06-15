@@ -21,31 +21,31 @@ One big novelty in LIKWID 4 are counter options to further filter or extend the 
 This mechanism allows software to measure not only the fraction of time spent in a particular state, but also the average length of time spent in such a state (for example, the time spent waiting for an interrupt to be serviced).</TD>
 </TR>
 <TR>
-  <TH>invert</TH>
-  <TH>When set, inverts the counter-mask (CMASK) comparison, so that both greater than or equal to and less than comparisons can be made (0: greater than or equal; 1: less than). Note if counter-mask is programmed to zero, INV flag is ignored.
-</TH>
+  <TD>invert</TD>
+  <TD>When set, inverts the counter-mask (CMASK) comparison, so that both greater than or equal to and less than comparisons can be made (0: greater than or equal; 1: less than). Note if counter-mask is programmed to zero, INV flag is ignored.
+</TD>
 </TR>
 <TR>
-  <TH>occ_edgedetect</TH>
-  <TH>Rather than accumulating the raw count each cycle (for events that can increment by 1 per cycle), the register can capture transitions from no event to an event incoming for the PCU’s occupancy events.<BR><B>Notice</B>: Only for WBOX uncore counters.
-</TH>
+  <TD>occ_edgedetect</TD>
+  <TD>Rather than accumulating the raw count each cycle (for events that can increment by 1 per cycle), the register can capture transitions from no event to an event incoming for the PCU’s occupancy events.<BR><B>Notice</B>: Only for WBOX uncore counters.
+</TD>
 <TR>
-  <TH>occ_invert</TH>
-  <TH>Changes the threshold test condition to ‘<‘ for the occupancy events.<BR><B>Notice</B>: Only for WBOX uncore counters.
-</TH>
+  <TD>occ_invert</TD>
+  <TD>Changes the threshold test condition to ‘<‘ for the occupancy events.<BR><B>Notice</B>: Only for WBOX uncore counters.
+</TD>
 </TR>
 <TR>
-  <TH>in_transaction</TH>
-  <TH>When set, the counter will only include counts that occurred inside a transactional region, regardless of whether that region was aborted or committed. This bit may only be set if the processor supports HLE or RTM.<BR><B>Notice</B>: Only for TSX aware systems (Haswell and newer).
-</TH>
+  <TD>in_transaction</TD>
+  <TD>When set, the counter will only include counts that occurred inside a transactional region, regardless of whether that region was aborted or committed. This bit may only be set if the processor supports HLE or RTM.<BR><B>Notice</B>: Only for TSX aware systems (Haswell and newer).
+</TD>
 </TR>
 <TR>
-  <TH>in_transaction_aborted</TH>
-  <TH>When set, the counter will not include counts that occurred inside of an aborted transactional region. This bit may only be set if the processor supports HLE or RTM. <BR><B>Notice</B>: Only for TSX aware systems (Haswell and newer).
-</TH>
+  <TD>in_transaction_aborted</TD>
+  <TD>When set, the counter will not include counts that occurred inside of an aborted transactional region. This bit may only be set if the processor supports HLE or RTM. <BR><B>Notice</B>: Only for TSX aware systems (Haswell and newer).
+</TD>
 </TR>
 </TABLE>
-
+## Options with arguments
 <TABLE>
 <TR>
   <TH>Option name=argument</TH>
@@ -58,35 +58,35 @@ This mask is intended for software to characterize microarchitectural conditions
 </TD>
 </TR>
 <TR>
-  <TH>opcode=argument</TH>
-  <TH>Filter event stream to count only events with matching opcode</TH>
+  <TD>opcode=argument</TD>
+  <TD>Filter event stream to count only events with matching opcode</TD>
 </TR>
 <TR>
-  <TH>nid=argument</TH>
-  <TH>Filter event stream to count only events with matching NUMA node ID.</TH>
+  <TD>nid=argument</TD>
+  <TD>Filter event stream to count only events with matching NUMA node ID.</TD>
 </TR>
 <TR>
-  <TH>tid=argument</TH>
-  <TH>Filter event stream to count only events with matching thread ID.</TH>
+  <TD>tid=argument</TD>
+  <TD>Filter event stream to count only events with matching thread ID.</TD>
 </TR>
 <TR>
-  <TH>state=argument</TH>
-  <TH>Filter event stream to count only events with matching state, e.g. for cache lines.</TH>
+  <TD>state=argument</TD>
+  <TD>Filter event stream to count only events with matching state, e.g. for cache lines.</TD>
 </TR>
 <TR>
-  <TH>occupancy=argument</TH>
-  <TH>Filter event stream to count only events when event target is occupied with argument.<BR>For example, if a queue is known to contain eight entries, it may be useful to know how often it contains 6 or more entires (i.e. Almost Full) or when it contains 1 or more entries (i.e. Not Empty).</TH>
+  <TD>occupancy=argument</TD>
+  <TD>Filter event stream to count only events when event target is occupied with argument.<BR>For example, if a queue is known to contain eight entries, it may be useful to know how often it contains 6 or more entires (i.e. Almost Full) or when it contains 1 or more entries (i.e. Not Empty).</TD>
 </TR>
 <TR>
-  <TH>occupancy_filter=argument</TH>
-  <TH>Filter event stream to count only events when event target is occupied and fit the given filter.<BR><B>Notice</B>: Only for WBOX uncore counters.</TH>
+  <TD>occupancy_filter=argument</TD>
+  <TD>Filter event stream to count only events when event target is occupied and fit the given filter.<BR><B>Notice</B>: Only for WBOX uncore counters.</TD>
 </TR>
 <TR>
-  <TH>match&lt;0-3&gt;=argument</TH>
-  <TH>Generic options used mainly for setting external filter registers to match something specific. For example, the options match0 and match1 are used to filter offcore events for the event OFFCORE_RESPONSE_0_OPTIONS, where match0 sets the request part and match1 the response part of the OFFCORE_RESPONSE register.</TH>
+  <TD>match&lt;0-3&gt;=argument</TD>
+  <TD>Generic options used mainly for setting external filter registers to match something specific. For example, the options match0 and match1 are used to filter offcore events for the event OFFCORE_RESPONSE_0_OPTIONS, where match0 sets the request part and match1 the response part of the OFFCORE_RESPONSE register.</TD>
 </TR>
 <TR>
-  <TH>mask&lt;0-3&gt;=argument</TH>
-  <TH>Generic options used mainly for setting external filter registers to mask something specific. Often used in combination with the match&lt;0-3&gt; events.</TH>
+  <TD>mask&lt;0-3&gt;=argument</TD>
+  <TD>Generic options used mainly for setting external filter registers to mask something specific. Often used in combination with the match&lt;0-3&gt; events.</TD>
 </TR>
 </TABLE>
