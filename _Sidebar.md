@@ -45,3 +45,5 @@
     - [[NUMA|TutorialNUMA]]
     - [[Marker API with C/C++|TutorialMarkerC]]
     - [[Marker API with Fortran90|TutorialMarkerF90]]
+    - [[LIKWID API with C/C++|TutotialLikwidC]]
+    - [[LIKWID API with Lua|TutotialLikwidLua]]
