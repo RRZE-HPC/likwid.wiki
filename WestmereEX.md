@@ -4,12 +4,26 @@
 [Intel&reg; Westmere EX Performance groups](https://github.com/rrze-likwid/likwid/tree/master/groups/westmereEX)
 
 ## Events
-The input file for the events on Intel&reg; Westmere EX can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_westmereEX_events.txt). 
+The input file for the events on Intel&reg; Westmere EX can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_westmereEX_events.txt).
 
 ## Counters
-### Fixed-purpose counters
-Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event. They are core-local, hence each hardware thread has its own set of fixed counters.
-#### Counters
+- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/WestmereEX#core-local-counters)
+    - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/WestmereEX#fixed-purpose-counters)
+    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/WestmereEX#general-purpose-counters)
+- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/WestmereEX#socket-wide-counters)
+    - [Memory controller counters](https://github.com/rrze-likwid/likwid/wiki/WestmereEX#memory-controller-counters)
+    - [Home Agent counters](https://github.com/rrze-likwid/likwid/wiki/WestmereEX#home-agent-counters)
+    - [Crossbar router counters](https://github.com/rrze-likwid/likwid/wiki/WestmereEX#crossbar-router-counters)
+    - [Last Level cache counters](https://github.com/rrze-likwid/likwid/wiki/WestmereEX#last-level-cache-counters)
+    - [LLC-to-QPI interface counters](https://github.com/rrze-likwid/likwid/wiki/WestmereEX#llc-to-qpi-interface-counters)
+    - [Power control unit fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/WestmereEX#power-control-unit-fixed-purpose-counters)
+    - [Power control unit general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/WestmereEX#power-control-unit-general-purpose-counters)
+    - [Uncore management counters](https://github.com/rrze-likwid/likwid/wiki/WestmereEX#uncore-management-counters)
+
+### Core-local counters
+#### Fixed-purpose counters
+Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -28,7 +42,7 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD>CPU_CLK_UNHALTED_REF</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -49,9 +63,9 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD></TD>
 </TR>
 </TABLE>
-### General-purpose counters
-The Intel&reg; Westmere EX microarchitecture provides 4 general-purpose counters consisting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
-#### Counters
+#### General-purpose counters
+The Intel&reg; Westmere EX microarchitecture provides 4 general-purpose counters consisting of a config and a counter register.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -73,7 +87,7 @@ The Intel&reg; Westmere EX microarchitecture provides 4 general-purpose counters
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -106,7 +120,7 @@ The Intel&reg; Westmere EX microarchitecture provides 4 general-purpose counters
   <TD></TD>
 </TR>
 </TABLE>
-#### Special handling for events
+##### Special handling for events
 The Intel&reg; Westmere EX microarchitecture provides measuring of offcore events in PMC counters. Therefore the stream of offcore events must be filtered using the OFFCORE_RESPONSE registers. The Intel&reg; Westmere EX microarchitecture has two of those registers. LIKWID defines some events that perform the filtering according to the event name. Although there are many bitmasks possible, LIKWID natively provides only the ones with response type ANY. Own filtering can be applied with the OFFCORE_RESPONSE_0_OPTIONS and OFFCORE_RESPONSE_1_OPTIONS events. Only for those events two more counter options are available:
 <TABLE>
 <TR>
@@ -119,21 +133,22 @@ The Intel&reg; Westmere EX microarchitecture provides measuring of offcore event
   <TD>match0</TD>
   <TD>8 bit hex value</TD>
   <TD>Input value masked with 0xFF and written to bits 0-7 in the OFFCORE_RESPONSE register</TD>
-  <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and the event files at <A HREF="https://download.01.org/perfmon/WSM-EX">https://download.01.org/perfmon/WSM-EX</A>.</TD>
+  <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/WSM-EX">https://download.01.org/perfmon/WSM-EX</A>.</TD>
 </TR>
 <TR>
   <TD>match1</TD>
   <TD>8 bit hex value</TD>
   <TD>Input value masked with 0xF7 and written to bits 8-15 in the OFFCORE_RESPONSE register</TD>
-  <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and the event files at <A HREF="https://download.01.org/perfmon/WSM-EX">https://download.01.org/perfmon/WSM-EX</A>.</TD>
+  <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/WSM-EX">https://download.01.org/perfmon/WSM-EX</A>.</TD>
 </TR>
 </TABLE>
-### Memory controller counters
-The Intel&reg; Westmere EX microarchitecture provides measurements of the memory controllers in the Uncore. The description from Intel&reg;:<BR>
+### Socket-wide counters
+#### Memory controller counters
+The Intel&reg; Westmere EX microarchitecture provides measurements of the memory controllers in the uncore. The description from Intel&reg;:<BR>
 <I>The memory controller interfaces to the Intel&reg; 7500 Scalable Memory Buffers and translates read and write commands into specific Intel&reg; Scalable Memory Interconnect (Intel&reg; SMI) operations. Intel SMI is based on the FB-DIMM architecture, but the Intel 7500 Scalable Memory Buffer is not an AMB2 device and has significant exceptions to the FB-DIMM2 architecture. The memory controller also provides a variety of RAS features, such as ECC, memory scrubbing, thermal throttling, mirroring, and DIMM sparing. Each socket has two independent memory controllers, and each memory controller has two Intel SMI channels that operate in lockstep.
 </I><BR>
 The Intel&reg; Westmere EX microarchitecture has 2 memory controllers, each with 6 general-purpose counters. They are exposed through the MSR interface to the operating system kernel. The MBOX and RBOX setup routines are taken from Likwid 3, they are not as flexible as the newer setup routines but programming of the MBOXes and RBOXes is tedious for Westmere EX. It is not possible to specify a FVID (Fill Victim Index) for the MBOX or IPERF option for RBOXes.
-#### Counters
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -164,7 +179,7 @@ The Intel&reg; Westmere EX microarchitecture has 2 memory controllers, each with
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Special handling for events
+##### Special handling for events
 For the events DRAM_CMD_ALL and DRAM_CMD_ILLEGAL two counter options are available:
 <TABLE>
 <TR>
@@ -190,12 +205,12 @@ For the events DRAM_CMD_ALL and DRAM_CMD_ILLEGAL two counter options are availab
 For the events THERM_TRP_DN and THERM_TRP_UP you cannot measure events for all and one specific DIMM simultaneously because they program the same filter register MSR_M&lt;0,1&gt;_PMON_MSC_THR and have contrary configurations.
 
 Although the events FVC_EV&lt;0-3&gt; are available to measure multiple memory events, some overlap and do not allow simultaneous measuring. That's because they program the same filter register MSR_M&lt;0,1&gt;_PMON_ZDP and have contrary configurations. One case are the FVC_EV&lt;0-3&gt;_BBOX_CMDS_READS and FVC_EV&lt;0-3&gt;_BBOX_CMDS_WRITES events that measure memory reads or writes but cannot be measured at the same time.
-### Home Agent counters
-The Intel&reg; Westmere EX microarchitecture provides measurements of the Home Agent in the Uncore. The description from Intel&reg;:<BR>
+#### Home Agent counters
+The Intel&reg; Westmere EX microarchitecture provides measurements of the Home Agent in the uncore. The description from Intel&reg;:<BR>
 <I>The B-Box is responsible for the protocol side of memory interactions, including coherent and non-coherent home agent protocols (as defined in the Intel® QuickPath Interconnect Specification). Additionally, the B-Box is responsible for ordering memory reads/writes to a given address such that the MBOX does not have to perform this conflict checking. All requests for memory attached to the coupled MBOX must first be ordered through the B-Box.
 </I><BR>
 The memory traffic in an Intel&reg; Westmere EX system is controller by the Home Agents. Each MBOX has a corresponding BBOX. Each BBOX offers 4 general-purpose counters. They are exposed through the MSR interface to the operating system kernel.
-#### Counters
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -218,7 +233,7 @@ The memory traffic in an Intel&reg; Westmere EX system is controller by the Home
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Special handling for events
+##### Special handling for events
 For the matching events MSG_IN_MATCH, MSG_ADDR_IN_MATCH, MSG_OPCODE_ADDR_IN_MATCH, MSG_OPCODE_IN_MATCH, MSG_OPCODE_OUT_MATCH, MSG_OUT_MATCH, OPCODE_ADDR_IN_MATCH, OPCODE_IN_MATCH, OPCODE_OUT_MATCH and ADDR_IN_MATCH two counter options are available:
 <TABLE>
 <TR>
@@ -230,22 +245,22 @@ For the matching events MSG_IN_MATCH, MSG_ADDR_IN_MATCH, MSG_OPCODE_ADDR_IN_MATC
   <TD>match0</TD>
   <TD>60 bit hex value</TD>
   <TD>Set bits 0-59 in MSR_B&lt;0,1&gt;_PMON_MATCH register</TD>
-  <TD>For register layout and valid settings see <A HREF="http://www.intel.com/content/www/us/en/processors/xeon/xeon-e7-family-uncore-performance-programming-guide.html">Intel&reg; Xeon&reg; Processor E7 Family Uncore Performance Monitoring Guide</A></TD>
+  <TD>For register layout and valid settings see <A HREF="http://www.intel.com/content/www/us/en/processors/xeon/xeon-e7-family-uncore-performance-programming-guide.html">Intel&reg; Xeon&reg; Processor E7 Family uncore Performance Monitoring Guide</A></TD>
 </TR>
 <TR>
   <TD>mask0</TD>
   <TD>60 bit hex value</TD>
   <TD>Set bits 0-59 in MSR_B&lt;0,1&gt;_PMON_MASK register</TD>
-  <TD>For register layout and valid settings see <A HREF="http://www.intel.com/content/www/us/en/processors/xeon/xeon-e7-family-uncore-performance-programming-guide.html">Intel&reg; Xeon&reg; Processor E7 Family Uncore Performance Monitoring Guide</A></TD>
+  <TD>For register layout and valid settings see <A HREF="http://www.intel.com/content/www/us/en/processors/xeon/xeon-e7-family-uncore-performance-programming-guide.html">Intel&reg; Xeon&reg; Processor E7 Family uncore Performance Monitoring Guide</A></TD>
 </TR>
 </TABLE>
 
-### Crossbar router counters
-The Intel&reg; Westmere EX microarchitecture provides measurements of the crossbar router in the Uncore. The description from Intel&reg;:<BR>
+#### Crossbar router counters
+The Intel&reg; Westmere EX microarchitecture provides measurements of the crossbar router in the uncore. The description from Intel&reg;:<BR>
 <I>The Crossbar Router (R-Box) is a 8 port switch/router implementing the Intel&reg; QuickPath Interconnect Link and Routing layers. The R-Box is responsible for routing and transmitting all intra- and inter-processor communication.
 </I><BR>
 The Intel&reg; Westmere EX microarchitecture has two interfaces to the RBOX although each socket contains only one crossbar router, RBOX0 is the left part and RBOX1 is the right part of the single RBOX. Each RBOX side offers 8 general-purpose counters. They are exposed through the MSR interface to the operating system kernel. The MBOX and RBOX setup routines are taken from Likwid 3, they are not as flexible as the newer setup routines but programming of the MBOXes and RBOXes is tedious for Westmere EX. It is not possible to specify a FVID (Fill Victim Index) for the MBOX or IPERF option for RBOXes. 
-#### Counters
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -285,13 +300,13 @@ The Intel&reg; Westmere EX microarchitecture has two interfaces to the RBOX alth
 </TR>
 </TABLE>
 
-### Last Level cache counters
-The Intel&reg; Westmere EX microarchitecture provides measurements of the LLC coherency engine in the Uncore. The description from Intel&reg;:<BR>
+#### Last Level cache counters
+The Intel&reg; Westmere EX microarchitecture provides measurements of the LLC coherency engine in the uncore. The description from Intel&reg;:<BR>
 <I>For the Intel Xeon Processor 7500 Series, the LLC coherence engine (C-Box) manages the interface between the core and the last level cache (LLC). All core transactions that access the LLC are directed from the core to a C-Box via the ring interconnect. The C-Box is responsible for managing data delivery from the LLC to the requesting core. It is also responsible for maintaining coherence between the cores within the socket that share the LLC; generating snoops and collecting snoop responses to the local cores when the MESI protocol requires it.<BR>
 The C-Box is also the gate keeper for all Intel&reg; QuickPath Interconnect (Intel&reg; QPI) messages that originate in the core and is responsible for ensuring that all Intel QuickPath Interconnect messages that pass through the socket’s LLC remain coherent.
 </I><BR>
 The Intel&reg; Westmere EX microarchitecture has 10 CBOX instances. Each CBOX offers 6 general-purpose counters. They are exposed through the MSR interface to the operating system kernel.
-#### Counters
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -322,7 +337,7 @@ The Intel&reg; Westmere EX microarchitecture has 10 CBOX instances. Each CBOX of
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -349,13 +364,13 @@ The Intel&reg; Westmere EX microarchitecture has 10 CBOX instances. Each CBOX of
   <TD></TD>
 </TR>
 </TABLE>
-### LLC-to-QPI interface counters
-The Intel&reg; Westmere EX microarchitecture provides measurements of the LLC-to-QPI interface in the Uncore. The description from Intel&reg;:<BR>
+#### LLC-to-QPI interface counters
+The Intel&reg; Westmere EX microarchitecture provides measurements of the LLC-to-QPI interface in the uncore. The description from Intel&reg;:<BR>
 <I>The S-Box represents the interface between the last level cache and the system interface. It manages flow control between the C and R & B-Boxes. The S-Box is broken into system bound (ring to Intel&reg; QPI) and ring bound (Intel&reg; QPI to ring) connections.<BR>
 As such, it shares responsibility with the C-Box(es) as the Intel&reg; QPI caching agent(s). It is responsible for converting C-box requests to Intel&reg; QPI messages (i.e. snoop generation and data response messages from the snoop response) as well as converting/forwarding ring messages to Intel&reg; QPI packets and vice versa.
 </I><BR>
 The Intel&reg; Westmere EX microarchitecture has 2 SBOX instances. Each SBOX offers 4 general-purpose counters. They are exposed through the MSR interface to the operating system kernel.
-#### Counters
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -378,7 +393,7 @@ The Intel&reg; Westmere EX microarchitecture has 2 SBOX instances. Each SBOX off
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -405,7 +420,7 @@ The Intel&reg; Westmere EX microarchitecture has 2 SBOX instances. Each SBOX off
   <TD></TD>
 </TR>
 </TABLE>
-#### Special handling for events
+##### Special handling for events
 Only for the TO_R_PROG_EV events two counter options are available:
 <TABLE>
 <TR>
@@ -418,21 +433,21 @@ Only for the TO_R_PROG_EV events two counter options are available:
   <TD>match0</TD>
   <TD>64 bit hex value</TD>
   <TD>Set bit 0-63 in MSR_S&lt;0,1&gt;_PMON_MATCH register</TD>
-  <TD>For register layout and valid settings see <A HREF="http://www.intel.com/content/www/us/en/processors/xeon/xeon-e7-family-uncore-performance-programming-guide.html">Intel&reg; Xeon&reg; Processor E7 Family Uncore Performance Monitoring Guide</A></TD>
+  <TD>For register layout and valid settings see <A HREF="http://www.intel.com/content/www/us/en/processors/xeon/xeon-e7-family-uncore-performance-programming-guide.html">Intel&reg; Xeon&reg; Processor E7 Family uncore Performance Monitoring Guide</A></TD>
 </TR>
 <TR>
   <TD>mask0</TD>
   <TD>39 bit hex value</TD>
   <TD>Set bit 0-38 in MSR_S&lt;0,1&gt;_PMON_MASK register</TD>
-  <TD>For register layout and valid settings see <A HREF="http://www.intel.com/content/www/us/en/processors/xeon/xeon-e7-family-uncore-performance-programming-guide.html">Intel&reg; Xeon&reg; Processor E7 Family Uncore Performance Monitoring Guide</A></TD>
+  <TD>For register layout and valid settings see <A HREF="http://www.intel.com/content/www/us/en/processors/xeon/xeon-e7-family-uncore-performance-programming-guide.html">Intel&reg; Xeon&reg; Processor E7 Family uncore Performance Monitoring Guide</A></TD>
 </TR>
 </TABLE>
-### Power control unit fixed-purpose counters
-The Intel&reg; Westmere EX microarchitecture provides measurements of the power controller in the Uncore. The description from Intel&reg;:<BR>
+#### Power control unit fixed-purpose counters
+The Intel&reg; Westmere EX microarchitecture provides measurements of the power controller in the uncore. The description from Intel&reg;:<BR>
 <I>The W-Box is the primary Power Controller for the Intel&reg; Xeon&reg; Processor 7500 Series.
 </I><BR>
-The Intel&reg; Westmere EX microarchitecture has one WBOX and it offers one fixed-purpose counter for the Uncore clock frequency. It is exposed through the MSR interface to the operating system kernel.
-#### Counters
+The Intel&reg; Westmere EX microarchitecture has one WBOX and it offers one fixed-purpose counter for the uncore clock frequency. It is exposed through the MSR interface to the operating system kernel.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -444,12 +459,12 @@ The Intel&reg; Westmere EX microarchitecture has one WBOX and it offers one fixe
 </TR>
 </TABLE>
 
-### Power control unit general-purpose counters
-The Intel&reg; Westmere EX microarchitecture provides measurements of the power controller in the Uncore. The description from Intel&reg;:<BR>
+#### Power control unit general-purpose counters
+The Intel&reg; Westmere EX microarchitecture provides measurements of the power controller in the uncore. The description from Intel&reg;:<BR>
 <I>The W-Box is the primary Power Controller for the Intel&reg; Xeon&reg; Processor 7500 Series.
 </I><BR>
 The Intel&reg; Westmere EX microarchitecture has one WBOX and it offers 4 general-purpose counters. They are exposed through the MSR interface to the operating system kernel.
-#### Counters
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -472,7 +487,7 @@ The Intel&reg; Westmere EX microarchitecture has one WBOX and it offers 4 genera
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -499,12 +514,12 @@ The Intel&reg; Westmere EX microarchitecture has one WBOX and it offers 4 genera
   <TD></TD>
 </TR>
 </TABLE>
-### Uncore management counters
-The Intel&reg; Westmere EX microarchitecture provides measurements of the system configuration controller in the Uncore. The description from Intel&reg;:<BR>
+#### Uncore management counters
+The Intel&reg; Westmere EX microarchitecture provides measurements of the system configuration controller in the uncore. The description from Intel&reg;:<BR>
 <I>The U-Box serves as the system configuration controller for the Intel&reg; Xeon&reg; Processor E7 Family.
 </I><BR>
 The Intel&reg; Westmere EX microarchitecture has one UBOX and it offers a single general-purpose counter. It is exposed through the MSR interface to the operating system kernel.
-#### Counters
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -515,7 +530,7 @@ The Intel&reg; Westmere EX microarchitecture has one UBOX and it offers a single
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>

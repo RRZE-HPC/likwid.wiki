@@ -10,9 +10,15 @@ The input file for the events on Intel Core2 can be found [here](https://github.
 
 
 ## Counters
-### Fixed-purpose counters
-The Intel Core2 microarchitecture is the first architecture offering a set of fixed-purpose counters. Each counter can measure only one specific event. They are core-local, hence each hardware thread has its own set of fixed counters.
-#### Counters
+
+- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/Core2#core-local-counters)
+    - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Core2#fixed-purpose-counters)
+    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Core2#general-purpose-counters)
+
+### Core-local counters
+#### Fixed-purpose counters
+The Intel Core2 microarchitecture is the first architecture offering a set of fixed-purpose counters. Each counter can measure only one specific event.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -31,7 +37,7 @@ The Intel Core2 microarchitecture is the first architecture offering a set of fi
   <TD>CPU_CLK_UNHALTED_REF</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -46,9 +52,9 @@ The Intel Core2 microarchitecture is the first architecture offering a set of fi
   <TD></TD>
 </TR>
 </TABLE>
-### General-purpose counters
-The Intel&reg; Core2 microarchitecture provides 2 general-purpose counters consisting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
-#### Counters
+#### General-purpose counters
+The Intel&reg; Core2 microarchitecture provides 2 general-purpose counters consisting of a config and a counter register.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -63,7 +69,7 @@ The Intel&reg; Core2 microarchitecture provides 2 general-purpose counters consi
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>

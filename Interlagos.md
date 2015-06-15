@@ -10,9 +10,16 @@
 The input file for the events on AMD K8 can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_interlagos_events.txt). 
 
 ## Counters
-### General-purpose counters
-The AMD&reg; Interlagos microarchitecture provides 6 general-purpose counters consiting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
-#### Counters
+
+- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/Interlagos#core-local-counters)
+    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Interlagos#general-purpose-counters)
+- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Interlagos#socket-wide-counters)
+    - [Northbridge general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Interlagos#northbridge-general-purpose-counters)
+
+### Core-local counters
+#### General-purpose counters
+The AMD&reg; Interlagos microarchitecture provides 6 general-purpose counters consiting of a config and a counter register.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -43,7 +50,7 @@ The AMD&reg; Interlagos microarchitecture provides 6 general-purpose counters co
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -77,9 +84,9 @@ The AMD&reg; Interlagos microarchitecture provides 6 general-purpose counters co
 </TR>
 </TABLE>
 
-### Northbridge general-purpose counters
-The AMD&reg; Interlagos microarchitecture provides 4 general-purpose counters for the Northbridge consisting of a config and a counter register. The counters are available for one hardware thread per CPU socket.
-#### Counters
+#### Northbridge general-purpose counters
+The AMD&reg; Interlagos microarchitecture provides 4 general-purpose counters for the Northbridge consisting of a config and a counter register.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>

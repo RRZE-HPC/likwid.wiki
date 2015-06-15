@@ -10,10 +10,18 @@ AMD Opteron™ and AMD Phenom™ Processors.
 The input file for the events on AMD Kabini can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_kabini_events.txt). 
 
 ## Counters
-### General-purpose counters
-he AMD&reg; Kabini microarchitecture provides 4 general-purpose counters consisting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
+- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/Kabini#core-local-counters)
+    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Kabini#general-purpose-counters)
+- [Cache-wide counters](https://github.com/rrze-likwid/likwid/wiki/Kabini#cache-wide-counters)
+    - [L2 general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Kabini#l2-general-purpose-counters)
+- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Kabini#socket-wide-counters)
+    - [Northbridge general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Kabini#northbridge-general-purpose-counters)
 
-#### Counters
+### Core-local counters
+#### General-purpose counters
+The AMD&reg; Kabini microarchitecture provides 4 general-purpose counters consisting of a config and a counter register.
+
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -36,7 +44,7 @@ he AMD&reg; Kabini microarchitecture provides 4 general-purpose counters consist
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -70,9 +78,10 @@ he AMD&reg; Kabini microarchitecture provides 4 general-purpose counters consist
 </TR>
 </TABLE>
 
-### L2 general-purpose counters
-The AMD&reg; Kabini microarchitecture provides 4 general-purpose counters for measuring L2 cache events. They consist of a config and a counter register. They are tile-local, hence one hardware thread of all sharing a L2 cache can measure the events.
-#### Counters
+### Cache-wide counters
+#### L2 general-purpose counters
+The AMD&reg; Kabini microarchitecture provides 4 general-purpose counters for measuring L2 cache events. They consist of a config and a counter register.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -95,7 +104,7 @@ The AMD&reg; Kabini microarchitecture provides 4 general-purpose counters for me
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -129,9 +138,10 @@ The AMD&reg; Kabini microarchitecture provides 4 general-purpose counters for me
 </TR>
 </TABLE>
 
-### Northbridge general-purpose counters
-The AMD&reg; Kabini microarchitecture provides 4 general-purpose counters for the Northbridge consiting of a config and a counter register. The counters are available for one hardware thread per CPU socket.
-#### Counters
+### Socket-wide counters
+#### Northbridge general-purpose counters
+The AMD&reg; Kabini microarchitecture provides 4 general-purpose counters for the Northbridge consiting of a config and a counter register.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>

@@ -6,17 +6,20 @@
 [Intel&reg; SandyBridge Performance groups](https://github.com/rrze-likwid/likwid/tree/master/groups/sandybridge)
 
 ## Events
-The input file for the events on Intel&reg; SandyBridge can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_sandybridge_events.txt). 
+The input file for the events on Intel&reg; SandyBridge can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_sandybridge_events.txt).
 
 ## Counters
-- [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#fixed-purpose-counters)
-- [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#general-purpose-counters)
-- [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#thermal-counter)
-- [Power counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#power-counters)
+- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#core-local-counters)
+    - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#fixed-purpose-counters)
+    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#general-purpose-counters)
+    - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#thermal-counter)
+- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#socket-wide-counters)
+    - [Power counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#power-counters)
 
-### Fixed-purpose counters
-Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event. They are core-local, hence each hardware thread has its own set of fixed counters.
-#### Counters
+### Core-local counters
+#### Fixed-purpose counters
+Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -35,7 +38,7 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD>CPU_CLK_UNHALTED_REF</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -56,9 +59,9 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD></TD>
 </TR>
 </TABLE>
-### General-purpose counters
-The Intel&reg; SandyBridge microarchitecture provides 4 general-purpose counters consisting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
-#### Counters
+#### General-purpose counters
+The Intel&reg; SandyBridge microarchitecture provides 4 general-purpose counters consisting of a config and a counter register.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -81,7 +84,7 @@ The Intel&reg; SandyBridge microarchitecture provides 4 general-purpose counters
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -120,7 +123,7 @@ The Intel&reg; SandyBridge microarchitecture provides 4 general-purpose counters
   <TD></TD>
 </TR>
 </TABLE>
-#### Special handling for events
+##### Special handling for events
 The Intel&reg; SandyBridge microarchitecture provides measureing of offcore events in PMC counters. Therefore the stream of offcore events must be filtered using the OFFCORE_RESPONSE registers. The Intel&reg; SandyBridge microarchitecture has two of those registers. LIKWID defines some events that perform the filtering according to the event name. Although there are many bitmasks possible, LIKWID natively provides only the ones with response type ANY. Own filtering can be applied with the OFFCORE_RESPONSE_0_OPTIONS and OFFCORE_RESPONSE_1_OPTIONS events. Only for those events two more counter options are available:
 <TABLE>
 <TR>
@@ -133,19 +136,19 @@ The Intel&reg; SandyBridge microarchitecture provides measureing of offcore even
   <TD>match0</TD>
   <TD>16 bit hex value</TD>
   <TD>Input value masked with 0x8FFF and written to bits 0-15 in the OFFCORE_RESPONSE register</TD>
-  <TD>Check the <A HREF="http://www.Intel&reg;&reg;.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg;&reg;&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and the event files at <A HREF="https://download.01.org/perfmon/SNB">https://download.01.org/perfmon/SNB</A>.</TD>
+  <TD>Check the <A HREF="http://www.Intel&reg;&reg;.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg;&reg;&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/SNB">https://download.01.org/perfmon/SNB</A>.</TD>
 </TR>
 <TR>
   <TD>match1</TD>
   <TD>22 bit hex value</TD>
   <TD>Input value is written to bits 16-37 in the OFFCORE_RESPONSE register</TD>
-  <TD>Check the <A HREF="http://www.Intel&reg;&reg;.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg;&reg;&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and the event files at <A HREF="https://download.01.org/perfmon/SNB">https://download.01.org/perfmon/SNB</A>.</TD>
+  <TD>Check the <A HREF="http://www.Intel&reg;&reg;.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg;&reg;&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/SNB">https://download.01.org/perfmon/SNB</A>.</TD>
 </TR>
 </TABLE>
 
-### Thermal counters
+#### Thermal counters
 The Intel&reg; SandyBridge microarchitecture provides one register for the current core temperature.
-#### Counters
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -157,9 +160,10 @@ The Intel&reg; SandyBridge microarchitecture provides one register for the curre
 </TR>
 </TABLE>
 
-### Power counters
+### Socket-wide counters
+#### Power counters
 The Intel&reg; SandyBridge microarchitecture provides measurements of the current power consumption through the RAPL interface.
-#### Counters
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>

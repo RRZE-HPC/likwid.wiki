@@ -10,9 +10,13 @@ The input file for the events on Intel Pentium M can be found [here](https://git
 
 
 ## Counters
-### General-purpose counters
-The Intel&reg; Pentium M microarchitecture provides 2 general-purpose counters consisting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
-#### Counters
+- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/PentiumM#core-local-counters)
+    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/PentiumM#general-purpose-counters)
+
+### Core-local counters
+#### General-purpose counters
+The Intel&reg; Pentium M microarchitecture provides 2 general-purpose counters consisting of a config and a counter register.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -27,7 +31,7 @@ The Intel&reg; Pentium M microarchitecture provides 2 general-purpose counters c
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>

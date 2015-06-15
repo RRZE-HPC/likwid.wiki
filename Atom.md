@@ -8,9 +8,14 @@ The input file for the events on Intel Atom can be found [here](https://github.c
 ## Counters
 The Intel&reg; Atom performance monitoring counters are equal to the ones of the Intel&reg; Core 2 microarchitecture but the event set is different.
 
-### Fixed-purpose counters
-The Intel&reg; Atom microarchitecture provides 3 fixed-purpose counters. They are core-local, hence each hardware thread has its own set of general-purpose counters.
-#### Counters
+- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/Atom#core-local-counters)
+    - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Atom#fixed-purpose-counters)
+    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Atom#general-purpose-counters)
+
+### Core-local counters
+#### Fixed-purpose counters
+The Intel&reg; Atom microarchitecture provides 3 fixed-purpose counters.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -29,7 +34,7 @@ The Intel&reg; Atom microarchitecture provides 3 fixed-purpose counters. They ar
   <TD>CPU_CLK_UNHALTED_REF</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -45,9 +50,9 @@ The Intel&reg; Atom microarchitecture provides 3 fixed-purpose counters. They ar
 </TR>
 </TABLE>
 
-### General-purpose counters
-The Intel&reg; Atom microarchitecture provides 2 general-purpose counters consisting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
-#### Counters
+#### General-purpose counters
+The Intel&reg; Atom microarchitecture provides 2 general-purpose counters consisting of a config and a counter register.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -63,7 +68,7 @@ The Intel&reg; Atom microarchitecture provides 2 general-purpose counters consis
 </TR>
 </TABLE>
 
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>

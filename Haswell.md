@@ -9,14 +9,17 @@
 The input file for the events on Intel&reg; Haswell can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_haswell_events.txt). 
 
 ## Counters
-- [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#fixed-purpose-counters)
-- [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#general-purpose-counters)
-- [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Haswell#thermal-counter)
-- [Power counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#power-counters)
+- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#core-local-counters)
+    - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#fixed-purpose-counters)
+    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#general-purpose-counters)
+    - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Haswell#thermal-counter)
+- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#socket-wide-counters)
+    - [Power counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#power-counters)
 
-### Fixed-purpose counters
-Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event. They are core-local, hence each hardware thread has its own set of fixed counters.
-#### Counters
+### Core-local counters
+#### Fixed-purpose counters
+Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -35,7 +38,7 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD>CPU_CLK_UNHALTED_REF</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -57,9 +60,9 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
 </TR>
 </TABLE>
 
-### General-purpose counters
-The Intel&reg; Haswell microarchitecture provides 4 general-purpose counters consisting of a config and a counter register. They are core-local.
-#### Counters
+#### General-purpose counters
+The Intel&reg; Haswell microarchitecture provides 4 general-purpose counters consisting of a config and a counter register.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -83,7 +86,7 @@ The Intel&reg; Haswell microarchitecture provides 4 general-purpose counters con
 </TR>
 </TABLE>
 
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -135,7 +138,7 @@ The Intel&reg; Haswell microarchitecture provides 4 general-purpose counters con
 </TR>
 </TABLE>
 
-#### Special handling for events
+##### Special handling for events
 The Intel&reg; Haswell microarchitecture provides measureing of offcore events in PMC counters. Therefore the stream of offcore events must be filtered using the OFFCORE_RESPONSE registers. The Intel&reg; Haswell microarchitecture has two of those registers. LIKWID defines some events that perform the filtering according to the event name. Although there are many bitmasks possible, LIKWID natively provides only the ones with response type ANY. Own filtering can be applied with the OFFCORE_RESPONSE_0_OPTIONS and OFFCORE_RESPONSE_1_OPTIONS events. Only for those events two more counter options are available:
 <TABLE>
 <TR>
@@ -148,20 +151,20 @@ The Intel&reg; Haswell microarchitecture provides measureing of offcore events i
   <TD>match0</TD>
   <TD>16 bit hex value</TD>
   <TD>Input value masked with 0x8077 and written to bits 0-15 in the OFFCORE_RESPONSE register</TD>
-  <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and the event files at <A HREF="https://download.01.org/perfmon/HSW">https://download.01.org/perfmon/HSW</A>.</TD>
+  <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/HSW">https://download.01.org/perfmon/HSW</A>.</TD>
 </TR>
 <TR>
   <TD>match1</TD>
   <TD>22 bit hex value</TD>
   <TD>Input value is written to bits 16-37 in the OFFCORE_RESPONSE register</TD>
-  <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and the event files at <A HREF="https://download.01.org/perfmon/HSW">https://download.01.org/perfmon/HSW</A>.</TD>
+  <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/HSW">https://download.01.org/perfmon/HSW</A>.</TD>
 </TR>
 </TABLE>
-The event MEM_TRANS_RETIRED_LOAD_LAT is not available because it needs programming of PEBS registers. PEBS is a kernel-level measurement facility. Although we can program it from user-space, the results are always 0.
+The event MEM_TRANS_RETIRED_LOAD_LATENCY is not available because it needs programming of PEBS registers. PEBS is a kernel-level measurement facility. Although we can program it from user-space, the results are always 0.
 
-### Thermal counter
+#### Thermal counter
 The Intel&reg; Haswell microarchitecture provides one register for the current core temperature.
-#### Counters
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -173,9 +176,10 @@ The Intel&reg; Haswell microarchitecture provides one register for the current c
 </TR>
 </TABLE>
 
-### Power counters
-The Intel&reg; Haswell microarchitecture provides measurements of the current power consumption through the RAPL interface. The RAPL counters are available for one hardware thread per CPU socket.
-#### Counters
+### Socket-wide counters
+#### Power counters
+The Intel&reg; Haswell microarchitecture provides measurements of the current power consumption through the RAPL interface.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>

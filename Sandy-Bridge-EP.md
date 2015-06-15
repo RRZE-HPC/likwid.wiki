@@ -9,26 +9,29 @@
 The input file for the events on Intel&reg; SandyBridge EP/EN can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_sandybridgeEP_events.txt). 
 
 ## Counters
-- [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#fixed-purpose-counters)
-- [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#general-purpose-counters)
-- [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#thermal-counter)
-- [Power counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#power-counters)
-- [Memory controller fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#memory-controller-fixed-purpose-counters)
-- [Memory controller general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#memory-controller-general-purpose-counters)
-- [Last Level cache counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#last-level-cache-counters)
-- [Uncore management fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#uncore-management-fixed-purpose-counters)
-- [Uncore management general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#uncore-management-general-purpose-counters)
-- [QPI Link Layer fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#qpi-link-layer-fixed-purpose-counters)
-- [QPI Link Layer general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#qpi-link-layer-general-purpose-counters)
-- [Home Agent counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#home-agent-counters)
-- [Power control unit general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#power-control-unit-general-purpose-counters)
-- [Power control unit fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#power-control-unit-fixed-purpose-counters)
-- [Ring-to-QPI counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#ring-to-qpi-counters)
-- [Ring-to-PCIe counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#ring-to-pcie-counters)
+- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#core-local-counters)
+    - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#fixed-purpose-counters)
+    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#general-purpose-counters)
+    - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#thermal-counter)
+- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#socket-wide-counters)
+    - [Power counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#power-counters)
+    - [Memory controller fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#memory-controller-fixed-purpose-counters)
+    - [Memory controller general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#memory-controller-general-purpose-counters)
+    - [Last Level cache counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#last-level-cache-counters)
+    - [Uncore management fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#uncore-management-fixed-purpose-counters)
+    - [Uncore management general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#uncore-management-general-purpose-counters)
+    - [QPI Link Layer fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#qpi-link-layer-fixed-purpose-counters)
+    - [QPI Link Layer general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#qpi-link-layer-general-purpose-counters)
+    - [Home Agent counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#home-agent-counters)
+    - [Power control unit fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#power-control-unit-fixed-purpose-counters)
+    - [Power control unit general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#power-control-unit-general-purpose-counters)
+    - [Ring-to-QPI counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#ring-to-qpi-counters)
+    - [Ring-to-PCIe counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#ring-to-pcie-counters)
 
-### Fixed-purpose counters
-Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event. They are core-local, hence each hardware thread has its own set of fixed counters.
-#### Counters
+### Core-local counters
+#### Fixed-purpose counters
+Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -47,7 +50,7 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD>CPU_CLK_UNHALTED_REF</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -68,9 +71,9 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD></TD>
 </TR>
 </TABLE>
-### General-purpose counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides 4 general-purpose counters consisting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
-#### Counters
+#### General-purpose counters
+The Intel&reg; SandyBridge EP/EN microarchitecture provides 4 general-purpose counters consisting of a config and a counter register.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -93,7 +96,7 @@ The Intel&reg; SandyBridge EP/EN microarchitecture provides 4 general-purpose co
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -132,7 +135,7 @@ The Intel&reg; SandyBridge EP/EN microarchitecture provides 4 general-purpose co
   <TD></TD>
 </TR>
 </TABLE>
-#### Special handling for events
+##### Special handling for events
 The Intel&reg; SandyBridge EP/EN microarchitecture provides measureing of offcore events in PMC counters. Therefore the stream of offcore events must be filtered using the OFFCORE_RESPONSE registers. The Intel&reg; SandyBridge microarchitecture has two of those registers. LIKWID defines some events that perform the filtering according to the event name. Although there are many bitmasks possible, LIKWID natively provides only the ones with response type ANY. Own filtering can be applied with the OFFCORE_RESPONSE_0_OPTIONS and OFFCORE_RESPONSE_1_OPTIONS events. Only for those events two more counter options are available:
 <TABLE>
 <TR>
@@ -145,19 +148,19 @@ The Intel&reg; SandyBridge EP/EN microarchitecture provides measureing of offcor
   <TD>match0</TD>
   <TD>16 bit hex value</TD>
   <TD>Input value masked with 0x8FFF and written to bits 0-15 in the OFFCORE_RESPONSE register</TD>
-  <TD>Check the <A HREF="http://www.Intel&reg;&reg;.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg;&reg;&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and the event files at <A HREF="https://download.01.org/perfmon/SNB">https://download.01.org/perfmon/JKT</A>.</TD>
+  <TD>Check the <A HREF="http://www.Intel&reg;&reg;.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg;&reg;&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/JKT">https://download.01.org/perfmon/JKT</A>.</TD>
 </TR>
 <TR>
   <TD>match1</TD>
   <TD>22 bit hex value</TD>
   <TD>Input value is written to bits 16-37 in the OFFCORE_RESPONSE register</TD>
-  <TD>Check the <A HREF="http://www.Intel&reg;&reg;.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg;&reg;&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and the event files at <A HREF="https://download.01.org/perfmon/SNB">https://download.01.org/perfmon/JKT</A>.</TD>
+  <TD>Check the <A HREF="http://www.Intel&reg;&reg;.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg;&reg;&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/JKT">https://download.01.org/perfmon/JKT</A>.</TD>
 </TR>
 </TABLE>
 
-### Thermal counter
+#### Thermal counter
 The Intel&reg; SandyBridge EP/EN microarchitecture provides one register for the current core temperature.
-#### Counters
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -168,9 +171,11 @@ The Intel&reg; SandyBridge EP/EN microarchitecture provides one register for the
   <TD>TEMP_CORE</TD>
 </TR>
 </TABLE>
-### Power counters
+
+### Socket-wide counters
+#### Power counters
 The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the current power consumption through the RAPL interface.
-#### Counters
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -194,13 +199,13 @@ The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the 
 </TR>
 </TABLE>
 
-### Memory controller fixed-purpose counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the integrated Memory Controllers (iMC) in the Uncore. The description from Intel&reg;:<BR>
+#### Memory controller fixed-purpose counters
+The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the integrated Memory Controllers (iMC) in the uncore. The description from Intel&reg;:<BR>
 <I>The integrated Memory Controller provides the interface to DRAM and communicates to the rest of the uncore through the Home Agent (i.e. the iMC does not connect to the Ring).<BR>
 In conjunction with the HA, the memory controller also provides a variety of RAS features, such as ECC, lockstep, memory access retry, memory scrubbing, thermal throttling, mirroring, and rank sparing.
 </I><BR>
-The uncore management performance counters are exposed to the operating system through PCI interfaces. All SandyBridge based systems have one memory controller. There are 4 different PCI devices per memory controller, each covering one memory channel. Each channel one fixed counter for the DRAM clock. The name MBOX originates from the Nehalem EX Uncore monitoring where those functional units are called MBOX.
-#### Counters
+The uncore management performance counters are exposed to the operating system through PCI interfaces. All SandyBridge based systems have one memory controller. There are 4 different PCI devices per memory controller, each covering one memory channel. Each channel one fixed counter for the DRAM clock. The name MBOX originates from the Nehalem EX uncore monitoring.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -211,13 +216,13 @@ The uncore management performance counters are exposed to the operating system t
   <TD>DRAM_CLOCKTICKS</TD>
 </TR>
 </TABLE>
-### Memory controller general-purpose counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the integrated Memory Controllers (iMC) in the Uncore. The description from Intel&reg;:<BR>
+#### Memory controller general-purpose counters
+The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the integrated Memory Controllers (iMC) in the uncore. The description from Intel&reg;:<BR>
 <I>The integrated Memory Controller provides the interface to DRAM and communicates to the rest of the uncore through the Home Agent (i.e. the iMC does not connect to the Ring).<BR>
 In conjunction with the HA, the memory controller also provides a variety of RAS features, such as ECC, lockstep, memory access retry, memory scrubbing, thermal throttling, mirroring, and rank sparing.
 </I><BR>
-The uncore management performance counters are exposed to the operating system through PCI interfaces. All SandyBridge based systems have one memory controller. There are 4 different PCI devices per memory controller, each covering one memory channel. Each channel has 4 different general-purpose counters. The name MBOX originates from the Nehalem EX Uncore monitoring where those functional units are called MBOX.
-#### Counters
+The uncore management performance counters are exposed to the operating system through PCI interfaces. All SandyBridge based systems have one memory controller. There are 4 different PCI devices per memory controller, each covering one memory channel. Each channel has 4 different general-purpose counters. The name MBOX originates from the Nehalem EX uncore monitoring.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -240,7 +245,7 @@ The uncore management performance counters are exposed to the operating system t
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -268,13 +273,13 @@ The uncore management performance counters are exposed to the operating system t
 </TR>
 </TABLE>
 
-### Last Level cache counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the LLC coherency engine in the Uncore. The description from Intel&reg;:<BR>
+#### Last Level cache counters
+The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the LLC coherency engine in the uncore. The description from Intel&reg;:<BR>
 <I>The LLC coherence engine (CBo) manages the interface between the core and the last level cache (LLC). All core transactions that access the LLC are directed from the core to a CBo via the ring interconnect. The CBo is responsible for managing data delivery from the LLC to the requesting core. It is also responsible for maintaining coherence between the cores within the socket that share the
 LLC; generating snoops and collecting snoop responses from the local cores when the MESIF protocol requires it.
 </I><BR>
-The Last Level cache performance counters are exposed to the operating system through the MSR interface. SandyBridge EN/EP systems have maximal 8 CBOXes, each with 4 general-purpose counters. The name CBOX originates from the Nehalem EX Uncore monitoring where those functional units are called CBOX.
-#### Counters
+The Last Level cache performance counters are exposed to the operating system through the MSR interface. SandyBridge EN/EP systems have maximal 8 CBOXes, each with 4 general-purpose counters. The name CBOX originates from the Nehalem EX uncore monitoring.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -297,7 +302,7 @@ The Last Level cache performance counters are exposed to the operating system th
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -327,13 +332,13 @@ The Last Level cache performance counters are exposed to the operating system th
   <TD>opcode</TD>
   <TD>9 bit opcode identifier, see uncore performance monitoring guide for SandyBridge</TD>
   <TD>Set bits 23-31 in CBOX filter register MSR_UNC_C&lt;0-7&gt;_PMON_BOX_FILTER</TD>
-  <TD>LIKWID checks whether the given value is a valid opcode. A list of all valid opcodes can be found in the <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 Uncore monitoring guide</A></TD>
+  <TD>LIKWID checks whether the given value is a valid opcode. A list of all valid opcodes can be found in the <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 uncore monitoring guide</A></TD>
 </TR>
 <TR>
   <TD>state</TD>
   <TD>5 bit state representation</TD>
   <TD>Set bits 18-22 in CBOX filter register MSR_UNC_C&lt;0-7&gt;_PMON_BOX_FILTER</TD>
-  <TD></TD>
+  <TD>F: 0x10,<BR>M: 0x08,<BR>E: 0x04,<BR>S: 0x02,<BR>I: 0x01</TD>
 </TR>
 <TR>
   <TD>nid</TD>
@@ -348,22 +353,20 @@ The Last Level cache performance counters are exposed to the operating system th
   <TD>Bit 0 means physical or logical thread, bits 1-3 the core ID</TD>
 </TR>
 </TABLE>
-#### Special handling for events
+##### Special handling for events
 The Intel&reg; SandyBridge EP/EN microarchitecture provides an event LLC_LOOKUP which can be filtered with the 'state' option. If no 'state' is set, LIKWID sets the state to 0x1F, the default value to measure all lookups.
 
-### Uncore management fixed-purpose counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the management box in the Uncore. The description from Intel&reg;:<BR>
+#### Uncore management fixed-purpose counters
+The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the management box in the uncore. The description from Intel&reg;:<BR>
 <I>The UBox serves as the system configuration controller for the Intel&reg; Xeon Processor E5-2600 family uncore.<BR>
-In this capacity, the UBox acts as the central unit for a variety of functions:<BR>
-<UL>
-<LI>The master for reading and writing physically distributed registers across the uncore using the Message Channel.</LI>
-<LI>The UBox is the intermediary for interrupt traffic, receiving interrupts from the sytem and dispatching interrupts to the appropriate core.</LI>
-<LI>The UBox serves as the system lock master used when quiescing the platform (e.g., Intel&reg; QPI bus lock).</LI>
-</UL>
-</I><BR>
-The UBOX offers one fixed-purpose counter that measures the clock frequency of the clock source of the Uncore.
-The Uncore management performance counters are exposed to the operating system through the MSR interface. The name UBOX originates from the Nehalem EX Uncore monitoring where those functional units are called UBOX.
-#### Counters
+In this capacity, the UBox acts as the central unit for a variety of functions:</I><BR>
+- <I>The master for reading and writing physically distributed registers across the uncore using the Message Channel.</I>
+- <I>The UBox is the intermediary for interrupt traffic, receiving interrupts from the sytem and dispatching interrupts to the appropriate core.</I>
+- <I>The UBox serves as the system lock master used when quiescing the platform (e.g., Intel&reg; QPI bus lock).</I>
+
+The UBOX offers one fixed-purpose counter that measures the clock frequency of the clock source of the uncore.
+The uncore management performance counters are exposed to the operating system through the MSR interface. The name UBOX originates from the Nehalem EX uncore monitoring.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -375,19 +378,17 @@ The Uncore management performance counters are exposed to the operating system t
 </TR>
 </TABLE>
 
-### Uncore management general-purpose counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the management box in the Uncore. The description from Intel&reg;:<BR>
+#### Uncore management general-purpose counters
+The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the management box in the uncore. The description from Intel&reg;:<BR>
 <I>The UBox serves as the system configuration controller for the Intel&reg; Xeon Processor E5-2600 family uncore.<BR>
-In this capacity, the UBox acts as the central unit for a variety of functions:<BR>
-<UL>
-<LI>The master for reading and writing physically distributed registers across the uncore using the Message Channel.</LI>
-<LI>The UBox is the intermediary for interrupt traffic, receiving interrupts from the sytem and dispatching interrupts to the appropriate core.</LI>
-<LI>The UBox serves as the system lock master used when quiescing the platform (e.g., Intel&reg; QPI bus lock).</LI>
-</UL>
-</I><BR>
-The UBOX offers two general-purpose counter that measures the clock frequency of the clock source of the Uncore.
-The Uncore management performance counters are exposed to the operating system through the MSR interface. The name UBOX originates from the Nehalem EX Uncore monitoring where those functional units are called UBOX.
-#### Counters
+In this capacity, the UBox acts as the central unit for a variety of functions:</I><BR>
+- <I>The master for reading and writing physically distributed registers across the uncore using the Message Channel.</I>
+- <I>The UBox is the intermediary for interrupt traffic, receiving interrupts from the sytem and dispatching interrupts to the appropriate core.</I>
+- <I>The UBox serves as the system lock master used when quiescing the platform (e.g., Intel&reg; QPI bus lock).</I>
+
+The UBOX offers two general-purpose counter that measures the clock frequency of the clock source of the uncore.
+The uncore management performance counters are exposed to the operating system through the MSR interface. The name UBOX originates from the Nehalem EX uncore monitoring.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -402,7 +403,7 @@ The Uncore management performance counters are exposed to the operating system t
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -430,15 +431,14 @@ The Uncore management performance counters are exposed to the operating system t
 </TR>
 </TABLE>
 
-### QPI Link Layer fixed-purpose counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the QPI Link layer (QPI) in the Uncore. The description from Intel&reg;:<BR>
+#### QPI Link Layer fixed-purpose counters
+The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the QPI Link layer (QPI) in the uncore. The description from Intel&reg;:<BR>
 <I>The Intel&reg; QPI Link Layer is responsible for packetizing requests from the caching agent on the way out to the system interface. As such, it shares responsibility with the CBo(s) as the Intel&reg; QPI caching agent(s). It is responsible for converting CBo requests to Intel&reg; QPI messages (i.e. snoop generation and data response messages from the snoop response) as well as converting/forwarding ring
 messages to Intel&reg; QPI packets and vice versa.<BR>
-The Intel&reg; QPI is split into two separate layers. The Intel&reg; QPI LL (link layer) is responsible for generating, transmitting, and receiving packets with the Intel&reg; QPI link.<BR>
-R3QPI provides the interface to the Ring for the Link Layer. It is also the point where VNA/VN0 link credits are acquired.
+The Intel&reg; QPI is split into two separate layers. The Intel&reg; QPI LL (link layer) is responsible for generating, transmitting, and receiving packets with the Intel&reg; QPI link.
 </I><BR>
-The QPI hardware performance counters are exposed to the operating system through PCI interfaces. There are two of those interfaces for the QPI. If your system has not all interfaces but interface 0 does not work, try the other one. Each interface offers a fixed counter that exposes the QPI speed in GT/s. The name SBOX originates from the Nehalem EX Uncore monitoring where this functional unit is called SBOX.
-#### Counters
+The QPI hardware performance counters are exposed to the operating system through PCI interfaces. There are two of those interfaces for the QPI. If your system has not all interfaces but interface 0 does not work, try the other one. Each interface offers a fixed counter that exposes the QPI speed in GT/s. The name SBOX originates from the Nehalem EX uncore monitoring.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -451,15 +451,14 @@ The QPI hardware performance counters are exposed to the operating system throug
 </TABLE>
 
 
-### QPI Link Layer general-purpose counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the QPI Link layer (QPI) in the Uncore. The description from Intel&reg;:<BR>
+#### QPI Link Layer general-purpose counters
+The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the QPI Link layer (QPI) in the uncore. The description from Intel&reg;:<BR>
 <I>The Intel&reg; QPI Link Layer is responsible for packetizing requests from the caching agent on the way out to the system interface. As such, it shares responsibility with the CBo(s) as the Intel&reg; QPI caching agent(s). It is responsible for converting CBo requests to Intel&reg; QPI messages (i.e. snoop generation and data response messages from the snoop response) as well as converting/forwarding ring
 messages to Intel&reg; QPI packets and vice versa.<BR>
-The Intel&reg; QPI is split into two separate layers. The Intel&reg; QPI LL (link layer) is responsible for generating, transmitting, and receiving packets with the Intel&reg; QPI link.<BR>
-R3QPI provides the interface to the Ring for the Link Layer. It is also the point where VNA/VN0 link credits are acquired.
+The Intel&reg; QPI is split into two separate layers. The Intel&reg; QPI LL (link layer) is responsible for generating, transmitting, and receiving packets with the Intel&reg; QPI link.
 </I><BR>
-The QPI hardware performance counters are exposed to the operating system through PCI interfaces. There are two of those interfaces for the QPI. If your system has not all interfaces but interface 0 does not work, try the other one. Each interface offers four general-purpose counters. The name SBOX originates from the Nehalem EX Uncore monitoring where this functional unit is called SBOX.
-#### Counters
+The QPI hardware performance counters are exposed to the operating system through PCI interfaces. There are two of those interfaces for the QPI. If your system has not all interfaces but interface 0 does not work, try the other one. Each interface offers four general-purpose counters. The name SBOX originates from the Nehalem EX uncore monitoring.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -482,7 +481,7 @@ The QPI hardware performance counters are exposed to the operating system throug
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -512,35 +511,35 @@ The QPI hardware performance counters are exposed to the operating system throug
   <TD>match0</TD>
   <TD>32 bit hex address</TD>
   <TD>Input value masked with 0x8003FFF8 and written to bits 0-31 in the PCI_UNC_QPI_PMON_MATCH_0 register of PCI device</TD>
-  <TD>Only if corresponding device available. See <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 Uncore monitoring guide</A> for fields in PCI_UNC_QPI_PMON_MATCH_0</TD>
+  <TD>Only if corresponding device available. See <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 uncore monitoring guide</A> for fields in PCI_UNC_QPI_PMON_MATCH_0</TD>
 </TR>
 <TR>
   <TD>match1</TD>
   <TD>20 bit hex address</TD>
   <TD>Input value masked with 0x000F000F and written to bits 0-19 in the PCI_UNC_QPI_PMON_MATCH_1 register of PCI device</TD>
-  <TD>Only if corresponding device available. See <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 Uncore monitoring guide</A> for fields in PCI_UNC_QPI_PMON_MATCH_1</TD>
+  <TD>Only if corresponding device available. See <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 uncore monitoring guide</A> for fields in PCI_UNC_QPI_PMON_MATCH_1</TD>
 </TR>
 <TR>
   <TD>mask0</TD>
   <TD>32 bit hex address</TD>
   <TD>Input value masked with 0x8003FFF8 and written to bits 0-31 in the PCI_UNC_QPI_PMON_MASK_0 register of PCI device</TD>
-  <TD>Only if corresponding device available. See <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 Uncore monitoring guide</A> for fields in PCI_UNC_QPI_PMON_MASK_0</TD>
+  <TD>Only if corresponding device available. See <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 uncore monitoring guide</A> for fields in PCI_UNC_QPI_PMON_MASK_0</TD>
 </TR>
 <TR>
   <TD>mask1</TD>
   <TD>20 bit hex address</TD>
   <TD>Input value masked with 0x000F000F and written to bits 0-19 in the PCI_UNC_QPI_PMON_MASK_1 register of PCI device</TD>
-  <TD>Only if corresponding device available. See <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 Uncore monitoring guide</A> for fields in PCI_UNC_QPI_PMON_MASK_1</TD>
+  <TD>Only if corresponding device available. See <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 uncore monitoring guide</A> for fields in PCI_UNC_QPI_PMON_MASK_1</TD>
 </TR>
 </TABLE>
 
-### Home Agent counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the Home Agent (HA) in the Uncore. The description from Intel&reg;:<BR>
+#### Home Agent counters
+The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the Home Agent (HA) in the uncore. The description from Intel&reg;:<BR>
 <I>The HA is responsible for the protocol side of memory interactions, including coherent and non-coherent home agent protocols (as defined in the Intel&reg; QuickPath Interconnect Specification). Additionally, the HA is responsible for ordering memory reads/writes, coming in from the modular Ring, to a given address such that the iMC (memory controller).<BR>
 In other words, it is the coherency agent responsible for guarding the memory controller. All requests for memory attached to the coupled iMC must first be ordered through the HA.
 </I><BR>
-The HA hardware performance counters are exposed to the operating system through PCI interfaces. The name BBOX originates from the Nehalem EX Uncore monitoring where this functional unit is called BBOX.
-#### Counters
+The HA hardware performance counters are exposed to the operating system through PCI interfaces. The name BBOX originates from the Nehalem EX uncore monitoring.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -563,7 +562,7 @@ The HA hardware performance counters are exposed to the operating system through
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -593,7 +592,7 @@ The HA hardware performance counters are exposed to the operating system through
   <TD>opcode</TD>
   <TD>6 bit hex value</TD>
   <TD>Set bits 0-5 in PCI_UNC_HA_PMON_OPCODEMATCH register of PCI device</TD>
-  <TD>A table of all valid opcodes can be found in the <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 Uncore monitoring guide</A>.</TD>
+  <TD>A table of all valid opcodes can be found in the <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 uncore monitoring guide</A>.</TD>
 </TR>
 <TR>
   <TD>match0</TD>
@@ -603,14 +602,14 @@ The HA hardware performance counters are exposed to the operating system through
 </TR>
 </TABLE>
 
-### Power control unit fixed-purpose counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the power control unit (PCU) in the Uncore. The description from Intel&reg;:<BR>
+#### Power control unit fixed-purpose counters
+The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the power control unit (PCU) in the uncore. The description from Intel&reg;:<BR>
 <I>The PCU is the primary Power Controller for the physical processor package.<BR>
 The uncore implements a power control unit acting as a core/uncore power and thermal manager. It runs its firmware on an internal micro-controller and coordinates the socket’s power states.
 </I><BR>
 The Intel&reg; SandyBridge EP/EN microarchitecture offers two fixed-purpose counters to measure the CPU cores in state C6 and C3.
-The PCU performance counters are exposed to the operating system through the MSR interface. The name WBOX originates from the Nehalem EX Uncore monitoring where those functional units are called WBOX.
-#### Counters
+The PCU performance counters are exposed to the operating system through the MSR interface. The name WBOX originates from the Nehalem EX uncore monitoring.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -626,13 +625,13 @@ The PCU performance counters are exposed to the operating system through the MSR
 </TR>
 </TABLE>
 
-### Power control unit general-purpose counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the power control unit (PCU) in the Uncore. The description from Intel&reg;:<BR>
+#### Power control unit general-purpose counters
+The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the power control unit (PCU) in the uncore. The description from Intel&reg;:<BR>
 <I>The PCU is the primary Power Controller for the physical processor package.<BR>
 The uncore implements a power control unit acting as a core/uncore power and thermal manager. It runs its firmware on an internal micro-controller and coordinates the socket’s power states.
 </I><BR>
-The PCU performance counters are exposed to the operating system through the MSR interface. The name WBOX originates from the Nehalem EX Uncore monitoring where those functional units are called WBOX.
-#### Counters
+The PCU performance counters are exposed to the operating system through the MSR interface. The name WBOX originates from the Nehalem EX uncore monitoring.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -655,7 +654,7 @@ The PCU performance counters are exposed to the operating system through the MSR
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -683,14 +682,14 @@ The PCU performance counters are exposed to the operating system through the MSR
 <TR>
   <TD>match0</TD>
   <TD>32 bit hex value</TD>
-  <TD>Set bits 0-31 in MSR_UNC_PCU_PMON_BOX_FILTER register</TD>
-  <TD>Band0: bits 0-7, Band1: bits 8-15, Band2: bits 16-23, Band3: bits 24-31</TD>
+  <TD>Set bits 0-31 in<BR>MSR_UNC_PCU_PMON_BOX_FILTER register</TD>
+  <TD>Band0: bits 0-7,<BR>Band1: bits 8-15,<BR>Band2: bits 16-23,<BR>Band3: bits 24-31</TD>
 </TR>
 <TR>
   <TD>occupancy</TD>
   <TD>2 bit hex value</TD>
   <TD>Set bit 14-15 in config register</TD>
-  <TD>Cores in C0: 0x1, in C3: 0x2, in C6: 0x3</TD>
+  <TD>Cores<BR>in C0: 0x1,<BR>in C3: 0x2,<BR>in C6: 0x3</TD>
 </TR>
 <TR>
   <TD>occupancy_edgedetect</TD>
@@ -706,13 +705,13 @@ The PCU performance counters are exposed to the operating system through the MSR
 </TR>
 </TABLE>
 
-### Ring-to-QPI counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the Ring-to-QPI (R3QPI) interface in the Uncore. The description from Intel&reg;:<BR>
+#### Ring-to-QPI counters
+The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the Ring-to-QPI (R3QPI) interface in the uncore. The description from Intel&reg;:<BR>
 <I>R3QPI is the interface between the Intel&reg; QPI Link Layer, which packetizes requests, and the Ring.<BR>
 R3QPI is the interface between the ring and the Intel&reg; QPI Link Layer. It is responsible for translating between ring protocol packets and flits that are used for transmitting data across the Intel&reg; QPI interface. It performs credit checking between the local Intel&reg; QPI LL, the remote Intel&reg; QPI LL and other agents on the local ring.
 </I><BR>
-The R3QPI performance counters are exposed to the operating system through PCI interfaces. Since the RBOXes manage the traffic from the LLC-connecting ring interface on the socket with the QPI interfaces (SBOXes), the amount is similar to the amount of SBOXes. See at SBOXes how many are available for which system configuration. The name RBOX originates from the Nehalem EX Uncore monitoring where those functional units are called RBOX.
-#### Counters
+The R3QPI performance counters are exposed to the operating system through PCI interfaces. Since the RBOXes manage the traffic from the LLC-connecting ring interface on the socket with the QPI interfaces (SBOXes), the amount is similar to the amount of SBOXes. See at SBOXes how many are available for which system configuration. The name RBOX originates from the Nehalem EX uncore monitoring.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -731,7 +730,7 @@ The R3QPI performance counters are exposed to the operating system through PCI i
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -759,12 +758,12 @@ The R3QPI performance counters are exposed to the operating system through PCI i
 </TR>
 </TABLE>
 
-### Ring-to-PCIe counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the Ring-to-PCIe (R2PCIe) interface in the Uncore. The description from Intel&reg;:<BR>
+#### Ring-to-PCIe counters
+The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the Ring-to-PCIe (R2PCIe) interface in the uncore. The description from Intel&reg;:<BR>
 <I>R2PCIe represents the interface between the Ring and IIO traffic to/from PCIe.
 </I><BR>
-The R2PCIe performance counters are exposed to the operating system through a PCI interface. Independent of the system's configuration, there is only one Ring-to-PCIe interface. The name PBOX originates from the Nehalem EX Uncore monitoring where those functional units are called PBOX.
-#### Counters
+The R2PCIe performance counters are exposed to the operating system through a PCI interface. Independent of the system's configuration, there is only one Ring-to-PCIe interface. The name PBOX originates from the Nehalem EX uncore monitoring.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -787,7 +786,7 @@ The R2PCIe performance counters are exposed to the operating system through a PC
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>

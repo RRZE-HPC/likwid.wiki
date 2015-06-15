@@ -22,9 +22,14 @@ PowerManagement "cpufreq_off;corec6_off;pc3_off;pc6_off"
 The input file for the events on Intel&reg; Xeon Phi can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_phi_events.txt). 
 
 ## Counters
-### General-purpose counters
-The Intel&reg; Xeon Phi microarchitecture provides 2 general-purpose counters consisting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
-#### Counters
+
+- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/KNC#core-local-counters)
+    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/KNC#general-purpose-counters)
+
+### Core-local counters
+#### General-purpose counters
+The Intel&reg; Xeon Phi microarchitecture provides 2 general-purpose counters consisting of a config and a counter register.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -39,7 +44,7 @@ The Intel&reg; Xeon Phi microarchitecture provides 2 general-purpose counters co
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>

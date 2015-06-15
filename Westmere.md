@@ -10,9 +10,17 @@ The Intel&reg; Westmere microarchitecture has the same features as the Intel&reg
 The input file for the events on Intel&reg; Westmere can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_westmere_events.txt). 
 
 ## Counters
-### Fixed-purpose counters
-Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event. They are core-local, hence each hardware thread has its own set of fixed counters.
-#### Counters
+- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/Westmere#core-local-counters)
+    - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Westmere#fixed-purpose-counters)
+    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Westmere#general-purpose-counters)
+- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Westmere#socket-wide-counters)
+    - [Uncore fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Westmere#uncore-fixed-purpose-counters)
+    - [Uncore general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Westmere#uncore-general-purpose-counters)
+
+### Core-local counters
+#### Fixed-purpose counters
+Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -31,7 +39,7 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD>CPU_CLK_UNHALTED_REF</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -52,9 +60,9 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD></TD>
 </TR>
 </TABLE>
-### General-purpose counters
-The Intel&reg; Westmere microarchitecture provides 4 general-purpose counters consisting of a config and a counter register. They are core-local, hence each hardware thread has its own set of general-purpose counters.
-#### Counters
+#### General-purpose counters
+The Intel&reg; Westmere microarchitecture provides 4 general-purpose counters consisting of a config and a counter register.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -77,7 +85,7 @@ The Intel&reg; Westmere microarchitecture provides 4 general-purpose counters co
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -116,7 +124,7 @@ The Intel&reg; Westmere microarchitecture provides 4 general-purpose counters co
   <TD></TD>
 </TR>
 </TABLE>
-#### Special handling for events
+##### Special handling for events
 The Intel&reg; Westmere microarchitecture provides measuring of offcore events in PMC counters. Therefore the stream of offcore events must be filtered using the OFFCORE_RESPONSE registers. The Intel&reg; Westmere microarchitecture has two of those registers. Own filtering can be applied with the OFFCORE_RESPONSE_0_OPTIONS and OFFCORE_RESPONSE_1_OPTIONS events. Only for those events two more counter options are available:
 <TABLE>
 <TR>
@@ -129,19 +137,20 @@ The Intel&reg; Westmere microarchitecture provides measuring of offcore events i
   <TD>match0</TD>
   <TD>8 bit hex value</TD>
   <TD>Input value masked with 0xFF and written to bits 0-7 in the OFFCORE_RESPONSE register</TD>
-  <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and the event files at <A HREF="https://download.01.org/perfmon/WSM-EP-SP">https://download.01.org/perfmon/WSM-EP-SP</A>.</TD>
+  <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/WSM-EP-SP">https://download.01.org/perfmon/WSM-EP-SP</A>.</TD>
 </TR>
 <TR>
   <TD>match1</TD>
   <TD>8 bit hex value</TD>
   <TD>Input value masked with 0xF7 and written to bits 8-15 in the OFFCORE_RESPONSE register</TD>
-  <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and the event files at <A HREF="https://download.01.org/perfmon/WSM-EP-SP">https://download.01.org/perfmon/WSM-EP-SP</A>.</TD>
+  <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/WSM-EP-SP">https://download.01.org/perfmon/WSM-EP-SP</A>.</TD>
 </TR>
 </TABLE>
 
-### Fixed-purpose Uncore counters
-The Intel&reg; Westmere microarchitecture provides offers fixed-purpose counter to measure the clock frequency of the Uncore.
-#### Counters
+### Socket-wide counters
+#### Uncore fixed-purpose counters
+The Intel&reg; Westmere microarchitecture provides offers fixed-purpose counter to measure the clock frequency of the uncore.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -153,9 +162,9 @@ The Intel&reg; Westmere microarchitecture provides offers fixed-purpose counter 
 </TR>
 </TABLE>
 
-### General-purpose Uncore counters
-The Intel&reg; Westmere microarchitecture provides 8 general-purpose counters consisting of a config and a counter register.
-#### Counters
+#### Uncore general-purpose counters
+The Intel&reg; Westmere microarchitecture provides 8 general-purpose counters for the uncore consisting of a config and a counter register.
+##### Counters
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -194,7 +203,7 @@ The Intel&reg; Westmere microarchitecture provides 8 general-purpose counters co
   <TD>*</TD>
 </TR>
 </TABLE>
-#### Available Options
+##### Available Options
 <TABLE>
 <TR>
   <TH>Option</TH>
