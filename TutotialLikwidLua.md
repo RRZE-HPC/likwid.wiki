@@ -8,7 +8,7 @@ package.path = '<INSTALLPREFIX>/share/lua/?.lua;' .. package.path
 -- Load LIKWID module (expands cpath to LIKWID C-library)
 likwid = require("likwid")
 ```
-# Some Lua functions for LIKWID
+## Some Lua functions for LIKWID
 The Lua interface has a lot of functions but for measuring performance data, only a few are required. The most functions address sub modules of LIKWID directly but only the main ones are needed in the first place.
 - `likwid.getCpuInfo()`
 Returns a list of information of the current system like CPU name, microarchitecture, CPU features,...
@@ -31,8 +31,8 @@ Get the result for the event string identified by `gid` for the event `eid` and 
 - `likwid.finalize()`
 Finalize the performance monitoring module of LIKWID. Don't use any of the module functions afterwards.
 
-# Example code
+## Example code
 An example code can be found here: https://github.com/rrze-likwid/likwid/blob/master/examples/Lua-likwidAPI.lua
 
-# Complete interface
+## Complete interface
 In order to see the complete interface, create the HTML documentation with `make docs` by now, I will add Wiki pages as soon as I have time.
