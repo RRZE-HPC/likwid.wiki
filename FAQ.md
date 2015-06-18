@@ -33,5 +33,8 @@
 11. Why does the startup of [[likwid-perfctr|likwid-perfctr]] take so long?
 > In order to get reliable time measurements, LIKWID must determine the base clock frequency of your CPU. This is done by a measurement loop that takes about 1 second. You can avoid the measurement loop by creating a topology configuration file with [[likwid-genTopoCfg|likwid-genTopoCfg]].
 
-12. I want to help, were do I start?
+12. What about the security issue found with the MSR device files (CVE-2013-0268)? Can someone use the access daemon to exploit this
+> No it is not possible. At the current state, the access daemon only allows accesses to performance counter MSRs and not to MSRs like SYSENTER_EIP_MSR that are used in the exploit. Consequently, the access daemon cannot be used to exploit the security issue CVE-2013-0268.
+
+13. I want to help, were do I start?
 > The best way is to talk to us at the [mailing list](http://groups.google.com/group/likwid-users). There are a bunch of small work packages on our ToDo list that can be used as a good starting point for learning how LIKWID works. If you are not a programmer but you have a good idea, let us know and we will discuss it.
