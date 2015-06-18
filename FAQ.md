@@ -36,5 +36,8 @@
 12. What about the security issue found with the MSR device files (CVE-2013-0268)? Can someone use the access daemon to exploit this
 > No it is not possible. At the current state, the access daemon only allows accesses to performance counter MSRs and not to MSRs like SYSENTER_EIP_MSR that are used in the exploit. Consequently, the access daemon cannot be used to exploit the security issue CVE-2013-0268.
 
-13. I want to help, were do I start?
+13. I get messages like "Counter register FOO not supported or PCI device not available", what does it mean?
+> Every time an event set is added to LIKWID, it checks whether the registers are accessible. If not, such a message is printed. In most cases, this is not a failure, it is just informing you that the counter will be skipped later at the measurements. It happens more often with the predefined performance groups because they are created for a maximally equipped machine. If your system has e.g. less memory channels than the maximal possible, not all MBOX registers will work but the counts will be valid because the counts of the non-existant register are commonly handled by another register.
+
+14. I want to help, were do I start?
 > The best way is to talk to us at the [mailing list](http://groups.google.com/group/likwid-users). There are a bunch of small work packages on our ToDo list that can be used as a good starting point for learning how LIKWID works. If you are not a programmer but you have a good idea, let us know and we will discuss it.
