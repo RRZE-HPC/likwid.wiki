@@ -24,7 +24,7 @@ For each varification group, the tests are performed twice. Once in a plain mann
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![haswell_L2_load](./images/haswell/L2_load.jpg)
+![haswell_L2_load](./images/accuracy/haswell/L2_load.jpg)
 
 The table contains the values after scaling the original values up using the scaling factor 1.00
 
@@ -41,7 +41,7 @@ The table contains the values after scaling the original values up using the sca
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![haswell_L2_triad](./images/haswell/L2_triad.jpg)
+![haswell_L2_triad](./images/accuracy/haswell/L2_triad.jpg)
 
 The table contains the values after scaling the original values up using the scaling factor 1.25
 
@@ -58,7 +58,7 @@ The table contains the values after scaling the original values up using the sca
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![haswell_L2_copy](./images/haswell/L2_copy.jpg)
+![haswell_L2_copy](./images/accuracy/haswell/L2_copy.jpg)
 
 The table contains the values after scaling the original values up using the scaling factor 1.50
 
@@ -75,7 +75,7 @@ The table contains the values after scaling the original values up using the sca
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![haswell_L2_stream](./images/haswell/L2_stream.jpg)
+![haswell_L2_stream](./images/accuracy/haswell/L2_stream.jpg)
 
 The table contains the values after scaling the original values up using the scaling factor 1.33
 
@@ -92,7 +92,7 @@ The table contains the values after scaling the original values up using the sca
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![haswell_L2_store](./images/haswell/L2_store.jpg)
+![haswell_L2_store](./images/accuracy/haswell/L2_store.jpg)
 
 The table contains the values after scaling the original values up using the scaling factor 2.00
 
@@ -110,7 +110,7 @@ The table contains the values after scaling the original values up using the sca
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![haswell_L3_load](./images/haswell/L3_load.jpg)
+![haswell_L3_load](./images/accuracy/haswell/L3_load.jpg)
 
 The table contains the values after scaling the original values up using the scaling factor 1.00
 
@@ -127,7 +127,7 @@ The table contains the values after scaling the original values up using the sca
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![haswell_L3_triad](./images/haswell/L3_triad.jpg)
+![haswell_L3_triad](./images/accuracy/haswell/L3_triad.jpg)
 
 The table contains the values after scaling the original values up using the scaling factor 1.33
 
@@ -144,7 +144,7 @@ The table contains the values after scaling the original values up using the sca
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![haswell_L3_copy](./images/haswell/L3_copy.jpg)
+![haswell_L3_copy](./images/accuracy/haswell/L3_copy.jpg)
 
 The table contains the values after scaling the original values up using the scaling factor 1.50
 
@@ -161,7 +161,7 @@ The table contains the values after scaling the original values up using the sca
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![haswell_L3_stream](./images/haswell/L3_stream.jpg)
+![haswell_L3_stream](./images/accuracy/haswell/L3_stream.jpg)
 
 The table contains the values after scaling the original values up using the scaling factor 1.33
 
@@ -178,7 +178,7 @@ The table contains the values after scaling the original values up using the sca
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![haswell_L3_store](./images/haswell/L3_store.jpg)
+![haswell_L3_store](./images/accuracy/haswell/L3_store.jpg)
 
 The table contains the values after scaling the original values up using the scaling factor 2.00
 
