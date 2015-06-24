@@ -72,10 +72,10 @@ cd RESULTS/$(hostname -s)
 ## Tested microarchitectures
 Since we are working in a computing center, we have a wide range of microarchitectures inhouse. We tested the accuracy of most architectures. Here is a list of all tested architectures with a link to their accuracy results.
 
-- [Intel SandyBridge EP](../AccuracySandyBridgeEP.md)
-- [Intel IvyBridge EP](../AccuracyIvyBridgeEP.md)
-- [Intel Haswell](../AccuracyHaswell.md)
-- [Intel Haswell EP](../AccuracyHaswellEP.md)
+- [Intel SandyBridge EP](./AccuracySandyBridgeEP.md)
+- [Intel IvyBridge EP](./AccuracyIvyBridgeEP.md)
+- [Intel Haswell](./AccuracyHaswell.md)
+- [Intel Haswell EP](./AccuracyHaswellEP.md)
 
 
 ## Problems and ideas
