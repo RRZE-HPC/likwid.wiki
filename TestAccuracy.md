@@ -38,6 +38,7 @@ The `REGEX_BENCH` is used to parse the data from [[likwid-bench|likwid-bench]] a
 Which tests should be performed can be defined in the file `SETS.txt`, each line specifying one test file without the suffix `.txt`, or it can be set on command line using the `-s/--sets &leq;comma-separated list&geq;` option.
 
 The tool has some command line options to display the comparison:
+
 | Option | Comment|
 |--------|--------|
 |--grace | Write an input file for [Xmgrace](http://plasma-gate.weizmann.ac.il/Grace/) (PNG)|
