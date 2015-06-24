@@ -59,7 +59,7 @@ For each varification group, the tests are performed twice. Once in a plain mann
 
 Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.<br>
 
-![sandybridgeEP_MEM_load](../images/accuracy/sandybridgeEP/MEM_load.jpg)
+![sandybridgeEP_MEM_load](./images/accuracy/sandybridgeEP/MEM_load.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
