@@ -18,7 +18,7 @@ likwid-topology reports on:
   * NUMA topology: NUMA domains and memory sizes
 
 The numbering of the hardware threads as they appear in the Linux kernel depend
-on the Bios and can be different even on machines with identical hardware.
+on the BIOS and can be different even on machines with identical hardware.
 
 ## Options
 
@@ -38,12 +38,12 @@ on the Bios and can be different even on machines with identical hardware.
 
 You can get a help message with
 ```
- likwid-topology -h
+$ likwid-topology -h
 ```
 
-To print the basic information it is called as the following:
+For basic information:
 ```
- likwid-topology
+$ likwid-topology
 ```
 
 The output could look like this:
@@ -100,16 +100,18 @@ Total memory:		7868.11 MB
 --------------------------------------------------------------------------------
 ```
 
-likwid-topology distinguishes processors which are the ids as they appear in
-the Linux OS. Thread stands for SMT thread on a core. Core is a physical core.
-Socket is what it seems like. Next the sockets are listed with all hardware
-thread ids belonging to them. The cache topology is listed for every level.
-Here we use the term cache group, which is a subset of hardware
-thread ids sharing a cache.
+After some basic machine information, likwid-topology prints the hardware thread topology topology of the machine. It numbers the processors in column `HWThread` as they appear in the Linux OS. `Thread` stands for SMT thread number inside a core. `Core` is the physical CPU core number.
+The `Socket` column lists the socket numbers of the hardware threads.
+Next the sockets are listed with all hardware thread numbers belonging to them. This machine has a single socket covering all eight hardware threads.
 
-To get more information about the caches use:
+The cache topology section lists some basic information for every cache level. LIKWID lists only caches that handle data, thus data and unified caches. The cache groups cover the subset of hardware
+threads sharing a cache on that level.
+
+The last part of the output is the NUMA topology. For each NUMA domain the covered hardware threads, the memory status and the distances to other NUMA domains is listed. The distances list prints the distances from the current NUMA domain to all others including itself. In this case, the distance to itself is 10.
+
+To get more information about the caches:
 ```
- likwid-topology -c
+$ likwid-topology -c
 ```
 
 ```
@@ -120,22 +122,7 @@ CPU stepping:	3
 ********************************************************************************
 Hardware Thread Topology
 ********************************************************************************
-Sockets:		1
-Cores per socket:	4
-Threads per core:	2
---------------------------------------------------------------------------------
-HWThread	Thread		Core		Socket		Available
-0		0		0		0		*
-1		0		1		0		*
-2		0		2		0		*
-3		0		3		0		*
-4		1		0		0		*
-5		1		1		0		*
-6		1		2		0		*
-7		1		3		0		*
---------------------------------------------------------------------------------
-Socket 0:		( 0 4 1 5 2 6 3 7 )
---------------------------------------------------------------------------------
+[...]
 ********************************************************************************
 Cache Topology
 ********************************************************************************
@@ -172,14 +159,7 @@ Cache groups:		( 0 4 1 5 2 6 3 7 )
 ********************************************************************************
 NUMA Topology
 ********************************************************************************
-NUMA domains:		1
---------------------------------------------------------------------------------
-Domain:			0
-Processors:		( 0 4 1 5 2 6 3 7 )
-Distances:		10
-Free memory:		4741.86 MB
-Total memory:		7868.11 MB
---------------------------------------------------------------------------------
+[...]
 ```
 
 Additional information on the caches include the associativity  and number of
@@ -189,7 +169,7 @@ sets and the cache line size. This information is also extracted using the
 A nice feature is the possibility to print the processors topology in ASCII art.
 By this you get all necessary information at a glance.
 ```
- likwid-topology -g
+$ likwid-topology -g
 ```
 
 ```
@@ -200,50 +180,15 @@ CPU stepping:	3
 ********************************************************************************
 Hardware Thread Topology
 ********************************************************************************
-Sockets:		1
-Cores per socket:	4
-Threads per core:	2
---------------------------------------------------------------------------------
-HWThread	Thread		Core		Socket		Available
-0		0		0		0		*
-1		0		1		0		*
-2		0		2		0		*
-3		0		3		0		*
-4		1		0		0		*
-5		1		1		0		*
-6		1		2		0		*
-7		1		3		0		*
---------------------------------------------------------------------------------
-Socket 0:		( 0 4 1 5 2 6 3 7 )
---------------------------------------------------------------------------------
+[...]
 ********************************************************************************
 Cache Topology
 ********************************************************************************
-Level:			1
-Size:			32 kB
-Cache groups:		( 0 4 ) ( 1 5 ) ( 2 6 ) ( 3 7 )
---------------------------------------------------------------------------------
-Level:			2
-Size:			256 kB
-Cache groups:		( 0 4 ) ( 1 5 ) ( 2 6 ) ( 3 7 )
---------------------------------------------------------------------------------
-Level:			3
-Size:			8 MB
-Cache groups:		( 0 4 1 5 2 6 3 7 )
---------------------------------------------------------------------------------
+[...]
 ********************************************************************************
 NUMA Topology
 ********************************************************************************
-NUMA domains:		1
---------------------------------------------------------------------------------
-Domain:			0
-Processors:		( 0 4 1 5 2 6 3 7 )
-Distances:		10
-Free memory:		4733.22 MB
-Total memory:		7868.11 MB
---------------------------------------------------------------------------------
-
-
+[...]
 ********************************************************************************
 Graphical Topology
 ********************************************************************************
