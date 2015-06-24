@@ -80,7 +80,7 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.<br>
 
-![sandybridgeEP_MEM_store](../images/accuracy/sandybridgeEP/MEM_store.jpg)
+![sandybridgeEP_MEM_store](./images/accuracy/sandybridgeEP/MEM_store.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -101,7 +101,7 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.<br>
 
-![sandybridgeEP_MEM_copy](../images/accuracy/sandybridgeEP/MEM_copy.jpg)
+![sandybridgeEP_MEM_copy](./images/accuracy/sandybridgeEP/MEM_copy.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -122,7 +122,7 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.<br>
 
-![sandybridgeEP_MEM_stream](../images/accuracy/sandybridgeEP/MEM_stream.jpg)
+![sandybridgeEP_MEM_stream](./images/accuracy/sandybridgeEP/MEM_stream.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -143,7 +143,7 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.<br>
 
-![sandybridgeEP_MEM_triad](../images/accuracy/sandybridgeEP/MEM_triad.jpg)
+![sandybridgeEP_MEM_triad](./images/accuracy/sandybridgeEP/MEM_triad.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -165,7 +165,7 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.<br>
 
-![sandybridgeEP_FLOPS_SP_sum](../images/accuracy/sandybridgeEP/FLOPS_SP_sum.jpg)
+![sandybridgeEP_FLOPS_SP_sum](./images/accuracy/sandybridgeEP/FLOPS_SP_sum.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -187,7 +187,7 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![sandybridgeEP_L2_load](../images/accuracy/sandybridgeEP/L2_load.jpg)
+![sandybridgeEP_L2_load](./images/accuracy/sandybridgeEP/L2_load.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -208,7 +208,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![sandybridgeEP_L2_store](../images/accuracy/sandybridgeEP/L2_store.jpg)
+![sandybridgeEP_L2_store](./images/accuracy/sandybridgeEP/L2_store.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -229,7 +229,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![sandybridgeEP_L2_copy](../images/accuracy/sandybridgeEP/L2_copy.jpg)
+![sandybridgeEP_L2_copy](./images/accuracy/sandybridgeEP/L2_copy.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -250,7 +250,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![sandybridgeEP_L2_stream](../images/accuracy/sandybridgeEP/L2_stream.jpg)
+![sandybridgeEP_L2_stream](./images/accuracy/sandybridgeEP/L2_stream.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -271,7 +271,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![sandybridgeEP_L2_triad](../images/accuracy/sandybridgeEP/L2_triad.jpg)
+![sandybridgeEP_L2_triad](./images/accuracy/sandybridgeEP/L2_triad.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -293,7 +293,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![sandybridgeEP_L3_load](../images/accuracy/sandybridgeEP/L3_load.jpg)
+![sandybridgeEP_L3_load](./images/accuracy/sandybridgeEP/L3_load.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -314,7 +314,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![sandybridgeEP_L3_store](../images/accuracy/sandybridgeEP/L3_store.jpg)
+![sandybridgeEP_L3_store](./images/accuracy/sandybridgeEP/L3_store.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -335,7 +335,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![sandybridgeEP_L3_copy](../images/accuracy/sandybridgeEP/L3_copy.jpg)
+![sandybridgeEP_L3_copy](./images/accuracy/sandybridgeEP/L3_copy.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -356,7 +356,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![sandybridgeEP_L3_stream](../images/accuracy/sandybridgeEP/L3_stream.jpg)
+![sandybridgeEP_L3_stream](./images/accuracy/sandybridgeEP/L3_stream.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -377,7 +377,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
 
-![sandybridgeEP_L3_triad](../images/accuracy/sandybridgeEP/L3_triad.jpg)
+![sandybridgeEP_L3_triad](./images/accuracy/sandybridgeEP/L3_triad.jpg)
 
 | Variant | Plain (Min) | LIKWID (Min) | Plain (Max) | LIKWID (Max) | Plain (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
