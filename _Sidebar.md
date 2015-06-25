@@ -1,6 +1,7 @@
 - [[Home|Home]]
 - [[Build instructions|Build]]
 - [[FAQ|FAQ]]
+- [API documentation](http://rrze-likwid.github.io/likwid/Doxygen/index.html)
 - Applications
     - [[likwid-topology|likwid-topology]]
     - [[likwid-perfctr|likwid-perfctr]]
