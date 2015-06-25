@@ -1,15 +1,15 @@
-# Accuracy Tests for Intel Core Haswell processor
+# Accuracy Tests for Intel Xeon Haswell EN/EP/EX processor
 
 ## Hardware description
-CPU name: Intel(R) Core(TM) i7-4770 CPU @ 3.40GHz<br>
-CPU stepping: 3<br>
-Sockets: 1<br>
-Cores per socket: 4<br>
+CPU name: Intel(R) Xeon(R) CPU E5-2695 v3 @ 2.30GHz<br>
+CPU stepping: 2<br>
+Sockets: 2<br>
+Cores per socket: 14<br>
 Threads per core: 2<br>
-Total number of processing units: 8<br>
+Total number of processing units: 56<br>
 
 ## Available verification tests
-Not all performance groups can be tested for accuracy. We don't have a test application for each performance group. Here only the groups are listed that can be verified. Each group is followed by the low-level benchmarks that are performed for comparison.<br>
+Not all performance groups can be tested for accuracy. We don't have a test application for each performance group. Here only the groups are listed that can be verified. Each group is followed by the low-level benchmarks that are performed for comparison.
 
 | Group | Tests |
 |-------|-------|
@@ -19,6 +19,10 @@ Not all performance groups can be tested for accuracy. We don't have a test appl
 
 For each varification group, the tests are performed twice. Once in a plain manner without measuring but calculating and scaling the resulting values and once through an instumented code with LIKWID.<br>
 
+
+## Information about the pictures
+For memory bandwidth accuracy tests, the result of likwid-bench needs to be scaled to represent the real values. The reason is traffic caused by write-allocates (the store operation on a cache line that is not present at the L1 cache must be loaded first before the store operation can complete). In these cases, the figures contain three curves, the original output of likwid-bench, the scaled version and the derived metrics of likwid-perfctr measurements.
+
 ### Verification of Group MEM
 
 #### Verification of Group MEM with Test load
@@ -26,7 +30,8 @@ For each varification group, the tests are performed twice. Once in a plain mann
 
 Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
 
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.<br>
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
 
 
 ![haswellEP_MEM_load](./images/accuracy/haswellEP/MEM_load.jpg)
@@ -35,10 +40,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 81828 | 6 | 82010 | 11 | 81972 | 7 |
-| 128kB | 46592 | 6 | 53697 | 7 | 52307 | 6 |
-| 2MB | 30125 | 6 | 30173 | 6 | 30140 | 6 |
-| 1GB | 11108 | 11123 | 11379 | 11355 | 11174 | 11216 |
+| 24kB | 56678 | 6 | 56705 | 7 | 56693 | 6 |
+| 128kB | 37814 | 6 | 38305 | 6 | 38096 | 6 |
+| 2MB | 25547 | 6 | 25862 | 7 | 25584 | 6 |
+| 1GB | 10359 | 10378 | 10606 | 10626 | 10389 | 10409 |
 
 
 #### Verification of Group MEM with Test triad
@@ -46,7 +51,8 @@ The table contains the values after scaling the original values up using the sca
 
 Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
 
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.<br>
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
 
 
 ![haswellEP_MEM_triad](./images/accuracy/haswellEP/MEM_triad.jpg)
@@ -55,10 +61,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 126095 | 6 | 126710 | 9 | 126609 | 7 |
-| 128kB | 71085 | 6 | 71972 | 6 | 71720 | 6 |
-| 2MB | 37021 | 6 | 37141 | 7 | 37110 | 6 |
-| 1GB | 16706 | 16780 | 16855 | 17051 | 16783 | 16904 |
+| 24kB | 88732 | 6 | 88778 | 7 | 88761 | 6 |
+| 128kB | 50090 | 6 | 50303 | 6 | 50189 | 6 |
+| 2MB | 30570 | 6 | 30853 | 6 | 30616 | 6 |
+| 1GB | 14288 | 14304 | 14508 | 14524 | 14353 | 14371 |
 
 
 #### Verification of Group MEM with Test copy
@@ -66,7 +72,8 @@ The table contains the values after scaling the original values up using the sca
 
 Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
 
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.<br>
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
 
 
 ![haswellEP_MEM_copy](./images/accuracy/haswellEP/MEM_copy.jpg)
@@ -75,18 +82,19 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 153075 | 6 | 153327 | 6 | 153221 | 6 |
-| 128kB | 74731 | 6 | 77725 | 10 | 76587 | 7 |
-| 2MB | 37753 | 6 | 38758 | 17193 | 38146 | 1725 |
-| 1GB | 17128 | 17048 | 17505 | 17522 | 17312 | 17229 |
+| 24kB | 106785 | 6 | 106846 | 6 | 106826 | 6 |
+| 128kB | 53947 | 6 | 54694 | 7 | 54422 | 6 |
+| 2MB | 31233 | 6 | 31278 | 6 | 31260 | 6 |
+| 1GB | 14739 | 14757 | 15009 | 15028 | 14818 | 14838 |
 
 
 #### Verification of Group MEM with Test stream
 
 
-Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+Benchmark performed with data sizes: 12kB, 128kB, 2MB, 1GB.
 
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.<br>
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 12kB and so on.
+
 
 
 ![haswellEP_MEM_stream](./images/accuracy/haswellEP/MEM_stream.jpg)
@@ -95,10 +103,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 135187 | 6 | 135313 | 6 | 135252 | 6 |
-| 128kB | 70376 | 6 | 83075 | 7 | 79392 | 6 |
-| 2MB | 37561 | 6 | 38172 | 16820 | 37761 | 1688 |
-| 1GB | 16779 | 16810 | 17112 | 17183 | 16891 | 16967 |
+| 12kB | 55879 | 6 | 90979 | 15 | 87452 | 7 |
+| 128kB | 30635 | 6 | 57241 | 7 | 53393 | 6 |
+| 2MB | 14415 | 6 | 30969 | 14467 | 29036 | 1453 |
+| 1GB | 14366 | 14422 | 14556 | 14607 | 14437 | 14489 |
 
 
 #### Verification of Group MEM with Test store
@@ -106,7 +114,8 @@ The table contains the values after scaling the original values up using the sca
 
 Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
 
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.<br>
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
 
 
 ![haswellEP_MEM_store](./images/accuracy/haswellEP/MEM_store.jpg)
@@ -115,10 +124,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 103784 | 6 | 103872 | 9 | 103828 | 7 |
-| 128kB | 66756 | 6 | 67606 | 7 | 67320 | 6 |
-| 2MB | 37286 | 6 | 39700 | 16684 | 37632 | 1674 |
-| 1GB | 16678 | 16703 | 17156 | 17086 | 16820 | 16824 |
+| 24kB | 72468 | 6 | 72498 | 7 | 72483 | 6 |
+| 128kB | 33058 | 6 | 48166 | 8 | 46592 | 6 |
+| 2MB | 14632 | 6 | 33098 | 14944 | 29419 | 2964 |
+| 1GB | 14640 | 14658 | 14852 | 14871 | 14709 | 14728 |
 
 
 ### Verification of Group L2
@@ -128,7 +137,8 @@ The table contains the values after scaling the original values up using the sca
 
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
 
 
 ![haswellEP_L2_load](./images/accuracy/haswellEP/L2_load.jpg)
@@ -137,10 +147,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 79632 | 0 | 79707 | 0 | 79675 | 0 |
-| 1MB | 30089 | 30121 | 30124 | 31331 | 30109 | 30990 |
-| 4MB | 30229 | 31484 | 30239 | 31509 | 30234 | 31497 |
-| 1GB | 11115 | 11008 | 11366 | 11342 | 11168 | 11162 |
+| 12kB | 54924 | 0 | 55538 | 0 | 55063 | 0 |
+| 1MB | 25518 | 25541 | 25542 | 25564 | 25528 | 25551 |
+| 4MB | 25720 | 25730 | 25843 | 25852 | 25745 | 25755 |
+| 1GB | 10359 | 10363 | 10496 | 10500 | 10409 | 10414 |
 
 
 #### Verification of Group L2 with Test triad
@@ -148,7 +158,8 @@ The table contains the values after scaling the original values up using the sca
 
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
 
 
 ![haswellEP_L2_triad](./images/accuracy/haswellEP/L2_triad.jpg)
@@ -157,10 +168,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 123431 | 0 | 123505 | 0 | 123487 | 0 |
-| 1MB | 37067 | 37125 | 37102 | 37466 | 37086 | 37307 |
-| 4MB | 37097 | 16806 | 37132 | 37502 | 37116 | 33264 |
-| 1GB | 16807 | 16786 | 16941 | 16921 | 16870 | 16826 |
+| 12kB | 30595 | 0 | 86025 | 30658 | 74920 | 6132 |
+| 1MB | 30580 | 30643 | 30871 | 30943 | 30699 | 30765 |
+| 4MB | 14548 | 14566 | 30607 | 30666 | 27382 | 27434 |
+| 1GB | 14292 | 14309 | 14396 | 14415 | 14339 | 14357 |
 
 
 #### Verification of Group L2 with Test copy
@@ -168,7 +179,8 @@ The table contains the values after scaling the original values up using the sca
 
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
 
 
 ![haswellEP_L2_copy](./images/accuracy/haswellEP/L2_copy.jpg)
@@ -177,10 +189,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 148123 | 0 | 148279 | 0 | 148206 | 0 |
-| 1MB | 37719 | 36759 | 37806 | 37802 | 37747 | 37584 |
-| 4MB | 37761 | 36788 | 37770 | 38293 | 37765 | 37758 |
-| 1GB | 17166 | 16796 | 17317 | 17408 | 17227 | 17129 |
+| 12kB | 103797 | 0 | 103875 | 0 | 103835 | 0 |
+| 1MB | 30562 | 30576 | 31248 | 31265 | 30715 | 30730 |
+| 4MB | 14797 | 14801 | 30583 | 30596 | 27422 | 27434 |
+| 1GB | 14962 | 14966 | 15232 | 15237 | 15033 | 15038 |
 
 
 #### Verification of Group L2 with Test stream
@@ -188,7 +200,8 @@ The table contains the values after scaling the original values up using the sca
 
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
 
 
 ![haswellEP_L2_stream](./images/accuracy/haswellEP/L2_stream.jpg)
@@ -197,10 +210,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 130455 | 0 | 130598 | 0 | 130538 | 0 |
-| 1MB | 37556 | 36730 | 37668 | 37816 | 37616 | 37373 |
-| 4MB | 37607 | 36732 | 37647 | 37980 | 37629 | 37642 |
-| 1GB | 16788 | 16817 | 16848 | 17055 | 16807 | 16902 |
+| 12kB | 90968 | 0 | 91013 | 0 | 91002 | 0 |
+| 1MB | 30539 | 30649 | 30894 | 31012 | 30634 | 30748 |
+| 4MB | 14393 | 14437 | 30571 | 30690 | 20897 | 20971 |
+| 1GB | 14386 | 14431 | 14386 | 14431 | 14386 | 14431 |
 
 
 #### Verification of Group L2 with Test store
@@ -208,7 +221,8 @@ The table contains the values after scaling the original values up using the sca
 
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
 
 
 ![haswellEP_L2_store](./images/accuracy/haswellEP/L2_store.jpg)
@@ -217,10 +231,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 102614 | 0 | 103260 | 36343 | 103097 | 7268 |
-| 1MB | 37290 | 35880 | 37368 | 39629 | 37314 | 37763 |
-| 4MB | 37242 | 16606 | 37270 | 39603 | 37250 | 33595 |
-| 1GB | 16488 | 16841 | 17098 | 16968 | 16738 | 16891 |
+| 12kB | 72134 | 0 | 72154 | 0 | 72143 | 0 |
+| 1MB | 30644 | 30655 | 30676 | 30687 | 30657 | 30669 |
+| 4MB | 30618 | 30623 | 30646 | 30652 | 30630 | 30636 |
+| 1GB | 14858 | 14858 | 14932 | 14933 | 14885 | 14886 |
 
 
 ### Verification of Group L3
@@ -230,7 +244,8 @@ The table contains the values after scaling the original values up using the sca
 
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
 
 
 ![haswellEP_L3_load](./images/accuracy/haswellEP/L3_load.jpg)
@@ -239,10 +254,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 79680 | 0 | 79713 | 0 | 79698 | 0 |
-| 1MB | 30065 | 30102 | 31067 | 31368 | 30283 | 30908 |
-| 4MB | 30152 | 29769 | 31231 | 31475 | 30613 | 31031 |
-| 1GB | 11111 | 11010 | 11349 | 11379 | 11162 | 11156 |
+| 12kB | 54929 | 0 | 55538 | 0 | 55410 | 0 |
+| 1MB | 25513 | 25556 | 26238 | 26282 | 25671 | 25714 |
+| 4MB | 25719 | 25727 | 25729 | 25737 | 25723 | 25732 |
+| 1GB | 10363 | 10306 | 10509 | 10462 | 10393 | 10338 |
 
 
 #### Verification of Group L3 with Test triad
@@ -250,7 +265,8 @@ The table contains the values after scaling the original values up using the sca
 
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
 
 
 ![haswellEP_L3_triad](./images/accuracy/haswellEP/L3_triad.jpg)
@@ -259,10 +275,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 131616 | 0 | 131713 | 0 | 131643 | 0 |
-| 1MB | 39556 | 34672 | 39970 | 35130 | 39649 | 34940 |
-| 4MB | 39543 | 33394 | 40000 | 34962 | 39812 | 34556 |
-| 1GB | 17812 | 16268 | 17987 | 16575 | 17872 | 16406 |
+| 12kB | 91689 | 0 | 91747 | 0 | 91730 | 0 |
+| 1MB | 32598 | 28022 | 32641 | 28134 | 32619 | 28089 |
+| 4MB | 32625 | 28059 | 32642 | 28237 | 32631 | 28125 |
+| 1GB | 15280 | 13822 | 15492 | 14024 | 15345 | 13882 |
 
 
 #### Verification of Group L3 with Test copy
@@ -270,7 +286,8 @@ The table contains the values after scaling the original values up using the sca
 
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
 
 
 ![haswellEP_L3_copy](./images/accuracy/haswellEP/L3_copy.jpg)
@@ -279,10 +296,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 148099 | 0 | 148327 | 0 | 148190 | 0 |
-| 1MB | 37716 | 33809 | 38680 | 34848 | 37932 | 34585 |
-| 4MB | 37759 | 33795 | 38772 | 34980 | 38165 | 34447 |
-| 1GB | 17130 | 16088 | 17452 | 16477 | 17235 | 16288 |
+| 12kB | 103800 | 0 | 103855 | 0 | 103833 | 0 |
+| 1MB | 30558 | 27762 | 31225 | 29462 | 30705 | 28226 |
+| 4MB | 30579 | 27742 | 30624 | 27985 | 30599 | 27836 |
+| 1GB | 14964 | 14102 | 15219 | 14391 | 15045 | 14194 |
 
 
 #### Verification of Group L3 with Test stream
@@ -290,7 +307,8 @@ The table contains the values after scaling the original values up using the sca
 
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
 
 
 ![haswellEP_L3_stream](./images/accuracy/haswellEP/L3_stream.jpg)
@@ -299,10 +317,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 130460 | 0 | 130539 | 0 | 130485 | 0 |
-| 1MB | 37595 | 33744 | 37949 | 35230 | 37696 | 34417 |
-| 4MB | 37610 | 34307 | 38103 | 35399 | 37810 | 34946 |
-| 1GB | 16785 | 16331 | 17031 | 16534 | 16838 | 16400 |
+| 12kB | 90961 | 0 | 91017 | 0 | 91001 | 0 |
+| 1MB | 30546 | 28101 | 30584 | 28338 | 30571 | 28199 |
+| 4MB | 14623 | 14065 | 30938 | 29313 | 27554 | 25896 |
+| 1GB | 14369 | 13724 | 14538 | 13912 | 14419 | 13778 |
 
 
 #### Verification of Group L3 with Test store
@@ -310,7 +328,8 @@ The table contains the values after scaling the original values up using the sca
 
 Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.<br>
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
 
 
 ![haswellEP_L3_store](./images/accuracy/haswellEP/L3_store.jpg)
@@ -319,7 +338,7 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | BENCH (Max) | LIKWID (Max) | BENCH (Avg) | LIKWID (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 103148 | 0 | 103248 | 0 | 103200 | 0 |
-| 1MB | 37272 | 30205 | 37332 | 32832 | 37306 | 31165 |
-| 4MB | 37236 | 15609 | 37328 | 34986 | 37276 | 28081 |
-| 1GB | 16662 | 15394 | 16776 | 15600 | 16704 | 15517 |
+| 12kB | 72142 | 0 | 72168 | 0 | 72153 | 0 |
+| 1MB | 30672 | 26048 | 33036 | 32622 | 31151 | 27383 |
+| 4MB | 30634 | 25982 | 30646 | 26001 | 30637 | 25992 |
+| 1GB | 14862 | 13494 | 14904 | 13539 | 14880 | 13514 |
