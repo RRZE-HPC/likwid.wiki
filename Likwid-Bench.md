@@ -440,12 +440,44 @@ movaps    [STR1 + GPR1 * 8 + 48], FPR4
 The file consists of a header section and the actual loop kernel. The following header tags must be present (the order is arbitrary):
    - `STREAM`: The number of streams the benchmark needs.
    - `TYPE`: Can be one of DOUBLE, SINGLE or INT.
-   - `FLOPS`: How many flops the kernel executes in for one update.
-   - `BYTES`: How many bytes need to be transferred per update.
+   - `FLOPS`: How many flops the kernel executes in for one scalar update.
+   - `BYTES`: How many bytes need to be transferred per scalar update.
 
-Everything else before the `LOOP` tag is taken as instruction code and placed before the actual loop code. Everything after `LOOP` is placed inside the loop kernel. The argument behind `LOOP` indicates the stride of the loop, means how many updates are performed in one loop iteration. The instruction code must be in Intel syntax. You can write plain x86-64 instruction code, but LIKWID provides some predefined labels to ease your job. Special labels exist for all registers, e.g. you can access all SSE floating point registers using the
-label `FPR1-FPR16`, the same exists for the general purpose registers with `GPR1-GPR14`, `esp` and `ebp` are not mapped for security reasons. The streams you ordered are accessible through special stream labels e.g. `STR0`, `STR1`,... . These stream labels are just labels for general-purpose registers holding the address of the array. As loop index register `GPR1` is used which maps on the register `rax`. LIKWID also takes care
-if more than six arguments need to be passed to the function and moves the address to an appropriate register. Of course this approach limits the maximum number of streams by the number of available general-purpose registers. At the moment at maximum 12 streams can be used in a kernel.
+Everything else before the `LOOP` tag is taken as instruction code and placed before the actual loop code. Everything after `LOOP` is placed inside the loop kernel. The argument behind `LOOP` indicates the stride of the loop, means how many updates are performed in one loop iteration. 
+
+The `BYTES` parameter defines the number of bytes needed to perform a single scalar update operation. If you look at the C code of a copy benchmark it would look like this:
+```C
+for (int GPR1 = 0; GPR1 < size; ++GPR1) {
+    STR1[GPR1] = STR0[GPR1];
+}
+```
+or in a more low level approach using a floating point register and accesses through dereferencing the pointer:
+```C
+register double FPR1;
+for (int GPR1_8 = 0; GPR1_8 < size; ++GPR1_8) {
+    FPR1 = *(STR0 + GPR1_8);
+    *(STR1 + GPR1_8) = FPR1;
+}
+```
+In each iteration two double-precision values are handled, one is loaded and the other one stored. With a size of 8 Byte per double-precision value, this results in 16 Bytes per scalar loop iteration. In the high-level assembly language in the `ptt` files, one scalar update operation is:
+```
+movaps    FPR1, [STR0 + GPR1 * 8]
+movaps    [STR1 + GPR1 * 8], FPR1
+```
+Don't get confused by unrolled loops in the `ptt` files, the `BYTES` as well as the `FLOPS` entry specify the number of Bytes respectively FLOPs for **not** unrolled loops.
+
+The instruction code must be in Intel syntax, hence the source is the right argument and the destination the left one.
+
+You can write plain x86-64 instruction code, but LIKWID provides some predefined labels to ease your job. The following list introduces all labels:
+
+- `GPR1` - `GPR16` : General-purpose registers
+- `FPR1` - `FPR16` : Floating-point registers
+- `STR0` - `STR10` : Registers with stream addresses
+- `SCALAR` : Double-precision constant
+- `SSCALAR` : Single-precision constant
+- `ISCALAR` : Integer constant
+
+The loop counter is always placed in register `GPR1`!
 
 Technically the text files in the `ptt` format is converted in an intermediate high level assembly format (PAS) and finally to assembly. Both intermediate formats, the `.pas` file and the `.s` are present in the build directory (e.g. `./GCC`). The intermediate assembly format allows to provide different
 assembler backends, e.g. for masm. Still at the moment there is only a backend for gas. 
