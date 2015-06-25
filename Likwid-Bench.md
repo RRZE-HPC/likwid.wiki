@@ -10,9 +10,7 @@ measurement and result presentation.
 
 ## Build
 
-Because likwid-bench uses x86-64 instructions in its benchmarks kernels and to
-enable that the rest of likwid still compiles on a 32 bit architecture you need
-to call a special make target to build likwid-bench. To build it call:
+Because likwid-bench uses x86-64 instructions in its benchmark kernels. In order to build it on a 32 bit machine, you have to set the `COMPILER` option in `config.mk` to `GCCX86`. To build it call:
 
 ```
 make likwid-bench
@@ -20,14 +18,14 @@ make likwid-bench
 
 ## Limitiations
 
-likwid-bench supports up to 38 streams. Also notice that at them moment only
+likwid-bench supports up to 38 streams. Also notice that at the moment only
 plains streams are supported. This makes it not possible to emulate the
 behavior of multi dimensional data structures with their spatial locality. 
 
 ## Usage
 
 likwid-bench out of the box has already a bunch of kernels included. You can
-use it as a basic bandwidth benchmarking tool as it is.
+use it as a basic bandwidth benchmarking tool.
 
 You can get a help message with
 
@@ -55,7 +53,7 @@ These are:
    1. number of bytes it transfers in one update
    1. the stride of one loop iteration
 
-To output the properties of a test kernel call likwid-bench as:
+To output the properties of a test kernel call likwid-bench with the `-l` option:
 ```
 $ likwid-bench -l copy
 Name: copy
@@ -66,11 +64,8 @@ Bytes: 16
 Data Type: Double precision float
 ```
 
-You have to specify how many threads you want to use, where these threads
-should be placed and how large the total data set should be the workgroup
-operates on. Per default the memory is allocated in the same domain the threads
-are running in, optionally you can place the memory in another domain. All
-vectors are per default page aligned.
+You have to specify how many threads you want to use, where these threads should be placed and how large the total data set should be. Per default the memory is allocated in the same domain as the threads
+are running in, optionally you can place the memory in another domain. All vectors are per default page aligned.
 
 Lets try some examples to illustrate this.
 Get the default list of benchmark kernels (only a excerpt):
@@ -113,7 +108,7 @@ Domain 3:
 
 This a machine with two sockets and six CPUs per socket. There is a shared L3 cache which is
 equivalent to the socket domains. There are two socket groups S0 and S1 and two
-cache groups C0 and C1.
+cache groups C0 and C1. Depending on a UMA or NUMA system, you have either one memory domain M0 covering all CPUs or two memory domains M0 and M1 similar to S0 and S1. Starting with Intel Haswell EP there can be more memory domains than socket domains if Cluster-on-Die is enabled. This splits up a socket in two memory domains.
 
 The simplest form to run a benchmark is:
 
@@ -153,10 +148,8 @@ Cycles per cacheline:	1.558316
 
 This example used the `copy` kernel and run it on socket 1 with all threads
 available there. The working set size is set to 100 kB (Unit can be either kB, KB,
-MB or GB). You get a output where the streams are placed and how the threads are
-pinned and and on what part of the vector each thread operates. The amount of iterations is determined automaically before running the actual benchmark to run the benchmark at least for one second. The tool reports beyond runtime the flop rate (if
-applicable) and the bandwidth in MB/s. Also reported is the cycles to perform
-one update and the cycles to update a cacheline.
+MB or GB). You get a output where the streams are placed, how the threads are
+pinned and and on what part of the vector each thread operates. The amount of iterations is determined automatically before running the actual benchmark to run the benchmark at least for one second. The tool reports beyond runtime the flop rate (if applicable) and the bandwidth in MB/s. Also reported is the cycles to perform one update and the cycles to update a full cache line.
 
 **NOTICE:**
 The cycles are RDTSC cycles. On modern processors with Turbo mode the RDTSC clock
@@ -276,20 +269,10 @@ Cycles per cacheline:	23.086132
 --------------------------------------------------------------------------------
 ```
 
-This example runs two reads per socket on the copy kernel but overrides the
-default setting with placing all vectors in the socket 0 domain. Notice that
-you either specify no stream arguments or all stream arguments. This means that
-if your kernel operated on two stream you have to specify two streams in the
-optional memory arguments. The syntax is
-`<domain>:<size>:[<threads>](<threads>]`)-<stream>:<domain>:<offset>` . You can offset
-the array by a multiple of type. If the kernel operated on doubles you can
-offset the array by a multiple of doubles. Notice that this offset is also
-checked against the stride of the loop. Offsetting can be of advantage if
-you think you have associativity problems.
+This example runs the copy kernel on two threads per socket but overrides the default setting with placing all vectors in the socket 0 domain. Notice that you either specify no stream arguments or all stream arguments. This means that if your kernel operated on two stream you have to specify two streams in the
+optional memory arguments. The syntax is `<domain>:<size>:[<threads>](<threads>]`)-<stream-id>:<domain>:<offset>,<stream-id>:...`. You can offset the array by a multiple of type. If the kernel operated on doubles you can offset the array by a multiple of `sizeof(double)`. Notice that this offset is also checked against the stride of the loop. Offsetting can be of advantage if you think you have associativity problems.
 
-Of course this is not too smart on a NUMA machine. If placing the data
-correctly and using all threads with the kernel employing non temporal stores
-you get the peak memory bandwidth of this system:
+Of course this is not too smart on a NUMA machine. If placing the data correctly and using all threads with the kernel employing non-temporal stores, you get the peak memory bandwidth of this system:
 
 ```
 $ likwid-bench  -t copy_mem -w S1:1GB  -w S0:1GB  
@@ -345,7 +328,7 @@ These are:
    - **triad** Full vector triad. `A[i] = B[i] + C[i] \* D[i]
    - **triad_mem**  The same as above but with non temporal store.
 
-Apart from these standard benchmarks there are special cacheline versions for the basic data operations load, store and copy. These versions only execute one operation per cacheline. Thereby the runtime is as far as possible reduced to the time needed for the data transfers inside the memory hierarchy. Use this benchmarks to measure the raw bandwidth of different memory levels.
+Apart from these standard benchmarks there are special cache line versions for the basic data operations load, store and copy. These versions only execute one operation per cache line. Thereby the runtime is as far as possible reduced to the time needed for the data transfers inside the memory hierarchy. Use this benchmarks to measure the raw bandwidth of different memory levels.
 
    - **clcopy**
    - **clload**
@@ -354,20 +337,20 @@ Apart from these standard benchmarks there are special cacheline versions for th
 
 # Using likwid-bench together with likwid-perfctr
 
-To measure hardware performance counter events likwid-bench can be build to be
-instrumented with the likwid marker API allowing to measure additional events.
+To measure hardware performance counter events, likwid-bench can be build to be
+instrumented with the LIKWID Marker API allowing to measure additional events.
 
-To build likwid-bench for use with likwid-perfctr set the following switch
-in config.mk to true:
+To build likwid-bench for use with [[likwid-perfctr|likwid-perfctr]] set the following switch
+in `config.mk` to true:
 
 ```
 INSTRUMENT_BENCH = true
 ```
 
-call `make distclean` and rebuild. Now you can use both tools together. Of
-course in likwid-perfctr you still have to specify the cores you want to
+Call `make distclean` and rebuild. Now you can use both tools together. Of
+course in [[likwid-perfctr|likwid-perfctr]] you still have to specify the cores you want to
 measure explicitly with `-c`. To indicate that likwid-bench was build with
-instrumentation it will output a message `Using likwid`.
+instrumentation it will output a message like `Have you set -m for likwid-perfctr` when running stand-alone. If wrapped by [[likwid-perfctr|likwid-perfctr]], there is a message like `Using LIKWID`.
 
 The following measurements shows a multi socket Uncore measurement for the L3
 cache with 2 threads running on each socket:
@@ -430,13 +413,13 @@ Cycles per cacheline:	19.037758
 +-----------------+------------+--------+------------+--------+
 ```
 
-For Uncore events likwid-perfCtr will only measure on one core per socket.
+For Uncore events [[likwid-perfctr|likwid-perfctr]] will only measure on one core per socket.
 
 # Adding benchmarks
 
-To add new benchmarks you have to create test files the directory `<LIKWID_SRC>/bench/<ARCH>` . 
+To add new benchmarks you have to create test files in the directory `<LIKWID_SRC>/bench/<ARCH>` . 
 The file must have the ending `.ptt`. Lets look on a copy benchmark `bench/x86-86/copy.ptt`.
-Later the benchmark will be name according to the filename.
+Later the benchmark will be name according to the file's name.
 
 ```
 STREAMS 2
@@ -460,29 +443,12 @@ The file consists of a header section and the actual loop kernel. The following 
    - `FLOPS`: How many flops the kernel executes in for one update.
    - `BYTES`: How many bytes need to be transferred per update.
 
-Everything else before the `LOOP` tag are taken as instruction code and placed
-before the actual loop code. Everything after `LOOP` is placed inside the loop
-kernel. The argument behind `LOOP` indicates the stride of the loop, means how
-many updates are performed in one loop iteration. The instruction code must be
-in Intel syntax. You can write plain x86-64 instruction code, but LIKWID
-provides some predefined labels to ease your job. For all registers special
-labels exist, e.g. you can access for all SSE floating point registers the
-label `FPR1-FPR16`, the same exists for the general purpose registers with
-`FPR1-FPR14`, `esp` and `ebp` are not mapped. The streams you ordered are
-accessible through special stream labels e.g. `STR0`. These stream labels are
-just labels for general purpose registers holding the address on the array. As
-loop index register `GPR1` is used which maps on `rax`. LIKWID also takes care
-if more than six arguments need to be passed to the function and moves the
-address to an appropriate register. Of course this approach limits the
-maximum number of streams by the number of available general purpose
-registers. At the moment at maximum 12 streams can be used in a kernel.
+Everything else before the `LOOP` tag is taken as instruction code and placed before the actual loop code. Everything after `LOOP` is placed inside the loop kernel. The argument behind `LOOP` indicates the stride of the loop, means how many updates are performed in one loop iteration. The instruction code must be in Intel syntax. You can write plain x86-64 instruction code, but LIKWID provides some predefined labels to ease your job. Special labels exist for all registers, e.g. you can access all SSE floating point registers using the
+label `FPR1-FPR16`, the same exists for the general purpose registers with `GPR1-GPR14`, `esp` and `ebp` are not mapped for security reasons. The streams you ordered are accessible through special stream labels e.g. `STR0`, `STR1`,... . These stream labels are just labels for general-purpose registers holding the address of the array. As loop index register `GPR1` is used which maps on the register `rax`. LIKWID also takes care
+if more than six arguments need to be passed to the function and moves the address to an appropriate register. Of course this approach limits the maximum number of streams by the number of available general-purpose registers. At the moment at maximum 12 streams can be used in a kernel.
 
-Technically the text files in the `ptt` format is converted in an intermediate
-high level assembly format and finally to gas assembly. Both intermediate
-formats, the `.pas` file and the `.s` are present in the build directory (e.g.
-`./GCC`). The intermediate assembly format allows to provide different
-assembler backends, e.g. for masm. Still at the moment there is only a backend
-for gas. 
+Technically the text files in the `ptt` format is converted in an intermediate high level assembly format (PAS) and finally to assembly. Both intermediate formats, the `.pas` file and the `.s` are present in the build directory (e.g. `./GCC`). The intermediate assembly format allows to provide different
+assembler backends, e.g. for masm. Still at the moment there is only a backend for gas. 
 
 After recompiling the benchmark code is generated and automatically included in
 likwid-bench.
