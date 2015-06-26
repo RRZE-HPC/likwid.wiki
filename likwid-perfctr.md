@@ -432,15 +432,15 @@ $ likwid-perfctr -c N:0-7 -g CLOCK -t 2s > out.txt
 ```
 
 you can measure the clock of the machines on CPU
-cores 0-7 with a measurement every 2 seconds. This means the counters will run
-and every 2 seconds they will be read out. This is implemented in a very
-lightweight fashion and should result in near to no overhead for your
-application. The output is to stderr. The syntax of the timeline mode output lines is:
+cores 0-7 with a measurement every 2 seconds. This means the counters run will be read out every 2 seconds. This is implemented in a lightweight fashion. The output is to **stderr**. The syntax of the timeline mode output lines is:
 ```
 <groupID> <numberOfEvents> <numberOfThreads> <Timestamp> <Event1_Thread1> <Event1_Thread2> ... <EventN_ThreadN>
 ```
 
 You can set multiple event sets on the commandline. After each measurement period, the event set is switched to the next one in a round-robin fashion. Please note, that when you want a read out every `2s` with multiple event sets, the read out is performed for each group every `2s*<numberOfEventSets>`.
+
+**Notice**: Although LIKWID allows measurements in a microsecond granularity, there are some points to consider. Tests have shown that for measurements _below 100 milliseconds_, the periodically printed results are not valid results anymore (they are higher than expected) but the behavior of the results is still valid. E.g. if you try to resolve the burst memory transfers, you need results for small intervals. The memory bandwidth for each measurement may be higher than expected (could even be higher than the theoretical maximum of the machine) but the burst and non-burst traffic is clearly identifiable by highs and lows of the memory bandwidth results.
+
 
 ## The stethoscope mode
 
