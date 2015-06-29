@@ -1,6 +1,8 @@
 # Description of possible counter options
 One big novelty in LIKWID 4 are counter options to further filter or extend the incrementing events. Most LIKWID counters can be configured through the config registers but some require the programming of additional registers.
 
+[In Transaction](https://github.com/rrze-likwid/likwid/wiki/DescOptions#option_in_transaction)
+
 ## Options without arguments
 <TABLE>
 <TR>
@@ -8,7 +10,7 @@ One big novelty in LIKWID 4 are counter options to further filter or extend the 
   <TH>Description</TH>
 </TR>
 <TR>
-  <TD>anythread</TD>
+  <TD><a id="option_anythread"></a>anythread</TD>
   <TD>This options enables counting the associated event conditions occurring across all logical processors sharing a processor core.</TD>
 </TR>
 <TR>
@@ -35,7 +37,7 @@ This mechanism allows software to measure not only the fraction of time spent in
 </TD>
 </TR>
 <TR>
-  <TD>in_transaction</TD>
+  <TD><a id="option_in_transaction"></a>in_transaction</TD>
   <TD>When set, the counter will only include counts that occurred inside a transactional region, regardless of whether that region was aborted or committed. This bit may only be set if the processor supports HLE or RTM.<BR><B>Notice</B>: Only for TSX aware systems (Haswell and newer).
 </TD>
 </TR>
