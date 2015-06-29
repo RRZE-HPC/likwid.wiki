@@ -37,7 +37,7 @@ This mechanism allows software to measure not only the fraction of time spent in
 </TD>
 </TR>
 <TR>
-  <TD><a id="option_in_transaction"></a>in_transaction</TD>
+  <TD><a id="option-in-transaction">in_transaction</a></TD>
   <TD>When set, the counter will only include counts that occurred inside a transactional region, regardless of whether that region was aborted or committed. This bit may only be set if the processor supports HLE or RTM.<BR><B>Notice</B>: Only for TSX aware systems (Haswell and newer).
 </TD>
 </TR>
