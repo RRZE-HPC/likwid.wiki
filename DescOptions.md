@@ -1,8 +1,6 @@
 # Description of possible counter options
 One big novelty in LIKWID 4 are counter options to further filter or extend the incrementing events. Most LIKWID counters can be configured through the config registers but some require the programming of additional registers.
 
-[In Transaction](https://github.com/rrze-likwid/likwid/wiki/DescOptions#option-in-transaction)
-
 ## Options without arguments
 ### anythread
 This options enables counting the associated event conditions occurring across all logical processors sharing a processor core.
