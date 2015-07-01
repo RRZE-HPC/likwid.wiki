@@ -18,7 +18,6 @@ Not all performance groups can be tested for accuracy. We don't have a test appl
 | DATA | triad, copy, stream, store |
 | BRANCH | load, triad, copy, stream, store |
 
-For each varification group, the tests are performed twice. Once in a plain manner without measuring but calculating and scaling the resulting values and once through an instumented code with LIKWID.<br>
 
 
 ## Information about the pictures
