@@ -37,7 +37,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_L2_load](./images/accuracy/haswell/L2_load.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 1.00.
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -58,7 +58,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_L2_triad](./images/accuracy/haswell/L2_triad.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 1.25.
+The table contains the values after scaling the original values up using the scaling factor 1.25. The table entries for BENCH and LIKWID have the unit 'MByte/s'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -79,7 +79,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_L2_copy](./images/accuracy/haswell/L2_copy.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 1.50.
+The table contains the values after scaling the original values up using the scaling factor 1.50. The table entries for BENCH and LIKWID have the unit 'MByte/s'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -100,7 +100,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_L2_stream](./images/accuracy/haswell/L2_stream.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 1.33.
+The table contains the values after scaling the original values up using the scaling factor 1.33. The table entries for BENCH and LIKWID have the unit 'MByte/s'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -121,7 +121,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_L2_store](./images/accuracy/haswell/L2_store.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 2.00.
+The table contains the values after scaling the original values up using the scaling factor 2.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -144,7 +144,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_L3_load](./images/accuracy/haswell/L3_load.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 1.00.
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -165,7 +165,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_L3_triad](./images/accuracy/haswell/L3_triad.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 1.33.
+The table contains the values after scaling the original values up using the scaling factor 1.33. The table entries for BENCH and LIKWID have the unit 'MByte/s'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -186,7 +186,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_L3_copy](./images/accuracy/haswell/L3_copy.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 1.50.
+The table contains the values after scaling the original values up using the scaling factor 1.50. The table entries for BENCH and LIKWID have the unit 'MByte/s'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -207,7 +207,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_L3_stream](./images/accuracy/haswell/L3_stream.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 1.33.
+The table contains the values after scaling the original values up using the scaling factor 1.33. The table entries for BENCH and LIKWID have the unit 'MByte/s'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -228,7 +228,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_L3_store](./images/accuracy/haswell/L3_store.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 2.00.
+The table contains the values after scaling the original values up using the scaling factor 2.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -251,7 +251,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_DATA_triad](./images/accuracy/haswell/DATA_triad.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 3.00.
+The table contains the values after scaling the original values up using the scaling factor 3.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -272,7 +272,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_DATA_copy](./images/accuracy/haswell/DATA_copy.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 1.00.
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -293,7 +293,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_DATA_stream](./images/accuracy/haswell/DATA_stream.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 2.00.
+The table contains the values after scaling the original values up using the scaling factor 2.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -314,7 +314,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_DATA_store](./images/accuracy/haswell/DATA_store.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 0.00.
+The table contains the values after scaling the original values up using the scaling factor 0.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -337,7 +337,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_BRANCH_load](./images/accuracy/haswell/BRANCH_load.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 8.00.
+The table contains the values after scaling the original values up using the scaling factor 8.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -358,7 +358,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_BRANCH_triad](./images/accuracy/haswell/BRANCH_triad.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 19.00.
+The table contains the values after scaling the original values up using the scaling factor 19.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -379,7 +379,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_BRANCH_copy](./images/accuracy/haswell/BRANCH_copy.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 11.00.
+The table contains the values after scaling the original values up using the scaling factor 11.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -400,7 +400,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_BRANCH_stream](./images/accuracy/haswell/BRANCH_stream.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 19.00.
+The table contains the values after scaling the original values up using the scaling factor 19.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -421,7 +421,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_BRANCH_store](./images/accuracy/haswell/BRANCH_store.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 7.00.
+The table contains the values after scaling the original values up using the scaling factor 7.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -429,3 +429,4 @@ The table contains the values after scaling the original values up using the sca
 | 1MB | 7.00 | 7.00 | 0.01% | 7.00 | 7.00 | 0.01% | 7.00 | 7.00 | 0.01% |
 | 4MB | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% |
 | 1GB | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% |
+
