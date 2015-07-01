@@ -53,25 +53,25 @@ The AMD&reg; Kabini microarchitecture provides 4 general-purpose counters consis
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD>edgedetect</TD>
+  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD>kernel</TD>
+  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#kernel">kernel</A></TD>
   <TD>N</TD>
   <TD>Set bit 17 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD>threshold</TD>
+  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD>The value for threshold can range between 0x0 and 0x3</TD>
 </TR>
 <TR>
-  <TD>invert</TD>
+  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>
@@ -113,25 +113,25 @@ The AMD&reg; Kabini microarchitecture provides 4 general-purpose counters for me
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD>threshold</TD>
+  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD>The value for threshold can range between 0x0 and 0x3</TD>
 </TR>
 <TR>
-  <TD>invert</TD>
+  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD>tid</TD>
+  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#tid">tid</A></TD>
   <TD>4 bit hex value</TD>
   <TD>Set bits 56-59 in config register</TD>
   <TD>If bit equals 0, the events of the thread are counted. See <A HREF="http://amd-dev.wpengine.netdna-cdn.com/wordpress/media/2012/10/48751_16h_bkdg.pdf">BIOS and Kernel Developer’s Guide (BKDG) for AMD Family 16h Processors</A> for details.</TD>
 </TR>
 <TR>
-  <TD>nid</TD>
+  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#nid">nid</A></TD>
   <TD>4 bit hex value</TD>
   <TD>Set bits 48-51 in config register</TD>
   <TD>If bit equals 0, the events of the thread are counted. See <A HREF="http://amd-dev.wpengine.netdna-cdn.com/wordpress/media/2012/10/48751_16h_bkdg.pdf">BIOS and Kernel Developer’s Guide (BKDG) for AMD Family 16h Processors</A> for details.</TD>

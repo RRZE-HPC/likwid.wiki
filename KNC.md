@@ -53,31 +53,31 @@ The Intel&reg; Xeon Phi microarchitecture provides 2 general-purpose counters co
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD>edgedetect</TD>
+  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD>kernel</TD>
+  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#kernel">kernel</A></TD>
   <TD>N</TD>
   <TD>Set bit 17 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD>anythread</TD>
+  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#anythread">anythread</A></TD>
   <TD>N</TD>
   <TD>Set bit 21 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD>threshold</TD>
+  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD>invert</TD>
+  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>
