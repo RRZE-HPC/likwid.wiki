@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Pinning to dedicated compute resources is important for pure MPI and even more for hybrid MPI/threaded applications. While all major MPI implementations include their mechanism for pinning, likwid-mpirun provides a simple and portable solution based on the powerful capabilities of [[likwid-pin|likwid-pin]]. This is still experimental at the moment. Still it can be adopted to any MPI and OpenMP combination with the help of a tuning application in the test directory of LIKWID. likwid-mpirun works in conjunction with PBS, LoadLeveler and SLURM. The tested MPI and compilers are Intel compiler and MPI, OpenMPI and GCC.
+Pinning to dedicated compute resources is important for pure MPI and even more for hybrid MPI/threaded applications. While all major MPI implementations include their mechanism for pinning, likwid-mpirun provides a simple and portable solution based on the powerful capabilities of [[likwid-pin|likwid-pin]]. This is still experimental at the moment. Still it can be adopted to any MPI and OpenMP combination with the help of a tuning application in the test directory of LIKWID. likwid-mpirun works in conjunction with PBS, LoadLeveler and SLURM. The tested MPI and compilers are Intel C/C++ compiler, GCC, Intel MPI and OpenMPI. The support for mvapich is untested.
 
 ## Usage
 
@@ -19,13 +19,12 @@ Pure MPI:
 $ likwid-mpirun -np 16 ./a.out
 ```
 
-This will start 16 processes, the number of processes per compute node are taken from the PBS/LoadLeveler/SLURM node file. If ppn is eight, eight processes are pinned to cores/SMT threads per node. The pinning is implemented with the [[likwid-pin|likwid-pin]] node domain.
+This will start 16 processes, the number of processes per compute node is calculated from the PBS/LoadLeveler/SLURM node file. If two hosts are given, eight processes are pinned to cores/SMT threads per node. The pinning is implemented with the [[likwid-pin|likwid-pin]] node domain.
 
 Pure MPI with explicit pinning:
 ```
 $ likwid-mpirun -np 16 -nperdomain S:2 ./a.out
 ```
-
 For this case a single option `-nperdomain` covers all cases. The argument contains a domain character as already known from the other LIKWID applications and the number per domain separated by a colon. Above example will start two processes per socket up to 16 processes and will pin the processes with [[likwid-pin|likwid-pin]].
 
 Domains can be:
@@ -54,9 +53,9 @@ $ likwid-mpirun  -np 16 -pin S0:0,1_S1:0,1 ./a.out
 ```
 Hybrid pinning has only one option covering all possibilities with `-pin`.
 The argument string to pin consists of valid [[likwid-pin|likwid-pin]] expressions separated by underscores. The number of separated expression denote the number of processes started
-per node. Above example will start two processes per node. The first process and its threads (two) will be pinned to Socket one, core 0,1. The second process and its threads will be pinned to socket two, core 0,1.
+per node. Above example will start two processes per node. The first process and its threads (two) will be pinned to Socket one, core 0,1. The second process and its threads will be pinned to socket two, core 0,1. Consequently, the above statement requires 4 hosts to run.
 
-The complexity here is that the OpenMP as well as the MPI implementaion could start their own threads for management purpose which need not to be pinned. The threads which need to be skipped have to be determined in advance. For the tested MPI+Compiler combinations, the skip masks are integrated into likwid-mpirun.
+The main pinning complexity is that the OpenMP as well as the MPI implementation could start their own threads for management purpose. These threads need to be skipped and their position in the started threads has to be determined in advance. For the tested MPI+Compiler combinations, the skip masks are integrated into likwid-mpirun.
 
 At the moment all pinning uses block distribution, round robin variants for node and global are planned.
 
@@ -81,9 +80,12 @@ At the moment all pinning uses block distribution, round robin variants for node
 
 ## Performance measurements of MPI and hybrid applications
 
-Besides the correct pinning of MPI processes and their threads, the application execution can be measured using [[likwid-perfctr|likwid-perfctr]]. By setting a performance group or custom event set on the commandline, the call of [[likwid-pin|likwid-pin]] is substituted with [[likwid-perfctr|likwid-perfctr]]. By now, you can perform end-to-end measurements and instrumented code using the LIKWID marker API.
+Besides the correct pinning of MPI processes and their threads, the application execution can be measured using [[likwid-perfctr|likwid-perfctr]]. By setting a performance group or custom event set on the command line, the call of [[likwid-pin|likwid-pin]] is substituted with [[likwid-perfctr|likwid-perfctr]]. By now, you can perform end-to-end measurements and instrumented code using the LIKWID Marker API.
 
 Measure the energy used by all participating systems running one process per socket:
 ```
 $ likwid-mpirun -nperdomain S:1 -g ENERGY ./a.out
 ```
+likwid-mpirun is intelligent enough to measure socket-wide performance counters on one CPU, the others skip the reading of the hardware registers, they just read the core-local performance counters.
+
+When measuring is activated, no overloading of the hosts is allowed. Multiple processes would read the hardware performance counters so that the final results wouldn't be valid anymore. There are plans to substitute [[likwid-perfctr|likwid-perfctr]] with [[likwid-pin|likwid-pin]] for the overloaded processes.
