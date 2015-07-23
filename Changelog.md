@@ -1,5 +1,3 @@
-# likwid changelog
-
 # Release 4.0.1
 - likwid-bench: Iteration determination is done serially
 - likwid-bench: Manual selection of iterations possible
