@@ -6,6 +6,7 @@ Please have also a look at the issue tracker about limitations and bugs.
 - The Intel Nehalem / Westmere Flop events are executed events. This causes that on all Nehalem processors the flop events overcount by about 5%
 - The Intel SandyBridge / IvyBridge Flop events are highly overcounting as soon as the required data is not in L1 cache. Do not trust them.
 - For the Fortran90 interface, there could be symbol visibility problems. I added a patch to fix that on the release page (https://github.com/rrze-likwid/likwid/releases/download/likwid-4.0.1/likwid-4.0.1-f90-visibility.patch)
+- Building LIKWID with Clang fails at loadData.S because Clang does not get the Intel ASM syntax right. Moreover it complains about wrong suffixes to mnemonics.
 
 ## Fixed in 4.0.1:
 
