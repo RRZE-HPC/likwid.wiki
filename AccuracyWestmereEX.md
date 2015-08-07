@@ -145,7 +145,6 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 ![westmereEX_FLOPS_SP_sum](./images/accuracy/westmereEX/FLOPS_SP_sum.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -382,7 +381,6 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![westmereEX_BRANCH_load](./images/accuracy/westmereEX/BRANCH_load.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 8.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -403,7 +401,6 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![westmereEX_BRANCH_triad](./images/accuracy/westmereEX/BRANCH_triad.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 19.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -424,7 +421,6 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![westmereEX_BRANCH_copy](./images/accuracy/westmereEX/BRANCH_copy.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 11.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -445,7 +441,6 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![westmereEX_BRANCH_stream](./images/accuracy/westmereEX/BRANCH_stream.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 19.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -466,7 +461,6 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![westmereEX_BRANCH_store](./images/accuracy/westmereEX/BRANCH_store.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 7.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -489,7 +483,6 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 ![westmereEX_FLOPS_DP_triad](./images/accuracy/westmereEX/FLOPS_DP_triad.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -511,7 +504,6 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 ![westmereEX_FLOPS_DP_stream](./images/accuracy/westmereEX/FLOPS_DP_stream.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -535,7 +527,6 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![westmereEX_DATA_triad](./images/accuracy/westmereEX/DATA_triad.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 3.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -556,7 +547,6 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![westmereEX_DATA_copy](./images/accuracy/westmereEX/DATA_copy.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -577,7 +567,6 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![westmereEX_DATA_stream](./images/accuracy/westmereEX/DATA_stream.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 2.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -598,12 +587,12 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![westmereEX_DATA_store](./images/accuracy/westmereEX/DATA_store.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 0.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 0.00 | 0.01 | 0.00% | 0.00 | 0.01 | 0.00% | 0.00 | 0.01 | 0.00% |
+| 12kB | 0.00 | 0.01 | 7.08% | 0.00 | 0.01 | 7.08% | 0.00 | 0.01 | 7.08% |
 | 1MB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
 | 4MB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
 | 1GB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
+
 
