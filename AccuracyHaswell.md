@@ -15,6 +15,7 @@ Not all performance groups can be tested for accuracy. We don't have a test appl
 |-------|-------|
 | BRANCH | load, triad, copy, stream, store |
 | DATA | triad, copy, stream, store |
+| FLOPS_AVX | triad_avx |
 | L2 | load, triad, copy, stream, store |
 | L3 | load, triad, copy, stream, store |
 
@@ -204,6 +205,28 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 | 1MB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
 | 4MB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
 | 1GB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
+
+
+### Verification of Group FLOPS_AVX
+
+#### Verification of Group FLOPS_AVX with Test triad_avx
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![haswell_FLOPS_AVX_triad_avx](./images/accuracy/haswell/FLOPS_AVX_triad_avx.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 11812.00 | 11815.51 | 0.03% | 12174.00 | 12177.16 | 2.94% | 12109.70 | 12112.76 | 0.03% |
+| 128kB | 4159.00 | 4159.86 | 0.02% | 4446.00 | 4446.68 | 6.44% | 4359.70 | 4360.63 | 0.02% |
+| 2MB | 2497.00 | 2497.42 | 0.02% | 2543.00 | 2544.03 | 1.79% | 2536.10 | 2536.92 | 0.03% |
+| 1GB | 941.00 | 941.57 | 0.06% | 949.00 | 949.87 | 0.78% | 947.40 | 948.13 | 0.08% |
 
 
 ### Verification of Group L2
