@@ -49,4 +49,4 @@
     - [[LIKWID API with C/C++|TutorialLikwidC]]
     - [[LIKWID API with Lua|TutorialLikwidLua]]
 
-- [[Counter validation|TestAccuracy]]
+- [[Metric/Counter validation|TestAccuracy]]
