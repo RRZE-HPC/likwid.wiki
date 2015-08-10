@@ -13,315 +13,14 @@ Not all performance groups can be tested for accuracy. We don't have a test appl
 
 | Group | Tests |
 |-------|-------|
+| BRANCH | load, triad, copy, stream, store |
+| DATA | triad, copy, stream, store |
 | L2 | load, triad, copy, stream, store |
 | L3 | load, triad, copy, stream, store |
-| DATA | triad, copy, stream, store |
-| BRANCH | load, triad, copy, stream, store |
-
 
 
 ## Information about the pictures
 For memory bandwidth accuracy tests, the result of likwid-bench needs to be scaled to represent the real values. The reason is traffic caused by write-allocates (the store operation on a cache line that is not present at the L1 cache must be loaded first before the store operation can complete). In these cases, the figures contain three curves, the original output of likwid-bench, the scaled version and the derived metrics of likwid-perfctr measurements.
-
-### Verification of Group L2
-
-#### Verification of Group L2 with Test load
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![haswell_L2_load](./images/accuracy/haswell/L2_load.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 90953.00 | 0.34 | -100.00% | 93148.00 | 1.96 | -100.00% | 92380.00 | 1.16 | -100.00% |
-| 1MB | 47114.00 | 47088.23 | -0.05% | 47356.00 | 47407.50 | -0.57% | 47217.00 | 47299.79 | 0.18% |
-| 4MB | 46353.00 | 46155.66 | -0.43% | 47269.00 | 47334.36 | -2.36% | 46615.80 | 46979.56 | 0.78% |
-| 1GB | 17549.00 | 17678.61 | 0.74% | 17975.00 | 17846.56 | -1.65% | 17741.60 | 17797.36 | 0.31% |
-
-
-#### Verification of Group L2 with Test triad
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![haswell_L2_triad](./images/accuracy/haswell/L2_triad.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.25. The table entries for BENCH and LIKWID have the unit 'MByte/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 144015.00 | 0.32 | -100.00% | 144853.75 | 2.52 | -100.00% | 144486.25 | 1.00 | -100.00% |
-| 1MB | 54986.25 | 55094.87 | 0.20% | 55656.25 | 55792.58 | -1.01% | 55306.75 | 55428.71 | 0.22% |
-| 4MB | 55073.75 | 55250.24 | 0.32% | 55667.50 | 55564.14 | -0.75% | 55428.00 | 55399.28 | -0.05% |
-| 1GB | 18900.00 | 18993.94 | 0.50% | 19021.25 | 19015.82 | -0.14% | 18981.75 | 19002.99 | 0.11% |
-
-
-#### Verification of Group L2 with Test copy
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![haswell_L2_copy](./images/accuracy/haswell/L2_copy.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.50. The table entries for BENCH and LIKWID have the unit 'MByte/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 173632.50 | 1.32 | -100.00% | 174564.00 | 11.01 | -100.00% | 174250.50 | 3.56 | -100.00% |
-| 1MB | 55578.00 | 55806.32 | 0.41% | 55972.50 | 56024.41 | -0.30% | 55773.90 | 55922.98 | 0.27% |
-| 4MB | 55548.00 | 55803.78 | 0.46% | 56056.50 | 56088.36 | -0.45% | 55773.60 | 55967.88 | 0.35% |
-| 1GB | 19635.00 | 19623.52 | -0.06% | 19689.00 | 19672.14 | -0.33% | 19651.80 | 19653.45 | 0.01% |
-
-
-#### Verification of Group L2 with Test stream
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![haswell_L2_stream](./images/accuracy/haswell/L2_stream.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.33. The table entries for BENCH and LIKWID have the unit 'MByte/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 151528.21 | 0.48 | -100.00% | 152858.85 | 2.73 | -100.00% | 152338.59 | 0.99 | -100.00% |
-| 1MB | 55310.62 | 55581.22 | 0.49% | 55757.27 | 55901.65 | -0.32% | 55629.28 | 55750.26 | 0.22% |
-| 4MB | 54985.29 | 54508.70 | -0.87% | 55709.27 | 55769.72 | -2.16% | 55373.82 | 55213.67 | -0.29% |
-| 1GB | 19379.52 | 19356.89 | -0.12% | 19450.18 | 19406.97 | -0.48% | 19415.25 | 19369.74 | -0.23% |
-
-
-#### Verification of Group L2 with Test store
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![haswell_L2_store](./images/accuracy/haswell/L2_store.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 2.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 120384.00 | 0.23 | -100.00% | 121444.00 | 3.51 | -100.00% | 120919.60 | 1.87 | -100.00% |
-| 1MB | 57306.00 | 57442.65 | 0.24% | 58814.00 | 57559.24 | -2.33% | 57675.20 | 57494.91 | -0.31% |
-| 4MB | 56906.00 | 56722.29 | -0.32% | 57512.00 | 57493.67 | -1.37% | 57216.80 | 57180.75 | -0.06% |
-| 1GB | 20066.00 | 19991.24 | -0.37% | 20092.00 | 20012.96 | -0.50% | 20078.00 | 20005.17 | -0.36% |
-
-
-### Verification of Group L3
-
-#### Verification of Group L3 with Test load
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![haswell_L3_load](./images/accuracy/haswell/L3_load.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 92685.00 | 0.16 | -100.00% | 93295.00 | 0.38 | -100.00% | 92970.40 | 0.27 | -100.00% |
-| 1MB | 46741.00 | 46445.54 | -0.63% | 47345.00 | 47495.85 | -1.90% | 47116.60 | 47157.88 | 0.09% |
-| 4MB | 45756.00 | 46025.28 | 0.59% | 47470.00 | 47482.47 | -3.04% | 46697.80 | 47134.97 | 0.94% |
-| 1GB | 17711.00 | 17552.18 | -0.90% | 17988.00 | 18005.74 | -2.42% | 17841.20 | 17844.67 | 0.02% |
-
-
-#### Verification of Group L3 with Test triad
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![haswell_L3_triad](./images/accuracy/haswell/L3_triad.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.33. The table entries for BENCH and LIKWID have the unit 'MByte/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 153292.33 | 0.21 | -100.00% | 154651.99 | 0.48 | -100.00% | 153945.50 | 0.31 | -100.00% |
-| 1MB | 58989.25 | 49671.30 | -15.80% | 59182.53 | 50875.59 | -16.07% | 59054.03 | 50215.10 | -14.97% |
-| 4MB | 57881.53 | 50124.18 | -13.40% | 59330.50 | 50674.68 | -15.52% | 58949.26 | 50370.01 | -14.55% |
-| 1GB | 20210.95 | 17389.55 | -13.96% | 20262.93 | 18086.45 | -14.18% | 20239.47 | 17802.52 | -12.04% |
-
-
-#### Verification of Group L3 with Test copy
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![haswell_L3_copy](./images/accuracy/haswell/L3_copy.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.50. The table entries for BENCH and LIKWID have the unit 'MByte/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 172335.00 | 0.16 | -100.00% | 174277.50 | 0.26 | -100.00% | 173493.60 | 0.21 | -100.00% |
-| 1MB | 55464.00 | 50966.40 | -8.11% | 56095.50 | 51472.82 | -9.14% | 55859.10 | 51268.90 | -8.22% |
-| 4MB | 55362.00 | 51306.80 | -7.32% | 56109.00 | 51485.97 | -8.56% | 55855.80 | 51413.18 | -7.95% |
-| 1GB | 19728.00 | 18395.13 | -6.76% | 19795.50 | 18687.59 | -7.07% | 19770.00 | 18597.83 | -5.93% |
-
-
-#### Verification of Group L3 with Test stream
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![haswell_L3_stream](./images/accuracy/haswell/L3_stream.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.33. The table entries for BENCH and LIKWID have the unit 'MByte/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 152205.94 | 0.15 | -100.00% | 153621.58 | 0.43 | -100.00% | 153031.87 | 0.25 | -100.00% |
-| 1MB | 55372.82 | 50197.92 | -9.35% | 55775.39 | 50684.02 | -10.00% | 55628.49 | 50445.44 | -9.32% |
-| 4MB | 55396.81 | 48484.53 | -12.48% | 55795.38 | 50993.67 | -13.10% | 55641.55 | 50093.64 | -9.97% |
-| 1GB | 19353.83 | 17497.12 | -9.59% | 19432.47 | 18520.87 | -9.96% | 19410.35 | 18095.96 | -6.77% |
-
-
-#### Verification of Group L3 with Test store
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![haswell_L3_store](./images/accuracy/haswell/L3_store.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 2.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 120796.00 | 0.19 | -100.00% | 121618.00 | 0.30 | -100.00% | 121242.00 | 0.26 | -100.00% |
-| 1MB | 56968.00 | 52368.90 | -8.07% | 57912.00 | 52700.54 | -9.57% | 57449.60 | 52503.11 | -8.61% |
-| 4MB | 57096.00 | 52324.37 | -8.36% | 57888.00 | 52533.32 | -9.61% | 57500.80 | 52450.80 | -8.78% |
-| 1GB | 20066.00 | 16518.53 | -17.68% | 20116.00 | 16538.86 | -17.88% | 20099.20 | 16529.91 | -17.76% |
-
-
-### Verification of Group DATA
-
-#### Verification of Group DATA with Test triad
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![haswell_DATA_triad](./images/accuracy/haswell/DATA_triad.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 3.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 3.00 | 2.96 | -1.40% | 3.00 | 2.96 | -1.40% | 3.00 | 2.96 | -1.40% |
-| 1MB | 3.00 | 3.00 | -0.09% | 3.00 | 3.00 | -0.09% | 3.00 | 3.00 | -0.05% |
-| 4MB | 3.00 | 2.98 | -0.65% | 3.00 | 3.00 | -0.65% | 3.00 | 3.00 | -0.14% |
-| 1GB | 3.00 | 2.98 | -0.54% | 3.00 | 3.00 | -0.54% | 3.00 | 2.99 | -0.17% |
-
-
-#### Verification of Group DATA with Test copy
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![haswell_DATA_copy](./images/accuracy/haswell/DATA_copy.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 1.00 | 1.01 | 1.06% | 1.00 | 1.01 | 1.06% | 1.00 | 1.01 | 1.06% |
-| 1MB | 1.00 | 0.99 | -0.91% | 1.00 | 1.00 | -0.91% | 1.00 | 1.00 | -0.27% |
-| 4MB | 1.00 | 0.97 | -2.99% | 1.00 | 1.00 | -2.99% | 1.00 | 0.99 | -0.64% |
-| 1GB | 1.00 | 1.00 | -0.25% | 1.00 | 1.00 | -0.25% | 1.00 | 1.00 | -0.11% |
-
-
-#### Verification of Group DATA with Test stream
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![haswell_DATA_stream](./images/accuracy/haswell/DATA_stream.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 2.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 2.00 | 2.00 | -0.20% | 2.00 | 2.00 | -0.20% | 2.00 | 2.00 | -0.20% |
-| 1MB | 2.00 | 2.00 | -0.19% | 2.00 | 2.00 | -0.19% | 2.00 | 2.00 | -0.07% |
-| 4MB | 2.00 | 2.00 | -0.09% | 2.00 | 2.00 | -0.09% | 2.00 | 2.00 | -0.03% |
-| 1GB | 2.00 | 2.00 | -0.10% | 2.00 | 2.00 | -0.10% | 2.00 | 2.00 | -0.04% |
-
-
-#### Verification of Group DATA with Test store
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![haswell_DATA_store](./images/accuracy/haswell/DATA_store.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 0.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 0.10 | 0.02 | -81.46% | 0.10 | 0.02 | -81.46% | 0.10 | 0.02 | -81.46% |
-| 1MB | 0.10 | 0.00 | -99.80% | 0.10 | 0.00 | -99.80% | 0.10 | 0.00 | -99.77% |
-| 4MB | 0.10 | 0.00 | -99.94% | 0.10 | 0.00 | -99.94% | 0.10 | 0.00 | -99.94% |
-| 1GB | 0.10 | 0.00 | -99.99% | 0.10 | 0.00 | -99.99% | 0.10 | 0.00 | -99.99% |
-
 
 ### Verification of Group BRANCH
 
@@ -336,14 +35,13 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_BRANCH_load](./images/accuracy/haswell/BRANCH_load.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 8.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 8.00 | 8.00 | 0.00% | 8.00 | 8.00 | 0.00% | 8.00 | 8.00 | 0.00% |
-| 1MB | 8.00 | 8.00 | 0.00% | 8.00 | 8.00 | 0.00% | 8.00 | 8.00 | 0.00% |
-| 4MB | 8.00 | 8.00 | 0.00% | 8.00 | 8.00 | 0.00% | 8.00 | 8.00 | 0.00% |
-| 1GB | 8.00 | 8.00 | 0.00% | 8.00 | 8.00 | 0.00% | 8.00 | 8.00 | 0.00% |
+| 12kB | 8.00 | 7.01 | -12.40% | 8.00 | 7.01 | -12.40% | 8.00 | 7.01 | -12.40% |
+| 1MB | 8.00 | 7.00 | -12.50% | 8.00 | 7.00 | -12.50% | 8.00 | 7.00 | -12.50% |
+| 4MB | 8.00 | 7.00 | -12.50% | 8.00 | 7.00 | -12.50% | 8.00 | 7.00 | -12.50% |
+| 1GB | 8.00 | 7.00 | -12.50% | 8.00 | 7.00 | -12.50% | 8.00 | 7.00 | -12.50% |
 
 
 #### Verification of Group BRANCH with Test triad
@@ -357,12 +55,11 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_BRANCH_triad](./images/accuracy/haswell/BRANCH_triad.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 19.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 19.00 | 18.39 | -3.22% | 19.00 | 18.39 | -3.22% | 19.00 | 18.39 | -3.22% |
-| 1MB | 19.00 | 18.99 | -0.04% | 19.00 | 18.99 | -0.04% | 19.00 | 18.99 | -0.04% |
+| 12kB | 19.00 | 18.69 | -1.65% | 19.00 | 18.69 | -1.64% | 19.00 | 18.69 | -1.64% |
+| 1MB | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | -0.02% |
 | 4MB | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | -0.01% |
 | 1GB | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% |
 
@@ -378,12 +75,11 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_BRANCH_copy](./images/accuracy/haswell/BRANCH_copy.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 11.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 11.00 | 10.92 | -0.76% | 11.00 | 10.92 | -0.76% | 11.00 | 10.92 | -0.76% |
-| 1MB | 11.00 | 11.00 | -0.01% | 11.00 | 11.00 | -0.01% | 11.00 | 11.00 | -0.01% |
+| 12kB | 11.00 | 10.96 | -0.38% | 11.00 | 10.96 | -0.38% | 11.00 | 10.96 | -0.38% |
+| 1MB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
 | 4MB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
 | 1GB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
 
@@ -399,7 +95,6 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_BRANCH_stream](./images/accuracy/haswell/BRANCH_stream.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 19.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
@@ -420,12 +115,308 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ![haswell_BRANCH_store](./images/accuracy/haswell/BRANCH_store.jpg)
 
-The table contains the values after scaling the original values up using the scaling factor 7.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 7.00 | 7.04 | 0.53% | 7.00 | 7.04 | 0.53% | 7.00 | 7.04 | 0.53% |
-| 1MB | 7.00 | 7.00 | 0.01% | 7.00 | 7.00 | 0.01% | 7.00 | 7.00 | 0.01% |
+| 12kB | 7.00 | 7.02 | 0.26% | 7.00 | 7.02 | 0.26% | 7.00 | 7.02 | 0.26% |
+| 1MB | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% |
 | 4MB | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% |
 | 1GB | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% |
+
+
+### Verification of Group DATA
+
+#### Verification of Group DATA with Test triad
+
+
+Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
+
+
+![haswell_DATA_triad](./images/accuracy/haswell/DATA_triad.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 3.00 | 2.98 | -0.70% | 3.00 | 2.98 | -0.70% | 3.00 | 2.98 | -0.70% |
+| 1MB | 3.00 | 3.00 | -0.01% | 3.00 | 3.00 | -0.01% | 3.00 | 3.00 | -0.01% |
+| 4MB | 3.00 | 3.00 | -0.02% | 3.00 | 3.00 | 0.00% | 3.00 | 3.00 | -0.01% |
+| 1GB | 3.00 | 3.00 | -0.01% | 3.00 | 3.00 | 0.00% | 3.00 | 3.00 | -0.01% |
+
+
+#### Verification of Group DATA with Test copy
+
+
+Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
+
+
+![haswell_DATA_copy](./images/accuracy/haswell/DATA_copy.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 1.00 | 1.01 | 0.53% | 1.00 | 1.01 | 0.53% | 1.00 | 1.01 | 0.53% |
+| 1MB | 1.00 | 1.00 | 0.00% | 1.00 | 1.00 | 0.00% | 1.00 | 1.00 | 0.00% |
+| 4MB | 1.00 | 1.00 | -0.02% | 1.00 | 1.00 | 0.00% | 1.00 | 1.00 | -0.01% |
+| 1GB | 1.00 | 1.00 | -0.03% | 1.00 | 1.00 | -0.01% | 1.00 | 1.00 | -0.01% |
+
+
+#### Verification of Group DATA with Test stream
+
+
+Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
+
+
+![haswell_DATA_stream](./images/accuracy/haswell/DATA_stream.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 2.00 | 2.00 | -0.20% | 2.00 | 2.00 | -0.20% | 2.00 | 2.00 | -0.20% |
+| 1MB | 2.00 | 2.00 | -0.06% | 2.00 | 2.00 | -0.01% | 2.00 | 2.00 | -0.03% |
+| 4MB | 2.00 | 2.00 | -0.08% | 2.00 | 2.00 | -0.01% | 2.00 | 2.00 | -0.02% |
+| 1GB | 2.00 | 2.00 | -0.06% | 2.00 | 2.00 | 0.00% | 2.00 | 2.00 | -0.03% |
+
+
+#### Verification of Group DATA with Test store
+
+
+Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
+
+
+![haswell_DATA_store](./images/accuracy/haswell/DATA_store.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 0.00 | 0.01 | 7.09% | 0.00 | 0.01 | 7.08% | 0.00 | 0.01 | 7.08% |
+| 1MB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
+| 4MB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
+| 1GB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
+
+
+### Verification of Group L2
+
+#### Verification of Group L2 with Test load
+
+
+Benchmark performed with data sizes: 85kB, 129kB, 173kB, 217kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 85kB and so on.
+
+
+
+![haswell_L2_load](./images/accuracy/haswell/L2_load.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 85kB | 36190.00 | 36468.41 | 0.77% | 36600.00 | 36882.37 | 0.36% | 36355.80 | 36638.06 | 0.78% |
+| 129kB | 35710.00 | 35902.27 | 0.54% | 36547.00 | 36743.77 | 1.76% | 36049.20 | 36244.02 | 0.54% |
+| 173kB | 35009.00 | 35148.94 | 0.40% | 35879.00 | 36021.78 | 2.03% | 35377.20 | 35521.41 | 0.41% |
+| 217kB | 34996.00 | 35116.39 | 0.34% | 36426.00 | 36548.92 | 3.60% | 35611.60 | 35732.47 | 0.34% |
+
+
+#### Verification of Group L2 with Test triad
+
+
+Benchmark performed with data sizes: 85kB, 129kB, 173kB, 217kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 85kB and so on.
+
+
+
+![haswell_L2_triad](./images/accuracy/haswell/L2_triad.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.25. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 85kB | 59740.00 | 61731.62 | 3.33% | 61668.75 | 63575.79 | 0.10% | 60820.75 | 62694.83 | 3.08% |
+| 129kB | 59657.50 | 61171.80 | 2.54% | 61556.25 | 63236.69 | 0.62% | 60889.00 | 62511.57 | 2.66% |
+| 173kB | 58700.00 | 60090.89 | 2.37% | 61701.25 | 63314.32 | 2.61% | 59726.25 | 61210.61 | 2.49% |
+| 217kB | 56706.25 | 57975.39 | 2.24% | 59865.00 | 61397.74 | 3.16% | 58180.75 | 59575.15 | 2.40% |
+
+
+#### Verification of Group L2 with Test copy
+
+
+Benchmark performed with data sizes: 85kB, 129kB, 173kB, 217kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 85kB and so on.
+
+
+
+![haswell_L2_copy](./images/accuracy/haswell/L2_copy.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.50. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 85kB | 67965.00 | 68309.07 | 0.51% | 71034.00 | 71410.68 | 3.84% | 69762.90 | 70125.96 | 0.52% |
+| 129kB | 62683.50 | 62881.07 | 0.32% | 71782.50 | 72064.75 | 12.40% | 69768.00 | 70032.45 | 0.38% |
+| 173kB | 66102.00 | 66294.11 | 0.29% | 70647.00 | 70851.85 | 6.16% | 68778.00 | 68981.11 | 0.30% |
+| 217kB | 65029.50 | 65169.52 | 0.22% | 67522.50 | 67668.31 | 3.48% | 66134.10 | 66277.23 | 0.22% |
+
+
+#### Verification of Group L2 with Test stream
+
+
+Benchmark performed with data sizes: 85kB, 129kB, 173kB, 217kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 85kB and so on.
+
+
+
+![haswell_L2_stream](./images/accuracy/haswell/L2_stream.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.33. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 85kB | 91433.71 | 92134.34 | 0.77% | 93733.66 | 94448.08 | 1.71% | 92255.56 | 92961.27 | 0.76% |
+| 129kB | 81008.64 | 81437.26 | 0.53% | 92781.68 | 93259.02 | 12.23% | 89380.70 | 89841.43 | 0.52% |
+| 173kB | 82373.94 | 82799.54 | 0.52% | 92663.02 | 93058.50 | 10.64% | 87428.75 | 87806.52 | 0.43% |
+| 217kB | 81239.30 | 81517.65 | 0.34% | 86635.17 | 86932.17 | 5.91% | 83158.19 | 83440.92 | 0.34% |
+
+
+#### Verification of Group L2 with Test store
+
+
+Benchmark performed with data sizes: 85kB, 129kB, 173kB, 217kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 85kB and so on.
+
+
+
+![haswell_L2_store](./images/accuracy/haswell/L2_store.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 2.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 85kB | 52722.00 | 52860.17 | 0.26% | 54740.00 | 54907.08 | 3.43% | 54263.20 | 54425.00 | 0.30% |
+| 129kB | 52536.00 | 52642.26 | 0.20% | 54856.00 | 54983.75 | 4.04% | 54188.40 | 54308.80 | 0.22% |
+| 173kB | 50780.00 | 50816.76 | 0.07% | 53254.00 | 53241.87 | 4.58% | 52226.40 | 52248.95 | 0.04% |
+| 217kB | 51858.00 | 51922.58 | 0.12% | 52780.00 | 52849.69 | 1.62% | 52353.20 | 52416.86 | 0.12% |
+
+
+### Verification of Group L3
+
+#### Verification of Group L3 with Test load
+
+
+Benchmark performed with data sizes: 3762kB, 7192kB, 10622kB, 14052kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 3762kB and so on.
+
+
+
+![haswell_L3_load](./images/accuracy/haswell/L3_load.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 3762kB | 33095.00 | 33142.81 | 0.14% | 34456.00 | 34487.73 | 3.81% | 33877.80 | 33928.83 | 0.15% |
+| 7192kB | 24768.00 | 24831.73 | 0.26% | 27983.00 | 28056.42 | 11.26% | 26904.40 | 26975.53 | 0.26% |
+| 10622kB | 19093.00 | 19141.79 | 0.26% | 21045.00 | 21101.21 | 9.04% | 20633.80 | 20690.14 | 0.27% |
+| 14052kB | 18613.00 | 18663.73 | 0.27% | 18887.00 | 18937.42 | 1.18% | 18754.40 | 18804.48 | 0.27% |
+
+
+#### Verification of Group L3 with Test triad
+
+
+Benchmark performed with data sizes: 3762kB, 7192kB, 10622kB, 14052kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 3762kB and so on.
+
+
+
+![haswell_L3_triad](./images/accuracy/haswell/L3_triad.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.33. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 3762kB | 53244.02 | 49863.34 | -6.35% | 53954.51 | 50524.21 | -5.11% | 53756.69 | 50337.51 | -6.36% |
+| 7192kB | 45131.38 | 42198.66 | -6.50% | 46031.16 | 43044.79 | -4.62% | 45588.87 | 42628.07 | -6.49% |
+| 10622kB | 27227.86 | 25358.48 | -6.87% | 32095.97 | 29633.81 | -8.84% | 28290.53 | 26300.56 | -7.03% |
+| 14052kB | 23702.07 | 21563.27 | -9.02% | 23862.03 | 21713.81 | -8.39% | 23796.18 | 21647.18 | -9.03% |
+
+
+#### Verification of Group L3 with Test copy
+
+
+Benchmark performed with data sizes: 3762kB, 7192kB, 10622kB, 14052kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 3762kB and so on.
+
+
+
+![haswell_L3_copy](./images/accuracy/haswell/L3_copy.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.50. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 3762kB | 53173.50 | 52772.38 | -0.75% | 53514.00 | 53093.76 | -0.15% | 53398.80 | 52999.12 | -0.75% |
+| 7192kB | 45081.00 | 44659.96 | -0.93% | 46123.50 | 45737.82 | -1.46% | 45555.60 | 45159.37 | -0.87% |
+| 10622kB | 26830.50 | 26640.57 | -0.71% | 31738.50 | 30976.58 | -15.45% | 30512.40 | 29863.06 | -2.13% |
+| 14052kB | 20431.50 | 20280.09 | -0.74% | 21439.50 | 21295.37 | -4.23% | 21171.90 | 21028.02 | -0.68% |
+
+
+#### Verification of Group L3 with Test stream
+
+
+Benchmark performed with data sizes: 3762kB, 7192kB, 10622kB, 14052kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 3762kB and so on.
+
+
+
+![haswell_L3_stream](./images/accuracy/haswell/L3_stream.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.33. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 3762kB | 55514.12 | 54801.57 | -1.28% | 55807.38 | 55098.29 | -0.75% | 55673.81 | 54960.77 | -1.28% |
+| 7192kB | 47942.68 | 47481.25 | -0.96% | 48569.19 | 48069.41 | -0.26% | 48234.34 | 47752.61 | -1.00% |
+| 10622kB | 30936.26 | 30191.71 | -2.41% | 31620.09 | 30895.34 | -0.13% | 31380.15 | 30638.19 | -2.36% |
+| 14052kB | 23243.52 | 22296.99 | -4.07% | 23442.14 | 22499.42 | -3.20% | 23359.76 | 22419.49 | -4.03% |
+
+
+#### Verification of Group L3 with Test store
+
+
+Benchmark performed with data sizes: 3762kB, 7192kB, 10622kB, 14052kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 3762kB and so on.
+
+
+
+![haswell_L3_store](./images/accuracy/haswell/L3_store.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 2.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 3762kB | 48912.00 | 48696.64 | -0.44% | 49368.00 | 49123.67 | -0.43% | 49192.00 | 49016.04 | -0.36% |
+| 7192kB | 41284.00 | 41142.91 | -0.34% | 42414.00 | 42298.38 | -2.46% | 41901.20 | 41767.97 | -0.32% |
+| 10622kB | 29254.00 | 28442.64 | -2.77% | 33144.00 | 31972.90 | -9.29% | 31386.40 | 30254.71 | -3.61% |
+| 14052kB | 25654.00 | 23904.44 | -6.82% | 26746.00 | 25036.11 | -2.41% | 26042.40 | 24306.94 | -6.66% |
+
 
