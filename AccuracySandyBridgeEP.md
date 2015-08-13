@@ -13,9 +13,9 @@ Not all performance groups can be tested for accuracy. We don't have a test appl
 
 | Group | Tests |
 |-------|-------|
-| BRANCH | load, triad, copy, stream, store |
+| BRANCH | load, triad, copy, store, stream |
 | DATA | triad, copy, stream, store |
-| FLOPS_AVX | triad_avx |
+| FLOPS_AVX | triad_avx, stream_avx, daxpy_avx, ddot_avx |
 | FLOPS_DP | triad, stream |
 | FLOPS_SP | sum |
 | L2 | load, triad, copy, stream, store |
@@ -42,10 +42,10 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 8.00 | 7.01 | -12.40% | 8.00 | 7.01 | -12.40% | 8.00 | 7.01 | -12.40% |
-| 1MB | 8.00 | 7.00 | -12.50% | 8.00 | 7.00 | -12.50% | 8.00 | 7.00 | -12.50% |
-| 4MB | 8.00 | 7.00 | -12.50% | 8.00 | 7.00 | -12.50% | 8.00 | 7.00 | -12.50% |
-| 1GB | 8.00 | 7.00 | -12.50% | 8.00 | 7.00 | -12.50% | 8.00 | 7.00 | -12.50% |
+| 12kB | 11.00 | 10.95 | -0.43% | 11.00 | 10.95 | -0.43% | 11.00 | 10.95 | 0.34% |
+| 1MB | 11.00 | 11.00 | -0.01% | 11.00 | 11.00 | -0.01% | 11.00 | 11.00 | 0.00% |
+| 4MB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
+| 1GB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
 
 
 #### Verification of Group BRANCH with Test triad
@@ -62,9 +62,9 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 19.00 | 18.69 | -1.65% | 19.00 | 18.69 | -1.65% | 19.00 | 18.69 | -1.65% |
-| 1MB | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | -0.02% |
-| 4MB | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | -0.01% |
+| 12kB | 19.00 | 18.69 | -1.65% | 19.00 | 18.69 | -1.65% | 19.00 | 18.69 | 1.32% |
+| 1MB | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | 0.02% |
+| 4MB | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | 0.00% |
 | 1GB | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% |
 
 
@@ -82,30 +82,10 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 11.00 | 10.96 | -0.38% | 11.00 | 10.96 | -0.38% | 11.00 | 10.96 | -0.38% |
+| 12kB | 11.00 | 10.96 | -0.38% | 11.00 | 10.96 | -0.38% | 11.00 | 10.96 | 0.31% |
 | 1MB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
 | 4MB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
 | 1GB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
-
-
-#### Verification of Group BRANCH with Test stream
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![sandybridgeEP_BRANCH_stream](./images/accuracy/sandybridgeEP/BRANCH_stream.jpg)
-
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 19.00 | 18.55 | -2.35% | 19.00 | 18.55 | -2.35% | 19.00 | 18.55 | -2.35% |
-| 1MB | 19.00 | 18.99 | -0.03% | 19.00 | 18.99 | -0.03% | 19.00 | 18.99 | -0.03% |
-| 4MB | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | -0.01% |
-| 1GB | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% |
 
 
 #### Verification of Group BRANCH with Test store
@@ -122,10 +102,30 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 7.00 | 7.02 | 0.26% | 7.00 | 7.02 | 0.26% | 7.00 | 7.02 | 0.26% |
+| 12kB | 7.00 | 7.02 | 0.26% | 7.00 | 7.02 | 0.26% | 7.00 | 7.02 | 0.21% |
 | 1MB | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% |
 | 4MB | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% |
 | 1GB | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% |
+
+
+#### Verification of Group BRANCH with Test stream
+
+
+Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
+
+
+![sandybridgeEP_BRANCH_stream](./images/accuracy/sandybridgeEP/BRANCH_stream.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 19.00 | 18.77 | -1.19% | 19.00 | 18.77 | -1.19% | 19.00 | 18.77 | 0.95% |
+| 1MB | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | 0.01% |
+| 4MB | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% |
+| 1GB | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% |
 
 
 ### Verification of Group DATA
@@ -144,8 +144,8 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 3.00 | 2.98 | -0.70% | 3.00 | 2.98 | -0.70% | 3.00 | 2.98 | -0.70% |
-| 1MB | 3.00 | 3.00 | -0.01% | 3.00 | 3.00 | -0.01% | 3.00 | 3.00 | -0.01% |
+| 12kB | 3.00 | 2.98 | -0.70% | 3.00 | 2.98 | -0.70% | 3.00 | 2.98 | 0.56% |
+| 1MB | 3.00 | 3.00 | -0.01% | 3.00 | 3.00 | -0.01% | 3.00 | 3.00 | 0.01% |
 | 4MB | 3.00 | 3.00 | 0.00% | 3.00 | 3.00 | 0.00% | 3.00 | 3.00 | 0.00% |
 | 1GB | 3.00 | 3.00 | 0.00% | 3.00 | 3.00 | 0.00% | 3.00 | 3.00 | 0.00% |
 
@@ -164,7 +164,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 1.00 | 1.01 | 0.53% | 1.00 | 1.01 | 0.53% | 1.00 | 1.01 | 0.53% |
+| 12kB | 1.00 | 1.01 | 0.53% | 1.00 | 1.01 | 0.53% | 1.00 | 1.01 | 0.42% |
 | 1MB | 1.00 | 1.00 | 0.01% | 1.00 | 1.00 | 0.01% | 1.00 | 1.00 | 0.01% |
 | 4MB | 1.00 | 1.00 | 0.00% | 1.00 | 1.00 | 0.00% | 1.00 | 1.00 | 0.00% |
 | 1GB | 1.00 | 1.00 | 0.00% | 1.00 | 1.00 | 0.00% | 1.00 | 1.00 | 0.00% |
@@ -184,7 +184,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 2.00 | 2.00 | -0.20% | 2.00 | 2.00 | -0.20% | 2.00 | 2.00 | -0.20% |
+| 12kB | 2.00 | 2.00 | -0.10% | 2.00 | 2.00 | -0.10% | 2.00 | 2.00 | 0.08% |
 | 1MB | 2.00 | 2.00 | 0.00% | 2.00 | 2.00 | 0.00% | 2.00 | 2.00 | 0.00% |
 | 4MB | 2.00 | 2.00 | 0.00% | 2.00 | 2.00 | 0.00% | 2.00 | 2.00 | 0.00% |
 | 1GB | 2.00 | 2.00 | 0.00% | 2.00 | 2.00 | 0.00% | 2.00 | 2.00 | 0.00% |
@@ -204,7 +204,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 0.00 | 0.01 | 7.08% | 0.00 | 0.01 | 7.05% | 0.00 | 0.01 | 7.08% |
+| 12kB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.01 | 0.00% |
 | 1MB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
 | 4MB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
 | 1GB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
@@ -226,10 +226,70 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 4868.00 | 4869.10 | 0.02% | 4874.00 | 4875.19 | 0.10% | 4871.00 | 4872.02 | 0.02% |
-| 128kB | 2831.00 | 2831.67 | 0.02% | 2992.00 | 2992.63 | 5.36% | 2969.70 | 2970.49 | 0.03% |
-| 2MB | 2118.00 | 2119.12 | 0.05% | 2121.00 | 2121.57 | 0.09% | 2119.50 | 2120.35 | 0.04% |
-| 1GB | 1028.00 | 1029.65 | 0.16% | 1036.00 | 1037.34 | 0.61% | 1032.50 | 1033.93 | 0.14% |
+| 24kB | 9192.00 | 9331.47 | 1.52% | 9215.00 | 9371.18 | 1.69% | 9211.80 | 9358.74 | 1.44% |
+| 128kB | 3129.00 | 4207.46 | 34.47% | 3106.00 | 4197.18 | 35.13% | 3115.70 | 4200.77 | 31.32% |
+| 2MB | 2168.00 | 3192.51 | 47.26% | 2164.00 | 3189.94 | 47.41% | 2167.00 | 3193.48 | 42.63% |
+| 1GB | 1009.00 | 2210.87 | 119.11% | 1008.00 | 2218.67 | 120.11% | 1008.80 | 2215.98 | 107.74% |
+
+
+#### Verification of Group FLOPS_AVX with Test stream_avx
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![sandybridgeEP_FLOPS_AVX_stream_avx](./images/accuracy/sandybridgeEP/FLOPS_AVX_stream_avx.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 13288.00 | 13290.76 | 0.02% | 13286.00 | 13289.86 | 0.03% | 13281.50 | 13284.73 | 0.02% |
+| 128kB | 4464.00 | 6255.64 | 40.14% | 4415.00 | 6222.81 | 40.95% | 4420.00 | 6210.49 | 36.47% |
+| 2MB | 2853.00 | 5958.74 | 108.86% | 2847.00 | 5951.68 | 109.05% | 2850.00 | 5955.97 | 98.08% |
+| 1GB | 1268.00 | 3765.57 | 196.97% | 1260.00 | 3781.61 | 200.13% | 1261.90 | 3766.75 | 178.65% |
+
+
+#### Verification of Group FLOPS_AVX with Test daxpy_avx
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![sandybridgeEP_FLOPS_AVX_daxpy_avx](./images/accuracy/sandybridgeEP/FLOPS_AVX_daxpy_avx.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 13658.00 | 13660.46 | 0.02% | 13676.00 | 13679.63 | 0.03% | 13667.80 | 13670.69 | 0.02% |
+| 128kB | 5221.00 | 8075.47 | 54.67% | 5206.00 | 8088.24 | 55.36% | 5208.20 | 8070.75 | 49.46% |
+| 2MB | 3753.00 | 8174.13 | 117.80% | 3752.00 | 8180.40 | 118.03% | 3751.70 | 8175.36 | 106.13% |
+| 1GB | 1679.00 | 5086.53 | 202.95% | 1708.00 | 5330.55 | 212.09% | 1704.80 | 5302.68 | 189.85% |
+
+
+#### Verification of Group FLOPS_AVX with Test ddot_avx
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![sandybridgeEP_FLOPS_AVX_ddot_avx](./images/accuracy/sandybridgeEP/FLOPS_AVX_ddot_avx.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 10354.00 | 10355.83 | 0.02% | 10331.00 | 10333.65 | 0.03% | 10327.50 | 10329.68 | 0.02% |
+| 128kB | 5636.00 | 6645.81 | 17.92% | 5621.00 | 6655.64 | 18.41% | 5630.70 | 6651.71 | 16.35% |
+| 2MB | 4413.00 | 6522.81 | 47.81% | 4409.00 | 6521.98 | 47.92% | 4388.30 | 6488.82 | 43.09% |
+| 1GB | 2166.00 | 3083.13 | 42.34% | 2161.00 | 3085.33 | 42.77% | 2163.40 | 3083.67 | 38.27% |
 
 
 ### Verification of Group FLOPS_DP
@@ -248,11 +308,11 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 3632.00 | 3633.37 | 0.04% | 3646.00 | 3647.26 | 0.35% | 3643.40 | 3644.45 | 0.03% |
-| 24kB | 3707.00 | 3708.18 | 0.03% | 3716.00 | 3716.64 | 0.21% | 3712.40 | 3713.49 | 0.03% |
-| 128kB | 2824.00 | 3304.47 | 17.01% | 2840.00 | 3329.18 | 16.35% | 2832.30 | 3316.67 | 17.10% |
-| 2MB | 2003.00 | 2636.51 | 31.63% | 2004.00 | 2639.67 | 31.56% | 2003.50 | 2638.63 | 31.70% |
-| 1GB | 1018.00 | 1313.93 | 29.07% | 1021.00 | 1322.79 | 28.69% | 1020.30 | 1318.96 | 29.27% |
+| 12kB | 3643.00 | 3643.59 | 0.02% | 3643.00 | 3644.63 | 0.04% | 3642.60 | 3643.73 | 0.03% |
+| 24kB | 3714.00 | 3714.93 | 0.03% | 3713.00 | 3714.64 | 0.04% | 3713.20 | 3714.41 | 0.03% |
+| 128kB | 2833.00 | 3300.83 | 16.51% | 2826.00 | 3332.02 | 17.91% | 2811.40 | 3291.43 | 15.32% |
+| 2MB | 1997.00 | 2690.41 | 34.72% | 1990.00 | 2750.16 | 38.20% | 1993.70 | 2719.33 | 32.61% |
+| 1GB | 1020.00 | 1314.27 | 28.85% | 1018.00 | 1317.46 | 29.42% | 1019.00 | 1315.98 | 26.24% |
 
 
 #### Verification of Group FLOPS_DP with Test stream
@@ -269,11 +329,11 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 8144.00 | 8146.96 | 0.04% | 8152.00 | 8155.16 | 0.06% | 8147.20 | 8150.46 | 0.04% |
-| 24kB | 8378.00 | 8380.85 | 0.03% | 8397.00 | 8399.24 | 0.19% | 8390.50 | 8393.04 | 0.03% |
-| 128kB | 5189.00 | 6645.46 | 28.07% | 5268.00 | 6693.86 | 26.15% | 5232.00 | 6673.42 | 27.55% |
-| 2MB | 2899.00 | 4876.79 | 68.22% | 2909.00 | 4893.19 | 67.64% | 2904.40 | 4885.41 | 68.21% |
-| 1GB | 1276.00 | 2482.62 | 94.56% | 1280.00 | 2550.46 | 93.95% | 1278.30 | 2515.44 | 96.78% |
+| 12kB | 4196.00 | 4198.41 | 0.06% | 4199.00 | 4202.13 | 0.07% | 4195.90 | 4198.81 | 0.06% |
+| 24kB | 4260.00 | 4261.84 | 0.04% | 4258.00 | 4260.56 | 0.06% | 4258.20 | 4260.39 | 0.05% |
+| 128kB | 3595.00 | 4112.21 | 14.39% | 3571.00 | 4103.79 | 14.92% | 3582.50 | 4103.95 | 13.10% |
+| 2MB | 2488.00 | 3091.78 | 24.27% | 2490.00 | 3095.62 | 24.32% | 2490.30 | 3095.37 | 21.87% |
+| 1GB | 1265.00 | 1632.87 | 29.08% | 1273.00 | 1651.26 | 29.71% | 1266.50 | 1636.37 | 26.29% |
 
 
 ### Verification of Group FLOPS_SP
@@ -292,10 +352,10 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 14889.00 | 14891.29 | 0.02% | 14930.00 | 14932.69 | 0.26% | 14922.40 | 14924.80 | 0.02% |
-| 128kB | 12101.00 | 12228.88 | 1.06% | 12139.00 | 12280.64 | 0.74% | 12121.80 | 12264.56 | 1.18% |
-| 2MB | 7975.00 | 8439.61 | 5.83% | 8424.00 | 8913.16 | 0.19% | 8371.60 | 8859.08 | 5.82% |
-| 1GB | 3594.00 | 3692.86 | 2.75% | 3616.00 | 3714.60 | 2.13% | 3610.50 | 3709.48 | 2.74% |
+| 24kB | 14926.00 | 14927.93 | 0.01% | 14920.00 | 14923.15 | 0.02% | 14923.90 | 14926.59 | 0.02% |
+| 128kB | 12110.00 | 12280.48 | 1.41% | 12082.00 | 12298.16 | 1.79% | 12095.10 | 12282.91 | 1.41% |
+| 2MB | 8422.00 | 8911.77 | 5.82% | 8413.00 | 8903.72 | 5.83% | 8416.60 | 8906.63 | 5.24% |
+| 1GB | 3608.00 | 3706.48 | 2.73% | 3600.00 | 3699.20 | 2.76% | 3605.30 | 3704.27 | 2.47% |
 
 
 ### Verification of Group L2
@@ -315,10 +375,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 85kB | 33821.00 | 34055.94 | 0.69% | 33962.00 | 34197.17 | 0.28% | 33872.80 | 34107.49 | 0.69% |
-| 129kB | 33794.00 | 33958.96 | 0.49% | 33936.00 | 34100.95 | 0.07% | 33882.60 | 34047.41 | 0.49% |
-| 173kB | 31551.00 | 31662.08 | 0.35% | 33833.00 | 33950.84 | 6.42% | 33313.00 | 33429.34 | 0.35% |
-| 217kB | 31825.00 | 31909.76 | 0.27% | 33737.00 | 33826.67 | 5.42% | 32611.80 | 32698.70 | 0.27% |
+| 85kB | 27138.00 | 27306.27 | 0.62% | 27168.00 | 27336.88 | 0.62% | 27140.60 | 27309.16 | 0.50% |
+| 129kB | 27165.00 | 27277.28 | 0.41% | 27152.00 | 27277.34 | 0.46% | 26874.40 | 26988.38 | 0.34% |
+| 173kB | 27191.00 | 27276.08 | 0.31% | 26106.00 | 26188.55 | 0.32% | 26131.40 | 26213.83 | 0.25% |
+| 217kB | 26168.00 | 26234.28 | 0.25% | 26128.00 | 26194.71 | 0.26% | 26377.20 | 26444.27 | 0.20% |
 
 
 #### Verification of Group L2 with Test triad
@@ -336,10 +396,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 85kB | 56331.25 | 57787.97 | 2.59% | 56806.25 | 58370.09 | 1.73% | 56658.25 | 58196.38 | 2.71% |
-| 129kB | 56430.00 | 57731.14 | 2.31% | 56900.00 | 58327.41 | 1.46% | 56735.50 | 58118.88 | 2.44% |
-| 173kB | 53758.75 | 54937.50 | 2.19% | 56838.75 | 58110.45 | 3.34% | 56044.00 | 57272.49 | 2.19% |
-| 217kB | 55222.50 | 56253.07 | 1.87% | 56706.25 | 57884.49 | 0.80% | 56193.00 | 57309.85 | 1.99% |
+| 85kB | 56368.75 | 57813.84 | 2.56% | 56800.00 | 58370.50 | 2.76% | 56644.75 | 58167.30 | 2.16% |
+| 129kB | 56516.25 | 57802.17 | 2.28% | 56541.25 | 57908.14 | 2.42% | 56317.75 | 57631.25 | 1.89% |
+| 173kB | 55606.25 | 56773.33 | 2.10% | 56856.25 | 58130.01 | 2.24% | 56558.75 | 57806.55 | 1.75% |
+| 217kB | 55067.50 | 56072.41 | 1.82% | 56118.75 | 57238.50 | 2.00% | 55316.50 | 56364.94 | 1.54% |
 
 
 #### Verification of Group L2 with Test copy
@@ -357,10 +417,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 85kB | 67245.00 | 67561.67 | 0.47% | 67689.00 | 68008.03 | 0.19% | 67493.70 | 67811.11 | 0.47% |
-| 129kB | 68089.50 | 68334.05 | 0.36% | 68593.50 | 68838.79 | 0.38% | 68335.50 | 68580.50 | 0.36% |
-| 173kB | 67744.50 | 67927.65 | 0.27% | 68283.00 | 68468.27 | 0.52% | 67970.10 | 68154.04 | 0.27% |
-| 217kB | 64779.00 | 64902.03 | 0.19% | 67987.50 | 68116.89 | 4.54% | 67243.20 | 67371.15 | 0.19% |
+| 85kB | 67795.50 | 68113.45 | 0.47% | 68154.00 | 68474.98 | 0.47% | 67754.40 | 68072.87 | 0.38% |
+| 129kB | 67915.50 | 68159.13 | 0.36% | 67716.00 | 67959.34 | 0.36% | 67482.90 | 67725.14 | 0.29% |
+| 173kB | 63634.50 | 63806.24 | 0.27% | 68029.50 | 68214.57 | 0.27% | 66749.40 | 66930.17 | 0.22% |
+| 217kB | 67044.00 | 67171.78 | 0.19% | 65104.50 | 65231.25 | 0.19% | 65379.60 | 65506.12 | 0.15% |
 
 
 #### Verification of Group L2 with Test stream
@@ -378,10 +438,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 85kB | 83408.58 | 84023.29 | 0.74% | 84668.55 | 85313.00 | 0.76% | 84195.76 | 84830.61 | 0.75% |
-| 129kB | 83161.92 | 83585.81 | 0.51% | 84009.90 | 84457.03 | 0.50% | 83546.44 | 83982.72 | 0.52% |
-| 173kB | 82172.61 | 82511.52 | 0.41% | 83537.91 | 83889.59 | 1.23% | 82850.46 | 83191.20 | 0.41% |
-| 217kB | 78883.36 | 79139.69 | 0.32% | 82919.26 | 83203.79 | 4.56% | 81300.63 | 81573.63 | 0.34% |
+| 85kB | 57251.90 | 58203.99 | 1.66% | 57611.89 | 58627.19 | 1.76% | 57421.76 | 58400.62 | 1.36% |
+| 129kB | 57266.57 | 58021.73 | 1.32% | 57485.23 | 58268.82 | 1.36% | 57349.50 | 58120.45 | 1.07% |
+| 173kB | 56221.26 | 56827.58 | 1.08% | 57205.24 | 57850.79 | 1.13% | 57014.31 | 57645.05 | 0.88% |
+| 217kB | 53761.32 | 54256.11 | 0.92% | 55599.94 | 56152.69 | 0.99% | 55052.22 | 55579.06 | 0.76% |
 
 
 #### Verification of Group L2 with Test store
@@ -399,10 +459,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 85kB | 53494.00 | 53681.03 | 0.35% | 53532.00 | 53718.56 | 0.28% | 53510.00 | 53696.11 | 0.35% |
-| 129kB | 53650.00 | 53788.99 | 0.26% | 53664.00 | 53802.46 | 0.23% | 53656.40 | 53795.27 | 0.26% |
-| 173kB | 53406.00 | 53499.47 | 0.18% | 53616.00 | 53710.64 | 0.22% | 53522.80 | 53616.85 | 0.18% |
-| 217kB | 52548.00 | 52629.55 | 0.16% | 53586.00 | 53670.92 | 1.78% | 53157.60 | 53240.76 | 0.16% |
+| 85kB | 53518.00 | 53704.39 | 0.35% | 53510.00 | 53697.07 | 0.35% | 53527.20 | 53714.14 | 0.28% |
+| 129kB | 53566.00 | 53702.96 | 0.26% | 53634.00 | 53772.96 | 0.26% | 53548.00 | 53686.01 | 0.21% |
+| 173kB | 53612.00 | 53706.55 | 0.18% | 53564.00 | 53659.25 | 0.18% | 53206.80 | 53300.95 | 0.14% |
+| 217kB | 53076.00 | 53159.29 | 0.16% | 53076.00 | 53161.39 | 0.16% | 52957.20 | 53040.95 | 0.13% |
 
 
 ### Verification of Group L3
@@ -410,9 +470,9 @@ The table contains the values after scaling the original values up using the sca
 #### Verification of Group L3 with Test load
 
 
-Benchmark performed with data sizes: 4376kB, 8420kB, 12464kB, 16508kB.
+Benchmark performed with data sizes: 6424kB, 12516kB, 18608kB, 24700kB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 4376kB and so on.
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 6424kB and so on.
 
 
 
@@ -422,18 +482,18 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 4376kB | 24346.00 | 24166.82 | -0.74% | 24356.00 | 24178.05 | -0.69% | 24351.60 | 24173.91 | -0.73% |
-| 8420kB | 23253.00 | 23080.08 | -0.74% | 24542.00 | 24359.76 | -4.76% | 24275.80 | 24095.32 | -0.74% |
-| 12464kB | 24564.00 | 24374.48 | -0.77% | 24590.00 | 24402.43 | -0.66% | 24577.80 | 24389.73 | -0.77% |
-| 16508kB | 23748.00 | 23566.21 | -0.77% | 24527.00 | 24340.90 | -2.50% | 24236.60 | 24053.29 | -0.76% |
+| 6424kB | 22588.00 | 22587.98 | 0.00% | 21525.00 | 21522.83 | -0.01% | 22363.60 | 22363.39 | 0.00% |
+| 12516kB | 22495.00 | 22493.75 | -0.01% | 22664.00 | 22650.61 | -0.06% | 22633.60 | 22623.05 | 0.04% |
+| 18608kB | 20345.00 | 20327.84 | -0.08% | 21108.00 | 21084.44 | -0.11% | 21171.60 | 21149.83 | 0.08% |
+| 24700kB | 12777.00 | 12646.65 | -1.02% | 12711.00 | 12568.33 | -1.12% | 12748.20 | 12612.56 | 0.86% |
 
 
 #### Verification of Group L3 with Test triad
 
 
-Benchmark performed with data sizes: 4376kB, 8420kB, 12464kB, 16508kB.
+Benchmark performed with data sizes: 6424kB, 12516kB, 18608kB, 24700kB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 4376kB and so on.
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 6424kB and so on.
 
 
 
@@ -443,18 +503,18 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 4376kB | 42348.08 | 34985.23 | -17.39% | 42438.72 | 35070.09 | -17.19% | 42402.20 | 35033.31 | -17.38% |
-| 8420kB | 42444.05 | 35063.05 | -17.39% | 42449.39 | 35069.56 | -17.37% | 42446.99 | 35066.14 | -17.39% |
-| 12464kB | 42644.00 | 35112.04 | -17.66% | 42741.31 | 35159.69 | -17.55% | 42675.46 | 35131.30 | -17.68% |
-| 16508kB | 37273.35 | 30688.78 | -17.67% | 40620.51 | 33400.90 | -10.39% | 38953.46 | 32050.49 | -17.72% |
+| 6424kB | 42324.08 | 34960.88 | -17.40% | 42410.73 | 35030.46 | -17.40% | 42384.07 | 35009.34 | 13.92% |
+| 12516kB | 41866.86 | 34485.72 | -17.63% | 40615.18 | 33419.08 | -17.72% | 41934.05 | 34523.29 | 14.14% |
+| 18608kB | 35681.74 | 29422.52 | -17.54% | 35819.04 | 29483.74 | -17.69% | 35777.19 | 29483.25 | 14.09% |
+| 24700kB | 25101.72 | 21115.23 | -15.88% | 25388.32 | 21288.52 | -16.15% | 25288.88 | 21250.23 | 12.79% |
 
 
 #### Verification of Group L3 with Test copy
 
 
-Benchmark performed with data sizes: 4376kB, 8420kB, 12464kB, 16508kB.
+Benchmark performed with data sizes: 6424kB, 12516kB, 18608kB, 24700kB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 4376kB and so on.
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 6424kB and so on.
 
 
 
@@ -464,18 +524,18 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 4376kB | 42618.00 | 34646.05 | -18.71% | 43138.50 | 36179.29 | -15.11% | 42734.40 | 34963.39 | -18.18% |
-| 8420kB | 42936.00 | 35549.43 | -17.20% | 42990.00 | 35597.70 | -17.09% | 42970.50 | 35582.47 | -17.19% |
-| 12464kB | 43078.50 | 35876.69 | -16.72% | 43105.50 | 35899.54 | -16.66% | 43091.40 | 35887.34 | -16.72% |
-| 16508kB | 41773.50 | 34886.45 | -16.49% | 43048.50 | 35956.95 | -13.92% | 42459.00 | 35461.74 | -16.48% |
+| 6424kB | 43156.50 | 36123.53 | -16.30% | 42922.50 | 35560.59 | -17.15% | 42955.80 | 35644.14 | 13.38% |
+| 12516kB | 43104.00 | 35921.89 | -16.66% | 43123.50 | 35931.54 | -16.68% | 43104.60 | 35917.47 | 13.34% |
+| 18608kB | 38619.00 | 32339.89 | -16.26% | 36382.50 | 30364.98 | -16.54% | 37587.30 | 31419.38 | 13.12% |
+| 24700kB | 23962.50 | 20631.04 | -13.90% | 23857.50 | 20493.84 | -14.10% | 23783.70 | 20460.46 | 11.18% |
 
 
 #### Verification of Group L3 with Test stream
 
 
-Benchmark performed with data sizes: 4376kB, 8420kB, 12464kB, 16508kB.
+Benchmark performed with data sizes: 6424kB, 12516kB, 18608kB, 24700kB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 4376kB and so on.
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 6424kB and so on.
 
 
 
@@ -485,18 +545,18 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 4376kB | 46061.82 | 41879.96 | -9.08% | 46121.80 | 41937.80 | -8.95% | 46094.07 | 41909.03 | -9.08% |
-| 8420kB | 46215.11 | 42013.79 | -9.09% | 46320.42 | 42079.84 | -8.95% | 46253.50 | 42041.08 | -9.11% |
-| 12464kB | 46409.73 | 42137.23 | -9.21% | 46472.38 | 42196.67 | -9.08% | 46452.92 | 42177.75 | -9.20% |
-| 16508kB | 38823.62 | 34781.88 | -10.41% | 44863.45 | 40605.44 | -4.59% | 42374.74 | 38201.62 | -9.85% |
+| 6424kB | 39470.13 | 33754.28 | -14.48% | 37403.98 | 31984.62 | -14.49% | 39055.83 | 33399.02 | 11.59% |
+| 12516kB | 39695.41 | 33850.28 | -14.72% | 39735.40 | 33879.22 | -14.74% | 39717.27 | 33865.65 | 11.79% |
+| 18608kB | 35965.67 | 30792.27 | -14.38% | 35945.68 | 30693.54 | -14.61% | 35457.80 | 30308.76 | 11.62% |
+| 24700kB | 22970.26 | 20371.18 | -11.31% | 23555.44 | 20792.54 | -11.73% | 23259.25 | 20593.02 | 9.20% |
 
 
 #### Verification of Group L3 with Test store
 
 
-Benchmark performed with data sizes: 4376kB, 8420kB, 12464kB, 16508kB.
+Benchmark performed with data sizes: 6424kB, 12516kB, 18608kB, 24700kB.
 
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 4376kB and so on.
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 6424kB and so on.
 
 
 
@@ -506,10 +566,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 4376kB | 45168.00 | 36575.17 | -19.02% | 45326.00 | 36900.72 | -18.30% | 45232.40 | 36709.98 | -18.84% |
-| 8420kB | 45276.00 | 36804.75 | -18.71% | 45302.00 | 36834.07 | -18.65% | 45293.20 | 36820.76 | -18.71% |
-| 12464kB | 45302.00 | 36857.83 | -18.64% | 45330.00 | 36884.95 | -18.58% | 45319.60 | 36873.51 | -18.64% |
-| 16508kB | 43658.00 | 35306.23 | -19.13% | 45300.00 | 36863.06 | -15.56% | 44913.20 | 36502.99 | -18.73% |
+| 6424kB | 45218.00 | 36706.42 | -18.82% | 45168.00 | 36642.63 | -18.87% | 45202.40 | 36682.86 | 15.08% |
+| 12516kB | 45298.00 | 36855.44 | -18.64% | 45094.00 | 36475.50 | -19.11% | 45218.80 | 36704.60 | 15.01% |
+| 18608kB | 41564.00 | 33674.41 | -18.98% | 42342.00 | 34234.14 | -19.15% | 42052.00 | 34051.22 | 15.25% |
+| 24700kB | 23592.00 | 19488.63 | -17.39% | 23706.00 | 19544.78 | -17.55% | 23606.40 | 19489.08 | 13.97% |
 
 
 ### Verification of Group MEM
@@ -517,9 +577,9 @@ The table contains the values after scaling the original values up using the sca
 #### Verification of Group MEM with Test load
 
 
-Benchmark performed with data sizes: 232243kB, 437862kB, 643481kB, 849100kB.
+Benchmark performed with data sizes: 243507kB, 447078kB, 650649kB, 854220kB.
 
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 232243kB and so on.
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 243507kB and so on.
 
 
 
@@ -529,18 +589,18 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 232243kB | 12702.00 | 12738.75 | 0.29% | 12717.00 | 12751.39 | 0.17% | 12711.00 | 12745.65 | 0.27% |
-| 437862kB | 12693.00 | 12729.78 | 0.29% | 12725.00 | 12759.07 | 0.04% | 12713.70 | 12749.32 | 0.28% |
-| 643481kB | 12704.00 | 12737.81 | 0.27% | 12722.00 | 12756.41 | 0.12% | 12712.20 | 12746.62 | 0.27% |
-| 849100kB | 12707.00 | 12741.34 | 0.27% | 12725.00 | 12758.77 | 0.13% | 12717.90 | 12752.62 | 0.27% |
+| 243507kB | 12256.00 | 12289.00 | 0.27% | 12251.00 | 12287.25 | 0.30% | 12248.50 | 12283.30 | 0.25% |
+| 447078kB | 12274.00 | 12307.00 | 0.27% | 12244.00 | 12280.54 | 0.30% | 12261.80 | 12296.25 | 0.25% |
+| 650649kB | 12281.00 | 12314.16 | 0.27% | 12277.00 | 12312.27 | 0.29% | 12271.70 | 12305.66 | 0.25% |
+| 854220kB | 12264.00 | 12296.91 | 0.27% | 12250.00 | 12285.55 | 0.29% | 12250.60 | 12284.68 | 0.25% |
 
 
 #### Verification of Group MEM with Test triad
 
 
-Benchmark performed with data sizes: 232243kB, 437862kB, 643481kB, 849100kB.
+Benchmark performed with data sizes: 243507kB, 447078kB, 650649kB, 854220kB.
 
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 232243kB and so on.
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 243507kB and so on.
 
 
 
@@ -550,18 +610,18 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 232243kB | 20220.00 | 20256.91 | 0.18% | 20435.00 | 20472.11 | 0.87% | 20316.62 | 20353.40 | 0.18% |
-| 437862kB | 20295.00 | 20327.84 | 0.16% | 20442.50 | 20478.11 | 0.56% | 20327.75 | 20362.64 | 0.17% |
-| 643481kB | 20318.75 | 20353.60 | 0.17% | 20382.50 | 20416.18 | 0.14% | 20348.88 | 20383.59 | 0.17% |
-| 849100kB | 20300.00 | 20334.43 | 0.17% | 20400.00 | 20432.43 | 0.32% | 20349.88 | 20384.04 | 0.17% |
+| 243507kB | 21203.75 | 21239.97 | 0.17% | 21235.00 | 21277.47 | 0.20% | 21214.25 | 21252.14 | 0.16% |
+| 447078kB | 20252.50 | 20284.83 | 0.16% | 20185.00 | 20222.80 | 0.19% | 20234.75 | 20269.58 | 0.15% |
+| 650649kB | 20378.75 | 20413.05 | 0.17% | 20340.00 | 20380.96 | 0.20% | 20379.75 | 20416.40 | 0.16% |
+| 854220kB | 20297.50 | 20330.78 | 0.16% | 20256.25 | 20292.35 | 0.18% | 20275.25 | 20309.43 | 0.15% |
 
 
 #### Verification of Group MEM with Test copy
 
 
-Benchmark performed with data sizes: 232243kB, 437862kB, 643481kB, 849100kB.
+Benchmark performed with data sizes: 243507kB, 447078kB, 650649kB, 854220kB.
 
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 232243kB and so on.
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 243507kB and so on.
 
 
 
@@ -571,18 +631,18 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 232243kB | 20683.50 | 20720.30 | 0.18% | 20778.00 | 20813.71 | 0.28% | 20725.80 | 20762.44 | 0.18% |
-| 437862kB | 21270.00 | 21313.32 | 0.20% | 21646.50 | 21683.01 | 1.54% | 21595.05 | 21633.82 | 0.18% |
-| 643481kB | 21004.50 | 21047.22 | 0.20% | 21667.50 | 21704.16 | 2.86% | 21104.40 | 21142.31 | 0.18% |
-| 849100kB | 21303.00 | 21343.66 | 0.19% | 21357.00 | 21394.02 | 0.06% | 21334.35 | 21372.46 | 0.18% |
+| 243507kB | 20160.00 | 20196.29 | 0.18% | 20206.50 | 20246.67 | 0.20% | 20186.70 | 20224.41 | 0.17% |
+| 447078kB | 21829.50 | 21865.68 | 0.17% | 21990.00 | 22028.86 | 0.18% | 21931.50 | 21969.39 | 0.15% |
+| 650649kB | 20394.00 | 20430.04 | 0.18% | 19884.00 | 19926.20 | 0.21% | 20187.90 | 20225.85 | 0.17% |
+| 854220kB | 21805.50 | 21841.25 | 0.16% | 21405.00 | 21445.85 | 0.19% | 21541.20 | 21578.91 | 0.16% |
 
 
 #### Verification of Group MEM with Test stream
 
 
-Benchmark performed with data sizes: 232243kB, 437862kB, 643481kB, 849100kB.
+Benchmark performed with data sizes: 243507kB, 447078kB, 650649kB, 854220kB.
 
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 232243kB and so on.
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 243507kB and so on.
 
 
 
@@ -592,18 +652,18 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 232243kB | 20851.48 | 20886.42 | 0.17% | 20884.81 | 20915.36 | 0.01% | 20867.34 | 20898.47 | 0.15% |
-| 437862kB | 20808.81 | 20838.72 | 0.14% | 20835.48 | 20864.30 | 0.02% | 20821.48 | 20852.24 | 0.15% |
-| 643481kB | 20663.48 | 20691.20 | 0.13% | 20732.81 | 20760.88 | 0.20% | 20690.42 | 20717.30 | 0.13% |
-| 849100kB | 20899.48 | 20935.21 | 0.17% | 20950.14 | 20979.24 | 0.07% | 20925.34 | 20956.02 | 0.15% |
+| 243507kB | 20635.48 | 20666.85 | 0.15% | 20612.82 | 20646.72 | 0.16% | 20613.08 | 20645.71 | 0.14% |
+| 447078kB | 19816.84 | 19851.55 | 0.18% | 18519.54 | 18560.02 | 0.22% | 18643.40 | 18680.24 | 0.18% |
+| 650649kB | 20484.82 | 20506.60 | 0.11% | 20464.82 | 20491.87 | 0.13% | 20462.96 | 20486.69 | 0.10% |
+| 854220kB | 20608.82 | 20627.56 | 0.09% | 20580.82 | 20603.28 | 0.11% | 20616.15 | 20636.60 | 0.09% |
 
 
 #### Verification of Group MEM with Test store
 
 
-Benchmark performed with data sizes: 232243kB, 437862kB, 643481kB, 849100kB.
+Benchmark performed with data sizes: 243507kB, 447078kB, 650649kB, 854220kB.
 
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 232243kB and so on.
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 243507kB and so on.
 
 
 
@@ -613,9 +673,9 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 232243kB | 21894.00 | 21932.24 | 0.17% | 22308.00 | 22345.21 | 1.68% | 22237.80 | 22276.13 | 0.17% |
-| 437862kB | 22830.00 | 22868.34 | 0.17% | 22870.00 | 22906.89 | 0.01% | 22850.80 | 22889.43 | 0.17% |
-| 643481kB | 22986.00 | 23028.06 | 0.18% | 23054.00 | 23092.08 | 0.11% | 23027.40 | 23066.40 | 0.17% |
-| 849100kB | 23084.00 | 23127.77 | 0.19% | 23168.00 | 23206.91 | 0.17% | 23140.20 | 23179.04 | 0.17% |
+| 243507kB | 22484.00 | 22520.97 | 0.16% | 22432.00 | 22471.26 | 0.18% | 22470.20 | 22508.24 | 0.15% |
+| 447078kB | 22888.00 | 22925.16 | 0.16% | 22862.00 | 22901.49 | 0.17% | 22890.00 | 22928.54 | 0.15% |
+| 650649kB | 23088.00 | 23123.89 | 0.16% | 23038.00 | 23082.16 | 0.19% | 23071.80 | 23110.67 | 0.15% |
+| 854220kB | 23166.00 | 23203.57 | 0.16% | 23178.00 | 23216.93 | 0.17% | 23165.00 | 23203.41 | 0.15% |
 
 
