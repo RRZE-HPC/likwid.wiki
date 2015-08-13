@@ -68,3 +68,19 @@ title                = {LIKWID: A lightweight performance-oriented tool suite fo
 year                 = {2010},<BR>
 address = {San Diego CA},<BR>
 }
+
+Moreover, we did some tests regarding the overhead of LIKWID and other performance monitoring interfaces:
+
+Roehl, T.; Treibig, J.; Hager, G.; Wellein, G.: "Overhead Analysis of Performance Counter Measurements," 43rd International Conference on Parallel Processing Workshops (ICCPW), 2014, pp.176,185, 9-12 Sept. 2014, DOI: 10.1109/ICPPW.2014.34 URL: http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7103452&isnumber=7103416
+
+Bibtex:<BR>
+@inproceedings{7103452,<BR>
+author={Roehl, T. and Treibig, J. and Hager, G. and Wellein, G.},<BR>
+booktitle={43rd International Conference on Parallel Processing Workshops (ICCPW)},<BR>
+title={Overhead Analysis of Performance Counter Measurements},<BR>
+year={2014},<BR>
+month={Sept},<BR>
+pages={176-185},<BR>
+doi={10.1109/ICPPW.2014.34},<BR>
+ISSN={1530-2016},<BR>
+}
