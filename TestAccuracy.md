@@ -71,6 +71,8 @@ cd RESULTS/$(hostname -s)
 ## Tested microarchitectures
 Since we are working in a computing center, we have a wide range of microarchitectures inhouse. We tested the accuracy of most architectures. Here is a list of all tested architectures with a link to their accuracy results.
 
+- [Intel Core 2](./AccuracyCore2)
+- [Intel Westmere](./AccuracyWestmere)
 - [Intel Westmere EX](./AccuracyWestmereEX)
 - [Intel SandyBridge EP](./AccuracySandyBridgeEP)
 - [Intel IvyBridge EP](./AccuracyIvyBridgeEP)
