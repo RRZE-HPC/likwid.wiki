@@ -41,6 +41,8 @@
         - [[Intel Haswell|Haswell]]
         - [[Intel Haswell EP/EN/EX|Haswell EP]]
         - [[Intel Broadwell|Broadwell]]
+        - [[Intel Broadwell D|BroadwellD]]
+        - [[Intel Skylake|Skylake]]
 
 - Tutorials
     - [[NUMA|TutorialNUMA]]
