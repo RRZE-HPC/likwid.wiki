@@ -15,6 +15,16 @@ The input file for the events on Intel&reg; Broadwell D can be found [here](http
     - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#thermal-counter)
 - [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#socket-wide-counter)
     - [Power counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#power-counters)
+    - [Home Agent counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#home-agent-counters)
+    - [Last Level cache counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#last-level-cache-counters)
+    - [Uncore management fixed-purpose counter](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#uncore-management-fixed-purpose-counter)
+    - [Uncore management general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#uncore-management-general-purpose-counters)
+    - [Power control unit fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#power-control-unit-fixed-purpose-counters)
+    - [Power control unit general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#power-control-unit-general-purpose-counters)
+    - [Memory controller fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#memory-controller-fixed-purpose-counters)
+    - [Memory controller general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#memory-controller-general-purpose-counters)
+    - [Ring-to-PCIe counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#ring-to-pcie-counters)
+    - [IRP box counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#irp-box-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
