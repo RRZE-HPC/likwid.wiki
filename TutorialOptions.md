@@ -11,7 +11,9 @@ This can be used, for example, to measure the average latency for the divide ope
 
 # Which options are supported for an event or counter
 There are different knowledge bases for this information:
+
 - `likwid-perfctr -e`:
+
 ```
 [...]
 PMC0, Core-local general purpose counters, EDGEDETECT|THRESHOLD|INVERT|KERNEL|ANYTHREAD|IN_TRANSACTION
@@ -22,6 +24,7 @@ OFFCORE_RESPONSE_0_OPTIONS, 0xB7, 0x1, PMC, MATCH0|MATCH1
 OFFCORE_RESPONSE_1_OPTIONS, 0xBB, 0x1, PMC, MATCH0|MATCH1
 [...]
 ```
+
 At first, the counters have a list of supported events `EDGEDETECT|THRESHOLD|...`. These options can be used with all events that can be measured by the counter, e.g. `UOPS_ISSUED_ANY`. Moreover, there are a few events that need options to work probably, like the `OFFCORE_RESPONSE_*_OPTIONS` events. These event specific options are listed behind the events, here `MATCH0|MATCH1`.
 
 - Option lists in the Wiki:
