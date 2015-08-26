@@ -48,5 +48,6 @@
     - [[Marker API with Fortran90|TutorialMarkerF90]]
     - [[LIKWID API with C/C++|TutorialLikwidC]]
     - [[LIKWID API with Lua|TutorialLikwidLua]]
+    - [[Event options in practice|TutorialOptions]]
 
 - [[Metric/Counter validation|TestAccuracy]]
