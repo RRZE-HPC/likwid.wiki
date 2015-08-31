@@ -13,7 +13,7 @@ The input file for the events on Intel&reg; Broadwell D can be found [here](http
     - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#fixed-purpose-counters)
     - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#general-purpose-counters)
     - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#thermal-counter)
-- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#socket-wide-counter)
+- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#socket-wide-counters)
     - [Power counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#power-counters)
     - [Home Agent counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#home-agent-counters)
     - [Last Level cache counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#last-level-cache-counters)
@@ -530,7 +530,7 @@ The PCU performance counters are exposed to the operating system through the MSR
 </TABLE>
 
 
-#### Memory controller fixed-purpose counter
+#### Memory controller fixed-purpose counters
 The Intel&reg; Broadwell D microarchitecture provides measurements of the integrated Memory Controllers (iMC) in the uncore. The description from Intel&reg;:<BR>
 <I>The Intel&reg; Xeon&reg; Processor D-1500 Product Family integrated Memory Controller provides the interface to DRAM and communicates to the rest of the Uncore through the Home Agent (i.e. the IMC does not connect to the Ring).<BR>
 In conjunction with the HA, the memory controller also provides a variety of RAS features.
@@ -565,7 +565,7 @@ The integrated Memory Controllers performance counters are exposed to the operat
 </TABLE>
 
 
-#### Memory controller general-purpose counter
+#### Memory controller general-purpose counters
 The Intel&reg; Broadwell D microarchitecture provides measurements of the integrated Memory Controllers (iMC) in the uncore. The description from Intel&reg;:<BR>
 <I>The Intel&reg; Xeon&reg; Processor D-1500 Product Family integrated Memory Controller provides the interface to DRAM and communicates to the rest of the Uncore through the Home Agent (i.e. the IMC does not connect to the Ring).<BR>
 In conjunction with the HA, the memory controller also provides a variety of RAS features.
