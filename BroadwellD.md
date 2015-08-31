@@ -9,7 +9,7 @@
 The input file for the events on Intel&reg; Broadwell D can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_broadwelld_events.txt). 
 
 ## Counters
-- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#core-local-counter)
+- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#core-local-counters)
     - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#fixed-purpose-counters)
     - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#general-purpose-counters)
     - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#thermal-counter)
