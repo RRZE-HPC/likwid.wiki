@@ -9,11 +9,11 @@
 The input file for the events on Intel&reg; Skylake can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_skylake_events.txt). 
 
 ## Counters
-- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/Skylake#core-local-counter)
+- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/Skylake#core-local-counters)
     - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Skylake#fixed-purpose-counters)
     - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Skylake#general-purpose-counters)
     - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Skylake#thermal-counter)
-- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Skylake#socket-wide-counter)
+- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Skylake#socket-wide-counters)
     - [Power counters](https://github.com/rrze-likwid/likwid/wiki/Skylake#power-counters)
 
 ### Core-local counters
