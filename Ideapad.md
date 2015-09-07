@@ -23,3 +23,6 @@ chains and performance properties.
 
 Do not compile the assembly kernels into the executable. The binary needs to be recompiled with each addition of a new kernel. Integrate a memory latency benchmark and maybe instruction benchmarks.
 
+## Use interrupt feature of HPM
+
+This would enable LIKWID to perform instruction-based, cycle-based or even UOPs based sampling.
