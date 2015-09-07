@@ -45,6 +45,7 @@
         - [[Intel Skylake|Skylake]]
 
 - Tutorials
+    - [[Starting with LIKWID|TutorialStart]]
     - [[NUMA|TutorialNUMA]]
     - [[Marker API with C/C++|TutorialMarkerC]]
     - [[Marker API with Fortran90|TutorialMarkerF90]]
