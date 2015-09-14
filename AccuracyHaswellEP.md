@@ -14,11 +14,13 @@ Not all performance groups can be tested for accuracy. We don't have a test appl
 | Group | Tests |
 |-------|-------|
 | BRANCH | load, triad, copy, store, stream |
+| INST_RETIRED_ANY | load, daxpy, stream, ddot, triad, copy, store |
 | DATA | triad, copy, stream, store |
-| FLOPS_AVX | ddot_avx, triad_avx, striad_avx, daxpy_avx |
-| L2 | load, triad, copy, stream, store |
-| L3 | load, triad, copy, stream, store |
-| MEM | load, triad, copy, stream, store |
+| FLOPS_AVX | triad_avx, stream_avx, daxpy_avx, ddot_avx |
+| L2 | load, copy, stream, ddot, triad, daxpy, store |
+| L3 | load, copy, stream, ddot, triad, daxpy, store |
+| MEM | load, copy, stream, ddot, triad, daxpy, store |
+| UOPS_RETIRED_ANY | triad, daxpy, ddot, stream |
 
 
 ## Information about the pictures
@@ -40,8 +42,8 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 11.00 | 10.95 | -0.43% | 11.00 | 10.95 | -0.43% | 11.00 | 10.95 | 0.34% |
-| 1MB | 11.00 | 11.00 | -0.01% | 11.00 | 11.00 | -0.01% | 11.00 | 11.00 | 0.00% |
+| 12kB | 11.00 | 10.95 | 0.43% | 11.00 | 10.95 | 0.43% | 11.00 | 10.95 | 0.43% |
+| 1MB | 11.00 | 11.00 | 0.01% | 11.00 | 11.00 | 0.01% | 11.00 | 11.00 | 0.01% |
 | 4MB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
 | 1GB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
 
@@ -60,9 +62,9 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 19.00 | 18.69 | -1.65% | 19.00 | 18.69 | -1.65% | 19.00 | 18.69 | 1.32% |
-| 1MB | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | 0.02% |
-| 4MB | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | 0.00% |
+| 12kB | 19.00 | 18.69 | 1.65% | 19.00 | 18.69 | 1.65% | 19.00 | 18.69 | 1.65% |
+| 1MB | 19.00 | 19.00 | 0.02% | 19.00 | 19.00 | 0.02% | 19.00 | 19.00 | 0.02% |
+| 4MB | 19.00 | 19.00 | 0.01% | 19.00 | 19.00 | 0.01% | 19.00 | 19.00 | 0.01% |
 | 1GB | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% |
 
 
@@ -80,7 +82,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 11.00 | 10.96 | -0.38% | 11.00 | 10.96 | -0.38% | 11.00 | 10.96 | 0.31% |
+| 12kB | 11.00 | 10.96 | 0.38% | 11.00 | 10.96 | 0.38% | 11.00 | 10.96 | 0.38% |
 | 1MB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
 | 4MB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
 | 1GB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
@@ -100,7 +102,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 7.00 | 7.02 | 0.26% | 7.00 | 7.02 | 0.26% | 7.00 | 7.02 | 0.21% |
+| 12kB | 7.00 | 7.02 | 0.26% | 7.00 | 7.02 | 0.26% | 7.00 | 7.02 | 0.26% |
 | 1MB | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% |
 | 4MB | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% |
 | 1GB | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% |
@@ -120,10 +122,152 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 19.00 | 18.77 | -1.19% | 19.00 | 18.77 | -1.19% | 19.00 | 18.77 | 0.95% |
-| 1MB | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | 0.01% |
+| 12kB | 19.00 | 18.77 | 1.19% | 19.00 | 18.77 | 1.19% | 19.00 | 18.77 | 1.19% |
+| 1MB | 19.00 | 19.00 | 0.01% | 19.00 | 19.00 | 0.02% | 19.00 | 19.00 | 0.02% |
 | 4MB | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% |
 | 1GB | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% |
+
+
+### Verification of Group INST_RETIRED_ANY
+
+#### Verification of Group INST_RETIRED_ANY with Test load
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_INST_RETIRED_ANY_load](./images/accuracy/haswellEP/INST_RETIRED_ANY_load.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 2084798688.00 | 2084804000.00 | 0.00% | 2084798688.00 | 2084804000.00 | 0.00% | 2084798688.00 | 2084804000.00 | 0.00% |
+| 435096kB | 2093899516.00 | 2093905000.00 | 0.00% | 2093899516.00 | 2093905000.00 | 0.00% | 2093899516.00 | 2093905000.00 | 0.00% |
+| 641329kB | 2094339901.00 | 2094345000.00 | 0.00% | 2094339901.00 | 2094345000.00 | 0.00% | 2094339901.00 | 2094345000.00 | 0.00% |
+| 847562kB | 2039446040.00 | 2039451000.00 | 0.00% | 2039446040.00 | 2039451000.00 | 0.00% | 2039446040.00 | 2039451000.00 | 0.00% |
+
+
+#### Verification of Group INST_RETIRED_ANY with Test daxpy
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_INST_RETIRED_ANY_daxpy](./images/accuracy/haswellEP/INST_RETIRED_ANY_daxpy.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 3329241121.00 | 3329247000.00 | 0.00% | 3329241121.00 | 3329247000.00 | 0.00% | 3329241121.00 | 3329247000.00 | 0.00% |
+| 435096kB | 3358397267.00 | 3358402000.00 | 0.00% | 3358397267.00 | 3358402000.00 | 0.00% | 3358397267.00 | 3358402000.00 | 0.00% |
+| 641329kB | 3236707112.00 | 3236712000.00 | 0.00% | 3236707112.00 | 3236712000.00 | 0.00% | 3236707112.00 | 3236712000.00 | 0.00% |
+| 847562kB | 3271059549.00 | 3271064000.00 | 0.00% | 3271059549.00 | 3271064000.00 | 0.00% | 3271059549.00 | 3271064000.00 | 0.00% |
+
+
+#### Verification of Group INST_RETIRED_ANY with Test stream
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_INST_RETIRED_ANY_stream](./images/accuracy/haswellEP/INST_RETIRED_ANY_stream.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 2400676940.00 | 2400683000.00 | 0.00% | 2445972731.00 | 2445979000.00 | 0.00% | 2409736098.20 | 2409742200.00 | 0.00% |
+| 435096kB | 2411157017.00 | 2411162000.00 | 0.00% | 2411157017.00 | 2411162000.00 | 0.00% | 2411157017.00 | 2411162000.00 | 0.00% |
+| 641329kB | 2411664127.00 | 2411669000.00 | 0.00% | 2411664127.00 | 2411669000.00 | 0.00% | 2411664127.00 | 2411669000.00 | 0.00% |
+| 847562kB | 2348452837.00 | 2348458000.00 | 0.00% | 2348452837.00 | 2348458000.00 | 0.00% | 2348452837.00 | 2348458000.00 | 0.00% |
+
+
+#### Verification of Group INST_RETIRED_ANY with Test ddot
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_INST_RETIRED_ANY_ddot](./images/accuracy/haswellEP/INST_RETIRED_ANY_ddot.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 2574708497.00 | 2574714000.00 | 0.00% | 2574708497.00 | 2574714000.00 | 0.00% | 2574708497.00 | 2574714000.00 | 0.00% |
+| 435096kB | 2549390642.00 | 2549396000.00 | 0.00% | 2549390642.00 | 2549396000.00 | 0.00% | 2549390642.00 | 2549396000.00 | 0.00% |
+| 641329kB | 2555295092.00 | 2555300000.00 | 0.00% | 2555295092.00 | 2555300000.00 | 0.00% | 2555295092.00 | 2555300000.00 | 0.00% |
+| 847562kB | 2582415437.00 | 2582420000.00 | 0.00% | 2582415437.00 | 2582420000.00 | 0.00% | 2582415437.00 | 2582420000.00 | 0.00% |
+
+
+#### Verification of Group INST_RETIRED_ANY with Test triad
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_INST_RETIRED_ANY_triad](./images/accuracy/haswellEP/INST_RETIRED_ANY_triad.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 1834479808.00 | 1834486000.00 | 0.00% | 1868451656.00 | 1868458000.00 | 0.00% | 1854862916.80 | 1854869200.00 | 0.00% |
+| 435096kB | 1872952053.00 | 1872957000.00 | 0.00% | 1872952053.00 | 1872957000.00 | 0.00% | 1872952053.00 | 1872957000.00 | 0.00% |
+| 641329kB | 1808747918.00 | 1808753000.00 | 0.00% | 1808747918.00 | 1808753000.00 | 0.00% | 1808747918.00 | 1808753000.00 | 0.00% |
+| 847562kB | 1761339764.00 | 1761345000.00 | 0.00% | 1761339764.00 | 1761345000.00 | 0.00% | 1761339764.00 | 1761345000.00 | 0.00% |
+
+
+#### Verification of Group INST_RETIRED_ANY with Test copy
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_INST_RETIRED_ANY_copy](./images/accuracy/haswellEP/INST_RETIRED_ANY_copy.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 1888119568.00 | 1888125000.00 | 0.00% | 1888119568.00 | 1888125000.00 | 0.00% | 1888119568.00 | 1888125000.00 | 0.00% |
+| 435096kB | 1869553141.00 | 1869558000.00 | 0.00% | 1869553141.00 | 1869558000.00 | 0.00% | 1869553141.00 | 1869558000.00 | 0.00% |
+| 641329kB | 1873883071.00 | 1873888000.00 | 0.00% | 1873883071.00 | 1873888000.00 | 0.00% | 1873883071.00 | 1873888000.00 | 0.00% |
+| 847562kB | 1893771324.00 | 1893776000.00 | 0.00% | 1893771324.00 | 1893776000.00 | 0.00% | 1893771324.00 | 1893776000.00 | 0.00% |
+
+
+#### Verification of Group INST_RETIRED_ANY with Test store
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_INST_RETIRED_ANY_store](./images/accuracy/haswellEP/INST_RETIRED_ANY_store.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 1802295956.00 | 1802301000.00 | 0.00% | 1802295956.00 | 1802301000.00 | 0.00% | 1802295956.00 | 1802301000.00 | 0.00% |
+| 435096kB | 1808367770.00 | 1808373000.00 | 0.00% | 1808367770.00 | 1808373000.00 | 0.00% | 1808367770.00 | 1808373000.00 | 0.00% |
+| 641329kB | 1823779341.00 | 1823784000.00 | 0.00% | 1823779341.00 | 1823784000.00 | 0.00% | 1823779341.00 | 1823784000.00 | 0.00% |
+| 847562kB | 1854041860.00 | 1854047000.00 | 0.00% | 1854041860.00 | 1854047000.00 | 0.00% | 1854041860.00 | 1854047000.00 | 0.00% |
 
 
 ### Verification of Group DATA
@@ -142,8 +286,8 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 3.00 | 2.98 | -0.70% | 3.00 | 2.98 | -0.70% | 3.00 | 2.98 | 0.56% |
-| 1MB | 3.00 | 3.00 | -0.01% | 3.00 | 3.00 | -0.01% | 3.00 | 3.00 | 0.01% |
+| 12kB | 3.00 | 2.98 | 0.70% | 3.00 | 2.98 | 0.70% | 3.00 | 2.98 | 0.70% |
+| 1MB | 3.00 | 3.00 | 0.01% | 3.00 | 3.00 | 0.01% | 3.00 | 3.00 | 0.01% |
 | 4MB | 3.00 | 3.00 | 0.00% | 3.00 | 3.00 | 0.00% | 3.00 | 3.00 | 0.00% |
 | 1GB | 3.00 | 3.00 | 0.00% | 3.00 | 3.00 | 0.00% | 3.00 | 3.00 | 0.00% |
 
@@ -162,7 +306,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 1.00 | 1.01 | 0.53% | 1.00 | 1.01 | 0.53% | 1.00 | 1.01 | 0.42% |
+| 12kB | 1.00 | 1.01 | 0.53% | 1.00 | 1.01 | 0.53% | 1.00 | 1.01 | 0.53% |
 | 1MB | 1.00 | 1.00 | 0.01% | 1.00 | 1.00 | 0.01% | 1.00 | 1.00 | 0.01% |
 | 4MB | 1.00 | 1.00 | 0.00% | 1.00 | 1.00 | 0.00% | 1.00 | 1.00 | 0.00% |
 | 1GB | 1.00 | 1.00 | 0.00% | 1.00 | 1.00 | 0.00% | 1.00 | 1.00 | 0.00% |
@@ -182,7 +326,7 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 2.00 | 2.00 | -0.20% | 2.00 | 2.00 | -0.20% | 2.00 | 2.00 | 0.16% |
+| 12kB | 2.00 | 2.00 | 0.10% | 2.00 | 2.00 | 0.10% | 2.00 | 2.00 | 0.10% |
 | 1MB | 2.00 | 2.00 | 0.00% | 2.00 | 2.00 | 0.00% | 2.00 | 2.00 | 0.00% |
 | 4MB | 2.00 | 2.00 | 0.00% | 2.00 | 2.00 | 0.00% | 2.00 | 2.00 | 0.00% |
 | 1GB | 2.00 | 2.00 | 0.00% | 2.00 | 2.00 | 0.00% | 2.00 | 2.00 | 0.00% |
@@ -210,26 +354,6 @@ Each data size is tested 5 times, hence the first 5 entries on the x-axis corres
 
 ### Verification of Group FLOPS_AVX
 
-#### Verification of Group FLOPS_AVX with Test ddot_avx
-
-
-Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
-
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
-
-
-
-![haswellEP_FLOPS_AVX_ddot_avx](./images/accuracy/haswellEP/FLOPS_AVX_ddot_avx.jpg)
-
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 8208.00 | 8220.16 | 0.15% | 8216.00 | 8228.88 | 0.16% | 8208.10 | 8220.59 | 0.14% |
-| 128kB | 7943.00 | 7945.76 | 0.03% | 7950.00 | 7953.72 | 0.05% | 7951.80 | 7955.04 | 0.04% |
-| 2MB | 4773.00 | 4773.59 | 0.01% | 4771.00 | 4772.26 | 0.03% | 4771.20 | 4772.15 | 0.02% |
-| 1GB | 2114.00 | 2114.47 | 0.02% | 2111.00 | 2112.28 | 0.06% | 2111.60 | 2112.53 | 0.04% |
-
-
 #### Verification of Group FLOPS_AVX with Test triad_avx
 
 
@@ -244,13 +368,13 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 10312.00 | 10314.10 | 0.02% | 10315.00 | 10318.02 | 0.03% | 10328.50 | 10330.95 | 0.02% |
-| 128kB | 3984.00 | 3984.46 | 0.01% | 3974.00 | 3975.03 | 0.03% | 3977.00 | 3977.73 | 0.02% |
-| 2MB | 2097.00 | 2097.24 | 0.01% | 2092.00 | 2093.15 | 0.05% | 2095.60 | 2096.26 | 0.03% |
-| 1GB | 873.00 | 873.15 | 0.02% | 871.00 | 871.85 | 0.10% | 872.40 | 872.91 | 0.05% |
+| 24kB | 7962.00 | 7964.16 | 0.03% | 7988.00 | 7990.92 | 0.04% | 7719.40 | 7721.89 | 0.03% |
+| 128kB | 3046.00 | 3046.38 | 0.01% | 3032.00 | 3033.34 | 0.04% | 3018.70 | 3019.48 | 0.03% |
+| 2MB | 1680.00 | 1680.22 | 0.01% | 1679.00 | 1679.97 | 0.06% | 1678.40 | 1678.98 | 0.03% |
+| 1GB | 782.00 | 782.24 | 0.03% | 780.00 | 781.05 | 0.13% | 779.70 | 780.38 | 0.09% |
 
 
-#### Verification of Group FLOPS_AVX with Test striad_avx
+#### Verification of Group FLOPS_AVX with Test stream_avx
 
 
 Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
@@ -259,15 +383,15 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 
 
-![haswellEP_FLOPS_AVX_striad_avx](./images/accuracy/haswellEP/FLOPS_AVX_striad_avx.jpg)
+![haswellEP_FLOPS_AVX_stream_avx](./images/accuracy/haswellEP/FLOPS_AVX_stream_avx.jpg)
 
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 14582.00 | 14585.32 | 0.02% | 14582.00 | 14585.95 | 0.03% | 14581.10 | 14584.81 | 0.02% |
-| 128kB | 4878.00 | 4878.52 | 0.01% | 4855.00 | 4856.30 | 0.03% | 4868.60 | 4869.68 | 0.02% |
-| 2MB | 2624.00 | 2624.31 | 0.01% | 2627.00 | 2628.14 | 0.04% | 2626.00 | 2626.65 | 0.02% |
-| 1GB | 1097.00 | 1097.19 | 0.02% | 1100.00 | 1100.96 | 0.09% | 1098.30 | 1099.01 | 0.06% |
+| 24kB | 11315.00 | 11317.89 | 0.03% | 11317.00 | 11320.69 | 0.03% | 11315.10 | 11318.32 | 0.03% |
+| 128kB | 3713.00 | 3713.55 | 0.01% | 3684.00 | 3685.39 | 0.04% | 3713.80 | 3714.81 | 0.03% |
+| 2MB | 2109.00 | 2109.29 | 0.01% | 2086.00 | 2087.16 | 0.06% | 2106.10 | 2106.92 | 0.04% |
+| 1GB | 988.00 | 988.18 | 0.02% | 993.00 | 994.06 | 0.11% | 990.90 | 991.53 | 0.06% |
 
 
 #### Verification of Group FLOPS_AVX with Test daxpy_avx
@@ -284,10 +408,30 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 15067.00 | 15069.54 | 0.02% | 15031.00 | 15034.56 | 0.02% | 15063.50 | 15066.69 | 0.02% |
-| 128kB | 5829.00 | 5829.64 | 0.01% | 5832.00 | 5833.48 | 0.03% | 5832.10 | 5833.17 | 0.02% |
-| 2MB | 3541.00 | 3541.42 | 0.01% | 3542.00 | 3543.32 | 0.04% | 3539.70 | 3540.66 | 0.02% |
-| 1GB | 1476.00 | 1476.28 | 0.02% | 1476.00 | 1477.21 | 0.08% | 1476.00 | 1476.70 | 0.04% |
+| 24kB | 11564.00 | 11566.34 | 0.02% | 11565.00 | 11568.29 | 0.03% | 11565.00 | 11567.77 | 0.02% |
+| 128kB | 4482.00 | 4482.70 | 0.02% | 4475.00 | 4476.50 | 0.03% | 4467.20 | 4468.30 | 0.02% |
+| 2MB | 2846.00 | 2846.32 | 0.01% | 2846.00 | 2847.22 | 0.04% | 2845.70 | 2846.50 | 0.03% |
+| 1GB | 1328.00 | 1328.24 | 0.02% | 1329.00 | 1330.08 | 0.08% | 1328.30 | 1328.98 | 0.05% |
+
+
+#### Verification of Group FLOPS_AVX with Test ddot_avx
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![haswellEP_FLOPS_AVX_ddot_avx](./images/accuracy/haswellEP/FLOPS_AVX_ddot_avx.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 6310.00 | 6319.49 | 0.15% | 6311.00 | 6321.33 | 0.16% | 6309.80 | 6319.76 | 0.16% |
+| 128kB | 6094.00 | 6096.30 | 0.04% | 6098.00 | 6101.02 | 0.05% | 6101.30 | 6104.04 | 0.04% |
+| 2MB | 3818.00 | 3818.54 | 0.01% | 3815.00 | 3816.34 | 0.04% | 3813.60 | 3814.52 | 0.02% |
+| 1GB | 1887.00 | 1887.39 | 0.02% | 1888.00 | 1889.25 | 0.07% | 1887.90 | 1888.74 | 0.04% |
 
 
 ### Verification of Group L2
@@ -307,31 +451,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 85kB | 31635.00 | 31848.41 | 0.67% | 31582.00 | 31797.37 | 0.68% | 31636.60 | 31851.58 | 0.54% |
-| 129kB | 31607.00 | 31758.83 | 0.48% | 31654.00 | 31806.35 | 0.48% | 31427.80 | 31578.89 | 0.38% |
-| 173kB | 31594.00 | 31701.40 | 0.34% | 31559.00 | 31666.62 | 0.34% | 31614.00 | 31721.72 | 0.27% |
-| 217kB | 30644.00 | 30734.37 | 0.29% | 31422.00 | 31515.06 | 0.30% | 31136.00 | 31228.01 | 0.24% |
-
-
-#### Verification of Group L2 with Test triad
-
-
-Benchmark performed with data sizes: 85kB, 129kB, 173kB, 217kB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 85kB and so on.
-
-
-
-![haswellEP_L2_triad](./images/accuracy/haswellEP/L2_triad.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.25. The table entries for BENCH and LIKWID have the unit 'MByte/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 85kB | 52720.00 | 54293.33 | 2.98% | 53176.25 | 54811.09 | 3.07% | 52951.50 | 54563.54 | 2.43% |
-| 129kB | 51908.75 | 53032.33 | 2.16% | 52401.25 | 53768.99 | 2.61% | 52407.25 | 53713.30 | 1.91% |
-| 173kB | 52707.50 | 54013.11 | 2.48% | 53455.00 | 54909.89 | 2.72% | 53063.25 | 54444.93 | 2.07% |
-| 217kB | 51365.00 | 52509.08 | 2.23% | 53367.50 | 54780.01 | 2.65% | 52730.25 | 54049.75 | 1.99% |
+| 85kB | 17908.00 | 18038.25 | 0.73% | 17881.00 | 18016.69 | 0.76% | 17888.00 | 18020.05 | 0.74% |
+| 129kB | 17884.00 | 17967.81 | 0.47% | 17886.00 | 17975.73 | 0.50% | 17885.60 | 17972.75 | 0.49% |
+| 173kB | 17886.00 | 17949.43 | 0.35% | 17872.00 | 17942.90 | 0.40% | 17873.60 | 17940.32 | 0.37% |
+| 217kB | 17850.00 | 17901.86 | 0.29% | 17887.00 | 17945.84 | 0.33% | 17886.40 | 17940.92 | 0.30% |
 
 
 #### Verification of Group L2 with Test copy
@@ -349,10 +472,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 85kB | 60997.50 | 61289.91 | 0.48% | 61090.50 | 61384.54 | 0.48% | 61023.30 | 61316.74 | 0.38% |
-| 129kB | 61771.50 | 61990.43 | 0.35% | 61740.00 | 61959.62 | 0.36% | 61624.20 | 61843.21 | 0.28% |
-| 173kB | 61819.50 | 61984.84 | 0.27% | 61833.00 | 61998.45 | 0.27% | 61784.70 | 61949.99 | 0.21% |
-| 217kB | 61666.50 | 61783.26 | 0.19% | 61126.50 | 61243.43 | 0.19% | 61043.70 | 61159.64 | 0.15% |
+| 85kB | 42694.50 | 42919.56 | 0.53% | 42555.00 | 42780.42 | 0.53% | 42586.20 | 42811.28 | 0.53% |
+| 129kB | 43060.50 | 43245.44 | 0.43% | 43063.50 | 43250.46 | 0.43% | 43076.10 | 43262.16 | 0.43% |
+| 173kB | 43264.50 | 43392.35 | 0.30% | 42859.50 | 42987.30 | 0.30% | 42877.50 | 43004.65 | 0.30% |
+| 217kB | 40200.00 | 40285.36 | 0.21% | 41359.50 | 41450.48 | 0.22% | 41990.10 | 42081.16 | 0.22% |
 
 
 #### Verification of Group L2 with Test stream
@@ -370,10 +493,73 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 85kB | 83211.25 | 83777.04 | 0.68% | 82887.26 | 83458.34 | 0.69% | 82858.20 | 83426.28 | 0.55% |
-| 129kB | 83465.91 | 83838.36 | 0.45% | 83425.91 | 83817.53 | 0.47% | 83313.12 | 83698.32 | 0.37% |
-| 173kB | 83123.26 | 83427.80 | 0.37% | 71268.88 | 71538.40 | 0.38% | 80919.31 | 81218.51 | 0.30% |
-| 217kB | 83303.25 | 83563.12 | 0.31% | 82976.59 | 83242.42 | 0.32% | 82811.00 | 83072.63 | 0.25% |
+| 85kB | 38125.71 | 38757.37 | 1.66% | 38072.38 | 38706.71 | 1.67% | 38108.11 | 38741.34 | 1.66% |
+| 129kB | 38119.05 | 38593.83 | 1.25% | 38231.04 | 38732.04 | 1.31% | 38201.98 | 38694.86 | 1.29% |
+| 173kB | 38195.05 | 38608.70 | 1.08% | 38232.38 | 38661.95 | 1.12% | 38238.24 | 38661.90 | 1.11% |
+| 217kB | 37119.07 | 37453.39 | 0.90% | 38177.71 | 38574.42 | 1.04% | 37670.26 | 38038.33 | 0.98% |
+
+
+#### Verification of Group L2 with Test ddot
+
+
+Benchmark performed with data sizes: 85kB, 129kB, 173kB, 217kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 85kB and so on.
+
+
+
+![haswellEP_L2_ddot](./images/accuracy/haswellEP/L2_ddot.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 85kB | 12265.00 | 15747.25 | 28.39% | 12265.00 | 16751.50 | 36.58% | 12261.40 | 16309.11 | 33.01% |
+| 129kB | 12243.00 | 15785.70 | 28.94% | 12262.00 | 16632.10 | 35.64% | 12257.80 | 16157.40 | 31.81% |
+| 173kB | 12253.00 | 15541.05 | 26.83% | 12262.00 | 16431.80 | 34.01% | 12252.20 | 15984.21 | 30.46% |
+| 217kB | 12254.00 | 14770.91 | 20.54% | 12247.00 | 15805.57 | 29.06% | 12248.60 | 15274.45 | 24.70% |
+
+
+#### Verification of Group L2 with Test triad
+
+
+Benchmark performed with data sizes: 85kB, 129kB, 173kB, 217kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 85kB and so on.
+
+
+
+![haswellEP_L2_triad](./images/accuracy/haswellEP/L2_triad.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.25. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 85kB | 36422.50 | 37480.64 | 2.91% | 37180.00 | 38343.16 | 3.13% | 36964.75 | 38096.18 | 3.06% |
+| 129kB | 35945.00 | 36770.52 | 2.30% | 37230.00 | 38344.29 | 2.99% | 36863.75 | 37897.14 | 2.80% |
+| 173kB | 36033.75 | 36919.60 | 2.46% | 37321.25 | 38356.60 | 2.77% | 36913.00 | 37900.45 | 2.67% |
+| 217kB | 34442.50 | 35211.15 | 2.23% | 36928.75 | 37874.62 | 2.56% | 36000.50 | 36861.99 | 2.39% |
+
+
+#### Verification of Group L2 with Test daxpy
+
+
+Benchmark performed with data sizes: 85kB, 129kB, 173kB, 217kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 85kB and so on.
+
+
+
+![haswellEP_L2_daxpy](./images/accuracy/haswellEP/L2_daxpy.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 85kB | 30314.00 | 30929.54 | 2.03% | 30508.00 | 31169.59 | 2.17% | 30437.20 | 31079.79 | 2.11% |
+| 129kB | 30091.00 | 30592.70 | 1.67% | 30536.00 | 31147.43 | 2.00% | 30389.20 | 30961.32 | 1.88% |
+| 173kB | 29556.00 | 30026.57 | 1.59% | 30560.00 | 31132.17 | 1.87% | 30138.40 | 30666.44 | 1.75% |
+| 217kB | 29852.00 | 30304.76 | 1.52% | 30592.00 | 31136.15 | 1.78% | 30365.00 | 30880.00 | 1.70% |
 
 
 #### Verification of Group L2 with Test store
@@ -391,10 +577,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 85kB | 46714.00 | 46840.49 | 0.27% | 46692.00 | 46819.32 | 0.27% | 46701.60 | 46828.55 | 0.22% |
-| 129kB | 46784.00 | 46880.57 | 0.21% | 46770.00 | 46867.65 | 0.21% | 46777.60 | 46874.93 | 0.17% |
-| 173kB | 46822.00 | 46886.06 | 0.14% | 46804.00 | 46868.80 | 0.14% | 46800.40 | 46864.68 | 0.11% |
-| 217kB | 45434.00 | 45490.85 | 0.13% | 46694.00 | 46753.72 | 0.13% | 46264.80 | 46323.43 | 0.10% |
+| 85kB | 32566.00 | 32667.25 | 0.31% | 32570.00 | 32672.79 | 0.32% | 32564.80 | 32666.75 | 0.31% |
+| 129kB | 32598.00 | 32674.11 | 0.23% | 32582.00 | 32659.33 | 0.24% | 32598.00 | 32674.75 | 0.24% |
+| 173kB | 32604.00 | 32655.33 | 0.16% | 32546.00 | 32598.33 | 0.16% | 32530.00 | 32581.72 | 0.16% |
+| 217kB | 32112.00 | 32157.66 | 0.14% | 32622.00 | 32669.91 | 0.15% | 31968.80 | 32014.98 | 0.14% |
 
 
 ### Verification of Group L3
@@ -414,31 +600,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 3762kB | 24673.00 | 24689.97 | 0.07% | 24676.00 | 24693.80 | 0.07% | 24676.60 | 24694.08 | 0.06% |
-| 7192kB | 24746.00 | 24755.15 | 0.04% | 24675.00 | 24684.68 | 0.04% | 24718.40 | 24727.61 | 0.03% |
-| 10622kB | 24726.00 | 24734.79 | 0.04% | 24725.00 | 24734.35 | 0.04% | 24725.80 | 24734.82 | 0.03% |
-| 14052kB | 24576.00 | 24584.12 | 0.03% | 24022.00 | 24030.45 | 0.04% | 24384.20 | 24392.57 | 0.03% |
-
-
-#### Verification of Group L3 with Test triad
-
-
-Benchmark performed with data sizes: 3762kB, 7192kB, 10622kB, 14052kB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 3762kB and so on.
-
-
-
-![haswellEP_L3_triad](./images/accuracy/haswellEP/L3_triad.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.33. The table entries for BENCH and LIKWID have the unit 'MByte/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 3762kB | 35789.72 | 33565.81 | -6.21% | 42086.81 | 39389.65 | -6.41% | 39946.54 | 37414.61 | 5.08% |
-| 7192kB | 36032.32 | 33829.72 | -6.11% | 41053.73 | 38489.05 | -6.25% | 37557.28 | 35241.19 | 4.93% |
-| 10622kB | 37889.19 | 35546.81 | -6.18% | 38615.68 | 36205.18 | -6.24% | 38640.74 | 36230.25 | 4.97% |
-| 14052kB | 35411.14 | 33196.83 | -6.25% | 39038.24 | 36558.43 | -6.35% | 38502.91 | 36070.34 | 5.05% |
+| 3762kB | 17957.00 | 17971.23 | 0.08% | 17829.00 | 17844.09 | 0.08% | 17932.40 | 17947.11 | 0.08% |
+| 7192kB | 18028.00 | 18035.63 | 0.04% | 17966.00 | 17974.11 | 0.05% | 18017.40 | 18025.25 | 0.04% |
+| 10622kB | 18018.00 | 18025.45 | 0.04% | 18005.00 | 18013.28 | 0.05% | 18022.40 | 18030.12 | 0.04% |
+| 14052kB | 18007.00 | 18013.98 | 0.04% | 18010.00 | 18017.49 | 0.04% | 18000.20 | 18007.44 | 0.04% |
 
 
 #### Verification of Group L3 with Test copy
@@ -456,10 +621,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 3762kB | 41692.50 | 41385.32 | -0.74% | 41730.00 | 41400.80 | -0.79% | 41706.90 | 41388.71 | 0.61% |
-| 7192kB | 41670.00 | 41383.74 | -0.69% | 41739.00 | 41392.14 | -0.83% | 41705.70 | 41385.22 | 0.61% |
-| 10622kB | 41499.00 | 41177.81 | -0.77% | 41722.50 | 41391.62 | -0.79% | 41619.30 | 41294.94 | 0.62% |
-| 14052kB | 38650.50 | 38404.82 | -0.64% | 40734.00 | 40417.37 | -0.78% | 39764.70 | 39478.98 | 0.57% |
+| 3762kB | 31546.50 | 31206.26 | 1.08% | 31585.50 | 31210.90 | 1.19% | 31575.00 | 31216.65 | 1.13% |
+| 7192kB | 31536.00 | 31224.48 | 0.99% | 31626.00 | 31250.31 | 1.19% | 31577.40 | 31234.66 | 1.09% |
+| 10622kB | 31599.00 | 31256.97 | 1.08% | 31635.00 | 31262.40 | 1.18% | 31602.00 | 31243.37 | 1.13% |
+| 14052kB | 30834.00 | 30536.96 | 0.96% | 31284.00 | 30925.02 | 1.15% | 31219.20 | 30882.54 | 1.08% |
 
 
 #### Verification of Group L3 with Test stream
@@ -477,10 +642,73 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 3762kB | 39814.04 | 39759.52 | -0.14% | 39835.37 | 39769.60 | -0.17% | 39913.49 | 39852.67 | 0.12% |
-| 7192kB | 39211.53 | 39210.30 | 0.00% | 39928.68 | 39897.96 | -0.08% | 39366.96 | 39359.51 | 0.03% |
-| 10622kB | 39659.42 | 39625.50 | -0.09% | 39964.67 | 39897.84 | -0.17% | 39809.51 | 39762.62 | 0.10% |
-| 14052kB | 38482.38 | 38444.88 | -0.10% | 37486.63 | 37428.81 | -0.15% | 37968.91 | 37918.97 | 0.11% |
+| 3762kB | 30380.40 | 30350.33 | 0.10% | 30379.07 | 30324.87 | 0.18% | 30386.27 | 30342.36 | 0.14% |
+| 7192kB | 29960.51 | 29958.42 | 0.01% | 30399.06 | 30372.37 | 0.09% | 30227.11 | 30208.80 | 0.06% |
+| 10622kB | 30284.43 | 30254.44 | 0.10% | 30343.08 | 30304.88 | 0.13% | 30314.29 | 30280.29 | 0.11% |
+| 14052kB | 29868.53 | 29830.66 | 0.13% | 29859.20 | 29807.50 | 0.17% | 29867.20 | 29821.41 | 0.15% |
+
+
+#### Verification of Group L3 with Test ddot
+
+
+Benchmark performed with data sizes: 3762kB, 7192kB, 10622kB, 14052kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 3762kB and so on.
+
+
+
+![haswellEP_L3_ddot](./images/accuracy/haswellEP/L3_ddot.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 3762kB | 12256.00 | 12272.14 | 0.13% | 12244.00 | 12264.35 | 0.17% | 12251.80 | 12269.42 | 0.14% |
+| 7192kB | 12248.00 | 12254.98 | 0.06% | 12247.00 | 12274.02 | 0.22% | 12250.00 | 12268.80 | 0.15% |
+| 10622kB | 12255.00 | 12268.90 | 0.11% | 12252.00 | 12269.33 | 0.14% | 12253.00 | 12268.57 | 0.13% |
+| 14052kB | 12223.00 | 12229.39 | 0.05% | 12194.00 | 12211.54 | 0.14% | 12221.20 | 12230.07 | 0.07% |
+
+
+#### Verification of Group L3 with Test triad
+
+
+Benchmark performed with data sizes: 3762kB, 7192kB, 10622kB, 14052kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 3762kB and so on.
+
+
+
+![haswellEP_L3_triad](./images/accuracy/haswellEP/L3_triad.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.33. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 3762kB | 32215.94 | 30151.58 | 6.41% | 32203.95 | 30128.56 | 6.44% | 32206.08 | 30136.56 | 6.43% |
+| 7192kB | 30897.61 | 28976.00 | 6.22% | 31446.80 | 29470.48 | 6.28% | 31180.74 | 29232.11 | 6.25% |
+| 10622kB | 31737.40 | 29731.92 | 6.32% | 31880.03 | 29849.34 | 6.37% | 31816.31 | 29799.78 | 6.34% |
+| 14052kB | 31400.15 | 29404.51 | 6.36% | 31493.46 | 29482.67 | 6.38% | 31412.94 | 29411.62 | 6.37% |
+
+
+#### Verification of Group L3 with Test daxpy
+
+
+Benchmark performed with data sizes: 3762kB, 7192kB, 10622kB, 14052kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 3762kB and so on.
+
+
+
+![haswellEP_L3_daxpy](./images/accuracy/haswellEP/L3_daxpy.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 3762kB | 26431.00 | 26435.06 | 0.02% | 26411.00 | 26428.10 | 0.06% | 26428.20 | 26436.03 | 0.03% |
+| 7192kB | 26504.00 | 26500.60 | 0.01% | 26200.00 | 26224.26 | 0.09% | 26316.40 | 26328.79 | 0.06% |
+| 10622kB | 26521.00 | 26528.42 | 0.03% | 26468.00 | 26477.80 | 0.04% | 26491.00 | 26499.35 | 0.03% |
+| 14052kB | 26404.00 | 26401.18 | 0.01% | 26247.00 | 26257.89 | 0.04% | 26374.20 | 26376.37 | 0.02% |
 
 
 #### Verification of Group L3 with Test store
@@ -498,10 +726,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 3762kB | 41618.00 | 41274.11 | -0.83% | 41626.00 | 41250.58 | -0.90% | 41620.00 | 41265.30 | 0.68% |
-| 7192kB | 41622.00 | 41269.35 | -0.85% | 41638.00 | 41247.39 | -0.94% | 41624.00 | 41262.85 | 0.70% |
-| 10622kB | 41612.00 | 41257.78 | -0.85% | 41612.00 | 41257.03 | -0.85% | 41612.00 | 41257.68 | 0.68% |
-| 14052kB | 39540.00 | 39266.09 | -0.69% | 40312.00 | 40014.47 | -0.74% | 40095.60 | 39801.93 | 0.57% |
+| 3762kB | 29346.00 | 29297.45 | 0.17% | 29326.00 | 29275.43 | 0.17% | 29338.00 | 29288.39 | 0.17% |
+| 7192kB | 29352.00 | 29298.27 | 0.18% | 29352.00 | 29273.75 | 0.27% | 29348.80 | 29284.32 | 0.22% |
+| 10622kB | 29350.00 | 29293.90 | 0.19% | 29326.00 | 29258.54 | 0.23% | 29344.00 | 29282.86 | 0.21% |
+| 14052kB | 28550.00 | 28493.43 | 0.20% | 29230.00 | 29167.65 | 0.21% | 29090.80 | 29031.66 | 0.20% |
 
 
 ### Verification of Group MEM
@@ -521,31 +749,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 228863kB | 15027.00 | 15050.47 | 0.16% | 14999.00 | 15025.30 | 0.18% | 15032.40 | 15057.25 | 0.15% |
-| 435096kB | 15018.00 | 15041.37 | 0.16% | 15010.00 | 15036.11 | 0.17% | 15009.40 | 15034.18 | 0.15% |
-| 641329kB | 15019.00 | 15042.55 | 0.16% | 14986.00 | 15012.48 | 0.18% | 15012.20 | 15036.93 | 0.15% |
-| 847562kB | 15015.00 | 15039.23 | 0.16% | 15003.00 | 15028.86 | 0.17% | 15003.70 | 15028.73 | 0.15% |
-
-
-#### Verification of Group MEM with Test triad
-
-
-Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
-
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 228863kB and so on.
-
-
-
-![haswellEP_MEM_triad](./images/accuracy/haswellEP/MEM_triad.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.25. The table entries for BENCH and LIKWID have the unit 'MByte/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 228863kB | 18466.25 | 18489.78 | 0.13% | 18338.75 | 18363.91 | 0.14% | 18370.62 | 18394.68 | 0.12% |
-| 435096kB | 18432.50 | 18454.97 | 0.12% | 18496.25 | 18521.36 | 0.14% | 18421.25 | 18445.25 | 0.12% |
-| 641329kB | 18406.25 | 18428.43 | 0.12% | 18382.50 | 18408.10 | 0.14% | 18379.75 | 18403.27 | 0.12% |
-| 847562kB | 18333.75 | 18356.00 | 0.12% | 18322.50 | 18347.19 | 0.13% | 18313.50 | 18337.08 | 0.12% |
+| 228863kB | 12353.00 | 12377.87 | 0.20% | 12334.00 | 12361.23 | 0.22% | 12345.10 | 12370.82 | 0.21% |
+| 435096kB | 12343.00 | 12367.27 | 0.20% | 12343.00 | 12370.04 | 0.22% | 12339.10 | 12364.65 | 0.21% |
+| 641329kB | 12355.00 | 12379.87 | 0.20% | 12353.00 | 12381.00 | 0.23% | 12341.30 | 12367.32 | 0.21% |
+| 847562kB | 12359.00 | 12383.15 | 0.20% | 12344.00 | 12371.43 | 0.22% | 12337.60 | 12363.50 | 0.21% |
 
 
 #### Verification of Group MEM with Test copy
@@ -563,10 +770,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 228863kB | 18807.00 | 18830.92 | 0.13% | 18727.50 | 18753.95 | 0.14% | 18788.40 | 18813.93 | 0.12% |
-| 435096kB | 18871.50 | 18895.84 | 0.13% | 18790.50 | 18817.49 | 0.14% | 18827.10 | 18852.61 | 0.12% |
-| 641329kB | 18847.50 | 18871.21 | 0.13% | 18801.00 | 18827.99 | 0.14% | 18820.95 | 18846.24 | 0.12% |
-| 847562kB | 18789.00 | 18813.07 | 0.13% | 18775.50 | 18803.52 | 0.15% | 18798.60 | 18824.76 | 0.13% |
+| 228863kB | 16765.50 | 16791.29 | 0.15% | 16693.50 | 16729.31 | 0.21% | 16706.55 | 16734.32 | 0.17% |
+| 435096kB | 16690.50 | 16715.41 | 0.15% | 16710.00 | 16742.89 | 0.20% | 16697.85 | 16725.33 | 0.16% |
+| 641329kB | 16692.00 | 16717.91 | 0.16% | 16690.50 | 16718.78 | 0.17% | 16680.00 | 16706.88 | 0.16% |
+| 847562kB | 16630.50 | 16656.10 | 0.15% | 16626.00 | 16660.51 | 0.21% | 16609.95 | 16637.59 | 0.17% |
 
 
 #### Verification of Group MEM with Test stream
@@ -584,10 +791,73 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 228863kB | 18626.20 | 18649.18 | 0.12% | 18542.20 | 18567.44 | 0.14% | 18535.94 | 18560.01 | 0.12% |
-| 435096kB | 18587.54 | 18609.68 | 0.12% | 18476.87 | 18506.30 | 0.16% | 18503.80 | 18527.81 | 0.12% |
-| 641329kB | 18472.87 | 18494.62 | 0.12% | 18482.20 | 18506.27 | 0.13% | 18496.34 | 18519.07 | 0.11% |
-| 847562kB | 18467.54 | 18487.70 | 0.11% | 18494.20 | 18516.41 | 0.12% | 18475.40 | 18496.81 | 0.10% |
+| 228863kB | 16599.58 | 16625.79 | 0.16% | 16468.92 | 16500.25 | 0.19% | 16527.05 | 16555.10 | 0.17% |
+| 435096kB | 16402.26 | 16427.84 | 0.16% | 16343.59 | 16377.54 | 0.21% | 16380.39 | 16408.13 | 0.17% |
+| 641329kB | 16450.26 | 16475.40 | 0.15% | 16484.92 | 16512.79 | 0.17% | 16461.99 | 16488.35 | 0.16% |
+| 847562kB | 16260.93 | 16286.49 | 0.16% | 16312.93 | 16342.46 | 0.18% | 16322.53 | 16349.60 | 0.17% |
+
+
+#### Verification of Group MEM with Test ddot
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_MEM_ddot](./images/accuracy/haswellEP/MEM_ddot.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 11157.00 | 11181.90 | 0.22% | 11154.00 | 11183.47 | 0.26% | 11148.50 | 11175.29 | 0.24% |
+| 435096kB | 11183.00 | 11206.75 | 0.21% | 11142.00 | 11169.05 | 0.24% | 11163.20 | 11188.65 | 0.23% |
+| 641329kB | 11158.00 | 11182.44 | 0.22% | 11150.00 | 11176.06 | 0.23% | 11155.00 | 11180.33 | 0.23% |
+| 847562kB | 11156.00 | 11179.94 | 0.21% | 11132.00 | 11162.74 | 0.28% | 11154.20 | 11180.00 | 0.23% |
+
+
+#### Verification of Group MEM with Test triad
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_MEM_triad](./images/accuracy/haswellEP/MEM_triad.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.25. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 15848.75 | 15871.63 | 0.14% | 15847.50 | 15874.18 | 0.17% | 15856.38 | 15881.05 | 0.16% |
+| 435096kB | 15852.50 | 15875.45 | 0.14% | 15887.50 | 15918.17 | 0.19% | 15885.25 | 15910.77 | 0.16% |
+| 641329kB | 15923.75 | 15947.12 | 0.15% | 15876.25 | 15907.68 | 0.20% | 15915.25 | 15940.06 | 0.16% |
+| 847562kB | 15791.25 | 15814.75 | 0.15% | 15793.75 | 15820.52 | 0.17% | 15809.25 | 15833.85 | 0.16% |
+
+
+#### Verification of Group MEM with Test daxpy
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_MEM_daxpy](./images/accuracy/haswellEP/MEM_daxpy.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 17031.00 | 17057.25 | 0.15% | 16971.00 | 17000.09 | 0.17% | 17005.70 | 17033.26 | 0.16% |
+| 435096kB | 17058.00 | 17084.66 | 0.16% | 17039.00 | 17069.61 | 0.18% | 17041.20 | 17069.25 | 0.16% |
+| 641329kB | 17032.00 | 17058.34 | 0.15% | 17039.00 | 17071.93 | 0.19% | 17060.00 | 17088.14 | 0.16% |
+| 847562kB | 17016.00 | 17042.64 | 0.16% | 17043.00 | 17071.71 | 0.17% | 17047.40 | 17075.27 | 0.16% |
 
 
 #### Verification of Group MEM with Test store
@@ -605,9 +875,91 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 228863kB | 18698.00 | 18722.49 | 0.13% | 18704.00 | 18729.96 | 0.14% | 18670.20 | 18695.59 | 0.12% |
-| 435096kB | 18696.00 | 18719.92 | 0.13% | 18754.00 | 18781.63 | 0.15% | 18726.00 | 18751.88 | 0.12% |
-| 641329kB | 18678.00 | 18703.13 | 0.13% | 18694.00 | 18721.34 | 0.15% | 18691.00 | 18716.79 | 0.13% |
-| 847562kB | 18724.00 | 18748.22 | 0.13% | 18604.00 | 18649.72 | 0.25% | 18670.00 | 18697.97 | 0.14% |
+| 228863kB | 16918.00 | 16943.41 | 0.15% | 16930.00 | 16960.57 | 0.18% | 16906.20 | 16933.77 | 0.16% |
+| 435096kB | 16916.00 | 16942.20 | 0.15% | 16944.00 | 16973.19 | 0.17% | 16949.80 | 16977.53 | 0.16% |
+| 641329kB | 16956.00 | 16982.12 | 0.15% | 16970.00 | 16999.98 | 0.18% | 16952.80 | 16980.42 | 0.16% |
+| 847562kB | 16940.00 | 16965.62 | 0.15% | 16918.00 | 16945.99 | 0.17% | 16942.80 | 16969.89 | 0.16% |
+
+
+### Verification of Group UOPS_RETIRED_ANY
+
+#### Verification of Group UOPS_RETIRED_ANY with Test triad
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_UOPS_RETIRED_ANY_triad](./images/accuracy/haswellEP/UOPS_RETIRED_ANY_triad.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 2950186800.00 | 2952461000.00 | 0.08% | 2950186800.00 | 2952534000.00 | 0.08% | 2950186800.00 | 2952490400.00 | 0.08% |
+| 435096kB | 2957292690.00 | 2959560000.00 | 0.08% | 2957292690.00 | 2959634000.00 | 0.08% | 2957292690.00 | 2959580200.00 | 0.08% |
+| 641329kB | 2855917740.00 | 2858093000.00 | 0.08% | 2855917740.00 | 2858155000.00 | 0.08% | 2855917740.00 | 2858132000.00 | 0.08% |
+| 847562kB | 2781062760.00 | 2783196000.00 | 0.08% | 2979710100.00 | 2982115000.00 | 0.08% | 2900251164.00 | 2902523200.00 | 0.08% |
+
+
+#### Verification of Group UOPS_RETIRED_ANY with Test daxpy
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_UOPS_RETIRED_ANY_daxpy](./images/accuracy/haswellEP/UOPS_RETIRED_ANY_daxpy.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 4183901280.00 | 4185930000.00 | 0.05% | 3997950112.00 | 4000027000.00 | 0.05% | 4239686630.40 | 4241792000.00 | 0.05% |
+| 435096kB | 4242186000.00 | 4244206000.00 | 0.05% | 4595701500.00 | 4598005000.00 | 0.05% | 4348240650.00 | 4350384200.00 | 0.05% |
+| 641329kB | 4429178130.00 | 4431329000.00 | 0.05% | 3908098350.00 | 3910170000.00 | 0.05% | 4220746218.00 | 4222859600.00 | 0.05% |
+| 847562kB | 4476186728.00 | 4478330000.00 | 0.05% | 4476186728.00 | 4478438000.00 | 0.05% | 4476186728.00 | 4478384600.00 | 0.05% |
+
+
+#### Verification of Group UOPS_RETIRED_ANY with Test ddot
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_UOPS_RETIRED_ANY_ddot](./images/accuracy/haswellEP/UOPS_RETIRED_ANY_ddot.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 3089650176.00 | 3091666000.00 | 0.07% | 3089650176.00 | 3091801000.00 | 0.07% | 3089650176.00 | 3091761000.00 | 0.07% |
+| 435096kB | 3059268750.00 | 3061321000.00 | 0.07% | 3059268750.00 | 3061467000.00 | 0.07% | 3059268750.00 | 3061402600.00 | 0.07% |
+| 641329kB | 2885980320.00 | 2887957000.00 | 0.07% | 3066354090.00 | 3068527000.00 | 0.07% | 3030279336.00 | 3032375200.00 | 0.07% |
+| 847562kB | 2860521696.00 | 2862434000.00 | 0.07% | 2860521696.00 | 2862604000.00 | 0.07% | 2955872419.20 | 2957905400.00 | 0.07% |
+
+
+#### Verification of Group UOPS_RETIRED_ANY with Test stream
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_UOPS_RETIRED_ANY_stream](./images/accuracy/haswellEP/UOPS_RETIRED_ANY_stream.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 3285136842.00 | 3287349000.00 | 0.07% | 3285136842.00 | 3287441000.00 | 0.07% | 3285136842.00 | 3287398000.00 | 0.07% |
+| 435096kB | 3299478000.00 | 3301690000.00 | 0.07% | 3299478000.00 | 3301757000.00 | 0.07% | 3275910300.00 | 3278137000.00 | 0.07% |
+| 641329kB | 3300171940.00 | 3302366000.00 | 0.07% | 3300171940.00 | 3302455000.00 | 0.07% | 3300171940.00 | 3302404200.00 | 0.07% |
+| 847562kB | 3213672280.00 | 3215806000.00 | 0.07% | 3213672280.00 | 3215895000.00 | 0.07% | 3213672280.00 | 3215855400.00 | 0.07% |
 
 
