@@ -17,6 +17,7 @@ Not all performance groups can be tested for accuracy. We don't have a test appl
 | INST_RETIRED_ANY | load, daxpy, stream, ddot, triad, copy, store |
 | DATA | triad, copy, stream, store |
 | FLOPS_AVX | triad_avx, stream_avx, daxpy_avx, ddot_avx |
+| HA | load, copy, stream, ddot, triad, daxpy, store |
 | L2 | load, copy, stream, ddot, triad, daxpy, store |
 | L3 | load, copy, stream, ddot, triad, daxpy, store |
 | MEM | load, copy, stream, ddot, triad, daxpy, store |
@@ -368,10 +369,10 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 7962.00 | 7964.16 | 0.03% | 7988.00 | 7990.92 | 0.04% | 7719.40 | 7721.89 | 0.03% |
-| 128kB | 3046.00 | 3046.38 | 0.01% | 3032.00 | 3033.34 | 0.04% | 3018.70 | 3019.48 | 0.03% |
-| 2MB | 1680.00 | 1680.22 | 0.01% | 1679.00 | 1679.97 | 0.06% | 1678.40 | 1678.98 | 0.03% |
-| 1GB | 782.00 | 782.24 | 0.03% | 780.00 | 781.05 | 0.13% | 779.70 | 780.38 | 0.09% |
+| 24kB | 7967.00 | 7969.53 | 0.03% | 7931.00 | 7934.49 | 0.04% | 7967.00 | 7970.08 | 0.04% |
+| 128kB | 3048.00 | 3048.50 | 0.02% | 2608.00 | 2609.37 | 0.05% | 2934.00 | 2934.95 | 0.03% |
+| 2MB | 1680.00 | 1680.27 | 0.02% | 1679.00 | 1679.99 | 0.06% | 1679.80 | 1680.40 | 0.04% |
+| 1GB | 779.00 | 779.21 | 0.03% | 776.00 | 777.14 | 0.15% | 779.30 | 779.97 | 0.09% |
 
 
 #### Verification of Group FLOPS_AVX with Test stream_avx
@@ -388,10 +389,16 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 11315.00 | 11317.89 | 0.03% | 11317.00 | 11320.69 | 0.03% | 11315.10 | 11318.32 | 0.03% |
-| 128kB | 3713.00 | 3713.55 | 0.01% | 3684.00 | 3685.39 | 0.04% | 3713.80 | 3714.81 | 0.03% |
-| 2MB | 2109.00 | 2109.29 | 0.01% | 2086.00 | 2087.16 | 0.06% | 2106.10 | 2106.92 | 0.04% |
-| 1GB | 988.00 | 988.18 | 0.02% | 993.00 | 994.06 | 0.11% | 990.90 | 991.53 | 0.06% |
+Cannot read file <type 'file'> from 0 to 10
+
+Cannot read file <type 'file'> from 0 to 10
+
+Cannot read file <type 'file'> from 0 to 10
+
+| 24kB | 779.00 | 779.21 | 0.00% | 776.00 | 777.14 | 0.00% | 0.00 | 0.00 | 0.00% |
+| 128kB | 779.00 | 779.21 | 0.00% | 776.00 | 777.14 | 0.00% | 0.00 | 0.00 | 0.00% |
+| 2MB | 779.00 | 779.21 | 0.00% | 776.00 | 777.14 | 0.00% | 0.00 | 0.00 | 0.00% |
+| 1GB | 779.00 | 779.21 | 0.00% | 776.00 | 777.14 | 0.00% | 0.00 | 0.00 | 0.00% |
 
 
 #### Verification of Group FLOPS_AVX with Test daxpy_avx
@@ -408,10 +415,10 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 11564.00 | 11566.34 | 0.02% | 11565.00 | 11568.29 | 0.03% | 11565.00 | 11567.77 | 0.02% |
-| 128kB | 4482.00 | 4482.70 | 0.02% | 4475.00 | 4476.50 | 0.03% | 4467.20 | 4468.30 | 0.02% |
-| 2MB | 2846.00 | 2846.32 | 0.01% | 2846.00 | 2847.22 | 0.04% | 2845.70 | 2846.50 | 0.03% |
-| 1GB | 1328.00 | 1328.24 | 0.02% | 1329.00 | 1330.08 | 0.08% | 1328.30 | 1328.98 | 0.05% |
+| 24kB | 11589.00 | 11592.23 | 0.03% | 11588.00 | 11592.13 | 0.04% | 11585.30 | 11589.02 | 0.03% |
+| 128kB | 4477.00 | 4477.68 | 0.02% | 4483.00 | 4484.46 | 0.03% | 4454.80 | 4455.86 | 0.02% |
+| 2MB | 2847.00 | 2847.45 | 0.02% | 2847.00 | 2848.31 | 0.05% | 2836.70 | 2837.56 | 0.03% |
+| 1GB | 1329.00 | 1329.37 | 0.03% | 1327.00 | 1328.26 | 0.09% | 1327.90 | 1328.81 | 0.07% |
 
 
 #### Verification of Group FLOPS_AVX with Test ddot_avx
@@ -428,10 +435,152 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 6310.00 | 6319.49 | 0.15% | 6311.00 | 6321.33 | 0.16% | 6309.80 | 6319.76 | 0.16% |
-| 128kB | 6094.00 | 6096.30 | 0.04% | 6098.00 | 6101.02 | 0.05% | 6101.30 | 6104.04 | 0.04% |
-| 2MB | 3818.00 | 3818.54 | 0.01% | 3815.00 | 3816.34 | 0.04% | 3813.60 | 3814.52 | 0.02% |
-| 1GB | 1887.00 | 1887.39 | 0.02% | 1888.00 | 1889.25 | 0.07% | 1887.90 | 1888.74 | 0.04% |
+| 24kB | 6311.00 | 6320.94 | 0.16% | 6313.00 | 6323.71 | 0.17% | 6312.70 | 6323.04 | 0.16% |
+| 128kB | 6122.00 | 6124.58 | 0.04% | 6104.00 | 6107.41 | 0.06% | 6062.00 | 6065.03 | 0.05% |
+| 2MB | 3817.00 | 3817.67 | 0.02% | 3707.00 | 3708.61 | 0.04% | 3804.90 | 3806.04 | 0.03% |
+| 1GB | 1888.00 | 1888.46 | 0.02% | 1882.00 | 1883.32 | 0.07% | 1883.30 | 1884.25 | 0.05% |
+
+
+### Verification of Group HA
+
+#### Verification of Group HA with Test load
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_HA_load](./images/accuracy/haswellEP/HA_load.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 10795.00 | 10810.12 | 0.14% | 12341.00 | 12360.65 | 0.16% | 12179.80 | 12197.79 | 0.15% |
+| 435096kB | 12325.00 | 12342.89 | 0.15% | 12316.00 | 12335.86 | 0.16% | 12242.30 | 12260.63 | 0.15% |
+| 641329kB | 12355.00 | 12372.06 | 0.14% | 12337.00 | 12362.82 | 0.21% | 12218.40 | 12237.28 | 0.15% |
+| 847562kB | 12356.00 | 12372.69 | 0.14% | 11958.00 | 11977.13 | 0.16% | 12243.00 | 12261.18 | 0.15% |
+
+
+#### Verification of Group HA with Test copy
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_HA_copy](./images/accuracy/haswellEP/HA_copy.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 16879.50 | 16898.07 | 0.11% | 16716.00 | 16742.07 | 0.16% | 16764.90 | 16785.65 | 0.12% |
+| 435096kB | 16729.50 | 16747.19 | 0.11% | 16713.00 | 16736.69 | 0.14% | 16704.15 | 16724.08 | 0.12% |
+| 641329kB | 16677.00 | 16694.82 | 0.11% | 16660.50 | 16683.56 | 0.14% | 16687.65 | 16707.44 | 0.12% |
+| 847562kB | 16627.50 | 16645.59 | 0.11% | 16641.00 | 16662.22 | 0.13% | 16647.00 | 16666.77 | 0.12% |
+
+
+#### Verification of Group HA with Test stream
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_HA_stream](./images/accuracy/haswellEP/HA_stream.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 16491.59 | 16509.43 | 0.11% | 16494.25 | 16515.55 | 0.13% | 16474.52 | 16493.80 | 0.12% |
+| 435096kB | 16279.59 | 16294.67 | 0.09% | 16383.59 | 16408.94 | 0.15% | 16409.19 | 16428.72 | 0.12% |
+| 641329kB | 16592.92 | 16610.53 | 0.11% | 16588.92 | 16610.25 | 0.13% | 16543.99 | 16563.31 | 0.12% |
+| 847562kB | 16311.59 | 16329.87 | 0.11% | 16282.26 | 16304.17 | 0.13% | 16286.93 | 16306.54 | 0.12% |
+
+
+#### Verification of Group HA with Test ddot
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_HA_ddot](./images/accuracy/haswellEP/HA_ddot.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 11169.00 | 11186.55 | 0.16% | 11184.00 | 11204.55 | 0.18% | 11151.20 | 11170.15 | 0.17% |
+| 435096kB | 10770.00 | 10786.71 | 0.16% | 11150.00 | 11169.93 | 0.18% | 11089.80 | 11108.09 | 0.16% |
+| 641329kB | 11152.00 | 11169.56 | 0.16% | 11164.00 | 11183.89 | 0.18% | 11153.10 | 11171.92 | 0.17% |
+| 847562kB | 11170.00 | 11187.13 | 0.15% | 11152.00 | 11177.26 | 0.23% | 11156.10 | 11175.18 | 0.17% |
+
+
+#### Verification of Group HA with Test triad
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_HA_triad](./images/accuracy/haswellEP/HA_triad.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 15922.50 | 15939.54 | 0.11% | 15912.50 | 15933.02 | 0.13% | 15907.25 | 15925.64 | 0.12% |
+| 435096kB | 15952.50 | 15968.99 | 0.10% | 15863.75 | 15882.31 | 0.12% | 15879.75 | 15897.06 | 0.11% |
+| 641329kB | 15873.75 | 15888.79 | 0.09% | 15846.25 | 15864.72 | 0.12% | 15865.12 | 15882.05 | 0.11% |
+| 847562kB | 15897.50 | 15913.04 | 0.10% | 15891.25 | 15910.58 | 0.12% | 15839.12 | 15856.31 | 0.11% |
+
+
+#### Verification of Group HA with Test daxpy
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_HA_daxpy](./images/accuracy/haswellEP/HA_daxpy.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 17168.00 | 17188.28 | 0.12% | 17184.00 | 17212.39 | 0.17% | 16895.10 | 16917.34 | 0.13% |
+| 435096kB | 17057.00 | 17076.50 | 0.11% | 17040.00 | 17063.18 | 0.14% | 17080.30 | 17101.30 | 0.12% |
+| 641329kB | 17124.00 | 17143.91 | 0.12% | 17109.00 | 17131.08 | 0.13% | 17105.20 | 17126.25 | 0.12% |
+| 847562kB | 17015.00 | 17034.92 | 0.12% | 17013.00 | 17041.10 | 0.17% | 16867.70 | 16889.08 | 0.13% |
+
+
+#### Verification of Group HA with Test store
+
+
+Benchmark performed with data sizes: 228863kB, 435096kB, 641329kB, 847562kB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 228863kB and so on.
+
+
+
+![haswellEP_HA_store](./images/accuracy/haswellEP/HA_store.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 228863kB | 16954.00 | 16973.43 | 0.11% | 16980.00 | 17001.93 | 0.13% | 16942.80 | 16963.35 | 0.12% |
+| 435096kB | 16952.00 | 16971.09 | 0.11% | 16946.00 | 16969.53 | 0.14% | 16951.40 | 16972.28 | 0.12% |
+| 641329kB | 16942.00 | 16960.12 | 0.11% | 16976.00 | 16997.21 | 0.12% | 16948.80 | 16968.86 | 0.12% |
+| 847562kB | 16952.00 | 16970.37 | 0.11% | 16924.00 | 16952.74 | 0.17% | 16941.00 | 16962.40 | 0.13% |
 
 
 ### Verification of Group L2
