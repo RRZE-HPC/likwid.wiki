@@ -37,7 +37,9 @@ For architecture specific information for likwid-perfctr about available counter
  - [[IvyBridge EP/EN/EX|Ivy-Bridge-EP]] : Support for energy counters. Full support for Uncore.
  - [[Haswell|Haswell]] : Support for energy counters.
  - [[Haswell EP/EN/EX|Haswell-EP]] : Support for energy counters. Full support for Uncore.
- - [[Broadwell|Broadwell]] : Support for energy counters. No Uncore support. Only tested on Xeon D.
+ - [[Broadwell|Broadwell]] : Support for energy counters.
+ - [[Broadwell Xeon D|BroadwellD]] : Support for energy counters. Full support for Uncore.
+ - [[Skylake|Skylake]] : Support for energy counters.
  - [[Intel Xeon Phi|KNC]] : Intel Xeon Phi KNC
 
 ### AMD:
@@ -387,6 +389,10 @@ call likwid_markerClose()
 
 All functions that are available in the C Marker API are also available for Fortran 90.
 
+## Marker API in other programming languages
+The LIKWID team currently has no plans to provide the Marker API for other programming languages. But since LIKWID is open-source, everybody is welcome to create a module for his/her favorite programming language. Here is a list of projects offering the API in other languages:
+- Java: https://github.com/jlewandowski/likwid-java-api
+
 ## Defining custom performance groups
 
 With recent versions of LIKWID it is easy to specify your own performance
@@ -422,6 +428,8 @@ Double Precision MFlops/s
 
 The order of the statements is important. The first tag marks a `SHORT` description of the group. Then follows a list of events which are measured. Of course only as many events as there are physical counters on an architecture can be measured but LIKWID will skip non-present counters at initialization. First comes the performance counter register and then separated by spaces the event. The supported events can be e.g. taken from the list printed with the `-e` flag. You can specify further options for the event by adding them to the register definition <COUNTER>:OPT1=VAL1:OPT2=VAL2 <EVENT>. After the `METRICS` tag, a list of derived metrics,
 one metric per line, is specified. Every metric is made up of a formula (without spaces) and an short description (as it will appear in the table). The formula must follow C syntax. Preset variables that can be used in a metric are `time` for the runtime and `inverseClock` for the inverse clock of the current processor. Since the performance groups are interpreted by Lua, no rebuilding of LIKWID is needed anymore.
+
+With the commit https://github.com/rrze-likwid/likwid/commit/4849571d833315c96e2e14c8e16ea1a222587730 we added an additional folder that is checked for performance group files. Since every user should be able to create its own custom groups, LIKWID now checks also the folder $HOME/.likwid/groups/ARCH .
 
 ## The timeline mode
 
