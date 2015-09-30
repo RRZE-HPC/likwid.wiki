@@ -13,6 +13,7 @@ The input file for the events on Intel&reg; Haswell can be found [here](https://
     - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#fixed-purpose-counters)
     - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#general-purpose-counters)
     - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Haswell#thermal-counter)
+    - [Software counter](https://github.com/rrze-likwid/likwid/wiki/Haswell#software-counter)
 - [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#socket-wide-counters)
     - [Power counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#power-counters)
 
@@ -173,6 +174,68 @@ The Intel&reg; Haswell microarchitecture provides one register for the current c
 <TR>
   <TD>TMP0</TD>
   <TD>TEMP_CORE</TD>
+</TR>
+</TABLE>
+
+#### Software counter
+The perf_event kernel interface provides some software/operating system events.
+##### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>PERF0</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>PERF1</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>PERF2</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>PERF3</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>PERF4</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>PERF5</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>PERF6</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>PERF7</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>PERF8</TD>
+  <TD>*</TD>
+</TR>
+</TABLE>
+
+##### Available Options
+<TABLE>
+<TR>
+  <TH>Option</TH>
+  <TH>Argument</TH>
+  <TH>Description</TH>
+  <TH>Comment</TH>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#kernel">kernel</A></TD>
+  <TD>N</TD>
+  <TD>Clear exclude_kernel bit in struct perf_event_attr.</TD>
+  <TD></TD>
 </TR>
 </TABLE>
 
