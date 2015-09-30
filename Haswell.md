@@ -178,7 +178,7 @@ The Intel&reg; Haswell microarchitecture provides one register for the current c
 </TABLE>
 
 #### Software counter
-The perf_event kernel interface provides some software/operating system events.
+The perf_event kernel interface provides some software/operating system events. Added at commit https://github.com/rrze-likwid/likwid/commit/12212d14ee1df5ec155df128859b062d06af9559
 ##### Counters
 <TABLE>
 <TR>
