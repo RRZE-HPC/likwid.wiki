@@ -54,3 +54,4 @@
     - [[Event options in practice|TutorialOptions]]
 
 - [[Metric/Counter validation|TestAccuracy]]
+- [[Performance Patterns|PerformancePatterns]]
