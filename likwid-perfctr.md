@@ -392,6 +392,7 @@ All functions that are available in the C Marker API are also available for Fort
 ## Marker API in other programming languages
 The LIKWID team currently has no plans to provide the Marker API for other programming languages. But since LIKWID is open-source, everybody is welcome to create a module for his/her favorite programming language. Here is a list of projects offering the API in other languages:
 - Java: https://github.com/jlewandowski/likwid-java-api
+- Python: https://github.com/TomTheBear/likwid-python-api
 
 ## Defining custom performance groups
 
