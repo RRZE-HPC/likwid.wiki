@@ -398,8 +398,7 @@ The LIKWID team currently has no plans to provide the Marker API for other progr
 
 With recent versions of LIKWID it is easy to specify your own performance
 groups or change existing ones. All groups are specified in terms of text files
-in the directory ./groups/ARCH/ (where ARCH is the processor microarchitecture)
-and are named as the files. Adding a new group or changing an existing group is
+in the directory $HOME/.likwid/groups/ARCH/ (where ARCH is the processor microarchitecture). Adding a new group or changing an existing group is
 nothing more than editing a text file. The format is explained best on an
 example:
 
