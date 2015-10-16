@@ -14,7 +14,7 @@ The input file for the events on Intel&reg; Skylake can be found [here](https://
     - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Skylake#general-purpose-counters)
     - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Skylake#thermal-counter)
 - [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Skylake#socket-wide-counters)
-    - [Power counters](https://github.com/rrze-likwid/likwid/wiki/Skylake#power-counters)
+    - [Energy counters](https://github.com/rrze-likwid/likwid/wiki/Skylake#energy-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
@@ -178,8 +178,8 @@ The Intel&reg; Skylake microarchitecture provides one register for the current c
 </TABLE>
 
 ### Socket-wide counters
-#### Power counters
-The Intel&reg; Skylake microarchitecture provides measurements of the current power consumption through the RAPL interface.
+#### Energy counters
+The Intel&reg; Skylake microarchitecture provides measurements of the current energy consumption through the RAPL interface.
 ##### Counters
 <TABLE>
 <TR>

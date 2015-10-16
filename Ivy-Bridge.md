@@ -14,7 +14,7 @@ The input file for the events on Intel&reg; IvyBridge can be found [here](https:
     - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Ivy-Bridge#general-purpose-counters)
     - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Ivy-Bridge#thermal-counter)
 - [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Ivy-Bridge#socket-wide-counters)
-    - [Power counters](https://github.com/rrze-likwid/likwid/wiki/Ivy-Bridge#power-counters)
+    - [Energy counters](https://github.com/rrze-likwid/likwid/wiki/Ivy-Bridge#energy-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
@@ -163,8 +163,8 @@ The Intel&reg; IvyBridge microarchitecture provides one register for the current
 
 
 ### Socket-wide counters
-#### Power counters
-The Intel&reg; IvyBridge microarchitecture provides measurements of the current power consumption through the RAPL interface.
+#### Energy counters
+The Intel&reg; IvyBridge microarchitecture provides measurements of the current energy consumption through the RAPL interface.
 ##### Counters
 <TABLE>
 <TR>

@@ -14,7 +14,7 @@ The input file for the events on Intel&reg; Haswell EP/EN/EX can be found [here]
     - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Haswell-EP#general-purpose-counters)
     - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Haswell-EP#thermal-counter)
 - [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Haswell-EP#socket-wide-counters)
-    - [Power counters](https://github.com/rrze-likwid/likwid/wiki/Haswell-EP#power-counters)
+    - [Energy counters](https://github.com/rrze-likwid/likwid/wiki/Haswell-EP#energy-counters)
     - [Home Agent counters](https://github.com/rrze-likwid/likwid/wiki/Haswell-EP#home-agent-counters)
     - [Ring-to-ring interface counters](https://github.com/rrze-likwid/likwid/wiki/Haswell-EP#ring-to-ring-interface-counters)
     - [QPI interface fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Haswell-EP#qpi-interface-fixed-purpose-counters)
@@ -194,8 +194,8 @@ The Intel&reg; Haswell EP/EN/EX microarchitecture provides one register for the 
 
 ### Socket-wide counters
 
-#### Power counters
-The Intel&reg; Haswell EP/EN/EX microarchitecture provides measurements of the current power consumption through the RAPL interface.
+#### Energy counters
+The Intel&reg; Haswell EP/EN/EX microarchitecture provides measurements of the current energy consumption through the RAPL interface.
 ##### Counters
 <TABLE>
 <TR>

@@ -6,6 +6,10 @@ To use LIKWID you have to turn of power management on the MIC. LIKWID relies on
 RDTSC being used for wallclock time. On the MIC this is only given if power
 management is turned off. This can be configured in
 /etc/sysconfig/mic/default.conf.
+Moreover, you have to set the RPATH variable in make/include_MIC.mk to point to
+the Intel libraries libimf.so, libiomp*.so. Since the likwid-lua executable needs
+to be set suid-root, the LD_LIBRARY_PATH is ignored at its startup. Also the executable
+that should be measured with likwid-perfctr must have correct rpath settings.
 
 At the end of this file the power management is configured. The following
 configuration worked:

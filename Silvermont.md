@@ -14,7 +14,7 @@ The input file for the events on Intel&reg; Silvermont can be found [here](https
     - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Silvermont#general-purpose-counters)
     - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Silvermont#thermal-counter)
 - [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Silvermont#socket-wide-counters)
-    - [Power counters](https://github.com/rrze-likwid/likwid/wiki/Silvermont#power-counters)
+    - [Energy counters](https://github.com/rrze-likwid/likwid/wiki/Silvermont#energy-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
@@ -147,8 +147,8 @@ The Intel&reg; Silvermont microarchitecture provides one register for the curren
 </TABLE>
 
 ### Socket-wide counters
-#### Power counters
-The Intel&reg; Silvermont microarchitecture provides measurements of the current power consumption through the RAPL interface.
+#### Energy counters
+The Intel&reg; Silvermont microarchitecture provides measurements of the current energy consumption through the RAPL interface.
 ##### Counters
 <TABLE>
 <TR>

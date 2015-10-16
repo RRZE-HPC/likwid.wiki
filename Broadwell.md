@@ -14,7 +14,7 @@ The input file for the events on Intel&reg; Broadwell can be found [here](https:
     - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Broadwell#general-purpose-counters)
     - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Broadwell#thermal-counter)
 - [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Broadwell#socket-wide-counter)
-    - [Power counters](https://github.com/rrze-likwid/likwid/wiki/Broadwell#power-counters)
+    - [Energy counters](https://github.com/rrze-likwid/likwid/wiki/Broadwell#energy-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
@@ -178,8 +178,8 @@ The Intel&reg; Broadwell microarchitecture provides one register for the current
 </TABLE>
 
 ### Socket-wide counters
-#### Power counters
-The Intel&reg; Broadwell microarchitecture provides measurements of the current power consumption through the RAPL interface.
+#### Energy counters
+The Intel&reg; Broadwell microarchitecture provides measurements of the current energy consumption through the RAPL interface.
 ##### Counters
 <TABLE>
 <TR>

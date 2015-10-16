@@ -14,7 +14,7 @@ The input file for the events on Intel&reg; SandyBridge EP/EN can be found [here
     - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#general-purpose-counters)
     - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#thermal-counter)
 - [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#socket-wide-counters)
-    - [Power counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#power-counters)
+    - [Energy counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#energy-counters)
     - [Memory controller fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#memory-controller-fixed-purpose-counters)
     - [Memory controller general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#memory-controller-general-purpose-counters)
     - [Last Level cache counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#last-level-cache-counters)
@@ -173,8 +173,8 @@ The Intel&reg; SandyBridge EP/EN microarchitecture provides one register for the
 </TABLE>
 
 ### Socket-wide counters
-#### Power counters
-The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the current power consumption through the RAPL interface.
+#### Energy counters
+The Intel&reg; SandyBridge EP/EN microarchitecture provides measurements of the current energy consumption through the RAPL interface.
 ##### Counters
 <TABLE>
 <TR>

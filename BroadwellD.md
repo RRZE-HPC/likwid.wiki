@@ -14,7 +14,7 @@ The input file for the events on Intel&reg; Broadwell D can be found [here](http
     - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#general-purpose-counters)
     - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#thermal-counter)
 - [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#socket-wide-counters)
-    - [Power counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#power-counters)
+    - [Energy counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#energy-counters)
     - [Home Agent counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#home-agent-counters)
     - [Last Level cache counters](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#last-level-cache-counters)
     - [Uncore management fixed-purpose counter](https://github.com/rrze-likwid/likwid/wiki/BroadwellD#uncore-management-fixed-purpose-counter)
@@ -188,8 +188,8 @@ The Intel&reg; Broadwell D microarchitecture provides one register for the curre
 </TABLE>
 
 ### Socket-wide counters
-#### Power counters
-The Intel&reg; Broadwell D microarchitecture provides measurements of the current power consumption through the RAPL interface.
+#### Energy counters
+The Intel&reg; Broadwell D microarchitecture provides measurements of the current energy consumption through the RAPL interface.
 ##### Counters
 <TABLE>
 <TR>

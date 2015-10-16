@@ -13,9 +13,8 @@ The input file for the events on Intel&reg; Haswell can be found [here](https://
     - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#fixed-purpose-counters)
     - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#general-purpose-counters)
     - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Haswell#thermal-counter)
-    - [Software counter](https://github.com/rrze-likwid/likwid/wiki/Haswell#software-counter)
 - [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#socket-wide-counters)
-    - [Power counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#power-counters)
+    - [Energy counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#energy-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
@@ -177,51 +176,7 @@ The Intel&reg; Haswell microarchitecture provides one register for the current c
 </TR>
 </TABLE>
 
-#### Software counter
-The perf_event kernel interface provides some software/operating system events. Added at commit https://github.com/rrze-likwid/likwid/commit/12212d14ee1df5ec155df128859b062d06af9559
-##### Counters
-<TABLE>
-<TR>
-  <TH>Counter name</TH>
-  <TH>Event name</TH>
-</TR>
-<TR>
-  <TD>PERF0</TD>
-  <TD>*</TD>
-</TR>
-<TR>
-  <TD>PERF1</TD>
-  <TD>*</TD>
-</TR>
-<TR>
-  <TD>PERF2</TD>
-  <TD>*</TD>
-</TR>
-<TR>
-  <TD>PERF3</TD>
-  <TD>*</TD>
-</TR>
-<TR>
-  <TD>PERF4</TD>
-  <TD>*</TD>
-</TR>
-<TR>
-  <TD>PERF5</TD>
-  <TD>*</TD>
-</TR>
-<TR>
-  <TD>PERF6</TD>
-  <TD>*</TD>
-</TR>
-<TR>
-  <TD>PERF7</TD>
-  <TD>*</TD>
-</TR>
-<TR>
-  <TD>PERF8</TD>
-  <TD>*</TD>
-</TR>
-</TABLE>
+
 
 ##### Available Options
 <TABLE>
@@ -240,8 +195,8 @@ The perf_event kernel interface provides some software/operating system events. 
 </TABLE>
 
 ### Socket-wide counters
-#### Power counters
-The Intel&reg; Haswell microarchitecture provides measurements of the current power consumption through the RAPL interface.
+#### Energy counters
+The Intel&reg; Haswell microarchitecture provides measurements of the current energy consumption through the RAPL interface.
 ##### Counters
 <TABLE>
 <TR>

@@ -14,7 +14,7 @@ The input file for the events on Intel&reg; SandyBridge can be found [here](http
     - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#general-purpose-counters)
     - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#thermal-counter)
 - [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#socket-wide-counters)
-    - [Power counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#power-counters)
+    - [Energy counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge#energy-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
@@ -161,8 +161,8 @@ The Intel&reg; SandyBridge microarchitecture provides one register for the curre
 </TABLE>
 
 ### Socket-wide counters
-#### Power counters
-The Intel&reg; SandyBridge microarchitecture provides measurements of the current power consumption through the RAPL interface.
+#### Energy counters
+The Intel&reg; SandyBridge microarchitecture provides measurements of the current energy consumption through the RAPL interface.
 ##### Counters
 <TABLE>
 <TR>
