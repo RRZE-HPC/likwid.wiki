@@ -39,6 +39,7 @@ For architecture specific information for likwid-perfctr about available counter
  - [[Haswell EP/EN/EX|Haswell-EP]] : Support for energy counters. Full support for Uncore.
  - [[Broadwell|Broadwell]] : Support for energy counters.
  - [[Broadwell Xeon D|BroadwellD]] : Support for energy counters. Full support for Uncore.
+ - [[Broadwell Xeon EP|BroadwellEP]] : Suppoer for energy counters. No Uncore support.
  - [[Skylake|Skylake]] : Support for energy counters.
  - [[Intel Xeon Phi|KNC]] : Intel Xeon Phi KNC
 
