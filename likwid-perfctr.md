@@ -139,7 +139,7 @@ To use likwid-perfctr for a serial application execute, e.g.:
 $ likwid-perfctr  -C S1:0  -g FLOPS_DP  ./a.out
 ```
 
-This will pin the application to the first core (index `0`) on socket one (`S1`) and measure the performance group `FLOPS_DP` on this core. The output for the serial application could look like as follows:
+This will pin the application to the first core (index `0`) on socket one (`S1`) and measure the performance group `FLOPS_DP` on this core. A explanation can be found on the page [[likwid-pin|likwid-pin]]. The output for the serial application could look like as follows:
 ```
 --------------------------------------------------------------------------------
 CPU name:	Intel(R) Xeon(R) CPU E5-2690 v2 @ 3.00GHz
@@ -243,11 +243,14 @@ Group 1:
 +---------------------------+-----------+-----------+-----------+-------------+
 ```
 
-Please note that in previous version of LIKWID you had to specify the OpenMP implementation used. This is not necessary anymore. LIKWID will figure out the relevant properties of the code itself. On newer processors there is one issue related to Uncore events. The Uncore counters measure per socket. Therefore likwid-perfctr has a socket lock which ensures that only one thread per socket starts the counters and only one thread per socket stops them. The first thread arriving in start or stop gets the lock. Be aware that in the statistics tables, the processors that haven't measured the Uncore event are included.
+Please note that in previous version of LIKWID you had to specify the OpenMP implementation used. This is not necessary anymore. LIKWID uses a pinning library that overloads the call of `pthread_create`, the thread creation procedure used by many threading solutions (of course PThreads but also OpenMP, Cilk+, C++11 threads).
+
+On newer processors there is one issue related to Uncore events. The Uncore counters measure per socket. Therefore likwid-perfctr has a socket lock which ensures that only one thread per socket starts the counters and only one thread per socket stops them. The first CPU initialized per socket gets and keeps the lock for the whole execution time. Be aware that in the statistics tables, the processors that haven't measured the Uncore event are included, so only the values MAX and SUM are usable.
 
 ## Using custom event sets
 
-likwid-perfctr allows you to specify custom event sets. You can measure as many events in one event set as there are physical counters on an architecture. You specify the event set as a comma separated list of event/counter pairs. On Intel architectures, the fixed purpose events are added automatically to the event set if not already present. These fixed events are retired instructions, clock cycles with the current frequency and clock cycles of the reference clock.
+likwid-perfctr allows you to specify custom event sets. You can measure as many events in one event set as there are physical counters on an architecture. You specify the event set as a comma separated list of event/counter pairs. On Intel architectures, the fixed purpose events are added automatically to the event set if not already present. These fixed events are retired instructions (`INSTR_RETIRED_ANY:FIXC0`), clock cycles with the current frequency (`CPU_CLK_UNHALTED_CORE:FIXC1`) and clock cycles of the reference clock (`CPU_CLK_UNHALTED_REF:FIXC2`) while the CPU is running in unhalted state. 
+
 This could look like:
 ```
 $ likwid-perfctr -C 0-3 -g FP_COMP_OPS_EXE_SSE_FP_PACKED_DOUBLE:PMC0,FP_COMP_OPS_EXE_SSE_FP_SCALAR_DOUBLE:PMC1 ./a.out
@@ -282,18 +285,18 @@ Group 1:
 | FP_COMP_OPS_EXE_SSE_FP_SCALAR_DOUBLE STAT |   PMC1  |   40531639   |   9889323   |   10276947  |   10132909.75  | 
 +-------------------------------------------+---------+--------------+-------------+-------------+----------------+
 ```
-The custom event set is `FP_COMP_OPS_EXE_SSE_FP_PACKED_DOUBLE:PMC0,FP_COMP_OPS_EXE_SSE_FP_SCALAR_DOUBLE:PMC1`. It defines two events programmed at the counters `PMC0` and `PMC1`. The events for the counters `FIXC0` to `FIXC2` are added automatically for Intel platforms that support these events. The event `Runtime (RDTSC) [s]` and its counter `TSC` is a virtual event. It is not possible to define this event or counter in a custom event set. Normally the runtime of an application is printed in the metrics tables but there are no derived metrics for custom event sets. To give a complete overview also for custom event sets, the runtime is printed as virtual event.
+The custom event set is `FP_COMP_OPS_EXE_SSE_FP_PACKED_DOUBLE:PMC0,FP_COMP_OPS_EXE_SSE_FP_SCALAR_DOUBLE:PMC1`. It defines two events programmed at the counters `PMC0` and `PMC1`. The automatically added events for the counters `FIXC0`, `FIXC0` abd `FIXC2` for Intel platforms. The event `Runtime (RDTSC) [s]` and its counter `TSC` is a virtual event. It is not possible to define this event or counter in a custom event set. Normally the runtime of an application is printed in the metrics tables defined by performance groups. Custom event sets have no derived metrics. To give a complete overview also for custom event sets, the runtime is printed as virtual event.
 
 ## Performance groups
 
-For common tasks there exist pre-configured event sets. These groups provide useful event sets and compute common derived metrics. We try to provide a basic set of common groups on all architectures. Due to the differing capabilities, some groups may be processor specific. You can print available groups on an architecture with `likwid-perfctr -a`. For processor specific information about what events are chosen for the groups use the `-H -g group` switch. This gives you detailed documentation from which events the derived metrics are computed.
+For common tasks there exist pre-configured event sets. These groups provide useful event sets and compute common derived metrics. We try to provide a basic set of common groups on all architectures. Due to the differing capabilities some groups may be processor specific. You can print available groups on an architecture with `likwid-perfctr -a`. For processor specific information about what events are chosen for the groups use the `-H -g group` switch. This gives you detailed documentation from which events the derived metrics are computed.
 
 ## Using multiple event sets or performance groups in a single run
 Starting with LIKWID version 4.0.0 it is possible to measure multiple performance groups or custom event sets. Each event set can use all available performance counters. The event sets are switched periodically in a round-robin fashion. The default switch period is 2 seconds but you can alter this time on commandline.
 ```
 $ likwid-perfctr -C S0:0-3 -g L2 -g L3 -T 500ms ./a.out
 ```
-This call measures the application pinned on the first 4 cores of socket 0. It starts with measuring the L2 performance group and after 500 milliseconds, it switches to the L3 group. Again, after 500ms, the L2 group is programmed and measured again. The output prints both performance groups but only for the time that they are measured, hence `runtime_L2 + runtime_L3 = runtime_a.out`. The derived metrics use the group runtime, not the overall runtime. There is no extrapolation or anything similar done. If you want to know e.g. the L2 data volume for the whole run (under the assumption that it grows linear), you have to scale it yourself. Multiple groups are not supported by the stethoscope mode!
+This call measures the application pinned on the first 4 cores of socket 0. It starts with measuring the L2 performance group and after 500 milliseconds, it switches to the L3 group. Again, after 500ms, the L2 group is programmed and measured again. The output prints the results of both performance groups but only for the time that they are measured, hence `runtime_L2 + runtime_L3 = runtime_a.out`. The derived metrics use the group runtime, not the overall runtime. There is no extrapolation or anything similar done. If you want to know e.g. the L2 data volume for the whole run (under the assumption that it grows linear), you have to scale it yourself. Multiple groups are not supported by the stethoscope mode!
 
 ## Using the Marker API
 
@@ -476,7 +479,7 @@ monitoring backend.
 
 **Notice:** [[likwid-mpirun|likwid-mpirun]] offers an easier interface to measure hardware performance counters for MPI and hybrid applications.
 
-To use likwid-perfctr for a MPI program, the most important issue is to care for the pinning of the processes to cores and to instruct likwid-perfctr which core belong to which process. The current solution to this problem is to pin the MPI process with a taskset and call likwid-perfctr with `-c L:N:0` notation to
+To use likwid-perfctr for a MPI program, the most important issue is to care for the pinning of the processes to cores and to instruct likwid-perfctr which core belong to which process. The current solution to this problem is to pin the MPI process with a taskset and call likwid-perfctr with `-c N:0` notation to
 enable logical pinning inside this cpuset. In order to distinguish the output for multiple processes the `-o` option allows to output all results to a file. 
 
 The following placeholders can be used in the output file name:
@@ -489,5 +492,6 @@ The following placeholders can be used in the output file name:
 The output filename is specified as:
 
 ```
-$ likwid-perfctr -c L:N:0 -g FLOPS_DP -o test_%h_%p.txt  ./a.out
+$ mpiexec -np <numberofProcesses> likwid-perfctr -c L:N:0 -g FLOPS_DP -o test_%h_%p.txt  ./a.out
 ```
+A more detailed explanation of the combination LIKWID and MPI can be found at [[this page|TutorialMPI]].
