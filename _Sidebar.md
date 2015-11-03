@@ -42,6 +42,7 @@
         - [[Intel Haswell EP/EN/EX|Haswell EP]]
         - [[Intel Broadwell|Broadwell]]
         - [[Intel Broadwell D|BroadwellD]]
+        - [[Intel Broadwell EP|BroadwellEP]]
         - [[Intel Skylake|Skylake]]
 
 - Tutorials
