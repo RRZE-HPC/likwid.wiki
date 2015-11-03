@@ -46,7 +46,8 @@
 
 - Tutorials
     - [[Starting with LIKWID|TutorialStart]]
-    - [[NUMA|TutorialNUMA]]
+    - [[LIKWID and NUMA|TutorialNUMA]]
+    - [[LIKWID and MPI|TutorialMPI]]
     - [[Marker API with C/C++|TutorialMarkerC]]
     - [[Marker API with Fortran90|TutorialMarkerF90]]
     - [[LIKWID API with C/C++|TutorialLikwidC]]
