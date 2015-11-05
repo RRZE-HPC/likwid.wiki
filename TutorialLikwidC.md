@@ -31,7 +31,7 @@ Empty and delete the data structures of the topology module. The data structures
 Close the connection to the performance monitoring module. Except `perfmon_init(...)` no other call starting with `perfmon_` should be called afterwards.
 
 ## Example code
-An example code can be found here: https://github.com/rrze-likwid/likwid/blob/master/examples/C-likwidAPI.c
+An example code can be found here: https://github.com/RRZE-HPC/likwid/blob/master/examples/C-likwidAPI.c
 
 ## Complete interface
 In order to see the complete interface, create the HTML documentation with `make docs` by now, I will add Wiki pages as soon as I have time.

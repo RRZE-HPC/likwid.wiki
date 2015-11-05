@@ -3,18 +3,18 @@
 ## Performance groups
 
 
-[AMD Interlagos Performance groups](https://github.com/rrze-likwid/likwid/tree/master/groups/interlagos)
+[AMD Interlagos Performance groups](https://github.com/RRZE-HPC/likwid/tree/master/groups/interlagos)
 
 
 ## Events
-The input file for the events on AMD K8 can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_interlagos_events.txt). 
+The input file for the events on AMD K8 can be found [here](https://github.com/RRZE-HPC/likwid/blob/master/src/includes/perfmon_interlagos_events.txt). 
 
 ## Counters
 
-- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/Interlagos#core-local-counters)
-    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Interlagos#general-purpose-counters)
-- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Interlagos#socket-wide-counters)
-    - [Northbridge general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Interlagos#northbridge-general-purpose-counters)
+- [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/Interlagos#core-local-counters)
+    - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Interlagos#general-purpose-counters)
+- [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Interlagos#socket-wide-counters)
+    - [Northbridge general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Interlagos#northbridge-general-purpose-counters)
 
 ### Core-local counters
 #### General-purpose counters
@@ -59,25 +59,25 @@ The AMD&reg; Interlagos microarchitecture provides 6 general-purpose counters co
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#kernel">kernel</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#kernel">kernel</A></TD>
   <TD>N</TD>
   <TD>Set bit 17 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD>The value for threshold can range between 0x0 and 0x1F</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>

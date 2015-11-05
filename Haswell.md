@@ -3,18 +3,18 @@
 ## Performance groups
 
 
-[Intel&reg; Haswell Performance groups](https://github.com/rrze-likwid/likwid/tree/master/groups/haswell)
+[Intel&reg; Haswell Performance groups](https://github.com/RRZE-HPC/likwid/tree/master/groups/haswell)
 
 ## Events
-The input file for the events on Intel&reg; Haswell can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_haswell_events.txt). 
+The input file for the events on Intel&reg; Haswell can be found [here](https://github.com/RRZE-HPC/likwid/blob/master/src/includes/perfmon_haswell_events.txt). 
 
 ## Counters
-- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#core-local-counters)
-    - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#fixed-purpose-counters)
-    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#general-purpose-counters)
-    - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Haswell#thermal-counter)
-- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#socket-wide-counters)
-    - [Energy counters](https://github.com/rrze-likwid/likwid/wiki/Haswell#energy-counters)
+- [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/Haswell#core-local-counters)
+    - [Fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Haswell#fixed-purpose-counters)
+    - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Haswell#general-purpose-counters)
+    - [Thermal counter](https://github.com/RRZE-HPC/likwid/wiki/Haswell#thermal-counter)
+- [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Haswell#socket-wide-counters)
+    - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/Haswell#energy-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
@@ -47,13 +47,13 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#anythread">anythread</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#anythread">anythread</A></TD>
   <TD>N</TD>
   <TD>Set bit 2+(index*4) in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#kernel">kernel</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#kernel">kernel</A></TD>
   <TD>N</TD>
   <TD>Set bit (index*4) in config register</TD>
   <TD></TD>
@@ -95,43 +95,43 @@ The Intel&reg; Haswell microarchitecture provides 4 general-purpose counters con
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#kernel">kernel</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#kernel">kernel</A></TD>
   <TD>N</TD>
   <TD>Set bit 17 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#anythread">anythread</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#anythread">anythread</A></TD>
   <TD>N</TD>
   <TD>Set bit 21 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#in_transaction">in_transaction</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#in_transaction">in_transaction</A></TD>
   <TD>N</TD>
   <TD>Set bit 32 in config register</TD>
   <TD>Only available if Intel&reg; Transactional Synchronization Extensions are available</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#in_transaction_aborted">in_transaction_aborted</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#in_transaction_aborted">in_transaction_aborted</A></TD>
   <TD>N</TD>
   <TD>Set bit 33 in config register</TD>
   <TD>Only counter PMC2 and only if Intel&reg; Transactional Synchronization Extensions are available</TD>
@@ -148,13 +148,13 @@ The Intel&reg; Haswell microarchitecture provides measureing of offcore events i
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
   <TD>16 bit hex value</TD>
   <TD>Input value masked with 0x8077 and written to bits 0-15 in the OFFCORE_RESPONSE register</TD>
   <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/HSW">https://download.01.org/perfmon/HSW</A>.</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
   <TD>22 bit hex value</TD>
   <TD>Input value is written to bits 16-37 in the OFFCORE_RESPONSE register</TD>
   <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/HSW">https://download.01.org/perfmon/HSW</A>.</TD>
@@ -187,7 +187,7 @@ The Intel&reg; Haswell microarchitecture provides one register for the current c
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#kernel">kernel</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#kernel">kernel</A></TD>
   <TD>N</TD>
   <TD>Clear exclude_kernel bit in struct perf_event_attr.</TD>
   <TD></TD>

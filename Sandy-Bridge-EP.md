@@ -3,30 +3,30 @@
 ## Performance groups
 
 
-[Intel&reg; SandyBridge EP/EN Performance groups](https://github.com/rrze-likwid/likwid/tree/master/groups/sandybridgeEP)
+[Intel&reg; SandyBridge EP/EN Performance groups](https://github.com/RRZE-HPC/likwid/tree/master/groups/sandybridgeEP)
 
 ## Events
-The input file for the events on Intel&reg; SandyBridge EP/EN can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_sandybridgeEP_events.txt). 
+The input file for the events on Intel&reg; SandyBridge EP/EN can be found [here](https://github.com/RRZE-HPC/likwid/blob/master/src/includes/perfmon_sandybridgeEP_events.txt). 
 
 ## Counters
-- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#core-local-counters)
-    - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#fixed-purpose-counters)
-    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#general-purpose-counters)
-    - [Thermal counter](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#thermal-counter)
-- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#socket-wide-counters)
-    - [Energy counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#energy-counters)
-    - [Memory controller fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#memory-controller-fixed-purpose-counters)
-    - [Memory controller general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#memory-controller-general-purpose-counters)
-    - [Last Level cache counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#last-level-cache-counters)
-    - [Uncore management fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#uncore-management-fixed-purpose-counters)
-    - [Uncore management general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#uncore-management-general-purpose-counters)
-    - [QPI Link Layer fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#qpi-link-layer-fixed-purpose-counters)
-    - [QPI Link Layer general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#qpi-link-layer-general-purpose-counters)
-    - [Home Agent counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#home-agent-counters)
-    - [Power control unit fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#power-control-unit-fixed-purpose-counters)
-    - [Power control unit general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#power-control-unit-general-purpose-counters)
-    - [Ring-to-QPI counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#ring-to-qpi-counters)
-    - [Ring-to-PCIe counters](https://github.com/rrze-likwid/likwid/wiki/Sandy-Bridge-EP#ring-to-pcie-counters)
+- [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#core-local-counters)
+    - [Fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#fixed-purpose-counters)
+    - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#general-purpose-counters)
+    - [Thermal counter](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#thermal-counter)
+- [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#socket-wide-counters)
+    - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#energy-counters)
+    - [Memory controller fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#memory-controller-fixed-purpose-counters)
+    - [Memory controller general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#memory-controller-general-purpose-counters)
+    - [Last Level cache counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#last-level-cache-counters)
+    - [Uncore management fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#uncore-management-fixed-purpose-counters)
+    - [Uncore management general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#uncore-management-general-purpose-counters)
+    - [QPI Link Layer fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#qpi-link-layer-fixed-purpose-counters)
+    - [QPI Link Layer general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#qpi-link-layer-general-purpose-counters)
+    - [Home Agent counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#home-agent-counters)
+    - [Power control unit fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#power-control-unit-fixed-purpose-counters)
+    - [Power control unit general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#power-control-unit-general-purpose-counters)
+    - [Ring-to-QPI counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#ring-to-qpi-counters)
+    - [Ring-to-PCIe counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge-EP#ring-to-pcie-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
@@ -59,13 +59,13 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#anythread">anythread</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#anythread">anythread</A></TD>
   <TD>N</TD>
   <TD>Set bit 2+(index*4) in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#kernel">kernel</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#kernel">kernel</A></TD>
   <TD>N</TD>
   <TD>Set bit (index*4) in config register</TD>
   <TD></TD>
@@ -105,31 +105,31 @@ The Intel&reg; SandyBridge EP/EN microarchitecture provides 4 general-purpose co
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#kernel">kernel</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#kernel">kernel</A></TD>
   <TD>N</TD>
   <TD>Set bit 17 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#anythread">anythread</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#anythread">anythread</A></TD>
   <TD>N</TD>
   <TD>Set bit 21 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>
@@ -145,13 +145,13 @@ The Intel&reg; SandyBridge EP/EN microarchitecture provides measureing of offcor
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
   <TD>16 bit hex value</TD>
   <TD>Input value masked with 0x8FFF and written to bits 0-15 in the OFFCORE_RESPONSE register</TD>
   <TD>Check the <A HREF="http://www.Intel&reg;&reg;.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg;&reg;&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/JKT">https://download.01.org/perfmon/JKT</A>.</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
   <TD>22 bit hex value</TD>
   <TD>Input value is written to bits 16-37 in the OFFCORE_RESPONSE register</TD>
   <TD>Check the <A HREF="http://www.Intel&reg;&reg;.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg;&reg;&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/JKT">https://download.01.org/perfmon/JKT</A>.</TD>
@@ -254,19 +254,19 @@ The uncore management performance counters are exposed to the operating system t
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>
@@ -311,43 +311,43 @@ The Last Level cache performance counters are exposed to the operating system th
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#opcode0xxxxx">opcode</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#opcode0xxxxx">opcode</A></TD>
   <TD>9 bit opcode identifier, see uncore performance monitoring guide for SandyBridge</TD>
   <TD>Set bits 23-31 in CBOX filter register MSR_UNC_C&lt;0-7&gt;_PMON_BOX_FILTER</TD>
   <TD>LIKWID checks whether the given value is a valid opcode. A list of all valid opcodes can be found in the <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 uncore monitoring guide</A></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#state0xxxxx">state</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#state0xxxxx">state</A></TD>
   <TD>5 bit state representation</TD>
   <TD>Set bits 18-22 in CBOX filter register MSR_UNC_C&lt;0-7&gt;_PMON_BOX_FILTER</TD>
   <TD>F: 0x10,<BR>M: 0x08,<BR>E: 0x04,<BR>S: 0x02,<BR>I: 0x01</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#nid">nid</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#nid">nid</A></TD>
   <TD>8 bit node ID</TD>
   <TD>Set bits 10-17 in CBOX filter register MSR_UNC_C&lt;0-7&gt;_PMON_BOX_FILTER</TD>
   <TD>Note that for Node ID 0 the hex value should be 0x01.</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#tid">tid</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#tid">tid</A></TD>
   <TD>5 bit thread ID value</TD>
   <TD>Set bits 0-4 in CBOX filter register MSR_UNC_C&lt;0-7&gt;_PMON_BOX_FILTER</TD>
   <TD>Bit 0 means physical or logical thread, bits 1-3 the core ID</TD>
@@ -412,19 +412,19 @@ The uncore management performance counters are exposed to the operating system t
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>5 bit hex value</TD>
   <TD>Set bits 24-28 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>
@@ -490,43 +490,43 @@ The QPI hardware performance counters are exposed to the operating system throug
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>5 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
   <TD>32 bit hex address</TD>
   <TD>Input value masked with 0x8003FFF8 and written to bits 0-31 in the PCI_UNC_QPI_PMON_MATCH_0 register of PCI device</TD>
   <TD>Only if corresponding device available. See <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 uncore monitoring guide</A> for fields in PCI_UNC_QPI_PMON_MATCH_0</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
   <TD>20 bit hex address</TD>
   <TD>Input value masked with 0x000F000F and written to bits 0-19 in the PCI_UNC_QPI_PMON_MATCH_1 register of PCI device</TD>
   <TD>Only if corresponding device available. See <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 uncore monitoring guide</A> for fields in PCI_UNC_QPI_PMON_MATCH_1</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#mask0-30xxxxx">mask0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#mask0-30xxxxx">mask0</A></TD>
   <TD>32 bit hex address</TD>
   <TD>Input value masked with 0x8003FFF8 and written to bits 0-31 in the PCI_UNC_QPI_PMON_MASK_0 register of PCI device</TD>
   <TD>Only if corresponding device available. See <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 uncore monitoring guide</A> for fields in PCI_UNC_QPI_PMON_MASK_0</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#mask0-30xxxxx">mask0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#mask0-30xxxxx">mask0</A></TD>
   <TD>20 bit hex address</TD>
   <TD>Input value masked with 0x000F000F and written to bits 0-19 in the PCI_UNC_QPI_PMON_MASK_1 register of PCI device</TD>
   <TD>Only if corresponding device available. See <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 uncore monitoring guide</A> for fields in PCI_UNC_QPI_PMON_MASK_1</TD>
@@ -571,31 +571,31 @@ The HA hardware performance counters are exposed to the operating system through
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#opcode0xxxxx">opcode</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#opcode0xxxxx">opcode</A></TD>
   <TD>6 bit hex value</TD>
   <TD>Set bits 0-5 in PCI_UNC_HA_PMON_OPCODEMATCH register of PCI device</TD>
   <TD>A table of all valid opcodes can be found in the <A HREF="http://www.intel.de/content/www/de/de/processors/xeon/xeon-e5-2600-uncore-guide.html">Intel&reg; E5-2600 uncore monitoring guide</A>.</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
   <TD>46 bit hex address</TD>
   <TD>Extract bits 6-31 and set bits 6-31 in PCI_UNC_HA_PMON_ADDRMATCH0 register of PCI device<BR>Extract bits 32-45 and set bits 0-13 in PCI_UNC_HA_PMON_ADDRMATCH1 register of PCI device</TD>
   <TD></TD>
@@ -663,42 +663,42 @@ The PCU performance counters are exposed to the operating system through the MSR
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>5 bit hex value</TD>
   <TD>Set bits 24-28 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
   <TD>32 bit hex value</TD>
   <TD>Set bits 0-31 in<BR>MSR_UNC_PCU_PMON_BOX_FILTER register</TD>
   <TD>Band0: bits 0-7,<BR>Band1: bits 8-15,<BR>Band2: bits 16-23,<BR>Band3: bits 24-31</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#occupancy0xxxxx">occupancy</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#occupancy0xxxxx">occupancy</A></TD>
   <TD>2 bit hex value</TD>
   <TD>Set bit 14-15 in config register</TD>
   <TD>Cores<BR>in C0: 0x1,<BR>in C3: 0x2,<BR>in C6: 0x3</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#occ_edgedetect">occ_edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#occ_edgedetect">occ_edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 31 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#occ_invert">occ_invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#occ_invert">occ_invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 30 in config register</TD>
   <TD></TD>
@@ -739,19 +739,19 @@ The R3QPI performance counters are exposed to the operating system through PCI i
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>
@@ -795,19 +795,19 @@ The R2PCIe performance counters are exposed to the operating system through a PC
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>

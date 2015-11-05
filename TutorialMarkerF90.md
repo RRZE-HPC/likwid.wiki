@@ -28,7 +28,7 @@ Switch to the next eventset. If only a single eventset is given, the function pe
 Finalize the Marker API and write the aggregated results of all regions to a file that is picked up by [[likwid-perfctr|likwid-perfctr]] for evaulation.
 
 # Instrumenting the code
-The instrumentation is done similar to the [[C/C++ Marker API|TutorialMarkerC]]. An example of the Fortran90 Marker API can be found here: https://github.com/rrze-likwid/likwid/blob/master/examples/F-markerAPI.F90
+The instrumentation is done similar to the [[C/C++ Marker API|TutorialMarkerC]]. An example of the Fortran90 Marker API can be found here: https://github.com/RRZE-HPC/likwid/blob/master/examples/F-markerAPI.F90
 
 # Build and Run application
 The building of the instrumented application is similar to the [[C/C++ Marker API|TutorialMarkerC]]. Sure, the Fortran90 Marker API only works if LIKWID was built with `FORTRAN_INTERFACE = true` in the `config.mk` file. The Fortran90 module is installed to the include path. Determine the paths:

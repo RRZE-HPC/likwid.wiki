@@ -32,7 +32,7 @@ Get the result for the event string identified by `gid` for the event `eid` and 
 Finalize the performance monitoring module of LIKWID. Don't use any of the module functions afterwards.
 
 ## Example code
-An example code can be found here: https://github.com/rrze-likwid/likwid/blob/master/examples/Lua-likwidAPI.lua
+An example code can be found here: https://github.com/RRZE-HPC/likwid/blob/master/examples/Lua-likwidAPI.lua
 
 ## Complete interface
 In order to see the complete interface, create the HTML documentation with `make docs` by now, I will add Wiki pages as soon as I have time.

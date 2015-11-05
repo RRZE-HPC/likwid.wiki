@@ -4,18 +4,18 @@ The Intel&reg; Westmere microarchitecture has the same features as the Intel&reg
 ## Performance groups
 
 
-[Intel&reg; Westmere Performance groups](https://github.com/rrze-likwid/likwid/tree/master/groups/westmere)
+[Intel&reg; Westmere Performance groups](https://github.com/RRZE-HPC/likwid/tree/master/groups/westmere)
 
 ## Events
-The input file for the events on Intel&reg; Westmere can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_westmere_events.txt). 
+The input file for the events on Intel&reg; Westmere can be found [here](https://github.com/RRZE-HPC/likwid/blob/master/src/includes/perfmon_westmere_events.txt). 
 
 ## Counters
-- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/Westmere#core-local-counters)
-    - [Fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Westmere#fixed-purpose-counters)
-    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Westmere#general-purpose-counters)
-- [Socket-wide counters](https://github.com/rrze-likwid/likwid/wiki/Westmere#socket-wide-counters)
-    - [Uncore fixed-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Westmere#uncore-fixed-purpose-counters)
-    - [Uncore general-purpose counters](https://github.com/rrze-likwid/likwid/wiki/Westmere#uncore-general-purpose-counters)
+- [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/Westmere#core-local-counters)
+    - [Fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Westmere#fixed-purpose-counters)
+    - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Westmere#general-purpose-counters)
+- [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Westmere#socket-wide-counters)
+    - [Uncore fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Westmere#uncore-fixed-purpose-counters)
+    - [Uncore general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Westmere#uncore-general-purpose-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
@@ -48,13 +48,13 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#anythread">anythread</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#anythread">anythread</A></TD>
   <TD>N</TD>
   <TD>Set bit 2+(index*4) in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#kernel">kernel</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#kernel">kernel</A></TD>
   <TD>N</TD>
   <TD>Set bit (index*4) in config register</TD>
   <TD></TD>
@@ -94,31 +94,31 @@ The Intel&reg; Westmere microarchitecture provides 4 general-purpose counters co
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#kernel">kernel</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#kernel">kernel</A></TD>
   <TD>N</TD>
   <TD>Set bit 17 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#anythread">anythread</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#anythread">anythread</A></TD>
   <TD>N</TD>
   <TD>Set bit 21 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>
@@ -134,13 +134,13 @@ The Intel&reg; Westmere microarchitecture provides measuring of offcore events i
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Input value masked with 0xFF and written to bits 0-7 in the OFFCORE_RESPONSE register</TD>
   <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/WSM-EP-SP">https://download.01.org/perfmon/WSM-EP-SP</A>.</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Input value masked with 0xF7 and written to bits 8-15 in the OFFCORE_RESPONSE register</TD>
   <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/WSM-EP-SP">https://download.01.org/perfmon/WSM-EP-SP</A>.</TD>
@@ -212,37 +212,37 @@ The Intel&reg; Westmere microarchitecture provides 8 general-purpose counters fo
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#anythread">anythread</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#anythread">anythread</A></TD>
   <TD>N</TD>
   <TD>Set bit 21 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#opcode0xxxxx">opcode</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#opcode0xxxxx">opcode</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 40-47 in MSR_UNCORE_ADDR_OPCODE_MATCH register</TD>
   <TD>A list of valid opcodes can be found in the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A>.</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
   <TD>40 bit physical memory address</TD>
   <TD>Extract bits 3-39 from address and write them to bits 3-39 in MSR_UNCORE_ADDR_OPCODE_MATCH register</TD>
   <TD></TD>

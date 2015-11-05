@@ -29,4 +29,4 @@ This would enable LIKWID to perform instruction-based, cycle-based or even UOPs 
 PROBLEM: Not working without kernel module. Either perf_event or own module. We don't want to use perf_event for HW events, but maybe we could use it only for interrupt-enabled events.
 
 ## Use software events provided by perf_event
-Added Support for Intel Haswell Desktop Systems in Commit https://github.com/rrze-likwid/likwid/commit/12212d14ee1df5ec155df128859b062d06af9559 . Other Architectures follow.
+Added Support for Intel Haswell Desktop Systems in Commit https://github.com/RRZE-HPC/likwid/commit/12212d14ee1df5ec155df128859b062d06af9559 . Other Architectures follow.

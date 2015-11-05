@@ -20,15 +20,15 @@ PowerManagement "cpufreq_off;corec6_off;pc3_off;pc6_off"
 ## Performance groups
 
 
-[Intel&reg; Xeon Phi Performance groups](https://github.com/rrze-likwid/likwid/tree/master/groups/phi)
+[Intel&reg; Xeon Phi Performance groups](https://github.com/RRZE-HPC/likwid/tree/master/groups/phi)
 
 ## Events
-The input file for the events on Intel&reg; Xeon Phi can be found [here](https://github.com/rrze-likwid/likwid/blob/master/src/includes/perfmon_phi_events.txt). 
+The input file for the events on Intel&reg; Xeon Phi can be found [here](https://github.com/RRZE-HPC/likwid/blob/master/src/includes/perfmon_phi_events.txt). 
 
 ## Counters
 
-- [Core-local counters](https://github.com/rrze-likwid/likwid/wiki/KNC#core-local-counters)
-    - [General-purpose counters](https://github.com/rrze-likwid/likwid/wiki/KNC#general-purpose-counters)
+- [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/KNC#core-local-counters)
+    - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/KNC#general-purpose-counters)
 
 ### Core-local counters
 #### General-purpose counters
@@ -57,31 +57,31 @@ The Intel&reg; Xeon Phi microarchitecture provides 2 general-purpose counters co
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#kernel">kernel</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#kernel">kernel</A></TD>
   <TD>N</TD>
   <TD>Set bit 17 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#anythread">anythread</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#anythread">anythread</A></TD>
   <TD>N</TD>
   <TD>Set bit 21 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 24-31 in config register</TD>
   <TD></TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/rrze-likwid/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
   <TD>N</TD>
   <TD>Set bit 23 in config register</TD>
   <TD></TD>
