@@ -368,6 +368,7 @@ LIKWID_MARKER_GET("Compute", nevents, events, time, count)
 ```
 where `nevents` is `int*` defining the length of the given array `events` (type `double*`) and contains the number of filled entries at return. `time` has type `double*` and `count` has type `int*`.
 
+**Note**: No whitespace characters are allowed in the region tag!
 
 ## Using the Marker API with Fortran 90
 
