@@ -3,23 +3,23 @@
 
 While there are already a bunch of tools around to measure hardware performance counters, a lightweight command line tool for simple end-to-end measurements was still missing. The Linux MSR module, providing an interface to access model specific registers from user space, allows us to read out hardware performance counters with an unmodified Linux kernel. Moreover, recent Intel systems provide Uncore hardware counter through PCI interfaces.
 
-likwid-perfctr supports the following modes:
+`likwid-perfctr` supports the following modes:
 
- - **wrapper mode**: Use likwid-perfctr as a wrapper to your application. You can measure without altering your code.
+ - **wrapper mode**: Use `likwid-perfctr` as a wrapper to your application. You can measure without altering your code.
  - **stethoscope mode**: Measure performance counters for a variable time duration independent of any code running.
  - **timeline mode**: Output performance metric in specified frequency (can be ms or s)
- - **marker API**: Only measure regions in your code, still likwid-perfctr controls what to measure.
+ - **marker API**: Only measure regions in your code, still `likwid-perfctr` controls what to measure.
 
-There are pre-configured event sets, called performance groups, with useful pre-selected event sets and derived metrics. Alternatively, you can specify a custom event set. In a single event set, you can measure as many events as there are physical counters on a given CPU respectively socket. See in the architecture specific pages for more details. likwid-perfctr will validate at startup if an event can be measured
+There are pre-configured event sets, called performance groups, with useful pre-selected event sets and derived metrics. Alternatively, you can specify a custom event set. In a single event set, you can measure as many events as there are physical counters on a given CPU respectively socket. See in the architecture specific pages for more details. `likwid-perfctr` will validate at startup if an event can be measured
 on a configured counter.
 
-Because likwid-perfctr performs simple end-to-end measurements and does not know anything about the code which gets executed, it is crucial to pin your application. The relation between the measurement and your code is solely through pinning. As LIKWID works in user-space there is no possibility to measure only a single process, LIKWID always measures CPUs or sockets. likwid-perfctr has all pinning functionality of [[likwid-pin|likwid-pin]] builtin. You need no additional tool for the pinning. Still you can control affinity yourself if you prefer.
+Because likwid-perfctr performs simple end-to-end measurements and does not know anything about the code which gets executed, it is crucial to pin your application. The relation between the measurement and your code is solely through pinning. As LIKWID works in user-space there is no possibility to measure only a single process, LIKWID always measures CPUs or sockets. `likwid-perfctr` has all pinning functionality of [[likwid-pin|likwid-pin]] builtin. You need no additional tool for the pinning. Still you can control affinity yourself if you prefer.
 
-likwid-perfctr's performance groups are simple text files and can be easily changed or extended. It is simple to create your own performance groups with custom derived metrics. In contrast to previous versions of LIKWID, no recompilation is needed anymore after changing a performance group.
+`likwid-perfctr`'s performance groups are simple text files and can be easily changed or extended. It is simple to create your own performance groups with custom derived metrics. In contrast to previous versions of LIKWID, no recompilation is needed anymore after changing a performance group.
 
 ## Supported architectures
 
-For architecture specific information for likwid-perfctr about available counters and related counter options click on the architecture links below.
+For architecture specific information for `likwid-perfctr` about available counters and related counter options click on the architecture links below.
 
 ### Intel:
 
@@ -63,7 +63,7 @@ If the MSR module is not compiled into the kernel right away, you have to load i
 # modprobe msr
 ```
 
-If you want to use likwid-perfctr from user space you have to set according rights on the device files on the /dev/cpu/\*/msr files. You can also introduce a special group which is allowed to read and write to the device
+If you want to use `likwid-perfctr` from user space you have to set according rights on the device files on the /dev/cpu/\*/msr files. You can also introduce a special group which is allowed to read and write to the device
 files.
 
 To set the basic rights for everyone, execute as root :
@@ -71,7 +71,7 @@ To set the basic rights for everyone, execute as root :
 # chmod o+rw /dev/cpu/*/msr
 ```
 
-See also the file INSTALL for further details. In security sensitive areas, as on multi user systems or HPC clusters the uncontrolled access to all MSR registers is a security problem. For solutions to this issue have a look at [[Build]] and [[likwid-accessD]].
+See also the file `INSTALL` for further details. In security sensitive areas, as on multi user systems or HPC clusters the uncontrolled access to all MSR registers is a security problem. For solutions to this issue have a look at [[Build]] and [[likwid-accessD]].
 
 ## Options
 
@@ -88,7 +88,7 @@ See also the file INSTALL for further details. In security sensitive areas, as o
 -M <0|1>		 Set how MSR registers are accessed, 0=direct, 1=accessDaemon
 -a			 List available performance groups
 -e			 List available events and counter registers
--E <string>              List available events and corresponding counters that match <string>
+-E <string>              List available events and corresponding counters that match <string> (case-insensitive)
 -i, --info		 Print CPU info
 -T <time>		 Switch eventsets with given frequency
 Modes:
@@ -109,7 +109,7 @@ $ likwid-perfctr -h
 ```
 
 There are two required flags: -c to configure for which cores the counters should be measured and -g to specify which group or event set you want to measure. The core id list is a comma separated list which can also contain ranges, e.g `1,2,4-7`. This list can be specified in all variants supported by [[likwid-pin|likwid-pin]], from physical processor ids to different logical variants. To figure out the thread
-and cache topology you can use [[likwid-topology|likwid-topology]]. As likwid-perfctr measures processors and has no knowledge about your process or threads, you have to ensure that your code you want to measure really runs on the processors you sense with likwid-perfctr. likwid-perfctr includes all functionality of [[likwid-pin|likwid-pin]] for pinning a threaded application. Alternatively you can also care yourself for the pinning with another tool or from within the code.
+and cache topology you can use [[likwid-topology|likwid-topology]]. As `likwid-perfctr` measures processors and has no knowledge about your process or threads, you have to ensure that your code you want to measure really runs on the processors you sense with `likwid-perfctr`. `likwid-perfctr` includes all functionality of [[likwid-pin|likwid-pin]] for pinning a threaded application. Alternatively you can also care yourself for the pinning with another tool or from within the code.
 
 For gathering information about hardware performance capabilities and
 performance groups use the `-a`, `-g` and `-H` switches.
@@ -119,12 +119,12 @@ Print all supported groups on a processor to stdout:
 $ likwid-perfctr -a
 ```
 
-To get a list with all supported counter registers and events call
+To get a list with all supported counter registers and events, call:
 ```
 $ likwid-perfctr -e | less
 ```
 
-To get a list with all supported events and corresponding counter registers that match a string call
+To get a list with all supported events and corresponding counter registers that match a string (case insensitive), call:
 ```
 $ likwid-perfctr -E <string>
 ```
@@ -133,14 +133,14 @@ A help text explaining a specific event group can be requested with `-H` togethe
 ```
 $ likwid-perfctr -H -g MEM
 ```
-This prints the Test below `LONG` in the performance group file. For custom performance groups, it is recommended to add a describing text and the formulas of the derived metrics.
+This prints the text below `LONG` in the performance group file. For custom performance groups, it is recommended to add a describing text and the formulas of the derived metrics.
 
 To use likwid-perfctr for a serial application execute, e.g.:
 ```
 $ likwid-perfctr  -C S1:0  -g FLOPS_DP  ./a.out
 ```
 
-This will pin the application to the first core (index `0`) on socket one (`S1`) and measure the performance group `FLOPS_DP` on this core. A explanation can be found on the page [[likwid-pin|likwid-pin]]. The output for the serial application could look like as follows:
+This will pin the application to the first core (index `0`) on socket one (`S1`) and measure the performance group `FLOPS_DP` on this core. A explanation for the CPU string notation can be found on the page [[likwid-pin|likwid-pin]]. The output for the serial application looks like this:
 ```
 --------------------------------------------------------------------------------
 CPU name:	Intel(R) Xeon(R) CPU E5-2690 v2 @ 3.00GHz
@@ -178,12 +178,14 @@ Group 1:
 The output will always consist of a table with the raw event counts and another table with derived metrics. The columns are the processor ids measured. If you measure more than one core, there is another table with statistical data like sum, minimum, maximum and average of all measured cores.
 
 In general, the events have the same naming as in the official processor manuals (substituted "." by "_"). The
-relevant manuals are the [Intel Software Development Manual 3B Appendix A](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html) and for AMD the [BIOS and Kernel Developers Guides (BKDG)](http://developer.amd.com/resources/documentation-articles/developer-guides-manuals/) of the appropriate processor. You can also have a look in the optimization manuals provided by the vendors for interesting event sets.
+relevant manuals are the [Intel Software Development Manual 3B Appendix A](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html) and for AMD the [BIOS and Kernel Developers Guides (BKDG)](http://developer.amd.com/resources/documentation-articles/developer-guides-manuals/) of the appropriate processor. You can also have a look in the optimization manuals provided by the vendors for interesting event sets or at Intel's Performance monitoring database (https://download.01.org/perfmon/).
+There are the `OFFCORE_RESPONSE` events on Intel systems that don't follow the Intel notation. You have to specify the bits for the filter registers yourself using the `OFFCORE_RESPONSE_0/1_OPTIONS` event with the event options `match0` (lower register part) and `match1` (higher register part).
+LIKWID also introduces some events that cannot be found in the official documentation. They are commonly known events with pre-configured event options.
 
 ## Basic threaded usage
 
 For threaded use nothing changes apart from the `-C` command line argument.
-The application must be compiled with OpenMP support. You do not need to set `OMP_NUM_THREADS`, this is done by likwid-perfctr according to the given CPU list.
+The application must be compiled with threading support. You do not need to set `OMP_NUM_THREADS` or `CILK_WORKERS`, this is done by `likwid-perfctr` according to the given CPU list. When the environment variables are already set, `likwid-perfctr` does not overwrite them.
 
 ```
 $ likwid-perfctr  -C 0-3 -g FLOPS_DP  ./a.out
@@ -244,13 +246,13 @@ Group 1:
 +---------------------------+-----------+-----------+-----------+-------------+
 ```
 
-Please note that in previous version of LIKWID you had to specify the OpenMP implementation used. This is not necessary anymore. LIKWID uses a pinning library that overloads the call of `pthread_create`, the thread creation procedure used by many threading solutions (of course PThreads but also OpenMP, Cilk+, C++11 threads).
+Please note that in previous versions of LIKWID you had to specify the threading implementation used. This is not necessary anymore. LIKWID uses a pinning library that overloads the call of `pthread_create`, the thread creation procedure used by many threading solutions (of course PThreads but also OpenMP, Cilk+, C++11 threads).
 
-On newer processors there is one issue related to Uncore events. The Uncore counters measure per socket. Therefore likwid-perfctr has a socket lock which ensures that only one thread per socket starts the counters and only one thread per socket stops them. The first CPU initialized per socket gets and keeps the lock for the whole execution time. Be aware that in the statistics tables, the processors that haven't measured the Uncore event are included, so only the values MAX and SUM are usable.
+On newer processors there is one issue related to Uncore events. The Uncore counters measure per socket. Therefore `likwid-perfctr` has a socket lock which ensures that only one thread per socket starts the counters and only one thread per socket stops them. The first CPU initialized per socket gets and keeps the lock for the whole execution time. Be aware that in the statistics tables, the processors that haven't measured the Uncore event are included, so only the values MAX and SUM are usable.
 
 ## Using custom event sets
 
-likwid-perfctr allows you to specify custom event sets. You can measure as many events in one event set as there are physical counters on an architecture. You specify the event set as a comma separated list of event/counter pairs. On Intel architectures, the fixed purpose events are added automatically to the event set if not already present. These fixed events are retired instructions (`INSTR_RETIRED_ANY:FIXC0`), clock cycles with the current frequency (`CPU_CLK_UNHALTED_CORE:FIXC1`) and clock cycles of the reference clock (`CPU_CLK_UNHALTED_REF:FIXC2`) while the CPU is running in unhalted state. 
+`likwid-perfctr` allows you to specify custom event sets. You can measure as many events in one event set as there are physical counters on an architecture. You specify the event set as a comma separated list of event/counter pairs. On Intel architectures, the fixed purpose events are added automatically to the event set if not already present. These fixed events are retired instructions (`INSTR_RETIRED_ANY:FIXC0`), clock cycles with the current frequency (`CPU_CLK_UNHALTED_CORE:FIXC1`) and clock cycles of the reference clock (`CPU_CLK_UNHALTED_REF:FIXC2`) while the CPU is running in unhalted state. 
 
 This could look like:
 ```
@@ -290,23 +292,23 @@ The custom event set is `FP_COMP_OPS_EXE_SSE_FP_PACKED_DOUBLE:PMC0,FP_COMP_OPS_E
 
 ## Performance groups
 
-For common tasks there exist pre-configured event sets. These groups provide useful event sets and compute common derived metrics. We try to provide a basic set of common groups on all architectures. Due to the differing capabilities some groups may be processor specific. You can print available groups on an architecture with `likwid-perfctr -a`. For processor specific information about what events are chosen for the groups use the `-H -g group` switch. This gives you detailed documentation from which events the derived metrics are computed.
+For common tasks there exist pre-configured event sets. These groups provide useful event sets and compute common derived metrics. We try to provide a basic set of groups on all architectures. Due to the differing capabilities some groups may be processor specific. You can print available groups on an architecture with `likwid-perfctr -a`. For processor specific information about what events are chosen for the groups use the `-H -g group` switch. This gives you detailed documentation from which events the derived metrics are computed.
 
 ## Using multiple event sets or performance groups in a single run
-Starting with LIKWID version 4.0.0 it is possible to measure multiple performance groups or custom event sets. Each event set can use all available performance counters. The event sets are switched periodically in a round-robin fashion. The default switch period is 2 seconds but you can alter this time on commandline.
+Starting with LIKWID version 4.0.0 it is possible to measure multiple performance groups or custom event sets. Each event set can use all available performance counters. The event sets are switched periodically in a round-robin fashion. The default switch period is 2 seconds but you can alter this time on command line.
 ```
 $ likwid-perfctr -C S0:0-3 -g L2 -g L3 -T 500ms ./a.out
 ```
-This call measures the application pinned on the first 4 cores of socket 0. It starts with measuring the L2 performance group and after 500 milliseconds, it switches to the L3 group. Again, after 500ms, the L2 group is programmed and measured again. The output prints the results of both performance groups but only for the time that they are measured, hence `runtime_L2 + runtime_L3 = runtime_a.out`. The derived metrics use the group runtime, not the overall runtime. There is no extrapolation or anything similar done. If you want to know e.g. the L2 data volume for the whole run (under the assumption that it grows linear), you have to scale it yourself. Multiple groups are not supported by the stethoscope mode!
+This call measures the application pinned on the first 4 cores of socket 0. It starts with measuring the L2 performance group and after 500 milliseconds, it switches to the L3 group. Again, after 500ms, the L2 group is programmed and measured again. The output prints the results of both performance groups but only for the time that they were measured, hence `runtime_L2 + runtime_L3 = runtime_a.out`. The derived metrics use the group runtime, not the overall runtime. There is no extrapolation or anything similar done. If you want to know e.g. the L2 data volume for the whole run (under the assumption that it grows linear), you have to scale it yourself. Multiple groups are not supported by the stethoscope mode!
 
 ## Using the Marker API
 
 The Marker API allows you to measure named regions of your code. Overlap or nesting of the regions is allowed. You can also enter a region multiple times, e.g. in a loop. The counters for each region are accumulated. In the threaded case, you can have serial and threaded regions.
 
-The Marker API only reads out the counters. The configuration of the counters is still handled via the wrapper application likwid-perfctr. In order to use the LIKWID Marker API, you must include the file `likwid.h` and link your code against the LIKWID library.
+The Marker API only reads out the counters. The configuration of the counters is still handled via the wrapper application `likwid-perfctr`. In order to use the LIKWID Marker API, you must include the file `likwid.h` and link your code against the LIKWID library.
 Additionally you need Pthreads enabled during linking, commonly done by setting `-pthread` on the compilers command line. To allow you to quickly toggle the Marker API, the LIKWID header contains a set of macros which allow you to activate the Marker API by defining `LIKWID_PERFMON` during build of your software. You have to include the LIKWID header to your source code to ensure your code also compiles if LIKWID is not available.
 
-For gcc or icc this look e.g. as:
+For `gcc` or `icc` this look e.g. as:
 
 ```
 $ gcc -O3 -fopenmp -pthread -o test dofp.c -DLIKWID_PERFMON -I<PATH_TO_LIKWID>/include -L<PATH_TO_LIKWID>/lib -llikwid -lm
@@ -352,7 +354,7 @@ likwid_getProcessorId();
 ```
 
 LIKWID starting with release 4.0.0 introduces some more Marker API calls:
-Switch between multiple event sets (causes much overhead):
+Switch between multiple event sets (causes much overhead compared to the other API functions):
 ```
 LIKWID_MARKER_SWITCH;
 ```
@@ -366,11 +368,12 @@ LIKWID_MARKER_GET("Compute", nevents, events, time, count)
 ```
 where `nevents` is `int*` defining the length of the given array `events` (type `double*`) and contains the number of filled entries at return. `time` has type `double*` and `count` has type `int*`.
 
+**Note**: No whitespace characters are allowed in the region tag!
 
 ## Using the Marker API with Fortran 90
 
-There is a native interface for using the LIKWID Marker API with Fortran 90 programs. You have to enable it in the config.mk file as it is not enabled by default. If you enable it, the Intel Fortran compiler flags are set. To change this to gfortran edit ./make/include_GCC.mk to set gfortran with according flags.
-You have to care that the fortran interface module `likwid.mod` is in your module include path and of course link against the likwid library.
+There is a native interface for using the LIKWID Marker API with Fortran 90 programs. You have to enable it in the `config.mk` file as it is not enabled by default. If you enable it, the Intel Fortran compiler flags are set. To change this to `gfortran` edit `./make/include_GCC.mk` to set `gfortran` with according flags.
+You have to care that the fortran interface module `likwid.mod` is in your module include path and of course linked against the likwid library.
 
 For the Intel fortran compiler this can look as follows:
 
@@ -378,7 +381,7 @@ For the Intel fortran compiler this can look as follows:
 $ ifort -I<PATH_TO_LIKWID>/include -O3 -o fortran chaos.F90 -L<PATH_TO_LIKWID>/lib -llikwid  -lpthread -lm -DLIKWID_PERFMON
 ```
 
-There is a example how to use the Marker API in Fortran in the test directory (chaos.F90).
+There is a example how to use the Marker API in Fortran in the test directory (chaos.F90) and the examples directory (F-markerAPI.F90).
 Code example:
 ```
 call likwid_markerInit()
@@ -391,7 +394,7 @@ call likwid_markerStop("sub")
 call likwid_markerClose()
 ```
 
-All functions that are available in the C Marker API are also available for Fortran 90.
+All functions that are available in the C Marker API are also available for Fortran 90, including switch and get.
 
 ## Marker API in other programming languages
 The LIKWID team currently has no plans to provide the Marker API for other programming languages. But since LIKWID is open-source, everybody is welcome to create a module for his/her favorite programming language. Here is a list of projects offering the API in other languages:
@@ -402,9 +405,7 @@ The LIKWID team currently has no plans to provide the Marker API for other progr
 
 With recent versions of LIKWID it is easy to specify your own performance
 groups or change existing ones. All groups are specified in terms of text files
-in the directory $HOME/.likwid/groups/ARCH/, where ARCH is a short name for the processor microarchitecture. You can get the short name by running `likwid-perfctr -i`. Adding a new group or changing an existing group is
-nothing more than editing a text file. The format is explained best on an
-example:
+in the directory $HOME/.likwid/groups/ARCH/, where ARCH is a short name for the processor microarchitecture. You can get the short name by running `likwid-perfctr -i` (since 5.11.2015). Adding a new group or changing an existing group is nothing more than editing a text file. The format is explained best on an example:
 
 ```
 SHORT Double Precision MFlops/s
