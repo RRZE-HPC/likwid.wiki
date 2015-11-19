@@ -16,8 +16,8 @@ Not all performance groups can be tested for accuracy. We don't have a test appl
 | BRANCH | load, triad, copy, store, stream |
 | INST_RETIRED_ANY | load, daxpy, stream, ddot, triad, copy, store |
 | DATA | triad, copy, stream, store |
-| FLOPS_AVX | triad_avx, stream_avx, daxpy_avx, ddot_avx |
-| FLOPS_DP | triad_sse, stream_sse, stream, sum, ddot_sse, ddot, daxpy_sse, triad, daxpy |
+| FLOPS_AVX | sum_avx, triad_avx, stream_avx, daxpy_avx, ddot_avx |
+| FLOPS_DP | triad_sse, stream_sse, daxpy_avx, stream, sum_sse, sum, sum_avx, ddot_sse, triad_avx, stream_avx, ddot, daxpy_sse, triad, daxpy, ddot_avx |
 | FLOPS_SP | triad_sp_sse, sum_sp_sse, sum_sp, ddot_sp_avx, triad_sp, daxpy_sp, ddot_sp_sse, stream_sp_sse, ddot_sp, stream_sp, sum_sp_avx, triad_sp_avx, daxpy_sp_avx, daxpy_sp_sse, stream_sp_avx |
 | L2 | load, copy, stream, ddot, triad, daxpy, store |
 | L3 | load, copy, stream, ddot, triad, daxpy, store |
@@ -479,6 +479,27 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 | 1GB | 1569.00 | 1569.14 | 0.01% | 1569.00 | 1570.04 | 0.07% | 1567.40 | 1567.99 | 0.04% |
 
 
+#### Verification of Group FLOPS_DP with Test daxpy_avx
+
+
+Benchmark performed with data sizes: 12kB, 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 12kB and so on.
+
+
+
+![skylake_FLOPS_DP_daxpy_avx](./images/accuracy/skylake/FLOPS_DP_daxpy_avx.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 17667.00 | 17668.11 | 0.01% | 17669.00 | 17670.90 | 0.01% | 17661.40 | 17662.81 | 0.01% |
+| 24kB | 18373.00 | 18374.18 | 0.01% | 18118.00 | 18120.07 | 0.01% | 18344.00 | 18345.66 | 0.01% |
+| 128kB | 11390.00 | 11390.66 | 0.01% | 11209.00 | 11210.44 | 0.01% | 10886.80 | 10887.88 | 0.01% |
+| 2MB | 6069.00 | 6069.52 | 0.01% | 6066.00 | 6067.35 | 0.02% | 6069.50 | 6070.42 | 0.02% |
+| 1GB | 2048.00 | 2048.12 | 0.01% | 2046.00 | 2046.98 | 0.05% | 2045.90 | 2046.42 | 0.03% |
+
+
 #### Verification of Group FLOPS_DP with Test stream
 
 
@@ -498,6 +519,27 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 | 128kB | 3704.00 | 3704.24 | 0.01% | 3706.00 | 3707.16 | 0.03% | 3671.40 | 3671.98 | 0.02% |
 | 2MB | 3252.00 | 3252.25 | 0.01% | 3250.00 | 3251.07 | 0.03% | 3247.40 | 3247.99 | 0.02% |
 | 1GB | 1539.00 | 1539.12 | 0.01% | 1538.00 | 1538.84 | 0.05% | 1538.40 | 1538.79 | 0.03% |
+
+
+#### Verification of Group FLOPS_DP with Test sum_sse
+
+
+Benchmark performed with data sizes: 12kB, 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 12kB and so on.
+
+
+
+![skylake_FLOPS_DP_sum_sse](./images/accuracy/skylake/FLOPS_DP_sum_sse.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 12697.00 | 12697.72 | 0.01% | 12694.00 | 12695.43 | 0.01% | 12698.00 | 12699.03 | 0.01% |
+| 24kB | 13088.00 | 13088.60 | 0.00% | 13085.00 | 13086.55 | 0.01% | 13083.50 | 13084.64 | 0.01% |
+| 128kB | 6450.00 | 6450.56 | 0.01% | 6448.00 | 6449.32 | 0.02% | 6432.70 | 6433.59 | 0.01% |
+| 2MB | 5535.00 | 5535.39 | 0.01% | 5591.00 | 5592.27 | 0.02% | 5557.00 | 5557.79 | 0.01% |
+| 1GB | 2982.00 | 2982.57 | 0.02% | 2977.00 | 2978.17 | 0.04% | 2978.30 | 2979.13 | 0.03% |
 
 
 #### Verification of Group FLOPS_DP with Test sum
@@ -521,6 +563,27 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 | 1GB | 2117.00 | 2117.37 | 0.02% | 2115.00 | 2115.88 | 0.04% | 2120.90 | 2121.57 | 0.03% |
 
 
+#### Verification of Group FLOPS_DP with Test sum_avx
+
+
+Benchmark performed with data sizes: 12kB, 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 12kB and so on.
+
+
+
+![skylake_FLOPS_DP_sum_avx](./images/accuracy/skylake/FLOPS_DP_sum_avx.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 14539.00 | 14539.71 | 0.00% | 14533.00 | 14534.52 | 0.01% | 14534.10 | 14535.15 | 0.01% |
+| 24kB | 14440.00 | 14440.77 | 0.01% | 14440.00 | 14441.66 | 0.01% | 14440.10 | 14441.12 | 0.01% |
+| 128kB | 13566.00 | 13566.99 | 0.01% | 13260.00 | 13261.89 | 0.01% | 12880.60 | 12881.94 | 0.01% |
+| 2MB | 7462.00 | 7462.64 | 0.01% | 7461.00 | 7462.50 | 0.02% | 7458.80 | 7459.80 | 0.01% |
+| 1GB | 2665.00 | 2665.23 | 0.01% | 2663.00 | 2664.12 | 0.04% | 2663.80 | 2664.47 | 0.03% |
+
+
 #### Verification of Group FLOPS_DP with Test ddot_sse
 
 
@@ -540,6 +603,48 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 | 128kB | 6763.00 | 6763.68 | 0.01% | 6744.00 | 6745.49 | 0.02% | 6751.30 | 6752.46 | 0.02% |
 | 2MB | 5751.00 | 5751.40 | 0.01% | 5852.00 | 5853.31 | 0.02% | 5794.80 | 5795.51 | 0.01% |
 | 1GB | 2683.00 | 2683.33 | 0.01% | 2683.00 | 2684.11 | 0.04% | 2685.20 | 2685.89 | 0.03% |
+
+
+#### Verification of Group FLOPS_DP with Test triad_avx
+
+
+Benchmark performed with data sizes: 12kB, 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 12kB and so on.
+
+
+
+![skylake_FLOPS_DP_triad_avx](./images/accuracy/skylake/FLOPS_DP_triad_avx.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 12355.00 | 12356.04 | 0.01% | 12354.00 | 12355.65 | 0.01% | 12356.50 | 12357.84 | 0.01% |
+| 24kB | 13132.00 | 13132.61 | 0.00% | 13101.00 | 13102.52 | 0.01% | 13128.10 | 13129.10 | 0.01% |
+| 128kB | 6648.00 | 6648.59 | 0.01% | 6567.00 | 6568.41 | 0.02% | 6359.90 | 6360.83 | 0.01% |
+| 2MB | 3558.00 | 3558.27 | 0.01% | 3570.00 | 3571.15 | 0.03% | 3565.50 | 3566.13 | 0.02% |
+| 1GB | 1164.00 | 1164.17 | 0.01% | 1162.00 | 1163.04 | 0.09% | 1163.30 | 1163.81 | 0.04% |
+
+
+#### Verification of Group FLOPS_DP with Test stream_avx
+
+
+Benchmark performed with data sizes: 12kB, 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 12kB and so on.
+
+
+
+![skylake_FLOPS_DP_stream_avx](./images/accuracy/skylake/FLOPS_DP_stream_avx.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 16556.00 | 16557.43 | 0.01% | 16553.00 | 16555.39 | 0.01% | 16552.70 | 16554.56 | 0.01% |
+| 24kB | 17404.00 | 17404.81 | 0.00% | 17409.00 | 17410.69 | 0.01% | 17404.00 | 17405.20 | 0.01% |
+| 128kB | 8536.00 | 8536.60 | 0.01% | 7688.00 | 7689.44 | 0.02% | 8399.60 | 8400.58 | 0.01% |
+| 2MB | 4619.00 | 4619.35 | 0.01% | 4618.00 | 4619.02 | 0.02% | 4620.90 | 4621.58 | 0.01% |
+| 1GB | 1567.00 | 1567.43 | 0.03% | 1564.00 | 1565.05 | 0.07% | 1564.90 | 1565.69 | 0.05% |
 
 
 #### Verification of Group FLOPS_DP with Test ddot
@@ -624,6 +729,27 @@ Each data size is tested 10 times, hence the first 10 entries on the x-axis corr
 | 128kB | 3904.00 | 3904.43 | 0.01% | 3920.00 | 3921.27 | 0.03% | 3927.60 | 3928.47 | 0.02% |
 | 2MB | 3576.00 | 3576.33 | 0.01% | 3573.00 | 3574.17 | 0.03% | 3582.40 | 3583.12 | 0.02% |
 | 1GB | 1936.00 | 1936.24 | 0.01% | 1940.00 | 1941.06 | 0.05% | 1937.50 | 1938.26 | 0.04% |
+
+
+#### Verification of Group FLOPS_DP with Test ddot_avx
+
+
+Benchmark performed with data sizes: 12kB, 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 12kB and so on.
+
+
+
+![skylake_FLOPS_DP_ddot_avx](./images/accuracy/skylake/FLOPS_DP_ddot_avx.jpg)
+
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 21035.00 | 21036.76 | 0.01% | 21040.00 | 21042.57 | 0.01% | 21036.90 | 21039.12 | 0.01% |
+| 24kB | 21917.00 | 21918.64 | 0.01% | 21921.00 | 21923.55 | 0.01% | 21921.50 | 21923.66 | 0.01% |
+| 128kB | 11582.00 | 11582.84 | 0.01% | 11648.00 | 11649.62 | 0.01% | 11445.20 | 11446.42 | 0.01% |
+| 2MB | 7662.00 | 7662.74 | 0.01% | 7660.00 | 7661.61 | 0.02% | 7667.80 | 7668.96 | 0.02% |
+| 1GB | 2836.00 | 2836.53 | 0.02% | 2832.00 | 2833.21 | 0.04% | 2835.00 | 2835.79 | 0.03% |
 
 
 ### Verification of Group FLOPS_SP
