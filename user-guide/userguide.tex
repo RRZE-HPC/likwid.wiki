@@ -1,0 +1,371 @@
+\documentclass[10pt]{memoir}
+
+%\usepackage{cite}
+%\usepackage[tight,footnotesize]{subfigure}
+%\usepackage[caption=true,font=footnotesize]{caption}
+%\usepackage[font=footnotesize]{subfig}
+%\usepackage[caption=false,font=footnotesize]{subfig}
+%\usepackage{fixltx2e}
+%\usepackage{stfloats}
+%\usepackage{url}
+\usepackage{mathptmx}
+\usepackage[dvips]{graphicx}
+\graphicspath{{figures/}}
+\DeclareGraphicsExtensions{.eps}
+\usepackage{color}
+\definecolor{grey}{rgb}{0.95, 0.95, 0.95}
+\usepackage[final]{listings}
+\lstset{basewidth=0.6em,frame=none,framesep=2mm,escapechar=\%,escapebegin=\color{blue}\bfseries,language=Fortran,basicstyle=\tiny\ttfamily,keywordstyle=\ttfamily,commentstyle=\ttfamily,aboveskip=0.3cm,belowskip=0.3cm}
+\newcommand{\comm}[1]{{\color{red}!!!#1!!!\color{black}}}
+% correct bad hyphenation here
+\hyphenation{op-tical net-works semi-conduc-tor}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows,patterns}
+\tikzset{>=latex}
+\usepackage{verbatim}
+\usepackage{flushend}
+\usepackage{listings}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{LIKWID User Guide}
+\author{Thomas R\"ohl, Thomas.Roehl@fau.de}
+
+\maketitle
+\tableofcontents
+
+\chapter{Introduction}
+LIKWID is a collection of performance analysis and system configuration related tool suite developed by the HPC group at the Regional Computing Center of the University Erlangen-Nuremburg.
+The development started in 2009 with the improvement of an thread pinning script with logical pinning and thread affinity groups.
+Moreover, the team of the HPC group was dissatisfied with the available hardware performance monitoring related tools because they all were not very handy and lightweight.
+In HPC users commonly use the most recent CPU architectures, but they were supported by most tools only with a high delay.
+Furthermore, in performance engineering as well as benchmarking a good knowledge about the systems' hardware thread architectures must be known to schedule and pin the threads to reach the highest performance.
+% No kernel patching - only generic Linux kernel interfaces
+
+
+\chapter{Installation}
+One of the main points of the original design was the easiness of installation.
+Since LIKWID 3, there were no external dependencies except commonly installed software like Perl or a C compiler and assembler.
+With LIKWID 4, further dependencies were added to ease the user the handling of LIKWID.
+But to keep it simple, the external dependencies are included in the LIKWID tarball.
+The tarball can be either retrieved from the FTP server of the University Erlangen-Nuremburg or can be downloaded at GitHub.
+
+\begin{lstlisting}[basicstyle=\small]
+$ wget ftp://ftp.fau.de/mirrors/likwid/likwid-stable.tar.gz
+$ tar -xzf likwid-stable.tar.gz
+or
+$ wget ftp://ftp.fau.de/mirrors/likwid/likwid-<VERSION>.tar.gz
+$ tar -xzf likwid-<VERSION>.tar.gz
+\end{lstlisting}
+The released packages on GitHub can be found here: \url{https://github.com/RRZE-HPC/likwid/releases/latest}
+Moreover, if you want to try the latest development version, you can check out the repository like this:
+\begin{lstlisting}[basicstyle=\small]
+$ git clone https://github.com/RRZE-HPC/likwid
+\end{lstlisting}
+
+Before we can build LIKWID, we have to do some basic configuration in the file \texttt{config.mk}.
+A complete version of the \texttt{config.mk} file can be found in listing \ref{build-config}.
+The main options are \texttt{COMPILER}, \texttt{PREFIX} and \texttt{ACCESSMODE}:\\
+\texttt{COMPILER}: This sets the compiler that should be used to build the LIKWID library and external dependencies. For detailed information which compiler and flags are really used, see the file \texttt{make/config\_\$(COMPILER)}. We commonly test all functionality using the \texttt{GCC} compiler suite, other options are \texttt{ICC}, \texttt{CLANG}, \texttt{GCCX86} (for 32 Bit systems) and \texttt{MIC} (for Intel Xeon Phi coprocessors).\\
+\texttt{PREFIX}: This sets the path where LIKWID should be installed when calling \texttt{make install}. The default is \texttt{/usr/local}\\
+\texttt{ACCESSMODE}: This option sets the mode used for accessing the HPM registers and PCI devices. If you want users with not sufficient access privileges to use LIKWID, you have to set the access mode \texttt{accessdaemon}. For accessdaemon mode please check that the \texttt{BUILDDAEMON} option is set to \texttt{true}. If you want to do the measurements as root, you can use \texttt{direct}. The \texttt{direct} mode has lower access overhead.\\
+If you want to use the LIKWID Marker API for Fortran, set the \texttt{FORTRAN\_INTERFACE} option to \texttt{true}.
+The \texttt{BUILDFREQ} option is required if you want to grant users to manipulate the CPU clock frequency.
+
+After you configured all required settings in \texttt{config.mk}, you can build and install LIKWID:
+\begin{lstlisting}[basicstyle=\small]
+$ make
+$ sudo make install
+or as root:
+# make install
+\end{lstlisting}
+Please make sure that LIKWID will find the access daemon by calling:
+\begin{lstlisting}[basicstyle=\small]
+$ which likwid-accessD
+\end{lstlisting}
+If likwid-accessD cannot be found, please adjust the \texttt{PATH} environment variable accordingly or install LIKWID in folders that are already in the \texttt{PATH} variable.
+
+
+\chapter{Basic usage}
+After the installation is complete, we can use all tools of the LIKWID suite. 
+This chapter gives explains the basic usage of each tool.
+\section{\texttt{likwid-topology}}
+Knowledge about the system's topology is crucial for best thread deployment with respect to your application.
+The output of \texttt{likwid-topology} can be separated in three parts.
+At first some basic CPU information is printed followed by the hardware thread information.
+The hardware thread information lists all available processors with their corresponding CPU core identifier, their thread identifiert (physical or SMT thread) and their CPU socket location.
+With LIKWID 4.0.1 the list also contains a column that identifies whether the hardware thread is available in the current CPU set. 
+CPU sets are used to limit the scheduling decisions of the Linux kernel to a range of CPUs.
+An example output of the CPU information and hardware thread information part looks like this:
+\begin{lstlisting}[basicstyle=\small]
+--------------------------------------------------------------------------------
+CPU name:	Intel(R) Core(TM) i7-4770 CPU @ 3.40GHz
+CPU type:	Intel Core Haswell processor
+CPU stepping:	3
+********************************************************************************
+Hardware Thread Topology
+********************************************************************************
+Sockets:		1
+Cores per socket:	4
+Threads per core:	2
+--------------------------------------------------------------------------------
+HWThread	Thread		Core		Socket		Available
+0		0		0		0		*
+1		0		1		0		*
+2		0		2		0		*
+3		0		3		0		*
+4		1		0		0		*
+5		1		1		0		*
+6		1		2		0		*
+7		1		3		0		*
+--------------------------------------------------------------------------------
+Socket 0:		( 0 4 1 5 2 6 3 7 )
+--------------------------------------------------------------------------------
+\end{lstlisting}
+Afterwards the cache topology is listed with size and attached threads.
+This information is important when you have threads working on the same data to make use of the higher bandwidths and lower latencies of caches.
+The output of the cache topology looks like this:
+\begin{lstlisting}[basicstyle=\small]
+********************************************************************************
+Cache Topology
+********************************************************************************
+Level:			1
+Size:			32 kB
+Cache groups:		( 0 4 ) ( 1 5 ) ( 2 6 ) ( 3 7 )
+--------------------------------------------------------------------------------
+Level:			2
+Size:			256 kB
+Cache groups:		( 0 4 ) ( 1 5 ) ( 2 6 ) ( 3 7 )
+--------------------------------------------------------------------------------
+Level:			3
+Size:			8 MB
+Cache groups:		( 0 4 1 5 2 6 3 7 )
+--------------------------------------------------------------------------------
+\end{lstlisting}
+Most systems with multiple CPU sockets embody a NUMA architecture, thus a portion of memory is attached to each CPU socket.
+The common address space is achieved by interconnecting the CPU sockets with a high bandwidth network like Intel QPI or AMD HyperTransport.
+Due to this difference between locally attached and remote memory, the placement of threads as near as possible to their consumed memory is crucial for high performance.
+\begin{lstlisting}[basicstyle=\small]
+********************************************************************************
+NUMA Topology
+********************************************************************************
+NUMA domains:		1
+--------------------------------------------------------------------------------
+Domain:			0
+Processors:		( 0 4 1 5 2 6 3 7 )
+Distances:		10
+Free memory:		2290.58 MB
+Total memory:		7868.11 MB
+--------------------------------------------------------------------------------
+\end{lstlisting}
+For a quick overview, \texttt{likwid-topology} supports ASCII drawing of the information of the hardware thread and cache topology.
+This feature is enabled by the \texttt{-g} command line switch.
+The output for the machine used also for the above listings looks like:
+\begin{lstlisting}[basicstyle=\small]
+********************************************************************************
+Graphical Topology
+********************************************************************************
+Socket 0:
++-----------------------------------------+
+| +-------+ +-------+ +-------+ +-------+ |
+| |  0 4  | |  1 5  | |  2 6  | |  3 7  | |
+| +-------+ +-------+ +-------+ +-------+ |
+| +-------+ +-------+ +-------+ +-------+ |
+| |  32kB | |  32kB | |  32kB | |  32kB | |
+| +-------+ +-------+ +-------+ +-------+ |
+| +-------+ +-------+ +-------+ +-------+ |
+| | 256kB | | 256kB | | 256kB | | 256kB | |
+| +-------+ +-------+ +-------+ +-------+ |
+| +-------------------------------------+ |
+| |                 8MB                 | |
+| +-------------------------------------+ |
++-----------------------------------------+
+\end{lstlisting}
+Other command line switches are:\\
+\texttt{-c}: Print more information about the caches like cache type, associativity, the number of sets and the cache line size.\\
+\texttt{-C}: Measure the current CPU clock speed and print it in the CPU information section\\
+\texttt{-O}: Print the information in RFC 4180 conform CSV\\
+\texttt{-o}: Write output to a given file. Can be used for normal and CSV output. The graphical output is never included in the output file\\
+
+\section{\texttt{likwid-pin}}
+The thread pinning script that caused the development of the LIKWID tools was further enhanced and is now called \texttt{likwid-pin}.
+Its duty is to pin the application threads properly to a user-given list of processors.
+The most intuitive selection is called `physical' and corresponds to the numbers associated by the Linux kernel or by \texttt{likwid-topology}.
+Some simple examples all specifying the processors 0,1,2 and 3 are \texttt{0,1,2,3} or \texttt{0-3} or \texttt{0,1-2,3}.
+As you can see, you can either select the processor by its ID separated by a colon or you can give a range of IDs using the dash.
+It is crucial to keep the threads inside of an affinity domain, a group of processors attached to a performance relevant component of the system.
+\texttt{Likwid-pin} defines four affinity domains: Node (N), Socket (Sx), L3 cache (Cx) and NUMA domain (Mx).
+Inside an affinity domain \texttt{likwid-pin} provides three different selection methods.\\
+\underline{Logical pinning:} the IDs given on the command line represent the indexes in the compact ordered processor list of the affinity domain.\\
+\underline{Expression based pinning:} use an expression to select the processors. Something like, I want 4 processors on socket 1 with one processor between them. This method uses the unordered processor lists, thus the physical and SMT threads are grouped together.\\
+\underline{Scatter pinning:} Scatter the threads evenly among all domains with the given affinity domain character. Something like scatter the threads evenly on the memory domains of the system would be \texttt{M:scatter}.\\
+
+If you want to know which processors are in which affinity domain, you can run:
+\begin{lstlisting}[basicstyle=\small]
+$ likwid-pin -p
+Domain N:
+	0,28,1,29,2,30,3,31,4,32,5,33,6,34,7,35,8,36,9,37,10,38,11,39,12,40,13,41,14,42,15,43,16,44,17,45,18,46,19,47,20,48,21,49,22,50,23,51,24,52,25,53,26,54,27,55
+
+Domain S0:
+	0,28,1,29,2,30,3,31,4,32,5,33,6,34,7,35,8,36,9,37,10,38,11,39,12,40,13,41
+
+Domain S1:
+	14,42,15,43,16,44,17,45,18,46,19,47,20,48,21,49,22,50,23,51,24,52,25,53,26,54,27,55
+
+Domain C0:
+	0,28,1,29,2,30,3,31,4,32,5,33,6,34
+
+Domain C1:
+	7,35,8,36,9,37,10,38,11,39,12,40,13,41
+
+Domain C2:
+	14,42,15,43,16,44,17,45,18,46,19,47,20,48
+
+Domain C3:
+	21,49,22,50,23,51,24,52,25,53,26,54,27,55
+
+Domain M0:
+	0,28,1,29,2,30,3,31,4,32,5,33,6,34
+
+Domain M1:
+	7,35,8,36,9,37,10,38,11,39,12,40,13,41
+
+Domain M2:
+	14,42,15,43,16,44,17,45,18,46,19,47,20,48
+
+Domain M3:
+	21,49,22,50,23,51,24,52,25,53,26,54,27,55
+
+\end{lstlisting}
+This is the output for an Intel Xeon E5-2695 v3.
+The domain \texttt{N} contains all CPUs, with the physical and SMT thread ID in alternation.
+The system has two CPU sockets with corresponding affinity domains \texttt{S0} and \texttt{S1}.
+The cache domains are named \texttt{C0} and \texttt{C1} and the NUMA affinity domains are \texttt{M0} to \texttt{M3}.
+If you want to know which CPUs are selected by your CPU selection setting, you can run it with \texttt{-c <cpustring>} on the CLI:
+\begin{lstlisting}[basicstyle=\small]
+$ likwid-pin -c 0,1,2,3 -p
+0,1,2,3
+\end{lstlisting}
+Here are some further examples for logical pinning:
+\begin{lstlisting}[basicstyle=\small]
+$ likwid-pin -c S0:0-3 -p
+0,1,2,3
+$ likwid-pin -c S0:0@S0:2 -p
+0,2
+$ likwid-pin -c M0:0@M1:0@M2:0@M3:0 -p
+0,7,14,21
+$ likwid-pin -c C0:3-5@C2:2-3 -p
+3,4,5,16,17
+\end{lstlisting}
+As you can see, multiple selections can be concatenated with the `@' operator.
+Here are some examples using selections with an expression:
+\begin{lstlisting}[basicstyle=\small]
+$ likwid-pin -c E:C0:14 -p
+0,28,1,29,2,30,3,31,4,32,5,33,6,34
+$ likwid-pin -c E:C0:14:1:2 -p
+0,1,2,3,4,5,6,0,1,2,3,4,5,6
+$ likwid-pin -c E:C0:7:1:2 -p
+0,1,2,3,4,5,6
+$ likwid-pin -c E:N:14:1:4 -p
+0,2,4,6,8,10,12,14,16,18,20,22,24,26
+\end{lstlisting}
+The last possible syntax is the scatter policy:
+\begin{lstlisting}[basicstyle=\small]
+$ ./likwid-pin -c M:scatter -p
+0,7,14,21,1,8,15,22,2,9,16,23,3,10,17,24,4,11,18,25,5,12,19,26,...
+\end{lstlisting}
+
+
+
+
+
+
+\section{Performance groups}
+\chapter{Advanced usage}
+\chapter{Appendix}
+
+\begin{figure}
+\begin{lstlisting}[basicstyle=\small]
+# Please have a look in INSTALL and the WIKI for details on
+# configuration options setup steps.
+# supported: GCC, CLANG, ICC, MIC (ICC), GCCX86 (for 32bit systems)
+COMPILER = GCC#NO SPACE
+
+# Define the color of the likwid-pin output
+# Can be NONE, BLACK, RED, GREEN, YELLOW, BLUE,
+# MAGENTA, CYAN or WHITE
+COLOR = BLUE#NO SPACE
+
+# Path were to install likwid
+PREFIX = /usr/local#NO SPACE
+MANPREFIX = $(PREFIX)/man#NO SPACE
+BINPREFIX = $(PREFIX)/bin#NO SPACE
+LIBPREFIX = $(PREFIX)/lib#NO SPACE
+
+# These paths are hardcoded into executables and libraries. Usually
+# they'll be the same as above, but package maintainers may want to
+# distinguish between the image directories and the final install
+# target.
+INSTALLED_PREFIX=$(PREFIX)
+INSTALLED_BINPREFIX = $(INSTALLED_PREFIX)/bin#NO SPACE
+INSTALLED_LIBPREFIX = $(INSTALLED_PREFIX)/lib#NO SPACE
+
+# chown installed tools to this user/group
+INSTALL_CHOWN = -g root -o root
+
+# For the daemon based secure msr/pci access configure
+# the absolute path to the msr daemon executable.
+# $(PREFIX)/bin/likwid-accessD
+ACCESSDAEMON = $(PREFIX)/sbin/likwid-accessD#NO SPACE
+INSTALLED_ACCESSDAEMON = $(INSTALLED_PREFIX)/sbin/likwid-accessD#NO SPACE
+
+# Build the accessDaemon. Have a look in the WIKI for details.
+BUILDDAEMON = true#NO SPACE
+
+#Build the setFrequencies tool
+BUILDFREQ = true#NO SPACE
+# Set the default mode for MSR access.
+# This can usually be overriden on the commandline.
+# Valid values are: direct, accessdaemon
+ACCESSMODE = accessdaemon$#NO SPACE
+
+# Change to true to a build shared library instead of a static one
+SHARED_LIBRARY = true#NO SPACE
+
+# Build Fortran90 module interface for marker API. Adopt Fortran compiler
+# in ./make/include_<COMPILER>.mk if necessary. Default: ifort .
+FORTRAN_INTERFACE = false#NO SPACE
+
+# Instrument likwid-bench for use with likwid-perfctr
+INSTRUMENT_BENCH = false#NO SPACE
+
+# Use Portable Hardware Locality (hwloc) instead of CPUID
+USE_HWLOC = true#NO SPACE
+
+# Build LIKWID with debug flags
+DEBUG = false#NO SPACE
+
+# Usually you do not need to edit below
+MAX_NUM_THREADS = 263
+MAX_NUM_NODES = 64
+CFG_FILE_PATH = /etc/likwid.cfg
+
+# Versioning Information
+VERSION = 4
+RELEASE = 0
+DATE    = 28.04.2015
+
+LIBLIKWIDPIN = $(abspath $(PREFIX)/lib/liblikwidpin.so)
+LIKWIDFILTERPATH = $(abspath $(PREFIX)/share/likwid/filter)
+
+
+\end{lstlisting}
+\caption{Example for \texttt{config.mk} file}
+\label{build-config}
+\end{figure}
+
+\end{document}
