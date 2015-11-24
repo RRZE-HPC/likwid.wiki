@@ -78,6 +78,7 @@ Since we are working in a computing center, we have a wide range of microarchite
 - [Intel IvyBridge EP](./AccuracyIvyBridgeEP)
 - [Intel Haswell](./AccuracyHaswell)
 - [Intel Haswell EP](./AccuracyHaswellEP)
+- [Intel Skylake](./AccuracySkylake)
 
 
 ## Problems and ideas
