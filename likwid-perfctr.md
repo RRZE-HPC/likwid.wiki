@@ -449,6 +449,7 @@ cores 0-7 with a measurement every 2 seconds. This means the counters run will b
 ```
 <groupID> <numberOfEvents> <numberOfThreads> <Timestamp> <Event1_Thread1> <Event1_Thread2> ... <EventN_ThreadN>
 ```
+The output of the timeline mode is different for custom event sets and performance groups. While for custom event sets the `EventX` refers to the raw count of event X, for performance groups the `EventX` means `MetricX`, thus lists the derived metrics for the different threads. In general, when using a performance group one is more interested in the derived metrics as in the raw counts, so I changed the behavior.
 
 You can set multiple event sets on the commandline. After each measurement period, the event set is switched to the next one in a round-robin fashion. Please note, that when you want a read out every `2s` with multiple event sets, the read out is performed for each group every `2s*<numberOfEventSets>`.
 
