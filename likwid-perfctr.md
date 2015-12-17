@@ -39,7 +39,7 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[Haswell EP/EN/EX|Haswell-EP]] : Support for energy counters. Full support for Uncore.
  - [[Broadwell|Broadwell]] : Support for energy counters.
  - [[Broadwell Xeon D|BroadwellD]] : Support for energy counters. Full support for Uncore.
- - [[Broadwell Xeon EP|BroadwellEP]] : Suppoer for energy counters. No Uncore support.
+ - [[Broadwell Xeon EP|BroadwellEP]] : Support for energy counters. No Uncore support.
  - [[Skylake|Skylake]] : Support for energy counters.
  - [[Intel Xeon Phi|KNC]] : Intel Xeon Phi KNC
 
@@ -51,25 +51,21 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[Kabini|Kabini]] : Full support including L2 and NorthBridge counters
 
 ## Prerequisites
+Depending on the selection of the access mode (direct or accessdaemon) the prerequisites are different.
 
-The following prerequisites must be met:
+### Global prerequisites
+- The MSR device files must be present. This can be checked with `ls /dev/cpu/*/msr` and should list one msr device file per available CPU. If you don't have the files, try to load the msr kernel module `sudo modprobe msr` and check the MSR device files again. In order to load the module at startup, you can add a line with `msr` to `/etc/modules` (the filename might be different for your distribution).
 
- - The MSR module must be loaded (or compiled into the kernel) and the user must have read/write access to the /dev/cpu/\*/msr files
- - For the Uncore support in newer Intel processor, you must use the provided [[likwid-accessD|likwid-accessD]] with setuid root setup.
- - For recent kernels you have to additionally set the capability for [[likwid-accessD|likwid-accessD]] to allow to access the msr device files.
+### Direct access mode
+The direct access mode has less overhead compared to the accessdaemon way but it requires higher privileges for the users. Set `ACCESSMODE=direct` in `config.mk` to use this feature.
+- Make sure your user has enough rights to read and write the MSR device files. You can grant read and write access to the MSR device files like this: `sudo chmod o+rw /dev/cpu/*/msr`
+- The MSR device files are strongly protected to avoid security vulnerabilites:
+    - You can set the capabilities of the LIKWID's Lua interpreter: `sudo setcap cap_sys_rawio+ep <PREFIX>/bin/likwid-lua` where `<PREFIX>` is the installation path. Since the capabilities system is kind of strange, this might not be enough for your system. This provides access only to core-local counters, no Uncore support.
+    - You can set the Lua interpreter setuid root. This is **not recommended** since this allows anybody how uses LIKWID's Lua interpreter to execute code with root privileges.
 
-If the MSR module is not compiled into the kernel right away, you have to load it manually. Execute as root:
-```
-# modprobe msr
-```
-
-If you want to use `likwid-perfctr` from user space you have to set according rights on the device files on the /dev/cpu/\*/msr files. You can also introduce a special group which is allowed to read and write to the device
-files.
-
-To set the basic rights for everyone, execute as root :
-```
-# chmod o+rw /dev/cpu/*/msr
-```
+### Access daemon mode
+In order to provide common users access to the hardware performance registers, you can use the access daemon. It is written with security in mind. It restricts accesses to hardware performance related registers, so users cannot read or write system related registers.
+When you select `ACCESSMODE=accessdaemon` in `config.mk` you only need install LIKWID with `sudo make install`. This sets the proper rights for the access daemon. Do not change the `CHOWN` variables in `config.mk` unless you want to use different permissions (group that is allowed to access the MSR device files, different name of the root user, etc.)
 
 See also the file `INSTALL` for further details. In security sensitive areas, as on multi user systems or HPC clusters the uncontrolled access to all MSR registers is a security problem. For solutions to this issue have a look at [[Build]] and [[likwid-accessD]].
 
@@ -135,44 +131,44 @@ $ likwid-perfctr -H -g MEM
 ```
 This prints the text below `LONG` in the performance group file. For custom performance groups, it is recommended to add a describing text and the formulas of the derived metrics.
 
-To use likwid-perfctr for a serial application execute, e.g.:
+To use likwid-perfctr for a serial application execute:
 ```
-$ likwid-perfctr  -C S1:0  -g FLOPS_DP  ./a.out
+$ likwid-perfctr  -C S1:0  -g BRANCH  ./a.out
 ```
 
-This will pin the application to the first core (index `0`) on socket one (`S1`) and measure the performance group `FLOPS_DP` on this core. A explanation for the CPU string notation can be found on the page [[likwid-pin|likwid-pin]]. The output for the serial application looks like this:
+This will pin the application to the first core (index `0`) on socket one (`S1`) and measure the performance group `BRANCH` on this core. A explanation for the CPU string notation can be found on the page [[likwid-pin|likwid-pin]]. The output for the serial application looks like this:
 ```
 --------------------------------------------------------------------------------
-CPU name:	Intel(R) Xeon(R) CPU E5-2690 v2 @ 3.00GHz
-CPU type:	Intel Xeon IvyBridge EN/EP/EX processor
-CPU clock:	3.00 GHz
+CPU name:	Intel(R) Core(TM) i7-4770 CPU @ 3.40GHz
+CPU type:	Intel Core Haswell processor
+CPU clock:	3.39 GHz
 --------------------------------------------------------------------------------
 YOUR PROGRAM OUTPUT
 --------------------------------------------------------------------------------
-Group 1:
-+--------------------------------------+---------+--------------+
-|                 Event                | Counter |    Core 10   | 
-+--------------------------------------+---------+--------------+
-|           INSTR_RETIRED_ANY          |  FIXC0  | 226155663106 | 
-|         CPU_CLK_UNHALTED_CORE        |  FIXC1  | 111623386867 | 
-|         CPU_CLK_UNHALTED_REF         |  FIXC2  |  93068134830 | 
-| FP_COMP_OPS_EXE_SSE_FP_PACKED_DOUBLE |   PMC0  |  53284091429 | 
-| FP_COMP_OPS_EXE_SSE_FP_SCALAR_DOUBLE |   PMC1  |   40162554   | 
-|       SIMD_FP_256_PACKED_DOUBLE      |   PMC2  |       0      | 
-+--------------------------------------+---------+--------------+
+Group 1: BRANCH
++------------------------------+---------+---------+
+|             Event            | Counter |  Core 1 |
++------------------------------+---------+---------+
+|       INSTR_RETIRED_ANY      |  FIXC0  |  201137 |
+|     CPU_CLK_UNHALTED_CORE    |  FIXC1  |  375590 |
+|     CPU_CLK_UNHALTED_REF     |  FIXC2  | 1595994 |
+| BR_INST_RETIRED_ALL_BRANCHES |   PMC0  |  44079  |
+| BR_MISP_RETIRED_ALL_BRANCHES |   PMC1  |   3982  |
++------------------------------+---------+---------+
 
-+----------------------+--------------+
-|        Metric        |    Core 10   | 
-+----------------------+--------------+
-|  Runtime (RDTSC) [s] | 3.646340e+01 | 
-| Runtime unhalted [s] | 3.721020e+01 | 
-|      Clock [MHz]     | 3.597886e+03 | 
-|          CPI         | 4.935688e-01 | 
-|       MFlops/s       | 2.923708e+03 | 
-|     AVX MFlops/s     |       0      | 
-|    Packed MUOPS/s    | 1.461303e+03 | 
-|    Scalar MUOPS/s    | 1.101448e+00 | 
-+----------------------+--------------+
++----------------------------+--------------+
+|           Metric           |    Core 1    |
++----------------------------+--------------+
+|     Runtime (RDTSC) [s]    | 3.522605e-03 |
+|    Runtime unhalted [s]    | 1.107221e-04 |
+|         Clock [MHz]        | 7.982933e+02 |
+|             CPI            | 1.867334e+00 |
+|         Branch rate        | 2.191491e-01 |
+|  Branch misprediction rate | 1.979745e-02 |
+| Branch misprediction ratio | 9.033780e-02 |
+|   Instructions per branch  | 4.563103e+00 |
++----------------------------+--------------+`
+
 ```
 
 The output will always consist of a table with the raw event counts and another table with derived metrics. The columns are the processor ids measured. If you measure more than one core, there is another table with statistical data like sum, minimum, maximum and average of all measured cores.
@@ -188,62 +184,61 @@ For threaded use nothing changes apart from the `-C` command line argument.
 The application must be compiled with threading support. You do not need to set `OMP_NUM_THREADS` or `CILK_WORKERS`, this is done by `likwid-perfctr` according to the given CPU list. When the environment variables are already set, `likwid-perfctr` does not overwrite them.
 
 ```
-$ likwid-perfctr  -C 0-3 -g FLOPS_DP  ./a.out
+$ likwid-perfctr -C 0-3 -g BRANCH ./a.out
 --------------------------------------------------------------------------------
-CPU name:	Intel(R) Xeon(R) CPU E5-2690 v2 @ 3.00GHz
-CPU type:	Intel Xeon IvyBridge EN/EP/EX processor
-CPU clock:	3.00 GHz
+CPU name:	Intel(R) Core(TM) i7-4770 CPU @ 3.40GHz
+CPU type:	Intel Core Haswell processor
+CPU clock:	3.39 GHz
 --------------------------------------------------------------------------------
-OUTPUT OF ./a.out
+YOUR PROGRAM OUTPUT
 --------------------------------------------------------------------------------
-Group 1:
-+--------------------------------------+---------+-------------+-------------+-------------+-------------+
-|                 Event                | Counter |    Core 0   |    Core 1   |    Core 2   |    Core 3   | 
-+--------------------------------------+---------+-------------+-------------+-------------+-------------+
-|           INSTR_RETIRED_ANY          |  FIXC0  | 99177069928 | 70451947636 | 42326942202 | 14201920182 | 
-|         CPU_CLK_UNHALTED_CORE        |  FIXC1  | 52306090762 | 37846714266 | 23930257798 |  9270694610 | 
-|         CPU_CLK_UNHALTED_REF         |  FIXC2  | 45559708260 | 33450426990 | 21440911530 |  8428027800 | 
-| FP_COMP_OPS_EXE_SSE_FP_PACKED_DOUBLE |   PMC0  | 23238616063 | 16617179833 |  9974732701 |  3331912582 | 
-| FP_COMP_OPS_EXE_SSE_FP_SCALAR_DOUBLE |   PMC1  |   9873324   |   10179363  |   10176837  |   10302525  | 
-|       SIMD_FP_256_PACKED_DOUBLE      |   PMC2  |      0      |      0      |      0      |      0      | 
-+--------------------------------------+---------+-------------+-------------+-------------+-------------+
+Group 1: BRANCH
++------------------------------+---------+----------+---------+----------+---------+
+|             Event            | Counter |  Core 0  |  Core 1 |  Core 2  |  Core 3 |
++------------------------------+---------+----------+---------+----------+---------+
+|       INSTR_RETIRED_ANY      |  FIXC0  | 15585960 | 5526616 |  7679943 | 4045942 |
+|     CPU_CLK_UNHALTED_CORE    |  FIXC1  | 15025112 | 4660629 |  7745757 | 3406840 |
+|     CPU_CLK_UNHALTED_REF     |  FIXC2  | 44696128 | 9473964 | 22825288 | 3762474 |
+| BR_INST_RETIRED_ALL_BRANCHES |   PMC0  |  1470984 |  752872 |  1163894 |  345736 |
+| BR_MISP_RETIRED_ALL_BRANCHES |   PMC1  |   9457   |   8238  |   25573  |   1025  |
++------------------------------+---------+----------+---------+----------+---------+
 
-+-------------------------------------------+---------+--------------+-------------+-------------+----------------+
-|                   Event                   | Counter |      Sum     |     Min     |     Max     |       Avg      | 
-+-------------------------------------------+---------+--------------+-------------+-------------+----------------+
-|           INSTR_RETIRED_ANY STAT          |  FIXC0  | 226157879948 | 14201920182 | 99177069928 |   56539469987  | 
-|         CPU_CLK_UNHALTED_CORE STAT        |  FIXC1  | 123353757436 |  9270694610 | 52306090762 |   30838439359  | 
-|         CPU_CLK_UNHALTED_REF STAT         |  FIXC2  | 108879074580 |  8428027800 | 45559708260 |   27219768645  | 
-| FP_COMP_OPS_EXE_SSE_FP_PACKED_DOUBLE STAT |   PMC0  |  53162441179 |  3331912582 | 23238616063 | 13290610294.75 | 
-| FP_COMP_OPS_EXE_SSE_FP_SCALAR_DOUBLE STAT |   PMC1  |   40532049   |   9873324   |   10302525  |   10133012.25  | 
-|       SIMD_FP_256_PACKED_DOUBLE STAT      |   PMC2  |       0      |      0      |      0      |        0       | 
-+-------------------------------------------+---------+--------------+-------------+-------------+----------------+
++-----------------------------------+---------+----------+---------+----------+------------+
+|               Event               | Counter |    Sum   |   Min   |    Max   |     Avg    |
++-----------------------------------+---------+----------+---------+----------+------------+
+|       INSTR_RETIRED_ANY STAT      |  FIXC0  | 32838461 | 4045942 | 15585960 | 8209615.25 |
+|     CPU_CLK_UNHALTED_CORE STAT    |  FIXC1  | 30838338 | 3406840 | 15025112 |  7709584.5 |
+|     CPU_CLK_UNHALTED_REF STAT     |  FIXC2  | 80757854 | 3762474 | 44696128 | 20189463.5 |
+| BR_INST_RETIRED_ALL_BRANCHES STAT |   PMC0  |  3733486 |  345736 |  1470984 |  933371.5  |
+| BR_MISP_RETIRED_ALL_BRANCHES STAT |   PMC1  |   44293  |   1025  |   25573  |  11073.25  |
++-----------------------------------+---------+----------+---------+----------+------------+
 
-+----------------------+--------------+--------------+--------------+--------------+
-|        Metric        |    Core 0    |    Core 1    |    Core 2    |    Core 3    | 
-+----------------------+--------------+--------------+--------------+--------------+
-|  Runtime (RDTSC) [s] | 2.058771e+01 | 2.058771e+01 | 2.058771e+01 | 2.058771e+01 | 
-| Runtime unhalted [s] | 1.743644e+01 | 1.261635e+01 | 7.977246e+00 | 3.090423e+00 | 
-|      Clock [MHz]     | 3.444021e+03 | 3.394071e+03 | 3.348101e+03 | 3.299748e+03 | 
-|          CPI         | 5.274010e-01 | 5.371990e-01 | 5.653670e-01 | 6.527775e-01 | 
-|       MFlops/s       | 2.258003e+03 | 1.614776e+03 | 9.694932e+02 | 3.241802e+02 | 
-|     AVX MFlops/s     |       0      |       0      |       0      |       0      | 
-|    Packed MUOPS/s    | 1.128762e+03 | 8.071409e+02 | 4.844995e+02 | 1.618399e+02 | 
-|    Scalar MUOPS/s    | 4.795738e-01 | 4.944389e-01 | 4.943162e-01 | 5.004212e-01 | 
-+----------------------+--------------+--------------+--------------+--------------+
++----------------------------+--------------+--------------+--------------+--------------+
+|           Metric           |    Core 0    |    Core 1    |    Core 2    |    Core 3    |
++----------------------------+--------------+--------------+--------------+--------------+
+|     Runtime (RDTSC) [s]    | 6.292864e-02 | 6.292864e-02 | 6.292864e-02 | 6.292864e-02 |
+|    Runtime unhalted [s]    | 4.429985e-03 | 1.374134e-03 | 2.283749e-03 | 1.004468e-03 |
+|         Clock [MHz]        | 1.140153e+03 | 1.668508e+03 | 1.150968e+03 | 3.071098e+03 |
+|             CPI            | 9.640158e-01 | 8.433061e-01 | 1.008570e+00 | 8.420388e-01 |
+|         Branch rate        | 9.437879e-02 | 1.362266e-01 | 1.515498e-01 | 8.545253e-02 |
+|  Branch misprediction rate | 6.067640e-04 | 1.490605e-03 | 3.329842e-03 | 2.533403e-04 |
+| Branch misprediction ratio | 6.429030e-03 | 1.094210e-02 | 2.197193e-02 | 2.964690e-03 |
+|   Instructions per branch  | 1.059560e+01 | 7.340711e+00 | 6.598490e+00 | 1.170240e+01 |
++----------------------------+--------------+--------------+--------------+--------------+
 
-+---------------------------+-----------+-----------+-----------+-------------+
-|           Metric          |    Sum    |    Min    |    Max    |     Avg     | 
-+---------------------------+-----------+-----------+-----------+-------------+
-|  Runtime (RDTSC) [s] STAT |  82.35084 |  20.58771 |  20.58771 |   20.58771  | 
-| Runtime unhalted [s] STAT | 41.120459 |  3.090423 |  17.43644 | 10.28011475 | 
-|      Clock [MHz] STAT     | 13485.941 |  3299.748 |  3444.021 |  3371.48525 | 
-|          CPI STAT         | 2.2827445 |  0.527401 | 0.6527775 | 0.570686125 | 
-|       MFlops/s STAT       | 5166.4524 |  324.1802 |  2258.003 |  1291.6131  | 
-|     AVX MFlops/s STAT     |     0     |     0     |     0     |      0      | 
-|    Packed MUOPS/s STAT    | 2582.2423 |  161.8399 |  1128.762 |  645.560575 | 
-|    Scalar MUOPS/s STAT    | 1.9687501 | 0.4795738 | 0.5004212 | 0.492187525 | 
-+---------------------------+-----------+-----------+-----------+-------------+
++---------------------------------+--------------+--------------+-------------+----------------+
+|              Metric             |      Sum     |      Min     |     Max     |       Avg      |
++---------------------------------+--------------+--------------+-------------+----------------+
+|     Runtime (RDTSC) [s] STAT    |  0.25171456  |  0.06292864  |  0.06292864 |   0.06292864   |
+|    Runtime unhalted [s] STAT    |  0.009092336 |  0.001004468 | 0.004429985 |   0.002273084  |
+|         Clock [MHz] STAT        |   7030.727   |   1140.153   |   3071.098  |   1757.68175   |
+|             CPI STAT            |   3.6579307  |   0.8420388  |   1.00857   |   0.914482675  |
+|         Branch rate STAT        |  0.46760772  |  0.08545253  |  0.1515498  |   0.11690193   |
+|  Branch misprediction rate STAT | 0.0056805513 | 0.0002533403 | 0.003329842 | 0.001420137825 |
+| Branch misprediction ratio STAT |  0.04230775  |  0.00296469  |  0.02197193 |  0.0105769375  |
+|   Instructions per branch STAT  |   36.237201  |    6.59849   |   11.7024   |   9.05930025   |
++---------------------------------+--------------+--------------+-------------+----------------+
+
 ```
 
 Please note that in previous versions of LIKWID you had to specify the threading implementation used. This is not necessary anymore. LIKWID uses a pinning library that overloads the call of `pthread_create`, the thread creation procedure used by many threading solutions (of course PThreads but also OpenMP, Cilk+, C++11 threads).
@@ -252,7 +247,7 @@ On newer processors there is one issue related to Uncore events. The Uncore coun
 
 ## Using custom event sets
 
-`likwid-perfctr` allows you to specify custom event sets. You can measure as many events in one event set as there are physical counters on an architecture. You specify the event set as a comma separated list of event/counter pairs. On Intel architectures, the fixed purpose events are added automatically to the event set if not already present. These fixed events are retired instructions (`INSTR_RETIRED_ANY:FIXC0`), clock cycles with the current frequency (`CPU_CLK_UNHALTED_CORE:FIXC1`) and clock cycles of the reference clock (`CPU_CLK_UNHALTED_REF:FIXC2`) while the CPU is running in unhalted state. 
+`likwid-perfctr` allows you to specify custom event sets. You can measure as many events in one event set as there are physical counters on an architecture. You specify the event set as a comma separated list of event/counter pairs. **This is highly architecture dependent!** On Intel architectures, the fixed purpose events are added automatically to the event set if not already present. These fixed events are retired instructions (`INSTR_RETIRED_ANY:FIXC0`), clock cycles with the current frequency (`CPU_CLK_UNHALTED_CORE:FIXC1`) and clock cycles of the reference clock (`CPU_CLK_UNHALTED_REF:FIXC2`) while the CPU is running in unhalted state. 
 
 This could look like:
 ```
@@ -295,7 +290,7 @@ The custom event set is `FP_COMP_OPS_EXE_SSE_FP_PACKED_DOUBLE:PMC0,FP_COMP_OPS_E
 For common tasks there exist pre-configured event sets. These groups provide useful event sets and compute common derived metrics. We try to provide a basic set of groups on all architectures. Due to the differing capabilities some groups may be processor specific. You can print available groups on an architecture with `likwid-perfctr -a`. For processor specific information about what events are chosen for the groups use the `-H -g group` switch. This gives you detailed documentation from which events the derived metrics are computed.
 
 ## Using multiple event sets or performance groups in a single run
-Starting with LIKWID version 4.0.0 it is possible to measure multiple performance groups or custom event sets. Each event set can use all available performance counters. The event sets are switched periodically in a round-robin fashion. The default switch period is 2 seconds but you can alter this time on command line.
+Starting with LIKWID version 4.0.0 it is possible to measure multiple performance groups or custom event sets. Each event set can use all available performance counters. The event sets are switched periodically in a round-robin fashion. The default switch period is 2 seconds but you can alter this time on command line using the `-T <time>` switch. Please be aware that not all architectures provide the `L2` and `L3` performance group, we can only provide performance groups, if the architecture offers the required events.
 ```
 $ likwid-perfctr -C S0:0-3 -g L2 -g L3 -T 500ms ./a.out
 ```
@@ -370,6 +365,12 @@ where `nevents` is `int*` defining the length of the given array `events` (type 
 
 **Note**: No whitespace characters are allowed in the region tag!
 
+In order to run am executable with instrumentation, you have to activate the Marker API for `likwid-perfctr` using the `-m` switch:
+```
+$ likwid-perfctr -C 0-3 -g BRANCH -m ./a.out
+```
+Since the CPU list and the event set is given to `likwid-perfctr` and not programmed into the executable, you have the full flexibility for measurements without further modifying the executable itself.
+
 ## Using the Marker API with Fortran 90
 
 There is a native interface for using the LIKWID Marker API with Fortran 90 programs. You have to enable it in the `config.mk` file as it is not enabled by default. If you enable it, the Intel Fortran compiler flags are set. To change this to `gfortran` edit `./make/include_GCC.mk` to set `gfortran` with according flags.
@@ -441,15 +442,17 @@ With the commit https://github.com/RRZE-HPC/likwid/commit/4849571d833315c96e2e14
 likwid-perfctr allows to measure a time resolved profile. With
 
 ```
-$ likwid-perfctr -c N:0-7 -g CLOCK -t 2s > out.txt
+$ likwid-perfctr -c N:0-7 -g BRANCH -t 2s > out.txt
 ```
 
-you can measure the clock of the machines on CPU
-cores 0-7 with a measurement every 2 seconds. This means the counters run will be read out every 2 seconds. This is implemented in a lightweight fashion. The output is to **stderr**. The syntax of the timeline mode output lines is:
+you can measure the branching behavior of the machines on CPU cores 0-7 with a measurement every 2 seconds. This means the counters run will be read out every 2 seconds. This is implemented in a lightweight fashion. The output is to **stderr**. The syntax of the timeline mode output lines with a custom event set is:
 ```
 <groupID> <numberOfEvents> <numberOfThreads> <Timestamp> <Event1_Thread1> <Event1_Thread2> ... <EventN_ThreadN>
 ```
-The output of the timeline mode is different for custom event sets and performance groups. While for custom event sets the `EventX` refers to the raw count of event X, for performance groups the `EventX` means `MetricX`, thus lists the derived metrics for the different threads. In general, when using a performance group one is more interested in the derived metrics as in the raw counts, so I changed the behavior.
+The output of the timeline mode is different for custom event sets and performance groups. While for custom event sets the `EventX` refers to the raw count of event X, for performance groups the `EventX` means `MetricX`, thus lists the derived metrics for the different threads. In general, when using a performance group one is more interested in the derived metrics as in the raw counts, so I changed the behavior. So for performance group:
+```
+<groupID> <numberOfEvents> <numberOfThreads> <Timestamp> <Metric1_Thread1> <Metric1_Thread2> ... <MetricN_ThreadN>
+```
 
 You can set multiple event sets on the commandline. After each measurement period, the event set is switched to the next one in a round-robin fashion. Please note, that when you want a read out every `2s` with multiple event sets, the read out is performed for each group every `2s*<numberOfEventSets>`.
 
@@ -460,9 +463,9 @@ You can set multiple event sets on the commandline. After each measurement perio
 
 likwid-perfctr allows you to listen for a specific time what is happening on a node. This is useful if you want to look what a long running application currently makes in terms of performance. We use it to profile MPI codes, where we probably do not have access to the code. Stethoscope mode is also suited to be used for monitoring like it is used by [[likwid-agent|likwid-agent]]. Be careful not to rely too much on these measurements. Because you do not know what your code is actually doing it may happen that the result is volatile depending which time period you were measuring. Still it can give you a first idea what is going on with regard to basic performance properties.
 
-Monitor double-precision FLOPs on the first eight processors for 10 seconds:
+Monitor branching behavior on the first eight processors for 10 seconds:
 ```
-$ likwid-perfctr -c N:0-7 -g FLOPS_DP  -S 10s
+$ likwid-perfctr -c N:0-7 -g BRANCH  -S 10s
 ```
 
 
@@ -495,6 +498,6 @@ The following placeholders can be used in the output file name:
 The output filename is specified as:
 
 ```
-$ mpiexec -np <numberofProcesses> likwid-perfctr -c L:N:0 -g FLOPS_DP -o test_%h_%p.txt  ./a.out
+$ mpiexec -np <numberofProcesses> likwid-perfctr -c L:N:0 -g BRANCH -o test_%h_%p.txt  ./a.out
 ```
 A more detailed explanation of the combination LIKWID and MPI can be found at [[this page|TutorialMPI]].
