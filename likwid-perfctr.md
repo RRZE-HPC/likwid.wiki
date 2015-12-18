@@ -53,17 +53,18 @@ For architecture specific information for `likwid-perfctr` about available count
 ## Prerequisites
 Depending on the selection of the access mode (direct or accessdaemon) the prerequisites are different.
 
-### Global prerequisites
-- The MSR device files must be present. This can be checked with `ls /dev/cpu/*/msr` and should list one msr device file per available CPU. If you don't have the files, try to load the msr kernel module `sudo modprobe msr` and check the MSR device files again. In order to load the module at startup, you can add a line with `msr` to `/etc/modules` (the filename might be different for your distribution).
+### Always required prerequisites
+The MSR device files must be present. This can be checked with `ls /dev/cpu/*/msr` and should list one msr device file per available CPU. If you don't have the files, try to load the msr kernel module `sudo modprobe msr` and check the MSR device files again. In order to load the module at startup, you can add a line with `msr` to `/etc/modules` (the filename might be different for your distribution).
 
-### Direct access mode
-The direct access mode has less overhead compared to the accessdaemon way but it requires higher privileges for the users. Set `ACCESSMODE=direct` in `config.mk` to use this feature.
-- Make sure your user has enough rights to read and write the MSR device files. You can grant read and write access to the MSR device files like this: `sudo chmod o+rw /dev/cpu/*/msr`
-- The MSR device files are strongly protected to avoid security vulnerabilites:
-    - You can set the capabilities of the LIKWID's Lua interpreter: `sudo setcap cap_sys_rawio+ep <PREFIX>/bin/likwid-lua` where `<PREFIX>` is the installation path. Since the capabilities system is kind of strange, this might not be enough for your system. This provides access only to core-local counters, no Uncore support.
-    - You can set the Lua interpreter setuid root. This is **not recommended** since this allows anybody how uses LIKWID's Lua interpreter to execute code with root privileges.
 
-### Access daemon mode
+### Prerequisites for direct access mode
+The direct access mode has less overhead compared to the access daemon way but it requires higher privileges for the users. Set `ACCESSMODE=direct` in `config.mk` to use this feature.
+- Make sure your user has enough rights to read and write the MSR device files. You can grant read and write access to the MSR device files like this: `sudo chmod +rw /dev/cpu/*/msr`
+- The MSR device files are strongly protected to avoid security vulnerabilites. To overcome these protections do either one of the following:
+    - You can set the capabilities of the LIKWID's Lua interpreter: `sudo setcap cap_sys_rawio+ep <PREFIX>/bin/likwid-lua` where `<PREFIX>` is the installation path. Since the capabilities system is kind of strange and operating system dependent, this might not be enough for your system. This provides access only to core-local counters, no Uncore support. 
+    - You can set the Lua interpreter setuid root. This is **not recommended** since this allows anybody who uses LIKWID's Lua interpreter to execute code with root privileges.
+
+###Prerequisites for access daemon mode
 In order to provide common users access to the hardware performance registers, you can use the access daemon. It is written with security in mind. It restricts accesses to hardware performance related registers, so users cannot read or write system related registers.
 When you select `ACCESSMODE=accessdaemon` in `config.mk` you only need install LIKWID with `sudo make install`. This sets the proper rights for the access daemon. Do not change the `CHOWN` variables in `config.mk` unless you want to use different permissions (group that is allowed to access the MSR device files, different name of the root user, etc.)
 
@@ -133,10 +134,10 @@ This prints the text below `LONG` in the performance group file. For custom perf
 
 To use likwid-perfctr for a serial application execute:
 ```
-$ likwid-perfctr  -C S1:0  -g BRANCH  ./a.out
+$ likwid-perfctr  -C S0:1  -g BRANCH  ./a.out
 ```
 
-This will pin the application to the first core (index `0`) on socket one (`S1`) and measure the performance group `BRANCH` on this core. A explanation for the CPU string notation can be found on the page [[likwid-pin|likwid-pin]]. The output for the serial application looks like this:
+This will pin the application to the second core (index `1`) on socket zero (`S0`) and measure the performance group `BRANCH` on this core. A explanation for the CPU string notation can be found on the page [[likwid-pin|likwid-pin]]. The output for the serial application looks like this:
 ```
 --------------------------------------------------------------------------------
 CPU name:	Intel(R) Core(TM) i7-4770 CPU @ 3.40GHz
