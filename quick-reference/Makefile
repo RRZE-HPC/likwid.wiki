@@ -17,7 +17,6 @@ EPSE	= $(patsubst figures/agr/%.agr,figures/%.png,$(wildcard figures/agr/*.agr))
 
 $(TARGET).pdf: $(SOURCES) $(EPSE)
 	pdflatex $(TARGET).tex && pdflatex $(TARGET).tex 
-	#pdflatex $(TARGET).tex && bibtex $(TARGET) && pdflatex $(TARGET).tex && pdflatex $(TARGET).tex 
 
 pdf:	$(TARGET).pdf
 
@@ -36,9 +35,9 @@ figures/%.png: figures/agr/%.agr
 	ps2pdf14 -dPDFSETTINGS=/prepress -dEmbedAllFonts=true $<
 
 clean:
-	-rm -f *.aux *.dvi *.log *.bbl  $(TARGET).pdf
+	-rm -f *.out *.aux *.dvi *.log *.bbl  $(TARGET).pdf
 
 distclean: clean
-	-rm -f *~ *.blg *.idx *.ind *.ilg *.toc $(EPSE) $(TARGET).pdf
+	-rm -f *~ *.out *.blg *.idx *.ind *.ilg *.toc $(EPSE) $(TARGET).pdf
 
 
