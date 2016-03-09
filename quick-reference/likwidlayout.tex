@@ -1,0 +1,126 @@
+\usepackage[a4paper,headheight=200pt,
+  left=0.5cm,
+  right=0.5cm,
+  top=2.8cm,
+  bottom=1.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand*{\familydefault}{\sfdefault}
+\usepackage{multicol}
+\usepackage[table]{xcolor}
+\renewcommand{\arraystretch}{1.2}
+\rowcolors{1}{tcA}{}
+\usepackage{blindtext}
+\usepackage{hyperref}
+\usepackage{sectsty}
+\usepackage{setspace} 
+%\usepackage[singlespacing]{setspace}
+%\usepackage[onehalfspacing]{setspace}
+%\usepackage[doublespacing]{setspace}
+
+
+
+
+\sectionfont{\normalsize}
+\subsectionfont{\normalsize}
+\subsubsectionfont{\normalsize}
+\paragraphfont{\normalsize}
+
+% colorbox
+\usepackage[framemethod=tikz]{mdframed}
+\newmdenv[
+%   innerlinewidth=0.3pt, 
+%   roundcorner=1pt,
+%   linecolor=hkhlrred,
+  innerleftmargin=3pt,
+  innerrightmargin=3pt,
+  innertopmargin=6pt,
+  innerbottommargin=6pt
+  frametitlerule=true,
+%   frametitlebackgroundcolor=hkhlrred!50,
+  frametitlebackgroundcolor=gray!20,
+  frametitlefont={\textcolor{black}},
+  topline=true,
+%   rightline=true,
+%   leftline=true
+% frametitle={#1},
+%   skipabove=\baselineskip plus 2pt minus 1pt,
+%   skipbelow=\baselineskip plus 2pt minus 1pt,
+%   linewidth=0.5pt,
+  frametitlerule=true,
+%   frametitlebackgroundcolor=gray!10
+]{mybox}
+
+% header / footer
+\setlength{\headsep}{10pt}
+\setlength{\footskip}{20pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\includegraphics[width=1.9cm]{./logo.png} \includegraphics[width=1.6cm]{./rrze_logo.png} }% \includegraphics[width=4cm]{800px-Hlrs-logo.jpg}}
+\rhead{\Large{\textbf{LIKWID} $\mid$ quick reference}}
+%\lfoot{\url{https://github.com/RRZE-HPC/likwid}\\ \url{https://github.com/RRZE-HPC/likwid/wiki}\\ \url{https://groups.google.com/forum/\#!forum/likwid-users}}
+%\cfoot{Thanks to Dr.-Ing. Jan Eitzinger\\ founder of Likwid High Performance Programming}
+\rfoot{Erlangen Regional Computing Center}
+%Hessian Competence Center for High Performance Computing}%
+% colors
+\definecolor{tcA}{rgb}{0.95,0.95,0.95}
+%\definecolor{eclipse_systemfunktionsaufrufe_lila}{rgb}{0.39,0.156,0.50}
+\definecolor{eclipse_schluesselwoerter_purple}{rgb}{0.5,0,0.333}
+%\definecolor{eclipse_schluesselwoerter_black}{rgb}{0.0, 0.0, 0.0}
+%\definecolor{eclipse_strings_includes_blau}{rgb}{0.164,0,1}
+%\definecolor{eclipse_variablen_blau}{rgb}{0,0,0.753}
+%\definecolor{eclipse_kommentare_gruen}{rgb}{0.247,0.5,0.373}
+%\definecolor{eclipse_grau}{rgb}{0.39,0.39,0.39}
+%\definecolor{hkhlrred}{RGB}{239,65,35}
+
+% listing caption
+\usepackage{caption}
+\DeclareCaptionFormat{myformat}{#1#2#3\vspace{-7pt}\hrulefill}
+\captionsetup{format=myformat}
+\captionsetup[lstlisting]{position=bottom,format=myformat}
+
+% listings
+\newcommand{\raute}{\#}
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+%  numberstyle=\tiny,
+%  numbersep=5pt,
+%  numbers=left,
+%  tabsize=4,
+  extendedchars=true,
+  breaklines=true,
+  keywordstyle=\color{eclipse_schluesselwoerter_purple}\bfseries,
+  rulecolor=\color{lightgray!90},
+  frame=single,
+  stringstyle=\color{red}\ttfamily,
+  commentstyle=\color{green!40!black},
+  showspaces=false,
+  showtabs=false,
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  framexleftmargin=0.1pt,
+  framexbottommargin=0pt,
+  backgroundcolor=\color{lightgray!20},
+  showstringspaces=false,
+  language=sh,
+  columns=flexible,
+  belowcaptionskip=3pt,
+  escapechar=§,
+  literate=
+    {\#SBATCH}{{\raute SBATCH\ }}1
+    {\#!/bin/bash}{{\raute !/bin/bash\ }}1
+    {exec}{exec}1
+    {Ö}{{\"O}}1
+    {Ä}{{\"A}}1
+    {Ü}{{\"U}}1
+    {ß}{{\ss}}2
+    {ü}{{\"u}}1
+    {ä}{{\"a}}1
+    {ö}{{\"o}}1
+}
+
+\footnotesize
+\newenvironment{smalltabular}{\footnotesize\tabular}{\endtabular}
