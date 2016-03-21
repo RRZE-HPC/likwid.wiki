@@ -397,6 +397,19 @@ call likwid_markerClose()
 ```
 
 All functions that are available in the C Marker API are also available for Fortran 90, including switch and get.
+## Syntax of the intermediate Marker API file
+When the instrumented code closes the Marker API it writes a file with the results to disc. By default, the `/tmp` directory is used and the common file name is `likwid_<PID_OF_PERFCTR>.txt`. The syntax of the file is:
+```
+<nrThreads> <nrRegions> <nrGroups>
+<regionID_1>:<regionName_1>
+[...]
+<regionID_n>:<regionName_n>
+<regionID_1> <groupID> <cpuID_1> <callCount> <regionTime> <nrEvents> <event1> <event2> ... <eventM_g>
+<regionID_1> <groupID> <cpuID_2> <callCount> <regionTime> <nrEvents> <event1> <event2> ... <eventM_g>
+[...]
+<regionID_n> <groupID> <cpuID_L-1> <callCount> <regionTime> <nrEvents> <event1> <event2> ... <eventM_g>
+<regionID_n> <groupID> <cpuID_L> <callCount> <regionTime> <nrEvents> <event1> <event2> ... <eventM_g>
+```
 
 ## Marker API in other programming languages
 The LIKWID team currently has no plans to provide the Marker API for other programming languages. But since LIKWID is open-source, everybody is welcome to create a module for his/her favorite programming language. Here is a list of projects offering the API in other languages:
