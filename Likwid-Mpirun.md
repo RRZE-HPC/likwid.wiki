@@ -77,6 +77,23 @@ At the moment all pinning uses block distribution, round robin variants for node
 -g/-group <perf>	 Set a likwid-perfctr conform event set for measuring on nodes
 -m/-marker               Activate marker API mode
 ```
+## MPI not recognized
+likwid-mpirun checks for some known MPI implementations (OpenMPI, IntelMPI and Mvapich2) in the file system and the [module system](http://modules.sourceforge.net/)]]. It searches for the executables like `mpiexec` in the path that can be either in the environment variable `MPIHOME`, `MPI_ROOT` or `MPI_BASE`. If it does not find it, try to set it on the command line with `-mpi [openmpi, intelmpi or mvapich2]`.
+
+
+## Hostfile format
+If you are running in a batch job environment that is supported by likwid-mpirun the hosts are read from the batch system. In cases where you run it interactively or in an unsupported batch job environment, you have to generate a valid hostfile for likwid-mpirun. The syntax is very simple: List a hostname as many times as the host has slots.
+
+```
+localhost
+localhost
+localhost
+host1
+host2
+host2
+```
+
+There are three slots on `localhost`, one slot on `host1` and two slots on `host2`.
 
 ## Performance measurements of MPI and hybrid applications
 
