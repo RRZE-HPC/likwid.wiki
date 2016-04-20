@@ -58,3 +58,4 @@
 
 - [[Metric/Counter validation|TestAccuracy]]
 - [[Performance Patterns|PerformancePatterns]]
+- [[FLOPs on Intel Haswell|FlopsHaswell]]
