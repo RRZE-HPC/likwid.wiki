@@ -259,3 +259,12 @@ Power consumed: 15.9054 Watts
 ```
 
 The output was truncated to 4 cores, the sum, min, max and average values are calculated using all cores. The system is clocked (in average) at 3.3 GHz.
+
+The likwid-powermeter application always runs executables on all CPUs of the selected sockets. If you want to pin your application, you can use likwid-pin:
+```
+$ likwid-powermeter likwid-pin -c S0:0-3 ./a.out
+```
+likwid-powermeter still measures all CPU sockets but the application runs only on the first four physical cores of socket 0. You can limit likwid-powermeter by setting a socket with the `-c` commandline switch
+```
+$ likwid-powermeter -c 0 likwid-pin -c S0:0-3 ./a.out
+```
