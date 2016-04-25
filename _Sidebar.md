@@ -14,6 +14,7 @@
     - [[likwid-perfscope|likwid-perfscope]]
     - [[likwid-setFrequencies|likwid-setFrequencies]]
     - [[likwid-genTopoCfg|likwid-genTopoCfg]]
+    - [[likwid-features|likwid-features]]
     - [[likwid-agent|likwid-agent]]
 - Daemons
     - [[likwid-accessD|likwid-accessD]]
