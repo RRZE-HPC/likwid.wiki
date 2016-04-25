@@ -366,11 +366,13 @@ where `nevents` is `int*` defining the length of the given array `events` (type 
 
 **Note**: No whitespace characters are allowed in the region tag!
 
-In order to run am executable with instrumentation, you have to activate the Marker API for `likwid-perfctr` using the `-m` switch:
+In order to run an executable with instrumentation, you have to activate the Marker API for `likwid-perfctr` using the `-m` switch:
 ```
 $ likwid-perfctr -C 0-3 -g BRANCH -m ./a.out
 ```
 Since the CPU list and the event set is given to `likwid-perfctr` and not programmed into the executable, you have the full flexibility for measurements without further modifying the executable itself.
+
+**Notice**: Each threads read the counters individually, so when one thread has less work, it will read the counters before the other thread(s). This can be crucial in the case where the little-work-thread is the thread that performs the reading of Uncore counters. The Uncore counters are socket-specific. Likwid uses commonly the first hardware thread in the affinity list of a socket. For example you have 2 sockets 0,1,2,3 and 4,5,6,7 and you run with 1,2,3,5,6,7 the cores 1 and 5 will measure the Uncore counters. If 1 and 5 are doing less work than the others, the results of the Uncore measurements are not complete. Please use a barrier before stop to reduce this case. If the work is equally distributed, the effect is commonly so small that you don't need a barrier.
 
 ## Using the Marker API with Fortran 90
 
