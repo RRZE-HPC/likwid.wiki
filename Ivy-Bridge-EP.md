@@ -468,7 +468,7 @@ The uncore management performance counters are exposed to the operating system t
 </TR>
 <TR>
   <TD>UBOXFIX</TD>
-  <TD>UBOX_CLOCKTICKS</TD>
+  <TD>UNCORE_CLOCK</TD>
 </TR>
 </TABLE>
 
