@@ -17,8 +17,8 @@
     - [[likwid-features|likwid-features]]
     - [[likwid-agent|likwid-agent]]
 - Config files
-    - [[likwid.cfg||likwid.cfg]]
-    - [[likwid_topo.cfg||likwid_topo.cfg]]
+    - [[likwid.cfg||likwid_cfg]]
+    - [[likwid_topo.cfg||likwid_topo_cfg]]
 - Daemons
     - [[likwid-accessD|likwid-accessD]]
     - [[likwid-setFreq|likwid-setFreq]]
