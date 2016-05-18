@@ -35,12 +35,12 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[SandyBridge EP/EN|Sandy-Bridge-EP]] :  Support for energy counters. Full support for Uncore.
  - [[IvyBridge|Ivy-Bridge]] : Support for energy counters.
  - [[IvyBridge EP/EN/EX|Ivy-Bridge-EP]] : Support for energy counters. Full support for Uncore.
- - [[Haswell|Haswell]] : Support for energy counters.
+ - [[Haswell|Haswell]] : Support for energy counters. Full support for Uncore.
  - [[Haswell EP/EN/EX|Haswell-EP]] : Support for energy counters. Full support for Uncore.
  - [[Broadwell|Broadwell]] : Support for energy counters.
  - [[Broadwell Xeon D|BroadwellD]] : Support for energy counters. Full support for Uncore.
- - [[Broadwell Xeon EP|BroadwellEP]] : Support for energy counters. No Uncore support.
- - [[Skylake|Skylake]] : Support for energy counters.
+ - [[Broadwell EP|BroadwellEP]] : Support for energy counters. Full support for Uncore.
+ - [[Skylake|Skylake]] : Support for energy counters. Full support for Uncore.
  - [[Intel Xeon Phi|KNC]] : Intel Xeon Phi KNC
 
 ### AMD:
