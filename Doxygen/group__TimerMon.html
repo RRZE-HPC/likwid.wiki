@@ -89,29 +89,58 @@ Classes</h2></td></tr>
 <tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Struct defining the start and stop time of a time interval.  <a href="unionTscCounter.html#details">More...</a><br/></td></tr>
 <tr><td colspan="2"><h2><a name="func-members"></a>
 Functions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#ga963f51a94951868578486cfbe7f39772">timer_getBaseline</a> (void)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the baseline CPU clock determined at timer_init.  <a href="#ga963f51a94951868578486cfbe7f39772"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#ga75057857f0e606822db87f269e3abafd">timer_getCpuClock</a> (void)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the CPU clock determined at timer_init.  <a href="#ga75057857f0e606822db87f269e3abafd"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="anchor" id="ga7b8ab79df77b57475a5494f5f81c3bd9"></a><!-- doxytag: member="TimerMon::timer_init" ref="ga7b8ab79df77b57475a5494f5f81c3bd9" args="(void)" -->
-void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#ga7b8ab79df77b57475a5494f5f81c3bd9">timer_init</a> (void)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#gab71a2cf9050828050b7365900f1131fa">timer_finalize</a> (void) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Finalize timer module.  <a href="#gab71a2cf9050828050b7365900f1131fa"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#gaa75a513c086fc4b1aee170bb0e61b70f">timer_getBaseline</a> (void) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the baseline CPU clock determined at timer_init.  <a href="#gaa75a513c086fc4b1aee170bb0e61b70f"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#ga2668e5f856229d59b3408415af300521">timer_getCpuClock</a> (void) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the CPU clock determined at timer_init.  <a href="#ga2668e5f856229d59b3408415af300521"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#ga45213adc4527fc528644ebf770601f04">timer_getCpuClockCurrent</a> (int cpu_id) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the current CPU clock read from sysfs.  <a href="#ga45213adc4527fc528644ebf770601f04"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#gac377213bf29bcf240793bb2a31fa6d6e">timer_getCycleClock</a> (void) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the cycles clock determined at timer_init.  <a href="#gac377213bf29bcf240793bb2a31fa6d6e"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="anchor" id="ga7fb8e87b75ca3cc7c02ec2a87a98113c"></a><!-- doxytag: member="TimerMon::timer_init" ref="ga7fb8e87b75ca3cc7c02ec2a87a98113c" args="(void) __attribute__((visibility(&quot;default&quot;)))" -->
+void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#ga7fb8e87b75ca3cc7c02ec2a87a98113c">timer_init</a> (void) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
 <tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize timer by retrieving baseline frequency and cpu clock. <br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#ga507da52a0a7b4c2ea56a48f49d3a7806">timer_print</a> (<a class="el" href="structTimerData.html">TimerData</a> *time)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the measured interval in seconds.  <a href="#ga507da52a0a7b4c2ea56a48f49d3a7806"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#ga53c7562c4bc0def3290174c530a86829">timer_printCycles</a> (<a class="el" href="structTimerData.html">TimerData</a> *time)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the measured interval in cycles.  <a href="#ga53c7562c4bc0def3290174c530a86829"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#ga7716d38c94f85772fd227b607328e193">timer_start</a> (<a class="el" href="structTimerData.html">TimerData</a> *time)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Start time measurement.  <a href="#ga7716d38c94f85772fd227b607328e193"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#gafe43c5032ed0fb74138843926c6c0d16">timer_stop</a> (<a class="el" href="structTimerData.html">TimerData</a> *time)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop time measurement.  <a href="#gafe43c5032ed0fb74138843926c6c0d16"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#ga4fe46a84d9689ba767dee017b427f452">timer_print</a> (<a class="el" href="structTimerData.html">TimerData</a> *time) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the measured interval in seconds.  <a href="#ga4fe46a84d9689ba767dee017b427f452"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#ga806f763ae4dd3bf57a6560d43bc7c2e3">timer_printCycles</a> (<a class="el" href="structTimerData.html">TimerData</a> *time) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the measured interval in cycles.  <a href="#ga806f763ae4dd3bf57a6560d43bc7c2e3"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#ga524a976d749f9dd68f6545aca6798d65">timer_reset</a> (<a class="el" href="structTimerData.html">TimerData</a> *time) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset values in <a class="el" href="structTimerData.html" title="Struct defining the start and stop time of a time interval.">TimerData</a>.  <a href="#ga524a976d749f9dd68f6545aca6798d65"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#gaf7b49d2b79a5083d567b16d262c4a599">timer_sleep</a> (unsigned long usec) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Sleep for specified usecs.  <a href="#gaf7b49d2b79a5083d567b16d262c4a599"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#ga745efb0b7ac7e9d3716fff783934ee5b">timer_start</a> (<a class="el" href="structTimerData.html">TimerData</a> *time) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Start time measurement.  <a href="#ga745efb0b7ac7e9d3716fff783934ee5b"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__TimerMon.html#gac57c15b22d392951f2309398a06e910e">timer_stop</a> (<a class="el" href="structTimerData.html">TimerData</a> *time) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop time measurement.  <a href="#gac57c15b22d392951f2309398a06e910e"></a><br/></td></tr>
 </table>
 <hr/><h2>Function Documentation</h2>
-<a class="anchor" id="ga963f51a94951868578486cfbe7f39772"></a><!-- doxytag: member="likwid.h::timer_getBaseline" ref="ga963f51a94951868578486cfbe7f39772" args="(void)" -->
+<a class="anchor" id="gab71a2cf9050828050b7365900f1131fa"></a><!-- doxytag: member="likwid.h::timer_finalize" ref="gab71a2cf9050828050b7365900f1131fa" args="(void) __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint64_t <a class="el" href="group__TimerMon.html#ga963f51a94951868578486cfbe7f39772">timer_getBaseline</a> </td>
+          <td class="memname">void <a class="el" href="group__TimerMon.html#gab71a2cf9050828050b7365900f1131fa">timer_finalize</a> </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Finalize timer module. </p>
+
+</div>
+</div>
+<a class="anchor" id="gaa75a513c086fc4b1aee170bb0e61b70f"></a><!-- doxytag: member="likwid.h::timer_getBaseline" ref="gaa75a513c086fc4b1aee170bb0e61b70f" args="(void) __attribute__((visibility(&quot;default&quot;)))" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t <a class="el" href="group__TimerMon.html#gaa75a513c086fc4b1aee170bb0e61b70f">timer_getBaseline</a> </td>
           <td>(</td>
           <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
@@ -126,12 +155,12 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grou
 
 </div>
 </div>
-<a class="anchor" id="ga75057857f0e606822db87f269e3abafd"></a><!-- doxytag: member="likwid.h::timer_getCpuClock" ref="ga75057857f0e606822db87f269e3abafd" args="(void)" -->
+<a class="anchor" id="ga2668e5f856229d59b3408415af300521"></a><!-- doxytag: member="likwid.h::timer_getCpuClock" ref="ga2668e5f856229d59b3408415af300521" args="(void) __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint64_t <a class="el" href="group__TimerMon.html#ga75057857f0e606822db87f269e3abafd">timer_getCpuClock</a> </td>
+          <td class="memname">uint64_t <a class="el" href="group__TimerMon.html#ga2668e5f856229d59b3408415af300521">timer_getCpuClock</a> </td>
           <td>(</td>
           <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
@@ -146,12 +175,52 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grou
 
 </div>
 </div>
-<a class="anchor" id="ga507da52a0a7b4c2ea56a48f49d3a7806"></a><!-- doxytag: member="likwid.h::timer_print" ref="ga507da52a0a7b4c2ea56a48f49d3a7806" args="(TimerData *time)" -->
+<a class="anchor" id="ga45213adc4527fc528644ebf770601f04"></a><!-- doxytag: member="likwid.h::timer_getCpuClockCurrent" ref="ga45213adc4527fc528644ebf770601f04" args="(int cpu_id) __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">double <a class="el" href="group__TimerMon.html#ga507da52a0a7b4c2ea56a48f49d3a7806">timer_print</a> </td>
+          <td class="memname">uint64_t <a class="el" href="group__TimerMon.html#ga45213adc4527fc528644ebf770601f04">timer_getCpuClockCurrent</a> </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cpu_id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Return the current CPU clock read from sysfs. </p>
+<dl class="return"><dt><b>Returns:</b></dt><dd>CPU clock </dd></dl>
+
+</div>
+</div>
+<a class="anchor" id="gac377213bf29bcf240793bb2a31fa6d6e"></a><!-- doxytag: member="likwid.h::timer_getCycleClock" ref="gac377213bf29bcf240793bb2a31fa6d6e" args="(void) __attribute__((visibility(&quot;default&quot;)))" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t <a class="el" href="group__TimerMon.html#gac377213bf29bcf240793bb2a31fa6d6e">timer_getCycleClock</a> </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Return the cycles clock determined at timer_init. </p>
+<dl class="return"><dt><b>Returns:</b></dt><dd>cycle clock </dd></dl>
+
+</div>
+</div>
+<a class="anchor" id="ga4fe46a84d9689ba767dee017b427f452"></a><!-- doxytag: member="likwid.h::timer_print" ref="ga4fe46a84d9689ba767dee017b427f452" args="(TimerData *time) __attribute__((visibility(&quot;default&quot;)))" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="group__TimerMon.html#ga4fe46a84d9689ba767dee017b427f452">timer_print</a> </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structTimerData.html">TimerData</a> *&#160;</td>
           <td class="paramname"><em>time</em></td><td>)</td>
@@ -172,12 +241,12 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grou
 
 </div>
 </div>
-<a class="anchor" id="ga53c7562c4bc0def3290174c530a86829"></a><!-- doxytag: member="likwid.h::timer_printCycles" ref="ga53c7562c4bc0def3290174c530a86829" args="(TimerData *time)" -->
+<a class="anchor" id="ga806f763ae4dd3bf57a6560d43bc7c2e3"></a><!-- doxytag: member="likwid.h::timer_printCycles" ref="ga806f763ae4dd3bf57a6560d43bc7c2e3" args="(TimerData *time) __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint64_t <a class="el" href="group__TimerMon.html#ga53c7562c4bc0def3290174c530a86829">timer_printCycles</a> </td>
+          <td class="memname">uint64_t <a class="el" href="group__TimerMon.html#ga806f763ae4dd3bf57a6560d43bc7c2e3">timer_printCycles</a> </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structTimerData.html">TimerData</a> *&#160;</td>
           <td class="paramname"><em>time</em></td><td>)</td>
@@ -198,12 +267,62 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grou
 
 </div>
 </div>
-<a class="anchor" id="ga7716d38c94f85772fd227b607328e193"></a><!-- doxytag: member="likwid.h::timer_start" ref="ga7716d38c94f85772fd227b607328e193" args="(TimerData *time)" -->
+<a class="anchor" id="ga524a976d749f9dd68f6545aca6798d65"></a><!-- doxytag: member="likwid.h::timer_reset" ref="ga524a976d749f9dd68f6545aca6798d65" args="(TimerData *time) __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="group__TimerMon.html#ga7716d38c94f85772fd227b607328e193">timer_start</a> </td>
+          <td class="memname">void <a class="el" href="group__TimerMon.html#ga524a976d749f9dd68f6545aca6798d65">timer_reset</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structTimerData.html">TimerData</a> *&#160;</td>
+          <td class="paramname"><em>time</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Reset values in <a class="el" href="structTimerData.html" title="Struct defining the start and stop time of a time interval.">TimerData</a>. </p>
+<dl class="params"><dt><b>Parameters:</b></dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">time</td><td>Structure holding the cycle count at start and stop </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a class="anchor" id="gaf7b49d2b79a5083d567b16d262c4a599"></a><!-- doxytag: member="likwid.h::timer_sleep" ref="gaf7b49d2b79a5083d567b16d262c4a599" args="(unsigned long usec) __attribute__((visibility(&quot;default&quot;)))" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="group__TimerMon.html#gaf7b49d2b79a5083d567b16d262c4a599">timer_sleep</a> </td>
+          <td>(</td>
+          <td class="paramtype">unsigned long&#160;</td>
+          <td class="paramname"><em>usec</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Sleep for specified usecs. </p>
+<dl class="params"><dt><b>Parameters:</b></dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">usec</td><td>Amount of usecs to sleep </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a class="anchor" id="ga745efb0b7ac7e9d3716fff783934ee5b"></a><!-- doxytag: member="likwid.h::timer_start" ref="ga745efb0b7ac7e9d3716fff783934ee5b" args="(TimerData *time) __attribute__((visibility(&quot;default&quot;)))" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="group__TimerMon.html#ga745efb0b7ac7e9d3716fff783934ee5b">timer_start</a> </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structTimerData.html">TimerData</a> *&#160;</td>
           <td class="paramname"><em>time</em></td><td>)</td>
@@ -223,12 +342,12 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grou
 
 </div>
 </div>
-<a class="anchor" id="gafe43c5032ed0fb74138843926c6c0d16"></a><!-- doxytag: member="likwid.h::timer_stop" ref="gafe43c5032ed0fb74138843926c6c0d16" args="(TimerData *time)" -->
+<a class="anchor" id="gac57c15b22d392951f2309398a06e910e"></a><!-- doxytag: member="likwid.h::timer_stop" ref="gac57c15b22d392951f2309398a06e910e" args="(TimerData *time) __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="group__TimerMon.html#gafe43c5032ed0fb74138843926c6c0d16">timer_stop</a> </td>
+          <td class="memname">void <a class="el" href="group__TimerMon.html#gac57c15b22d392951f2309398a06e910e">timer_stop</a> </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structTimerData.html">TimerData</a> *&#160;</td>
           <td class="paramname"><em>time</em></td><td>)</td>
@@ -266,7 +385,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grou
 
 
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Jun 25 2015 09:15:35 for LIKWID by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Tue May 31 2016 10:48:07 for LIKWID by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.7.6.1
 </small></address>

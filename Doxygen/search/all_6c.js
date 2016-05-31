@@ -1,10 +1,11 @@
 var searchData=
 [
+  ['lastresult',['lastResult',['../structPerfmonCounter.html#aaef9a3f6ccabf55ccf9041970bb3f095',1,'PerfmonCounter']]],
   ['level',['level',['../structCacheLevel.html#a4cce91f9d3e8a0b9086b00aecc1c8e16',1,'CacheLevel']]],
   ['likwid',['likwid',['../classlikwid.html',1,'']]],
   ['likwid_5fmarkerclose',['likwid_markerClose',['../interfacelikwid_1_1likwid__markerClose.html',1,'likwid']]],
-  ['likwid_5fmarkergetregion',['likwid_markerGetRegion',['../interfacelikwid_1_1likwid__markerGetRegion.html#ae8540e03245d68a82b0760b2d8f196e1',1,'likwid::likwid_markerGetRegion']]],
   ['likwid_5fmarkergetregion',['likwid_markerGetRegion',['../interfacelikwid_1_1likwid__markerGetRegion.html',1,'likwid']]],
+  ['likwid_5fmarkergetregion',['likwid_markerGetRegion',['../interfacelikwid_1_1likwid__markerGetRegion.html#ae8540e03245d68a82b0760b2d8f196e1',1,'likwid::likwid_markerGetRegion']]],
   ['likwid_5fmarkerinit',['likwid_markerInit',['../interfacelikwid_1_1likwid__markerInit.html',1,'likwid']]],
   ['likwid_5fmarkernextgroup',['likwid_markerNextGroup',['../interfacelikwid_1_1likwid__markerNextGroup.html',1,'likwid']]],
   ['likwid_5fmarkerregisterregion',['likwid_markerRegisterRegion',['../interfacelikwid_1_1likwid__markerRegisterRegion.html',1,'likwid']]],

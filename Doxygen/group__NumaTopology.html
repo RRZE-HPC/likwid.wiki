@@ -96,18 +96,18 @@ typedef <a class="el" href="structNumaTopology.html">NumaTopology</a> *&#160;</t
 <tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer for exporting the <a class="el" href="structNumaTopology.html" title="The NumaTopology structure describes all NUMA nodes in the current system.">NumaTopology</a> data structure. <br/></td></tr>
 <tr><td colspan="2"><h2><a name="func-members"></a>
 Functions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__NumaTopology.html#gabb8cd3da83f4e31db1fe47ada3ef6557">NumaTopology_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__NumaTopology.html#ga019b1405deb36b236fbfe2d2e3065afa">get_numaTopology</a> (void)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve NUMA information of the current machine.  <a href="#ga019b1405deb36b236fbfe2d2e3065afa"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__NumaTopology.html#ga7441316400eb70001f1b7b1c6942d86c">likwid_getNumberOfNodes</a> (void)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the number of NUMA nodes.  <a href="#ga7441316400eb70001f1b7b1c6942d86c"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__NumaTopology.html#ga8190dd3778873e4ff248726dd4a004b3">numa_finalize</a> (void)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy NUMA information structure.  <a href="#ga8190dd3778873e4ff248726dd4a004b3"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__NumaTopology.html#ga1244089884ce71bc333872c5b0630436">numa_init</a> (void)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize NUMA information.  <a href="#ga1244089884ce71bc333872c5b0630436"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__NumaTopology.html#gadd6c615c509c15f3b010c3453aa02f41">numa_membind</a> (void *ptr, size_t size, int domainId)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate memory from a specific specific NUMA node.  <a href="#gadd6c615c509c15f3b010c3453aa02f41"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__NumaTopology.html#ga16b5737f2fbf6141980631bc67997b7d">numa_setInterleaved</a> (int *processorList, int numberOfProcessors)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Set memory allocation policy to interleaved.  <a href="#ga16b5737f2fbf6141980631bc67997b7d"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__NumaTopology.html#gabb8cd3da83f4e31db1fe47ada3ef6557">NumaTopology_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__NumaTopology.html#gad530e68cf39f6b2f4d2c70850e5ac6b6">get_numaTopology</a> (void) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve NUMA information of the current machine.  <a href="#gad530e68cf39f6b2f4d2c70850e5ac6b6"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__NumaTopology.html#ga404f2e53a21e26f13147e606ae1ec046">likwid_getNumberOfNodes</a> (void) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the number of NUMA nodes.  <a href="#ga404f2e53a21e26f13147e606ae1ec046"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__NumaTopology.html#ga648bd3bc98c9c24d397b8499f2b92585">numa_finalize</a> (void) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy NUMA information structure.  <a href="#ga648bd3bc98c9c24d397b8499f2b92585"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__NumaTopology.html#gaebbcd446356bf25b983a417a2cf77157">numa_init</a> (void) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize NUMA information.  <a href="#gaebbcd446356bf25b983a417a2cf77157"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__NumaTopology.html#ga1bd506f9005f89f715de6d044834f78d">numa_membind</a> (void *ptr, size_t size, int domainId) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate memory from a specific specific NUMA node.  <a href="#ga1bd506f9005f89f715de6d044834f78d"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__NumaTopology.html#gaf869b4a31ee18c57e21580e47d508c25">numa_setInterleaved</a> (int *processorList, int numberOfProcessors) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Set memory allocation policy to interleaved.  <a href="#gaf869b4a31ee18c57e21580e47d508c25"></a><br/></td></tr>
 <tr><td colspan="2"><h2><a name="var-members"></a>
 Variables</h2></td></tr>
 <tr><td class="memItemLeft" align="right" valign="top"><a class="anchor" id="gad87644ebb9fccdcc94b9cbc5aa334768"></a><!-- doxytag: member="NumaTopology::numa_info" ref="gad87644ebb9fccdcc94b9cbc5aa334768" args="" -->
@@ -115,12 +115,12 @@ Variables</h2></td></tr>
 <tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Variable holding the global NUMA information structure. <br/></td></tr>
 </table>
 <hr/><h2>Function Documentation</h2>
-<a class="anchor" id="ga019b1405deb36b236fbfe2d2e3065afa"></a><!-- doxytag: member="likwid.h::get_numaTopology" ref="ga019b1405deb36b236fbfe2d2e3065afa" args="(void)" -->
+<a class="anchor" id="gad530e68cf39f6b2f4d2c70850e5ac6b6"></a><!-- doxytag: member="likwid.h::get_numaTopology" ref="gad530e68cf39f6b2f4d2c70850e5ac6b6" args="(void) __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group__NumaTopology.html#gabb8cd3da83f4e31db1fe47ada3ef6557">NumaTopology_t</a> <a class="el" href="group__NumaTopology.html#ga019b1405deb36b236fbfe2d2e3065afa">get_numaTopology</a> </td>
+          <td class="memname"><a class="el" href="group__NumaTopology.html#gabb8cd3da83f4e31db1fe47ada3ef6557">NumaTopology_t</a> <a class="el" href="group__NumaTopology.html#gad530e68cf39f6b2f4d2c70850e5ac6b6">get_numaTopology</a> </td>
           <td>(</td>
           <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
@@ -137,12 +137,12 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a class="anchor" id="ga7441316400eb70001f1b7b1c6942d86c"></a><!-- doxytag: member="likwid.h::likwid_getNumberOfNodes" ref="ga7441316400eb70001f1b7b1c6942d86c" args="(void)" -->
+<a class="anchor" id="ga404f2e53a21e26f13147e606ae1ec046"></a><!-- doxytag: member="likwid.h::likwid_getNumberOfNodes" ref="ga404f2e53a21e26f13147e606ae1ec046" args="(void) __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int <a class="el" href="group__NumaTopology.html#ga7441316400eb70001f1b7b1c6942d86c">likwid_getNumberOfNodes</a> </td>
+          <td class="memname">int <a class="el" href="group__NumaTopology.html#ga404f2e53a21e26f13147e606ae1ec046">likwid_getNumberOfNodes</a> </td>
           <td>(</td>
           <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
@@ -159,12 +159,12 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a class="anchor" id="ga8190dd3778873e4ff248726dd4a004b3"></a><!-- doxytag: member="likwid.h::numa_finalize" ref="ga8190dd3778873e4ff248726dd4a004b3" args="(void)" -->
+<a class="anchor" id="ga648bd3bc98c9c24d397b8499f2b92585"></a><!-- doxytag: member="likwid.h::numa_finalize" ref="ga648bd3bc98c9c24d397b8499f2b92585" args="(void) __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="group__NumaTopology.html#ga8190dd3778873e4ff248726dd4a004b3">numa_finalize</a> </td>
+          <td class="memname">void <a class="el" href="group__NumaTopology.html#ga648bd3bc98c9c24d397b8499f2b92585">numa_finalize</a> </td>
           <td>(</td>
           <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
@@ -180,12 +180,12 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a class="anchor" id="ga1244089884ce71bc333872c5b0630436"></a><!-- doxytag: member="likwid.h::numa_init" ref="ga1244089884ce71bc333872c5b0630436" args="(void)" -->
+<a class="anchor" id="gaebbcd446356bf25b983a417a2cf77157"></a><!-- doxytag: member="likwid.h::numa_init" ref="gaebbcd446356bf25b983a417a2cf77157" args="(void) __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int <a class="el" href="group__NumaTopology.html#ga1244089884ce71bc333872c5b0630436">numa_init</a> </td>
+          <td class="memname">int <a class="el" href="group__NumaTopology.html#gaebbcd446356bf25b983a417a2cf77157">numa_init</a> </td>
           <td>(</td>
           <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
@@ -196,18 +196,18 @@ Variables</h2></td></tr>
 <div class="memdoc">
 
 <p>Initialize NUMA information. </p>
-<p>Initialize NUMA information NumaTopology_t using either HWLOC or CPUID/ProcFS. If a topology config file is present it is read at <a class="el" href="group__CPUTopology.html#gad07900ac8cf9242b13e4fd3560da91f0" title="Initialize topology information.">topology_init()</a> and fills <em>NumaTopology_t</em> </p>
+<p>Initialize NUMA information NumaTopology_t using either HWLOC or CPUID/ProcFS. If a topology config file is present it is read at <a class="el" href="group__CPUTopology.html#gaed8402831b977e056e599efdfd81c69f" title="Initialize topology information.">topology_init()</a> and fills <em>NumaTopology_t</em> </p>
 <dl class="see"><dt><b>See also:</b></dt><dd><a class="el" href="group__NumaTopology.html#gabb8cd3da83f4e31db1fe47ada3ef6557" title="Pointer for exporting the NumaTopology data structure.">NumaTopology_t</a> </dd></dl>
 <dl class="return"><dt><b>Returns:</b></dt><dd>error code (0 for success, -1 if initialization failed) </dd></dl>
 
 </div>
 </div>
-<a class="anchor" id="gadd6c615c509c15f3b010c3453aa02f41"></a><!-- doxytag: member="likwid.h::numa_membind" ref="gadd6c615c509c15f3b010c3453aa02f41" args="(void *ptr, size_t size, int domainId)" -->
+<a class="anchor" id="ga1bd506f9005f89f715de6d044834f78d"></a><!-- doxytag: member="likwid.h::numa_membind" ref="ga1bd506f9005f89f715de6d044834f78d" args="(void *ptr, size_t size, int domainId) __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="group__NumaTopology.html#gadd6c615c509c15f3b010c3453aa02f41">numa_membind</a> </td>
+          <td class="memname">void <a class="el" href="group__NumaTopology.html#ga1bd506f9005f89f715de6d044834f78d">numa_membind</a> </td>
           <td>(</td>
           <td class="paramtype">void *&#160;</td>
           <td class="paramname"><em>ptr</em>, </td>
@@ -245,12 +245,12 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a class="anchor" id="ga16b5737f2fbf6141980631bc67997b7d"></a><!-- doxytag: member="likwid.h::numa_setInterleaved" ref="ga16b5737f2fbf6141980631bc67997b7d" args="(int *processorList, int numberOfProcessors)" -->
+<a class="anchor" id="gaf869b4a31ee18c57e21580e47d508c25"></a><!-- doxytag: member="likwid.h::numa_setInterleaved" ref="gaf869b4a31ee18c57e21580e47d508c25" args="(int *processorList, int numberOfProcessors) __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="group__NumaTopology.html#ga16b5737f2fbf6141980631bc67997b7d">numa_setInterleaved</a> </td>
+          <td class="memname">void <a class="el" href="group__NumaTopology.html#gaf869b4a31ee18c57e21580e47d508c25">numa_setInterleaved</a> </td>
           <td>(</td>
           <td class="paramtype">int *&#160;</td>
           <td class="paramname"><em>processorList</em>, </td>
@@ -300,7 +300,7 @@ Variables</h2></td></tr>
 
 
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Jun 25 2015 09:15:35 for LIKWID by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Tue May 31 2016 10:48:07 for LIKWID by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.7.6.1
 </small></address>

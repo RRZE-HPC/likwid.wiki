@@ -109,34 +109,37 @@ var searchBox = new SearchBox("searchBox", "search",false,'Search');
 
 <span class="preprocessor">#include &lt;stdlib.h&gt;</span>
 <span class="preprocessor">#include &lt;stdio.h&gt;</span>
+<span class="preprocessor">#include &lt;unistd.h&gt;</span>
 
 <span class="preprocessor">#include &lt;likwid.h&gt;</span>
 
-<span class="preprocessor">#define EVENTSET &quot;INSTR_RETIRED_ANY:FIXC0&quot;</span>
-<span class="preprocessor"></span>
 
 <span class="keywordtype">int</span> main(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span>* argv[])
 {
-    <span class="keywordtype">int</span> i;
+    <span class="keywordtype">int</span> i, j;
     <span class="keywordtype">int</span> err;
     <span class="keywordtype">int</span>* cpus;
     <span class="keywordtype">int</span> gid;
     <span class="keywordtype">double</span> result = 0.0;
-
+    <span class="keywordtype">char</span> estr[] = <span class="stringliteral">&quot;L2_LINES_IN_ALL:PMC0,L2_TRANS_L2_WB:PMC1&quot;</span>;
+    <span class="comment">//perfmon_setVerbosity(3);</span>
     <span class="comment">// Load the topology module and print some values.</span>
-    err = <a class="code" href="group__CPUTopology.html#gad07900ac8cf9242b13e4fd3560da91f0" title="Initialize topology information.">topology_init</a>();
+    err = <a class="code" href="group__CPUTopology.html#gaed8402831b977e056e599efdfd81c69f" title="Initialize topology information.">topology_init</a>();
     <span class="keywordflow">if</span> (err &lt; 0)
     {
         printf(<span class="stringliteral">&quot;Failed to initialize LIKWID&#39;s topology module\n&quot;</span>);
         <span class="keywordflow">return</span> 1;
     }
     <span class="comment">// CpuInfo_t contains global information like name, CPU family, ...</span>
-    <a class="code" href="structCpuInfo.html" title="Structure with general CPU information.">CpuInfo_t</a> info = <a class="code" href="group__CPUTopology.html#gac8f052a1af35be7813d5ff2b16dcde92" title="Retrieve CPU information of the current machine.">get_cpuInfo</a>();
+    <a class="code" href="structCpuInfo.html" title="Structure with general CPU information.">CpuInfo_t</a> info = <a class="code" href="group__CPUTopology.html#gaf188f8c832d01a0695d7305d7a8e0914" title="Retrieve CPU information of the current machine.">get_cpuInfo</a>();
     <span class="comment">// CpuTopology_t contains information about the topology of the CPUs.</span>
-    <a class="code" href="structCpuTopology.html" title="Structure describing the topology of the HW threads in the system.">CpuTopology_t</a> topo = <a class="code" href="group__CPUTopology.html#ga532e1427d24e4d58920a64523fc3ce59" title="Retrieve CPU topology of the current machine.">get_cpuTopology</a>();
+    <a class="code" href="structCpuTopology.html" title="Structure describing the topology of the HW threads in the system.">CpuTopology_t</a> topo = <a class="code" href="group__CPUTopology.html#gaf36d11c3145ac2a7d93affda4b5fe5c4" title="Retrieve CPU topology of the current machine.">get_cpuTopology</a>();
+    <span class="comment">// Create affinity domains. Commonly only needed when reading Uncore counters</span>
+    <a class="code" href="group__AffinityDomains.html#ga63b1de2bbb2c42f4254718bc17e4a524" title="Initialize affinity information.">affinity_init</a>();
+
     printf(<span class="stringliteral">&quot;Likwid example on a %s with %d CPUs\n&quot;</span>, info-&gt;<a class="code" href="structCpuInfo.html#a543077bafdaaa87a293df1dcb1e9f21d" title="Name of the CPU as identified by LIKWID.">name</a>, topo-&gt;<a class="code" href="structCpuTopology.html#a9171d1006dc1d1b5f0f6e71ec799c345" title="Amount of HW threads in the system and length of threadPool.">numHWThreads</a>);
 
-    cpus = malloc(topo-&gt;<a class="code" href="structCpuTopology.html#a9171d1006dc1d1b5f0f6e71ec799c345" title="Amount of HW threads in the system and length of threadPool.">numHWThreads</a> * <span class="keyword">sizeof</span>(<span class="keywordtype">int</span>));
+    cpus = (<span class="keywordtype">int</span>*)malloc(topo-&gt;<a class="code" href="structCpuTopology.html#a9171d1006dc1d1b5f0f6e71ec799c345" title="Amount of HW threads in the system and length of threadPool.">numHWThreads</a> * <span class="keyword">sizeof</span>(<span class="keywordtype">int</span>));
     <span class="keywordflow">if</span> (!cpus)
         <span class="keywordflow">return</span> 1;
 
@@ -151,66 +154,76 @@ var searchBox = new SearchBox("searchBox", "search",false,'Search');
     <span class="comment">//accessClient_setaccessmode(0);</span>
 
     <span class="comment">// Initialize the perfmon module.</span>
-    err = <a class="code" href="group__PerfMon.html#ga237e009bbea642f9570e84cef4236f20" title="Initialize performance monitoring facility.">perfmon_init</a>(topo-&gt;<a class="code" href="structCpuTopology.html#a9171d1006dc1d1b5f0f6e71ec799c345" title="Amount of HW threads in the system and length of threadPool.">numHWThreads</a>, cpus);
+    err = <a class="code" href="group__PerfMon.html#gaf0a599b00c36f9b545f736dc68a0289c" title="Initialize performance monitoring facility.">perfmon_init</a>(topo-&gt;<a class="code" href="structCpuTopology.html#a9171d1006dc1d1b5f0f6e71ec799c345" title="Amount of HW threads in the system and length of threadPool.">numHWThreads</a>, cpus);
     <span class="keywordflow">if</span> (err &lt; 0)
     {
         printf(<span class="stringliteral">&quot;Failed to initialize LIKWID&#39;s performance monitoring module\n&quot;</span>);
-        <a class="code" href="group__CPUTopology.html#gaed026f614f67b7f2b0dca197175434a9" title="Destroy topology structures CpuInfo_t and CpuTopology_t.">topology_finalize</a>();
+        <a class="code" href="group__CPUTopology.html#ga172163ecf6b848305009cd73ff3607b2" title="Destroy topology structures CpuInfo_t and CpuTopology_t.">topology_finalize</a>();
         <span class="keywordflow">return</span> 1;
     }
 
     <span class="comment">// Add eventset string to the perfmon module.</span>
-    gid = <a class="code" href="group__PerfMon.html#gae26e2a4aeff3f53166f2e9890477b229" title="Add an event string to LIKWID.">perfmon_addEventSet</a>(EVENTSET);
+    gid = <a class="code" href="group__PerfMon.html#ga7ad016808d513abc563c72a7d039f69d" title="Add an event string to LIKWID.">perfmon_addEventSet</a>(estr);
     <span class="keywordflow">if</span> (gid &lt; 0)
     {
-        printf(<span class="stringliteral">&quot;Failed to add event string %s to LIKWID&#39;s performance monitoring module\n&quot;</span>, EVENTSET);
-        <a class="code" href="group__PerfMon.html#ga7581063dc5b23b46812e04c633cc754f" title="Close the perfomance monitoring facility of LIKWID.">perfmon_finalize</a>();
-        <a class="code" href="group__CPUTopology.html#gaed026f614f67b7f2b0dca197175434a9" title="Destroy topology structures CpuInfo_t and CpuTopology_t.">topology_finalize</a>();
+        printf(<span class="stringliteral">&quot;Failed to add event string %s to LIKWID&#39;s performance monitoring module\n&quot;</span>, estr);
+        <a class="code" href="group__PerfMon.html#gac04bee1a0b2a5729a332c356c04a3392" title="Close the perfomance monitoring facility of LIKWID.">perfmon_finalize</a>();
+        <a class="code" href="group__CPUTopology.html#ga172163ecf6b848305009cd73ff3607b2" title="Destroy topology structures CpuInfo_t and CpuTopology_t.">topology_finalize</a>();
         <span class="keywordflow">return</span> 1;
     }
 
     <span class="comment">// Setup the eventset identified by group ID (gid).</span>
-    err = <a class="code" href="group__PerfMon.html#ga904e2d33a1b548d4f3cb0c13ebe867f9" title="Setup all performance monitoring counters of an eventSet.">perfmon_setupCounters</a>(gid);
+    err = <a class="code" href="group__PerfMon.html#ga6dd54abbd5fb77d5d5b3301a01094502" title="Setup all performance monitoring counters of an eventSet.">perfmon_setupCounters</a>(gid);
     <span class="keywordflow">if</span> (err &lt; 0)
     {
         printf(<span class="stringliteral">&quot;Failed to setup group %d in LIKWID&#39;s performance monitoring module\n&quot;</span>, gid);
-        <a class="code" href="group__PerfMon.html#ga7581063dc5b23b46812e04c633cc754f" title="Close the perfomance monitoring facility of LIKWID.">perfmon_finalize</a>();
-        <a class="code" href="group__CPUTopology.html#gaed026f614f67b7f2b0dca197175434a9" title="Destroy topology structures CpuInfo_t and CpuTopology_t.">topology_finalize</a>();
+        <a class="code" href="group__PerfMon.html#gac04bee1a0b2a5729a332c356c04a3392" title="Close the perfomance monitoring facility of LIKWID.">perfmon_finalize</a>();
+        <a class="code" href="group__CPUTopology.html#ga172163ecf6b848305009cd73ff3607b2" title="Destroy topology structures CpuInfo_t and CpuTopology_t.">topology_finalize</a>();
         <span class="keywordflow">return</span> 1;
     }
     <span class="comment">// Start all counters in the previously set up event set.</span>
-    err = <a class="code" href="group__PerfMon.html#ga1e8aa42c02693b72b060b319590e634c" title="Start performance monitoring counters.">perfmon_startCounters</a>();
+    err = <a class="code" href="group__PerfMon.html#gaae53f040d3c6d1ca2ccc0bb6d5d654cf" title="Start performance monitoring counters.">perfmon_startCounters</a>();
     <span class="keywordflow">if</span> (err &lt; 0)
     {
         printf(<span class="stringliteral">&quot;Failed to start counters for group %d for thread %d\n&quot;</span>,gid, (-1*err)-1);
-        <a class="code" href="group__PerfMon.html#ga7581063dc5b23b46812e04c633cc754f" title="Close the perfomance monitoring facility of LIKWID.">perfmon_finalize</a>();
-        <a class="code" href="group__CPUTopology.html#gaed026f614f67b7f2b0dca197175434a9" title="Destroy topology structures CpuInfo_t and CpuTopology_t.">topology_finalize</a>();
+        <a class="code" href="group__PerfMon.html#gac04bee1a0b2a5729a332c356c04a3392" title="Close the perfomance monitoring facility of LIKWID.">perfmon_finalize</a>();
+        <a class="code" href="group__CPUTopology.html#ga172163ecf6b848305009cd73ff3607b2" title="Destroy topology structures CpuInfo_t and CpuTopology_t.">topology_finalize</a>();
         <span class="keywordflow">return</span> 1;
     }
     <span class="comment">// Perform something</span>
-    sleep(2);
+    sleep(10);
     <span class="comment">// Stop all counters in the previously started event set.</span>
-    err = <a class="code" href="group__PerfMon.html#ga6b17d0e4c590ff30d84f54847773ff44" title="Stop performance monitoring counters.">perfmon_stopCounters</a>();
+    err = <a class="code" href="group__PerfMon.html#ga30e98c5d44ffa5718e67fe67a39a02c6" title="Stop performance monitoring counters.">perfmon_stopCounters</a>();
     <span class="keywordflow">if</span> (err &lt; 0)
     {
         printf(<span class="stringliteral">&quot;Failed to stop counters for group %d for thread %d\n&quot;</span>,gid, (-1*err)-1);
-        <a class="code" href="group__PerfMon.html#ga7581063dc5b23b46812e04c633cc754f" title="Close the perfomance monitoring facility of LIKWID.">perfmon_finalize</a>();
-        <a class="code" href="group__CPUTopology.html#gaed026f614f67b7f2b0dca197175434a9" title="Destroy topology structures CpuInfo_t and CpuTopology_t.">topology_finalize</a>();
+        <a class="code" href="group__PerfMon.html#gac04bee1a0b2a5729a332c356c04a3392" title="Close the perfomance monitoring facility of LIKWID.">perfmon_finalize</a>();
+        <a class="code" href="group__CPUTopology.html#ga172163ecf6b848305009cd73ff3607b2" title="Destroy topology structures CpuInfo_t and CpuTopology_t.">topology_finalize</a>();
         <span class="keywordflow">return</span> 1;
     }
 
 
-    <span class="comment">// Print the result of every thread/CPU.</span>
-    <span class="keywordflow">for</span> (i = 0;i &lt; topo-&gt;<a class="code" href="structCpuTopology.html#a9171d1006dc1d1b5f0f6e71ec799c345" title="Amount of HW threads in the system and length of threadPool.">numHWThreads</a>; i++)
+    <span class="comment">// Print the result of every thread/CPU for all events in estr.</span>
+    <span class="keywordtype">char</span>* ptr = strtok(estr,<span class="stringliteral">&quot;,&quot;</span>);
+    j = 0;
+    <span class="keywordflow">while</span> (ptr != NULL)
     {
-        result = <a class="code" href="group__PerfMon.html#gac752281cecee656015768ac7f4328054" title="Get the results of the specified group, counter and thread.">perfmon_getResult</a>(gid, 0, i);
-        printf(<span class="stringliteral">&quot;Measurement result for event set %s at CPU %d: %f\n&quot;</span>, EVENTSET, cpus[i], result);
+        <span class="keywordflow">for</span> (i = 0;i &lt; topo-&gt;<a class="code" href="structCpuTopology.html#a9171d1006dc1d1b5f0f6e71ec799c345" title="Amount of HW threads in the system and length of threadPool.">numHWThreads</a>; i++)
+        {
+            result = <a class="code" href="group__PerfMon.html#gaf029b4229deeeb1f2a8691e9b3a14c25" title="Get the results of the specified group, counter and thread.">perfmon_getResult</a>(gid, j, i);
+            printf(<span class="stringliteral">&quot;Measurement result for event set %s at CPU %d: %f\n&quot;</span>, ptr, cpus[i], result);
+        }
+        ptr = strtok(NULL,<span class="stringliteral">&quot;,&quot;</span>);
+        j++;
     }
 
+
+    free(cpus);
     <span class="comment">// Uninitialize the perfmon module.</span>
-    <a class="code" href="group__PerfMon.html#ga7581063dc5b23b46812e04c633cc754f" title="Close the perfomance monitoring facility of LIKWID.">perfmon_finalize</a>();
+    <a class="code" href="group__PerfMon.html#gac04bee1a0b2a5729a332c356c04a3392" title="Close the perfomance monitoring facility of LIKWID.">perfmon_finalize</a>();
+    <a class="code" href="group__AffinityDomains.html#gad6adaffb2e3c72e3b588b87cb2d78cd5" title="Destroy affinity information structure.">affinity_finalize</a>();
     <span class="comment">// Uninitialize the topology module.</span>
-    <a class="code" href="group__CPUTopology.html#gaed026f614f67b7f2b0dca197175434a9" title="Destroy topology structures CpuInfo_t and CpuTopology_t.">topology_finalize</a>();
+    <a class="code" href="group__CPUTopology.html#ga172163ecf6b848305009cd73ff3607b2" title="Destroy topology structures CpuInfo_t and CpuTopology_t.">topology_finalize</a>();
     <span class="keywordflow">return</span> 0;
 }
 </pre></div> </div></div><!-- contents -->
@@ -231,7 +244,7 @@ var searchBox = new SearchBox("searchBox", "search",false,'Search');
 
 
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Jun 25 2015 09:15:35 for LIKWID by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Tue May 31 2016 10:48:07 for LIKWID by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.7.6.1
 </small></address>
