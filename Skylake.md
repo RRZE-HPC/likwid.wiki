@@ -205,6 +205,10 @@ The Intel&reg; Skylake microarchitecture provides measurements of the current en
   <TD>PWR3</TD>
   <TD>PWR_DRAM_ENERGY</TD>
 </TR>
+<TR>
+  <TD>PWR4</TD>
+  <TD>PWR_PLATFORM_ENERGY</TD>
+</TR>
 </TABLE>
 
 #### Uncore management fixed-purpose counter
