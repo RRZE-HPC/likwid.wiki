@@ -15,6 +15,8 @@ The input file for the events on Intel&reg; SandyBridge can be found [here](http
     - [Thermal counter](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge#thermal-counter)
 - [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge#socket-wide-counters)
     - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge#energy-counters)
+    - [Uncore global counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge#uncore-global-counters)
+    - [Last level cache counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge#last-level-cache-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
@@ -187,3 +189,97 @@ The Intel&reg; SandyBridge microarchitecture provides measurements of the curren
 </TR>
 </TABLE>
 *) The PWR2 counter is often not implemented by Intel&reg; SandyBridge systems
+
+#### Uncore global counters
+The Intel&reg; SandyBridge microarchitecture provides measurements for the global uncore management unit.
+##### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>UBOX0</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>UBOX1</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>UBOXFIX</TD>
+  <TD>UNCORE_CLOCK</TD>
+</TR>
+</TABLE>
+##### Available Options
+<TABLE>
+<TR>
+  <TH>Option</TH>
+  <TH>Argument</TH>
+  <TH>Description</TH>
+  <TH>Comment</TH>
+</TR>
+<TR>
+  <TD>edgedetect</TD>
+  <TD>N</TD>
+  <TD>Set bit 18 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>threshold</TD>
+  <TD>8 bit hex value</TD>
+  <TD>Set bits 24-28 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>invert</TD>
+  <TD>N</TD>
+  <TD>Set bit 23 in config register</TD>
+  <TD></TD>
+</TR>
+</TABLE>
+
+#### Last level cache counters
+The Intel&reg; SandyBridge microarchitecture provides measurements for the last level cache segments.
+##### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>CBOX&lt;0-3&gt;C0</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>CBOX&lt;0-3&gt;C1</TD>
+  <TD>*</TD>
+</TR>
+</TABLE>
+##### Available Options
+<TABLE>
+<TR>
+  <TH>Option</TH>
+  <TH>Argument</TH>
+  <TH>Description</TH>
+  <TH>Comment</TH>
+</TR>
+<TR>
+  <TD>edgedetect</TD>
+  <TD>N</TD>
+  <TD>Set bit 18 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>threshold</TD>
+  <TD>8 bit hex value</TD>
+  <TD>Set bits 24-28 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>invert</TD>
+  <TD>N</TD>
+  <TD>Set bit 23 in config register</TD>
+  <TD></TD>
+</TR>
+</TABLE>
