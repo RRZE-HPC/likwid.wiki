@@ -358,7 +358,7 @@ Moreover, if you want to reduce the influences of `LIKWID_MARKER_START` you can 
 ```
 LIKWID_MARKER_REGISTER("Compute")
 ```
-If you want to process the current measurement values inside of your application:
+If you want to process the aggregated measurement values inside of your application:
 ```
 LIKWID_MARKER_GET("Compute", nevents, events, time, count)
 ```
