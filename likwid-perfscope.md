@@ -113,7 +113,7 @@ $ likwid-perfscope -C S0:0 -g L3_BAND -g L2_BAND -g MEM_BAND -t 500ms ./a.out
 ```
 Each group opens its own plotting window and is updated in a round-robin fashion. Each group is measured `500ms`.
 
-If you want to change a label or the title of a predefined plot, you can add it after the group name. Multiple changes must be separated by colon:
+<!--If you want to change a label or the title of a predefined plot, you can add it after the group name. Multiple changes must be separated by colon:
 ```
 $ likwid-perfscope -C S0:0 -g L3_BAND,TITLE="foobar" -t 500ms ./a.out
 ```
@@ -128,7 +128,7 @@ You can specify multiple formulas using the format `<NAME>=<FORMULA>` where `<NA
 An example using both y-axis:
 ```
 $ likwid-perfscope -C S0:0 -g INSTR_RETIRED_ANY:FIXC0,CPU_CLK_UNHALTED_CORE:FIXC1,CPI=FIXC1/FIXC0:TITLE="CPI of application a.out":XTITLE="Time":YTITLE="CPI":IPC=FIXC0/FIXC1:Y2TITLE="IPC" ./a.out
-```
+```-->
 
 If you want to record the measurements, you can use either `-d` or `-p`. The difference is, that `-d` outputs the strings that are send to feedGnuplot. The plot environment (title, labels) is not included. With `-p` the dump is made by feedGnuplot which prints the plot environment first and then for each update step the whole data that has been collected.
 
