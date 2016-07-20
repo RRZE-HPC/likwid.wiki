@@ -1,4 +1,5 @@
-# Motivation
+<div align=center><img src="https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/images/likwid-logo.png" alt="LIKWID logo" width="150px"/></div>
+# Motivation 
 
 This is an effort to develop easy to use but yet powerful performance tools for
 the GNU Linux operating system. While the focus of LIKWID is on x86 processors
