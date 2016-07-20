@@ -31,6 +31,7 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[Westmere|Westmere]] : Full support for Uncore.
  - [[WestmereEX|WestmereEX]] : Full support for Uncore.
  - [[Silvermont|Silvermont]] : Support for energy counters.
+ - [[Goldmont|Goldmont]] : Support for energy counters.
  - [[SandyBridge|Sandy-Bridge]] : Support for energy counters.
  - [[SandyBridge EP/EN|Sandy-Bridge-EP]] :  Support for energy counters. Full support for Uncore.
  - [[IvyBridge|Ivy-Bridge]] : Support for energy counters.
