@@ -37,7 +37,7 @@
         - [[Intel NehalemEX|NehalemEX]]
         - [[Intel Westmere|Westmere]]
         - [[Intel WestmereEX|WestmereEX]]
-        - [[Intel Xeon Phi|KNC]]
+        - [[Intel Xeon Phi (KNC)|KNC]]
         - [[Intel Silvermont & Airmont|Silvermont]]
         - [[Intel Goldmont|Goldmont]]
         - [[Intel SandyBridge|Sandy Bridge]]
@@ -50,6 +50,7 @@
         - [[Intel Broadwell D|BroadwellD]]
         - [[Intel Broadwell EP|BroadwellEP]]
         - [[Intel Skylake|Skylake]]
+        - [[Intel Xeon Phi (KNL)|KNL]]
 
 - Tutorials
     - [[Starting with LIKWID|TutorialStart]]
