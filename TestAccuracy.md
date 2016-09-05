@@ -79,6 +79,8 @@ Since we are working in a computing center, we have a wide range of microarchite
 - [Intel Haswell](./AccuracyHaswell)
 - [Intel Haswell EP](./AccuracyHaswellEP)
 - [Intel Skylake](./AccuracySkylake)
+- [Intel Xeon Phi (Knights Landing)](./AccuracyKNL)
+
 
 
 ## Problems and ideas
