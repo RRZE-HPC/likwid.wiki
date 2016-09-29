@@ -22,6 +22,8 @@ As a default I use the GCC and for the GCC-generated code, the measurement resul
 
 There are probably other non-calculation instructions that is included in the event but I havn't found any during my investigation. So if you find an instruction, please send me an email and I will add it to this page.
 
+[J. D. McCalpin](https://github.com/jdmccalpin) stated in [issue #64](https://github.com/RRZE-HPC/likwid/issues/64) that the term AVX is ambiguous in this context as AVX refers to instructions with 3-operand AVX instruction format and not only to SIMD instructions working on 256 bit registers (`ymm`). He did some test with the AVX_INSTS.* events and found out that the events count only AVX instructions working on 256 bit registers (`ymm`) but not for AVX instructions working on 128 bit registers (`xmm`, GCC flag `-mprefer-avx128`). He assumes that AVX instructions on scalars also do not increment the event counters.
+
 # Listing of all subevents
 AVX_INSTS.LOAD: Event 0xC6, Umask 0x01
 AVX_INSTS.STORE: Event 0xC6, Umask 0x02
