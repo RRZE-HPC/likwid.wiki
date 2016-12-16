@@ -87,6 +87,22 @@ The Intel&reg; Skylake microarchitecture provides 4 general-purpose counters con
   <TD>PMC3</TD>
   <TD>*</TD>
 </TR>
+<TR>
+  <TD>PMC4</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC5</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC6</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC7</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
 </TABLE>
 
 ##### Available Options
