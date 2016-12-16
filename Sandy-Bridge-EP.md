@@ -95,6 +95,22 @@ The Intel&reg; SandyBridge EP/EN microarchitecture provides 4 general-purpose co
   <TD>PMC3</TD>
   <TD>*</TD>
 </TR>
+<TR>
+  <TD>PMC4</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC5</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC6</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC7</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
 </TABLE>
 ##### Available Options
 <TABLE>
