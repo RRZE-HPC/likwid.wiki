@@ -100,6 +100,22 @@ The Intel&reg; Haswell EP/EN/EX microarchitecture provides 4 general-purpose cou
   <TD>PMC3</TD>
   <TD>*</TD>
 </TR>
+<TR>
+  <TD>PMC4</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC5</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC6</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC7</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
 </TABLE>
 
 ##### Available Options
