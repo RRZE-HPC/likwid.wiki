@@ -112,7 +112,7 @@ The Intel&reg; Broadwell D microarchitecture provides 4 general-purpose counters
 </TR>
 </TABLE>
 
-<p>**WARNING**: Counters PMC4-7 can only be measured if the 'kernel' option is set. LIKWID does that automatically for these counters. Be aware that the registers are incremented in user- as well as in kernel-space and thus probably have much higher counts. For comparisons with on event in PMC0-3 it is recommended to add the 'kernel' option there as well.</p>
+**WARNING**: Counters PMC4-7 can only be measured if the 'kernel' option is set. LIKWID does that automatically for these counters. Be aware that the registers are incremented in user- as well as in kernel-space and thus probably have much higher counts. For comparisons with on event in PMC0-3 it is recommended to add the 'kernel' option there as well.
 
 ##### Available Options
 <TABLE>
