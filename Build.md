@@ -80,7 +80,7 @@ The following make targets are available:
  - **make likwid-accessD** - Build likwid-accessD
  - **make likwid-setFreq** - Build likwid-setFreq
  - **make docs** - Create HTML documentation using doxygen
- - **make clean** - Remove the object file directory *./GCC*, keep the executables
+ - **make clean** - Remove the object file directory *./GCC*, keep the executables. If you encounter problems after **make clean**, please try **make distclean**
  - **make distclean** - Remove all generated files
  - **make local** - Adjust paths in Lua scripts to work from the build directory. Requires the daemons to be already installed. Mainly used for testing. 
 
