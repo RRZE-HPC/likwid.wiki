@@ -90,3 +90,4 @@ ISSN={1530-2016},<BR>
 
 Likwid development was funded by BMBF Germany under the FEPA project, grant 01IH13009.
 
+<div align=center><img src="https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/images/BMBF.png" alt="BMBF logo"/></div>
