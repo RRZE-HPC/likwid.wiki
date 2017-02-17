@@ -122,7 +122,7 @@ To print out available thread domains use ( the output is for a four socket
 Nehalem EX machine). In this example socket, last level cache group and memory
 domain are equivalent:
 ```
- $likwid-pin  -p
+ $ likwid-pin  -p
 Domain 0:
         Tag N: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
 Domain 1:
@@ -213,6 +213,54 @@ This will generate a thread to processor mapping scattered among all memory doma
 You can also use likwid-pin to convert logical thread expressions into physical processor lists. This may be handy for other tools which do not support logical processor IDs. Optionally you can specify a custom delimiter for this list with the -d option.
 
 Since version 3.1 oversubscription is allowed reusing the thread list you provided. If an overflow occurred, this will be indicated in the output.
+
+## Important notice
+With version 4.2.1 the shepard threads are detected automatically. Many OpenMP runtime versions were tested and the only version where it wasn't able to detect them was the Intel C/C++ compiler 11.0/11.1. If you want to use likwid-pin with older OpenMP runtimes you might have to skip the shepard threads manually by setting a skip mask with the -s command line option.
+
+```
+# Example with Intel C/C++ compiler 11.1
+$ likwid-pin -c 3,4,5,6 -s 0x1 a.out
+[pthread wrapper] 
+[pthread wrapper] MAIN -> 3
+[pthread wrapper] PIN_MASK: 0->4  1->5  2->6  
+[pthread wrapper] SKIP MASK: 0x0
+    threadid 140177980745472 -> core 4 - OK
+    threadid 140177980479232 -> core 5 - OK
+    threadid 140177976280832 -> core 6 - OK
+Roundrobin placement triggered
+    threadid 140177972082432 -> core 3 - OK
+likwid-pin(35974)---a.out(35978)-+-pstree(35995)
+                                         |-{a.out}(35982)
+                                         |-{a.out}(35986)
+                                         |-{a.out}(35990)
+                                         `-{a.out}(35994)
+Thread 0 of 4 threads says: Hello from CPU 3 on host host1! - 35978 - 35978
+Thread 1 of 4 threads says: Hello from CPU 5 on host host1! - 35978 - 35986
+Thread 2 of 4 threads says: Hello from CPU 6 on host host1! - 35978 - 35990
+Thread 3 of 4 threads says: Hello from CPU 3 on host host1! - 35978 - 35994
+```
+Everytime you see the message `Roundrobin placement triggered` more threads than specified CPUs were started. These additional threads are commonly shepard threads. In the output you can see, that thread 0 and 3 are both scheduled to CPU 3. When comparing the output of pstree and the Thread-IDs (TID, last number in hello lines), the thread with TID 35982 does not say hello because it's a shepard thread. When looking at the list, it is the first started thread, thus a skip mask of 0x1 skips it:
+
+```
+$ likwid-pin -c 3,4,5,6 -s 0x1 a.out
+[pthread wrapper] 
+[pthread wrapper] MAIN -> 3
+[pthread wrapper] PIN_MASK: 0->4  1->5  2->6  
+[pthread wrapper] SKIP MASK: 0x1
+    threadid 140457091475200 -> SKIP
+    threadid 140457091208960 -> core 4 - OK
+    threadid 140457087010560 -> core 5 - OK
+    threadid 140457082812160 -> core 6 - OK
+likwid-pin(32439)---a.out(32443)-+-pstree(32460)
+                                         |-{a.out}(32447)
+                                         |-{a.out}(32451)
+                                         |-{a.out}(32455)
+                                         `-{a.out}(32459)
+Thread 0 of 4 threads says: Hello from CPU 3 on host host1! - 32443 - 32443
+Thread 2 of 4 threads says: Hello from CPU 5 on host host1! - 32443 - 32455
+Thread 1 of 4 threads says: Hello from CPU 4 on host host1! - 32443 - 32451
+Thread 3 of 4 threads says: Hello from CPU 6 on host host1! - 32443 - 32459
+```
 
 ## Example
 
