@@ -40,7 +40,9 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD>CPU_CLK_UNHALTED_REF</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -61,9 +63,12 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD></TD>
 </TR>
 </TABLE>
+
 #### General-purpose counters
 The Intel&reg; SandyBridge microarchitecture provides 4 general-purpose counters consisting of a config and a counter register.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -102,7 +107,9 @@ The Intel&reg; SandyBridge microarchitecture provides 4 general-purpose counters
   <TD>* (only available without HyperThreading)</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -141,6 +148,7 @@ The Intel&reg; SandyBridge microarchitecture provides 4 general-purpose counters
   <TD></TD>
 </TR>
 </TABLE>
+
 ##### Special handling for events
 The Intel&reg; SandyBridge microarchitecture provides measureing of offcore events in PMC counters. Therefore the stream of offcore events must be filtered using the OFFCORE_RESPONSE registers. The Intel&reg; SandyBridge microarchitecture has two of those registers. LIKWID defines some events that perform the filtering according to the event name. Although there are many bitmasks possible, LIKWID natively provides only the ones with response type ANY. Own filtering can be applied with the OFFCORE_RESPONSE_0_OPTIONS and OFFCORE_RESPONSE_1_OPTIONS events. Only for those events two more counter options are available:
 <TABLE>
@@ -179,9 +187,12 @@ The Intel&reg; SandyBridge microarchitecture provides one register for the curre
 </TABLE>
 
 ### Socket-wide counters
+
 #### Energy counters
 The Intel&reg; SandyBridge microarchitecture provides measurements of the current energy consumption through the RAPL interface.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -208,7 +219,9 @@ The Intel&reg; SandyBridge microarchitecture provides measurements of the curren
 
 #### Uncore global counters
 The Intel&reg; SandyBridge microarchitecture provides measurements for the global uncore management unit.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -227,7 +240,9 @@ The Intel&reg; SandyBridge microarchitecture provides measurements for the globa
   <TD>UNCORE_CLOCK</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -257,7 +272,9 @@ The Intel&reg; SandyBridge microarchitecture provides measurements for the globa
 
 #### Last level cache counters
 The Intel&reg; SandyBridge microarchitecture provides measurements for the last level cache segments.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -272,7 +289,9 @@ The Intel&reg; SandyBridge microarchitecture provides measurements for the last 
   <TD>*</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
