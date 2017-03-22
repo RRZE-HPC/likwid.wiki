@@ -392,14 +392,14 @@ Code example:
 call likwid_markerInit()
 call likwid_markerThreadInit()
 
-call likwid_markerStart("sub")
+call likwid_markerStartRegion("sub")
 ! Do stuff
-call likwid_markerStop("sub")
+call likwid_markerStopRegion("sub")
 
 call likwid_markerClose()
 ```
 
-All functions that are available in the C Marker API are also available for Fortran 90, including switch and get.
+All functions that are available in the C Marker API are also available for Fortran 90, including `likwid_markerRegisterRegion`, `likwid_markerNextGroup` and `likwid_markerGetRegion`.
 ## Syntax of the intermediate Marker API file
 When the instrumented code closes the Marker API it writes a file with the results to disc. By default, the `/tmp` directory is used and the common file name is `likwid_<PID_OF_PERFCTR>.txt`. The syntax of the file is:
 ```
