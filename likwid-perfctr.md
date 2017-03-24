@@ -1,5 +1,5 @@
 
-# likwid-perfctr: Measuring application using the hardware performance counters
+# likwid-perfctr: Measuring applications' interaction with the hardware using the hardware performance counters
 
 While there are already a bunch of tools around to measure hardware performance counters, a lightweight command line tool for simple end-to-end measurements was still missing. The Linux MSR module, providing an interface to access model specific registers from user space, allows us to read out hardware performance counters with an unmodified Linux kernel. Moreover, recent Intel systems provide Uncore hardware counter through PCI interfaces.
 
