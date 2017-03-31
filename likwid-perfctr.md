@@ -1,5 +1,5 @@
 
-# likwid-perfctr: Measuring application using the hardware performance counters
+# likwid-perfctr: Measuring applications' interaction with the hardware using the hardware performance counters
 
 While there are already a bunch of tools around to measure hardware performance counters, a lightweight command line tool for simple end-to-end measurements was still missing. The Linux MSR module, providing an interface to access model specific registers from user space, allows us to read out hardware performance counters with an unmodified Linux kernel. Moreover, recent Intel systems provide Uncore hardware counter through PCI interfaces.
 
@@ -392,14 +392,14 @@ Code example:
 call likwid_markerInit()
 call likwid_markerThreadInit()
 
-call likwid_markerStart("sub")
+call likwid_markerStartRegion("sub")
 ! Do stuff
-call likwid_markerStop("sub")
+call likwid_markerStopRegion("sub")
 
 call likwid_markerClose()
 ```
 
-All functions that are available in the C Marker API are also available for Fortran 90, including switch and get.
+All functions that are available in the C Marker API are also available for Fortran 90, including `likwid_markerRegisterRegion`, `likwid_markerNextGroup` and `likwid_markerGetRegion`.
 ## Syntax of the intermediate Marker API file
 When the instrumented code closes the Marker API it writes a file with the results to disc. By default, the `/tmp` directory is used and the common file name is `likwid_<PID_OF_PERFCTR>.txt`. The syntax of the file is:
 ```

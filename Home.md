@@ -85,3 +85,9 @@ pages={176-185},<BR>
 doi={10.1109/ICPPW.2014.34},<BR>
 ISSN={1530-2016},<BR>
 }
+
+# Funding
+
+Likwid development was funded by BMBF Germany under the FEPA project, grant 01IH13009.
+
+<div align=center><img src="https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/images/BMBF.png" alt="BMBF logo"/></div>

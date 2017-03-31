@@ -149,13 +149,31 @@ Cycles per cacheline:	1.558316
 This example used the `copy` kernel and run it on socket 1 with all threads
 available there. The working set size is set to 100 kB (Unit can be either kB, KB,
 MB or GB). You get a output where the streams are placed, how the threads are
-pinned and and on what part of the vector each thread operates. The amount of iterations is determined automatically before running the actual benchmark to run the benchmark at least for one second. The tool reports beyond runtime the flop rate (if applicable) and the bandwidth in MB/s. Also reported is the cycles to perform one update and the cycles to update a full cache line.
+pinned and and on what part of the vector each thread operates. The amount of iterations is determined automatically before running the actual benchmark to run the benchmark at least for one second.
 
-**NOTICE:**
-The cycles are RDTSC cycles. On modern processors with Turbo mode the RDTSC clock
-is invariant. This means that it can be different from the actual clock.
-To make the cycles metrics meaningful you have to fix the frequency to the nominal
-frequency.
+The result section contains following outputs:
+- `Cycles`: The cycles are measurements with the `RDTSC` instruction. On modern processors with Turbo mode the RDTSC clock is invariant. This means that it can be different from the actual clock. To make the cycles metrics meaningful you have to fix the frequency to the nominal frequency.
+- `CPU Clock`: The CPU frequency at startup
+- `Cycle clock`: The frequency used to count the invariant `RDTSC` cycles. By comparing this value with `CPU Clock` you can see if the CPU frequency is fixed to something different than the invariant cycle counters
+- `Time`: Runtime of the benchmark determined using the `Cycles` and `Cycle clock` values.
+- `Iterations`: Sum of iterations performed by all threads
+- `Iterations per thread`: Executions of the inner loop performed by each thread
+- `Inner loop executions`: How many iterations are done in the internal loop. This varies with the working set size and the amount of data processed in each inner loop iteration.
+- `Size (Byte)`: Total working set size
+- `Size per thread`: Working set per thread. The working set is split up equally so that the chunk of data for each thread is the same
+- `Number of Flops`: Number of floating-point operations
+- `MFlops/s`: Floating-point operations per second (`Number of Flops`/`Time`)
+- `Data volume (Byte)`: Processed data volume (`Size (Byte)` * `Iterations per thread`)
+- `MByte/s`: Bandwidth during the benchmark. This value is from the application's point of view thus it does not include hidden traffic (write-allocates/RFOs, Snooping, ...)
+- `Cycles per update`: Amount of CPU cycles required to update one item in the result cache line. If you e.g. need to load 2 cache lines to write one cache line, the reading of the two values and the writing of the single value is one update.
+- `Cycles per cacheline`: Amount of CPU cycles required to update the whole result cache line.
+- `Loads per update`: How many data items must be loaded to update one item in the output vector
+- `Stores per update`: How many stores are performed for one update
+- `Load bytes per element`: Amount of data loaded for one update (does not include hidden traffic)
+- `Store bytes per elem.`: Amount of data stored for one update (does not include hidden traffic)
+- `Load/store ratio`: Ratio of loaded and stored data items (`Loads per update`/`Stores per update` = `Load bytes per element`/Store bytes per elem.`)
+- `Instructions`: Amount of instructions executed during the benchmark. This contains only the instructions of the assembly kernel and is a calculated value.
+- `UOPs`: Amount of micro-ops executed during the benchmark. This contains only the instructions of the assembly kernel and is a calculated value.
 
 Let try a single threaded example with the stream benchmark in L1 cache:
 
