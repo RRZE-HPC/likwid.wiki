@@ -25,8 +25,8 @@ LIKWID includes the following tools:
  * [[likwid-agent|likwid-agent]] : Monitoring agent for LIKWID with multiple output backends.
  * [[likwid-genTopoCfg|likwid-genTopoCfg]] : Config file writer that saves system topology to file for faster startup.
  * [[likwid-perfscope|likwid-perfscope]] : Tool to perform live plotting of performance data using [gnuplot](http://www.gnuplot.info/).
- 
-  
+
+
 There was a BOF session on LIKWID at the ISC 13 conference. You can find the slides here: [BOF-slides](https://github.com/RRZE-HPC/likwid/wiki/BOF-slides.pdf)
 
 Papers you may find useful while using LIKWID:
@@ -47,13 +47,17 @@ This is done by calling
 
 on the executables. This is only possible on local file systems.
 
-# Wiki Overview 
+# Wiki Overview
 
  * How to [[Build|Build]] and install LIKWID.
  * [[Known Issues|Known Issues]] for latest stable release
  * The [[Changelog|Changelog]] of the current release
  * Be involved in the development of LIKWID on the [[Ideapad|Ideapad]].
  * Planning of upcoming releases on the [[ProjectPad|ProjectPad]].
+
+# Video
+
+![LIKWID SC16 video](https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/likwid-sc16-video.gif)
 
 # Acknowledgement
 
