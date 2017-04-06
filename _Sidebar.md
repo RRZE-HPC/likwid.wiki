@@ -30,6 +30,7 @@
         - [[AMD K10|K10]]
         - [[AMD Interlagos|Interlagos]]
         - [[AMD Kabini|Kabini]]
+        - [[AMD Zen|Zen]]
     - Intel
         - [[Intel Atom|Atom]]
         - [[Intel Pentium M|PentiumM]]
