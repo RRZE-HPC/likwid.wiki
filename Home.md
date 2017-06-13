@@ -1,7 +1,10 @@
 
 <div align=center><img src="https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/images/likwid-logo.png" alt="LIKWID logo" width="150px"/></div>
 
-<div align=center>Download:<br><a href=ftp://ftp.fau.de/mirrors/likwid/>FTP@FAU</a><br><a href=https://github.com/RRZE-HPC/likwid/releases>Releases@GitHub</a></div>
+# Download
+<a href=ftp://ftp.fau.de/mirrors/likwid/>FTP server of University Erlangen-Nuremberg</a>
+
+<a href=https://github.com/RRZE-HPC/likwid/releases>Release page at GitHub</a>
 
 # Motivation 
 
