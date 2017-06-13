@@ -89,8 +89,9 @@
  %
  \begin{mybox}[frametitle={\textbf{Download, Build and Install} \hfill }]
  \footnotesize{
+ The official LIKWID repository is located at \href{https://github.com/RRZE-HPC/likwid}{https://github.com/RRZE-HPC/likwid}.\\
  You can get the releases of LIKWID at: \href{http://ftp.fau.de/pub/likwid/}{http://ftp.fau.de/likwid/} or \href{https://github.com/RRZE-HPC/likwid/releases}{https://github.com/RRZE-HPC/likwid/releases}\\
- For build and installation hints see INSTALL file or the build instructions in the Wiki \href{https://github.com/RRZE-HPC/likwid/wiki/Build}{https://github.com/RRZE-HPC/likwid/wiki/Build}
+ For build and installation hints see INSTALL file or the build instructions in the Wiki \href{https://github.com/RRZE-HPC/likwid/wiki/Build}{https://github.com/RRZE-HPC/likwid/wiki}
  }
  \end{mybox}
 % \footnotesize{This is Version 1.0 of LIKWID's quick reference sheet.}
@@ -137,7 +138,7 @@
 
 \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin}{likwid-pin}} \hfill for pthreads and OpenMP }]
 \footnotesize{
- pin your threaded application without changing your code
+ pin your threaded application without changing your code. Shepard threads are automatically detected.
  }
  
  \begin{center}
@@ -206,7 +207,6 @@
 
 \end{smalltabular}
  \end{center} 
-
  \end{mybox} 
 %\hspace*{1cm}
 %\hspace*{1cm}
@@ -332,21 +332,22 @@
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{4.2cm}p{4.0cm}}
  \textbf{Macro}: & Comment \\
- \lstinline!LIKWID_MARKER_INIT! & Initialize LIKWID Marker API.\\
+ \lstinline!LIKWID_MARKER_INIT*! & Initialize LIKWID Marker API.\\
  \lstinline!LIKWID_MARKER_THREADINIT! & Add thread to Marker API\\
  \lstinline!LIKWID_MARKER_START(tag)! & Start code region named \lstinline!tag!\\
  \lstinline!LIKWID_MARKER_STOP(tag)! & Stop code region named \lstinline!tag!\\
- \lstinline!LIKWID_MARKER_CLOSE! & Finalize LIKWID Marker API.\\
+ \lstinline!LIKWID_MARKER_CLOSE*! & Finalize LIKWID Marker API.\\
  \end{smalltabular}
  \begin{smalltabular}{p{4.2cm}p{4.0cm}}
  \textbf{Optional Macro}: & Comment \\
  \lstinline!LIKWID_MARKER_REGISTER(tag)! & Register code region identifier \lstinline!tag! (less \lstinline!START! overhead)\\
  \lstinline!LIKWID_MARKER_GET(tag)! & Get results for code region \lstinline!tag!\\
- \lstinline!LIKWID_MARKER_SWITCH! & Switch to next event set\\
+ \lstinline!LIKWID_MARKER_SWITCH*! & Switch to next event set\\
  \end{smalltabular}
  \end{center}
  \footnotesize{
  Execute application wrapped by \textbf{likwid-perfctr} with the \textbf{-m} option.\\
+ Macros with '{\tt *}' must be called in a serial section, all others in parallel execution.
  }
  \end{mybox}
  
@@ -415,14 +416,17 @@
     )\\
  \lstinline!-pin <list> ! & Specify pinning of threads\\
 \lstinline!-s, --skip <hex>!	 &Bitmask with threads to skip\\
- \lstinline!-mpi <id>! & Specify which MPI should be used\\ % Possible values: openmpi, intelmpi and mvapich2
- \lstinline!-omp <id>! & Specify which OpenMP should be used\\  % Possible values: gnu and intel
+ \lstinline!-mpi <id>! & Specify which MPI should be used if not detected automatically\\ % Possible values: openmpi, intelmpi and mvapich2
+ \lstinline!-omp <id>! & Specify which OpenMP should be used if not detected automatically\\  % Possible values: gnu and intel
  \lstinline!-hostfile! & Use custom hostfile instead of searching the environment\\
  \lstinline!-g/-group <perf> ! & Set a likwid-perfctr conform event set for measuring on nodes\\
  \lstinline!-m/-marker! &  Activate marker API mode\\
  \lstinline!-f, --force! & Force overwrite of registers if they are in use \\
  \end{smalltabular}
  \end{center}
+ \footnotesize{
+ If running in a batch job, the job properties like host count, processes per host, etc. are determined automatically.
+ }
  \end{mybox}
  %
  %\thinspace

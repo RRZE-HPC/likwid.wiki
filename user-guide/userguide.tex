@@ -29,6 +29,10 @@
 \usepackage{flushend}
 \usepackage{listings}
 \usepackage{hyperref}
+\setlength{\oddsidemargin}{0cm}
+\setlength{\evensidemargin}{0cm}
+\setlength{\textwidth}{450pt}
+\setlength\parindent{0pt}
 
 \begin{document}
 
@@ -46,8 +50,65 @@ In HPC users commonly use the most recent CPU architectures, but they were suppo
 Furthermore, in performance engineering as well as benchmarking a good knowledge about the systems' hardware thread architectures must be known to schedule and pin the threads to reach the highest performance.
 % No kernel patching - only generic Linux kernel interfaces
 
+\section{Motivation}
+The development of LIKWID (Like I knew what I'm doing) started in 2009.
+At that time, Jan Treibig (now Eitzinger) at RRZE (FAU Erlangen) extended a small in-house thread pinning script adding logical pinning and providing a new tool showing the compute node's topology.
+The group was not satisfied with available open source Hardware Performance Monitoring (HPM) profiling tools.
+It saw the need for a simple and accessible command line tool in this area which could be easily installed and set up to be used from user space. These three tools: \texttt{likwid-topology}, \texttt{likwid-pin} and \texttt{likwid-perfctr} were the starting point for the LIKWID performance tool suite. From the beginning a clear focus was put on ease of installation and usability.
+LIKWID does not require a modified or patched Linux kernel.
+It has a clear command line interface and uses a simple yet powerful thread group syntax enabling a logical definition of processor cores in an affinity domain used by almost all tools in the LIKWID suite.
+An affinity domain can be the complete node, a shared cache, socket of memory domain.
+
+LIKWID is currently limited to Linux based systems.
+Some of the tools are restricted to the x86 processor architecture.
+LIKWID was in the beginning developed for HPC systems where those limitations are not a problem.
+While LIKWID was a side project developed in free-time at the beginning for over two years, there is now official funding with one PhD student (Thomas Roehl) working full time on it.
+Over time the suite was extended with various new performance related tools: e.g. \texttt{likwid-bench} for rapid development of assembly micro-benchmarks, \texttt{likwid-powermeter} for querying turbo mode steps and read out energy counters, \texttt{likwid-mpirun} wrapping native MPI startup mechanisms with improved affinity control and HPM integration, and \texttt{likwid-setFrequencies} for enforcing fixed frequencies.
+For measuring local regions a C/C++ and Fortran instrumentation API is provided.
+With LIKWID 4 a C/C++ and \href{http://www.lua.org/}{Lua} API with full functionality is provided that can be used by other developers to integrate LIKWID into their applications or libraries.
+Most application within LIKWID now use the \href{http://www.lua.org/}{Lua} API.
+%All LIKWID tools use the notion of thread groups. A thread group is a subset of threads sharing a topological entity.
+LIKWID is well established in the area of hardware performance profiling tools.
+It is part of the default tooling environment in many HPC computing centers and every version is downloaded several thousand times.
+There was feedback from many industrial users as e.g. AMD, IBM, and Intel and the project is followed by international companies like Google, Netflix or JetBeans.
+Moreover, it is used in universities all over the world.
+LIKWID is licensed under the GPL v3, publicly hosted at GitHub and consists of about $170000$ lines of code.
+
+\section{Tools in the LIKWID suite}
+\begin{itemize}
+\item \hyperref[basic_topology]{\texttt{likwid-topology}}: print thread, cache and NUMA topology
+\item \hyperref[basic_pin]{\texttt{likwid-pin}}: pin your threaded application (pthread, Intel and GCC OpenMP to dedicated processors)
+\item \hyperref[basic_genTopoCfg]{\texttt{likwid-genTopoCfg}}: Dumps topology information to a file
+\item \hyperref[basic_memsweeper]{\texttt{likwid-memsweeper}}: Sweep memory of NUMA domains and evict cachelines from the last level cache
+\item \hyperref[basic_perfctr]{\texttt{likwid-perfctr}}: configure and read out hardware performance counters on Intel and AMD processors
+\item \hyperref[basic_perfctr]{\texttt{likwid-powermeter}}: read out RAPL Energy information and get info about Turbo mode steps
+\item \hyperref[basic_perfctr]{\texttt{likwid-bench}}: Micro benchmarking platform
+
+\item \hyperref[basic_perfctr]{\texttt{likwid-mpirun}}: Wrapper to start MPI and Hybrid MPI/OpenMP applications (Supports Intel MPI, OpenMPI and MPICH)
+\item \hyperref[basic_perfctr]{\texttt{likwid-perfscope}}: Frontend to the timeline mode of likwid-perfctr, plots live graphs of performance metrics using gnuplot
+\item \hyperref[basic_perfctr]{\texttt{likwid-agent}}: Monitoring agent for hardware performance counters
+
+\item \hyperref[basic_perfctr]{\texttt{likwid-setFrequencies}}: Tool to control the CPU frequency
+\end{itemize}
+
+\section{Pros and cons of hardware performance monitoring at user-space}
+\subsection{Pros}
+\begin{itemize}
+\item LIKWID does not require any kernel patching. It uses generic Linux kernel interfaces.
+\item Provides almost all hardware performance monitoring registers shortly after the documentation of an architecture is released
+\item Provides almost all hardware performance events for an architecture
+\item Extensions don't require any kernel programming knowledge
+\end{itemize}
+\subsection{Cons}
+\begin{itemize}
+\item No support for advanced features (overflow interrupt routines) which require kernel support
+\item No process-specific measurements
+\item Higher overhead due to frequent ring switches
+\item Less security
+\end{itemize}
 
 \chapter{Installation}
+\section{Getting the source}
 One of the main points of the original design was the easiness of installation.
 Since LIKWID 3, there were no external dependencies except commonly installed software like Perl or a C compiler and assembler.
 With LIKWID 4, further dependencies were added to ease the user the handling of LIKWID.
@@ -67,6 +128,7 @@ Moreover, if you want to try the latest development version, you can check out t
 $ git clone https://github.com/RRZE-HPC/likwid
 \end{lstlisting}
 
+\section{Configuring for the build process}
 Before we can build LIKWID, we have to do some basic configuration in the file \texttt{config.mk}.
 A complete version of the \texttt{config.mk} file can be found in listing \ref{build-config}.
 The main options are \texttt{COMPILER}, \texttt{PREFIX} and \texttt{ACCESSMODE}:\\
@@ -76,6 +138,7 @@ The main options are \texttt{COMPILER}, \texttt{PREFIX} and \texttt{ACCESSMODE}:
 If you want to use the LIKWID Marker API for Fortran, set the \texttt{FORTRAN\_INTERFACE} option to \texttt{true}.
 The \texttt{BUILDFREQ} option is required if you want to grant users to manipulate the CPU clock frequency.
 
+\section{Build and installation}
 After you configured all required settings in \texttt{config.mk}, you can build and install LIKWID:
 \begin{lstlisting}[basicstyle=\small]
 $ make
@@ -83,21 +146,70 @@ $ sudo make install
 or as root:
 # make install
 \end{lstlisting}
-Please make sure that LIKWID will find the access daemon by calling:
+If installed with access daemon, please make sure that LIKWID finds the access daemon by calling:
 \begin{lstlisting}[basicstyle=\small]
 $ which likwid-accessD
 \end{lstlisting}
 If likwid-accessD cannot be found, please adjust the \texttt{PATH} environment variable accordingly or install LIKWID in folders that are already in the \texttt{PATH} variable.
 
+\section{Prerequisites}
+For recent x86 systems, the hardware performance counters are realized as machine-specific registers (MSRs) or as specific memory location on a virtual PCI device.
+You have to make sure that all these device files are present.
+This can be checked simply by running:
+\begin{lstlisting}[basicstyle=\small]
+$ ls /dev/cpu/*/msr
+\end{lstlisting}
+This should list one msr file per processor.
+If the files are not available, you have to load the msr kernel module.
+\begin{lstlisting}[basicstyle=\small]
+$ sudo modprobe msr
+or as root:
+# modprobe msr
+\end{lstlisting}
+If you want to load the module at boot time, you can add a line with \texttt{msr} to \texttt{/etc/modules} (distribution-dependent file path).
+
+\section{Advanced configuration}
+There are also possibilities to configure LIKWID and the device files to run as user with direct accesses.
+You can either set the suid-root bit for the \href{http://www.lua.org/}{Lua} interpreter LIKWID ships or make use of the capabilities library.
+
+\subsection{Suid-root}
+With the suid-root bit an application can escalate its privilege level to have the same rights as the application owner (commonly root).
+This \textbf{reduces the security} of the system tremendously because in order to do that for LIKWID, the \href{http://www.lua.org/}{Lua} interpreter needs this bit set and consequently all \href{http://www.lua.org/}{Lua} scripts using this interpreter can be run as root.
+\begin{lstlisting}[basicstyle=\small]
+$ sudo chown root <INSTALLPREFIX>/bin/likwid-lua
+$ sudo chmod u+s <INSTALLPREFIX>/bin/likwid-lua
+\end{lstlisting}
+Please be aware that when escalating the permissions, the \texttt{LD\_LIBRARY\_PATH} environment variable is ignored.
+You have to link your application with resolve paths embedded so that the application finds its required external shared libraries.
+
+\subsection{Capabilities}
+Linux offers POSIX capabilities that can be used to grant users access to the MSR device files.
+Currently this way does \textbf{not} work for the hardware performance counters exported as PCI devices (Intel Uncore).
+Moreover, the configuration is somewhat difficult and highly operating system dependent.
+The main steps are:
+\begin{lstlisting}[basicstyle=\small]
+# Allow general access for all users in <usergroup>
+$ sudo chgrp <usergroup> /dev/cpu/*/msr
+# Give the Lua interpreter the permission to access the
+# MSR device files
+$ sudo setcap cap_sys_rawio+ep <INSTALLPREFIX>/bin/likwid-lua
+\end{lstlisting}
+This way of using LIKWID is rarely tested because there is no common way to make it work.
+On some systems you have to set the owner of the \href{http://www.lua.org/}{Lua} interpreter to a user account.
+There is a more detailed explanation of LIKWID and the capabilities system at the \href{http://likwid-tools.blogspot.de/2014/06/likwid-capabilities-system-and-setuid.html}{LIKWID Blog}.
+
+
 
 \chapter{Basic usage}
 After the installation is complete, we can use all tools of the LIKWID suite. 
 This chapter gives explains the basic usage of each tool.
+
 \section{\texttt{likwid-topology}}
+\label{basic_topology}
 Knowledge about the system's topology is crucial for best thread deployment with respect to your application.
 The output of \texttt{likwid-topology} can be separated in three parts.
 At first some basic CPU information is printed followed by the hardware thread information.
-The hardware thread information lists all available processors with their corresponding CPU core identifier, their thread identifiert (physical or SMT thread) and their CPU socket location.
+The hardware thread information lists all available processors with their corresponding CPU core identifier, their thread identifier (physical or SMT thread) and their CPU socket location.
 With LIKWID 4.0.1 the list also contains a column that identifies whether the hardware thread is available in the current CPU set. 
 CPU sets are used to limit the scheduling decisions of the Linux kernel to a range of CPUs.
 An example output of the CPU information and hardware thread information part looks like this:
@@ -192,6 +304,7 @@ Other command line switches are:\\
 \texttt{-o}: Write output to a given file. Can be used for normal and CSV output. The graphical output is never included in the output file\\
 
 \section{\texttt{likwid-pin}}
+\label{basic_pin}
 The thread pinning script that caused the development of the LIKWID tools was further enhanced and is now called \texttt{likwid-pin}.
 Its duty is to pin the application threads properly to a user-given list of processors.
 The most intuitive selection is called `physical' and corresponds to the numbers associated by the Linux kernel or by \texttt{likwid-topology}.
@@ -199,8 +312,9 @@ Some simple examples all specifying the processors 0,1,2 and 3 are \texttt{0,1,2
 As you can see, you can either select the processor by its ID separated by a colon or you can give a range of IDs using the dash.
 It is crucial to keep the threads inside of an affinity domain, a group of processors attached to a performance relevant component of the system.
 \texttt{Likwid-pin} defines four affinity domains: Node (N), Socket (Sx), L3 cache (Cx) and NUMA domain (Mx).
+
 Inside an affinity domain \texttt{likwid-pin} provides three different selection methods.\\
-\underline{Logical pinning:} the IDs given on the command line represent the indexes in the compact ordered processor list of the affinity domain.\\
+\underline{Logical pinning:} the IDs given on the command line represent the indexes in the compact ordered processor list of the affinity domain. Compact ordering is often also called physical cores first ordering.\\
 \underline{Expression based pinning:} use an expression to select the processors. Something like, I want 4 processors on socket 1 with one processor between them. This method uses the unordered processor lists, thus the physical and SMT threads are grouped together.\\
 \underline{Scatter pinning:} Scatter the threads evenly among all domains with the given affinity domain character. Something like scatter the threads evenly on the memory domains of the system would be \texttt{M:scatter}.\\
 
@@ -241,10 +355,10 @@ Domain M3:
 	21,49,22,50,23,51,24,52,25,53,26,54,27,55
 
 \end{lstlisting}
-This is the output for an Intel Xeon E5-2695 v3.
-The domain \texttt{N} contains all CPUs, with the physical and SMT thread ID in alternation.
-The system has two CPU sockets with corresponding affinity domains \texttt{S0} and \texttt{S1}.
-The cache domains are named \texttt{C0} and \texttt{C1} and the NUMA affinity domains are \texttt{M0} to \texttt{M3}.
+This is the output for an Intel Xeon E5-2695 v3 (Haswell micro-architecture).
+The domain \texttt{N} (node) contains all CPUs, with the physical and SMT thread ID in their native ordering.
+The system has two CPU sockets with corresponding affinity domains for socket zero \texttt{S0} and for socket one \texttt{S1}.
+The last level cache domains are named \texttt{C0} and \texttt{C1} and the NUMA affinity domains are \texttt{M0} to \texttt{M3}.
 If you want to know which CPUs are selected by your CPU selection setting, you can run it with \texttt{-c <cpustring>} on the CLI:
 \begin{lstlisting}[basicstyle=\small]
 $ likwid-pin -c 0,1,2,3 -p
@@ -252,40 +366,308 @@ $ likwid-pin -c 0,1,2,3 -p
 \end{lstlisting}
 Here are some further examples for logical pinning:
 \begin{lstlisting}[basicstyle=\small]
+# CPUs with indicies 0 to 3 from socket zero 
 $ likwid-pin -c S0:0-3 -p
 0,1,2,3
+# First CPU of socket zero and third CPU of socket zero
 $ likwid-pin -c S0:0@S0:2 -p
 0,2
+# First CPU of each NUMA affinity domain
 $ likwid-pin -c M0:0@M1:0@M2:0@M3:0 -p
 0,7,14,21
+# Fourth to sixth CPU of last level cache domain zero and
+# third and fourth CPU of last level cache domain two
 $ likwid-pin -c C0:3-5@C2:2-3 -p
 3,4,5,16,17
 \end{lstlisting}
 As you can see, multiple selections can be concatenated with the `@' operator.
+
 Here are some examples using selections with an expression:
 \begin{lstlisting}[basicstyle=\small]
+# 14 CPUs out of last level cache domain zero
 $ likwid-pin -c E:C0:14 -p
 0,28,1,29,2,30,3,31,4,32,5,33,6,34
+# 14 CPUs out of last level cache domain zero but skip one
+# CPU after each selection = only physical cores
+# If CPUs in domain are not sufficient to fulfill the request,
+# it starts again with the first CPU in the domain
 $ likwid-pin -c E:C0:14:1:2 -p
 0,1,2,3,4,5,6,0,1,2,3,4,5,6
+# Get the 7 physical CPUs of last level cache domain zero
 $ likwid-pin -c E:C0:7:1:2 -p
 0,1,2,3,4,5,6
+# Get 14 CPUs from the node domain, but skip 3 cores after
+# selecting one CPU
 $ likwid-pin -c E:N:14:1:4 -p
 0,2,4,6,8,10,12,14,16,18,20,22,24,26
 \end{lstlisting}
+
 The last possible syntax is the scatter policy:
 \begin{lstlisting}[basicstyle=\small]
-$ ./likwid-pin -c M:scatter -p
+$ likwid-pin -c M:scatter -p
 0,7,14,21,1,8,15,22,2,9,16,23,3,10,17,24,4,11,18,25,5,12,19,26,...
 \end{lstlisting}
 
+With this syntax you can run your application in many different ways, e.g avoid inter-socket traffic or do scaling runs.
+A basic bash loop for scaling runs looks like this:
+\begin{lstlisting}[basicstyle=\small]
+# Scaling run for a single socket (Haswell EP with 7 physical cores per socket)
+$ for ((i=1;i<8;i++)); do likwid-pin -c E:S0:${i}:1:2 <EXEC>; done
+\end{lstlisting}
+
+There are more command line switches for \texttt{likwid-pin}:\\
+\texttt{-i}: Activate interleaved NUMA placement. Distributes allocated memory over all NUMA domains that are covered by the CPU selection.\\
+\texttt{-S/--sweep}: Sweep NUMA domains and corresponding last level caches before starting the application.\\
+\texttt{-s/--skip}: Skipmask for threads that should not be pinned. Often required to skip management threads of parallel environments. It accepts a bitmask written in hex, so skip the first started thread: \texttt{-s 0x1}.\\
+\texttt{-d}: Set the delimiter when printing the affinity domains, e.g. \texttt{-d \_ -c 0-3} results in \texttt{0\_1\_2\_3}\\
+\texttt{-q/--quiet}: When pinning a thread, a normally a small information is printed. This can be deactivated using the quiet switch\\
+
+
+
+\section{\texttt{likwid-genTopoCfg}}
+\label{basic_genTopoCfg}
+Every time LIKWID starts up, it reads out the system topology using the \href{https://www.open-mpi.org/projects/hwloc/}{Portable Hardware Locality (hwloc)} library.
+In order to reduce the startup time, you can dump the topology into a file.
+This reduces the initialization time of LIKWID.
+Since LIKWID searches for the file in specific locations which are commonly not writable for users, the dump should be done by the administrator once to accelerate the startup time for all users.
+\begin{lstlisting}[basicstyle=\small]
+# Dump topology information to topology file set during build process
+$ sudo likwid-genTopoCfg
+\end{lstlisting}
+You can also use this tool to safe the topology for documentation purpose by setting another output file name
+\begin{lstlisting}[basicstyle=\small]
+# Dump topology to a user-given file
+$ likwid-genTopoCfg -o $HOME/topology.txt
+\end{lstlisting}
+The file contains some information that is only required internally but most information is helpful for users:
+\begin{lstlisting}[basicstyle=\small]
+# Some example lines of $HOME/topology.txt created
+# on a Intel Haswell desktop
+cpuid_info name = Intel Core Haswell processor
+cpuid_info model = 60
+cpuid_info family = 6
+cpuid_topology numThreadsPerCore = 2
+cpuid_topology numSockets = 1
+cpuid_topology numCoresPerSocket = 4
+cpuid_topology numHWThreads = 8
+cpuid_topology numCacheLevels = 3
+numa_info numberOfNodes = 1
+numa_info nodes 1 numberOfProcessors = 8
+[...]
+\end{lstlisting}
+The excerpt contains only basic information, but also all details concerning the cache hierarchy levels or the complete hardware thread list is contained in the topology file.
+
+\section{\texttt{likwid-memsweeper}}
+\label{basic_memsweeper}
+Before starting a benchmarking run, it is helpful to bring the system in a defined state.
+We define the state as no cache lines in the last level cache which have to be evicted to memory when your application loads data into the caching hierarchy.
+Moreover, the page cache should be emptied as much as possible to host the new pages required by your application.
+The heart of likwid-memsweeper is an assembly code that loads data into the upper level caches to evict all cache lines in the lower cache levels.
+Furthermore, it allocates enough memory to fill a complete NUMA domain and initializes it, so that the kernel has to empty the page cache for the NUMA domain.\\
+You can set the desired NUMA domains on the command line:
+\begin{lstlisting}[basicstyle=\small]
+# Cleans all NUMA domains and all last level caches
+$ likwid-memsweeper
+# Clean NUMA domain 1 and attached last level caches
+$ likwid-memsweeper -c 1
+\end{lstlisting}
+
+\section{\texttt{likwid-perfctr}}
+\label{basic_perfctr}
+The biggest tool in the LIKWID suite is \texttt{likwid-perfctr}, a frontend for hardware performance monitoring (HPM).
+The first CPU with HPM features was the Intel Pentium and since then the measurement capabilities as well as the event range has been improved.
+AMD started HPM with the K8 processor.
+One important feature of HPM is that it does not interfere with the actual application run, the values in the registers are incremented in an extra execution path.
+Moreover, monitoring at hardware level provides a better insight for some issues.
+As a downside, the system architecture must be understood to interpret the returned values properly.
+\texttt{Likwid-perfctr} provides a helping hand for this problem by deriving the raw measurement values to common metrics like CPI, bandwidths, instruction counts and more.
+Currently, only x86 hardware is supported but we are planning to port \texttt{likwid-perfctr} to ARM and POWER CPUs.
+
+\subsection{Supported CPU models}
+Intel:
+\begin{itemize}
+\item P6 processors : Pentium 2, Pentium 3 (deprecated)
+\item Pentium M : Banias, Dothan (deprecated)
+\item Core2 : 65nm Dual Core, 45nm Dual and Quad Core
+\item Nehalem : Full support for Uncore.
+\item NehalemEX : Full support for Uncore.
+\item Westmere : Full support for Uncore.
+\item WestmereEX : Full support for Uncore.
+\item SandyBridge : Support for energy counters.
+\item SandyBridge EP/EN : Support for energy counters. Full support for Uncore.
+\item IvyBridge : Support for energy counters.
+\item IvyBridge EP/EN/EX : Support for energy counters. Full support for Uncore.
+\item Haswell : Support for energy counters.
+\item Haswell EP/EN/EX : Support for energy counters. Full support for Uncore.
+\item Silvermont : Support for energy counters.
+\item Broadwell : Support for energy counters.
+\item Broadwell Xeon D : Support for energy counters. Full support for Uncore.
+\item Broadwell Xeon EP : Support for energy counters. No Uncore support.
+\item Skylake : Support for energy counters.
+\item Intel Xeon Phi : Intel Xeon Phi KNC
+\end{itemize}
+AMD:
+\begin{itemize}
+\item K8 : All variants
+\item K10 : Barcelona, Shanghai, Istanbul and MagnyCours
+\item Interlagos : Full support including NorthBridge counters
+\item Kabini : Full support including L2 and NorthBridge counters
+\end{itemize}
+
+In LIKWID 4 the development concentrated for Intel platforms starting with Nehalem, hence P6, Pentrum M and Core 2 processors are implemented but not as well tested as the other models.
+The Intel Nehalem introduced the new concept of the Uncore, the part of a CPU socket that is not hardware thread related.
+While the L1 and L2 cache refer to a CPU core, the L3 cache, memory controllers or QPI socket-interconnect are socket-specific.
+With the Intel SandyBridge a measurement facility for energy was included in the chip. 
+AMD processors provide a more loosely coupled topology by separating CPU cores and the NorthBridge.
+Memory controllers and the system interconnect are attached to the NorthBridge.
+Basically, you can say, if there is documentation available, it is almost fully supported by LIKWID.
+
+\subsection{Performance groups and custom event sets}
+One of the most complex tasks for users of HPM is the proper selection of the measurement events.
+An event matches for a specific operation of the CPUs or the Uncore like completed instructions or cache lines loaded from L2 to L1 cache.
+When the right events are chosen, they need to be configured for counter registers.
+Each CPU model provides a different set of events and of counter registers, thus it is tedious to search the proper events and counters for all required architectures.
+In order to ease the use of LIKWID for users, it defines so-called \emph{performance groups} that contain a valid event set, a set of derivable metrics and description.
+
+\subsubsection{Performance groups}
+In most cases, users want to get popular metrics when it comes to performance measurements.
+Examples for those metrics are: bandwidths at distinct levels in the memory hierarchy, number of floating-point calculations or the branching rate.
+But these metrics cannot be measured directly with hardware performance monitoring.
+In most cases the events count using a different unit as required for the metrics.
+Most memory hierarchy events, for example, increment for each transferred cache line, thus in order to get the amount of bytes we have to derive the metric value from the raw event counts.
+
+In order to ease the use of LIKWID, we introduced so-called \emph{performance groups}.
+A performance group mainly consists of a set of events for the measurements and a list of metrics that should be derived using the measurement values.
+LIKWID programs the counter registers according to the event set and after the measurement is done, it calculates the metric results.
+Besides the parts required for proper measurement and output, a performance group contains a short informative string describing the group and a section for a description.
+In the description section the performance group is further characterized and if any the problems with the group are listed.\\
+
+\textbf{Notice:} Please be aware that the availability of a performance group is architecture dependent!\\
+
+Check which groups are offered for your system before doing any measurements.
+We try to provide a common set of performance groups for each architecture but not all architectures offer the relevant events.
+Best example for that is that the Intel Haswell micro architecture is the only Intel architecture that does not provide floating-point operations related events.
+Consequently, it is not possible to offer a perf. group \texttt{FLOPS\_DP} which measures double precision floating point operations per second.
+
+You can get a list of all available performance groups with:
+\begin{lstlisting}[basicstyle=\small]
+# List all performance groups
+$ likwid-perfctr -a
+\end{lstlisting}
+
+If you want further information about a group:
+\begin{lstlisting}[basicstyle=\small]
+# Print description of performance groups
+$ likwid-perfctr -g <GROUP> -H
+\end{lstlisting}
+
+Measure a performance group:
+\begin{lstlisting}[basicstyle=\small]
+# Measure a performance group without pinning
+$ likwid-perfctr -g <GROUP> -c <cpulist> ./a.out
+# Measure a performance group with pinning
+$ likwid-perfctr -g <GROUP> -C <cpulist> ./a.out
+\end{lstlisting}
+
+The format of \texttt{<cpulist>} is described in the \hyperref[basic_pin]{\texttt{likwid-pin}} section.
+
+
+\subsubsection{Custom event sets}
+Although it is tedious to search for the right events for a specific measurement purpose, it is often needed.
+For LIKWID you always have to select a combination of event and counter while other tools automatically determine the counter register according to the selected event.
+
+
+\begin{lstlisting}[basicstyle=\small]
+# List all available counters and events on
+# an Intel Haswell desktop
+$ likwid-perfctr -e
+This architecture has 23 counters.
+Counter tags(name, type<, options>):
+FIXC0, Fixed counters, KERNEL|ANYTHREAD
+FIXC1, Fixed counters, KERNEL|ANYTHREAD
+FIXC2, Fixed counters, KERNEL|ANYTHREAD
+PMC0, Core-local general purpose counters, EDGEDETECT|THRESHOLD|INVERT|KERNEL|ANYTHREAD
+PMC1, Core-local general purpose counters, EDGEDETECT|THRESHOLD|INVERT|KERNEL|ANYTHREAD
+[...]
+
+This architecture has 437 events.
+Event tags (tag, id, umask, counters<, options>):
+INSTR_RETIRED_ANY, 0x0, 0x0, FIXC0
+CPU_CLK_UNHALTED_CORE, 0x0, 0x0, FIXC1
+CPU_CLK_UNHALTED_ANY, 0x0, 0x0, FIXC1
+CPU_CLK_UNHALTED_REF, 0x0, 0x0, FIXC2
+UOPS_ISSUED_ANY, 0xE, 0x1, PMC
+L1D_REPLACEMENT, 0x51, 0x1, PMC
+[...]
+\end{lstlisting}
+The upper part of the output lists all available counters.
+The first column contains the counter name which is required as specification in an event set.
+The second column is a descriptive text of the counter.
+The third column lists the counter options that can be set to further configure the event.
+Not all counters have a list of options.\\
+
+After the list of counters, the list of available events is printed.
+The first column contains the name of the event.
+In general, the names are consistent with the naming of Intel and AMD but the '.` is substituted with '\_`.
+The second column contains the event code.
+The third column contains the so-called umask, a value that further specifies an event.
+The event code and umask is commonly not needed by users but \texttt{likwid-perfctr} prints it for lookup purposes, e.g. to configure \texttt{perf\_event}.
+The fourth column names the counters that must be used for this event.
+Some events have a fifth column.
+This column contains all options that are selectable only for this event.
+
+A custom event for LIKWID is an event and counter register combination like \texttt{INSTR\_RETIRED\_ANY:FIXC0}.
+This event causes LIKWID to write the appropriate configuration register of counter \texttt{FIXC0} to represent the event \texttt{INSTR\_RETIRED\_ANY}.
+As you can see in the listing of all events, the event \texttt{INSTR\_RETIRED\_ANY} can only be measured at the \texttt{FIXC0} counter register.
+Commonly LIKWID measures only user-space activity but if you want to include also the kernel activity, you can add the \texttt{KERNEL} option: \texttt{INSTR\_RETIRED\_ANY:FIXC0:KERNEL}.
+It is possible to set multiple options for a single counter.
+Another example would be\newline\texttt{UOPS\_ISSUED\_ANY:PMC3:THRESHOLD=0x1:INVERT}.
+As you can see, you can add values for options.
+The event \texttt{UOPS\_ISSUED\_ANY} has in the fourth column \texttt{PMC}, so it can be configured to run on any available \texttt{PMC} named counter.
+For the example, we have chosen \texttt{PMC3}.
+The options \texttt{THRESHOLD=0x1:INVERT} can be interpreted as: Increment the counter, when no $\mu$OP has been issued in the current cycle.
+
+A complete event set contains commonly more than one event/counter combination, so with the two previous examples, a custom event set looks like:\newline
+\texttt{INSTR\_RETIRED\_ANY:FIXC0,UOPS\_ISSUED\_ANY:PMC3:THRESHOLD=0x1:INVERT}.
+
+
+\subsubsection{Custom performance groups}
+For some in depth analysis it is often helpful to create own performance groups out of a previously constructed custom event set.
+Depending on the generality of a performance group, there are two different locations to place the performance group file.
+The first location is the common directory of performance groups in the file system which exposes the custom performance group to all users of the system.
+The location is dependent on the build and installation configuration, in general it is \texttt{<PREFIX>/share/likwid/perfgroups/<ARCH>} where \texttt{<ARCH>} is a short identifier of the system architecture.
+You can determine the proper value for \texttt{<ARCH>} by running
+\begin{lstlisting}[basicstyle=\small]
+# Getting architecture identifier. Here on a Intel Haswell system
+$ likwid-perfctr -i | grep "CPU short"
+CPU short:	haswell
+\end{lstlisting}
+
+The second location for custom performance groups is inside the own home directory: \texttt{\$HOME/.likwid/groups/<ARCH>}.
+Consequently, the performance group is only available for a single user.\\
+
+Performance groups should use short descriptive names
 
 
 
 
+\subsection{Measurement modes}
+\subsubsection{Normal mode}
+\subsubsection{Timeline mode}
+\subsubsection{Stethoscope mode}
+\subsubsection{Marker API}
 
-\section{Performance groups}
+
+
 \chapter{Advanced usage}
+
+
+
+
+
+
+
+
 \chapter{Appendix}
 
 \begin{figure}
