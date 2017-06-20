@@ -49,6 +49,7 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD>CPU_CLK_UNHALTED_REF</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
 <TABLE>
 <TR>
@@ -88,6 +89,7 @@ The Intel&reg; Xeon Phi (KNL) microarchitecture provides 2 general-purpose count
   <TD>*</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
 <TABLE>
 <TR>
@@ -127,6 +129,7 @@ The Intel&reg; Xeon Phi (KNL) microarchitecture provides 2 general-purpose count
   <TD></TD>
 </TR>
 </TABLE>
+
 ##### Special handling for events
 The Intel&reg; Xeon Phi (KNL) microarchitecture provides measuring of offcore events in PMC counters. Therefore the stream of offcore events must be filtered using the OFFCORE_RESPONSE registers. The Intel&reg; KNLKNL microarchitecture has two of those registers. LIKWID defines some events that perform the filtering according to the event name. Although there are many bitmasks possible, LIKWID natively provides only the ones with response type ANY. Own filtering can be applied with the OFFCORE_RESPONSE_0_OPTIONS and OFFCORE_RESPONSE_1_OPTIONS events. Only OFFCORE_RESPONSE_0_OPTIONS can be used to measure average latencies. Only for those events two more counter options are available:
 <TABLE>
@@ -223,6 +226,7 @@ The uncore management performance counters are exposed to the operating system t
   <TD>*</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
 <TABLE>
 <TR>
@@ -276,6 +280,7 @@ The Intel&reg; Xeon Phi (KNL) microarchitecture provides measurements for the la
   <TD>*</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
 <TABLE>
 <TR>
@@ -544,6 +549,7 @@ components (clusters) within the processor by the internal mesh interconnect fab
 </I><BR>
 
 The Embedded DRAM Controllers (EDC) performance counters are exposed to the operating system through PCI interfaces. There are eight embedded memory controllers in the system. There are two different PCI devices per memory controller, one for the mesh side (EUBOX*FIX)and one on the DRAM side (EDBOX*FIX). 
+
 ##### Counters
 <TABLE>
 <TR>
