@@ -41,6 +41,7 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD>CPU_CLK_UNHALTED_REF</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
 <TABLE>
 <TR>
