@@ -72,6 +72,7 @@ The AMD&reg; Zen microarchitecture provides 4 general-purpose counters consistin
   <TD>*</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
 <TABLE>
 <TR>
@@ -141,6 +142,7 @@ shared L3 cache (or Compute Complex), hence you get only one value per L3 cache 
   <TD>*</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
 <TABLE>
 <TR>
