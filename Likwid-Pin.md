@@ -58,7 +58,11 @@ automatically configure interleaving for all NUMA nodes used.
 
 likwid-pin sets the environment variable `OMP_NUM_THREADS` for you, if not already
 present in your environment. It will set as many threads as present in your pin
-expression. 
+expression.
+Moreover, the environment variable `CILK_WORKERS` is set to number of threads present in the pin expression.
+
+likwid-pin always set `KMP_AFFINITY` to `disabled` to avoid interference with other pinning mechanisms. In LIKWID 4.2.1, also `OMP_PLACES`, `GOMP_CPU_AFFINITY` and `OMP_PROC_BIND` are unset if set before.
+
 
 ## Options
 
