@@ -314,7 +314,19 @@ $ gcc -O3 -fopenmp -pthread -o test dofp.c -DLIKWID_PERFMON -I<PATH_TO_LIKWID>/i
 Below is an example showing the usage of the Marker API for a serial code:
 
 ```
+// This block enables to compile the code with and without the likwid header in place
+#ifdef LIKWID_PERFMON
 #include <likwid.h>
+#else
+#define LIKWID_MARKER_INIT
+#define LIKWID_MARKER_THREADINIT
+#define LIKWID_MARKER_SWITCH
+#define LIKWID_MARKER_REGISTER(regionTag)
+#define LIKWID_MARKER_START(regionTag)
+#define LIKWID_MARKER_STOP(regionTag)
+#define LIKWID_MARKER_CLOSE
+#define LIKWID_MARKER_GET(regionTag, nevents, events, time, count)
+#endif
 
 LIKWID_MARKER_INIT;
 LIKWID_MARKER_THREADINIT;
