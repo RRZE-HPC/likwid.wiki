@@ -9,19 +9,19 @@
 The input file for the events on Intel&reg; Skylake X can be found [here](https://github.com/RRZE-HPC/likwid/blob/master/src/includes/perfmon_skylakeX_events.txt). 
 
 ## Counters
-- [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeX#core-local-counters)
-    - [Fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeX#fixed-purpose-counters)
-    - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeX#general-purpose-counters)
-    - [Thermal counter](https://github.com/RRZE-HPC/likwid/wiki/SkylakeX#thermal-counter)
-- [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeX#socket-wide-counters)
-    - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeX#energy-counters)
-    - [Uncore management fixed-purpose counter](https://github.com/RRZE-HPC/likwid/wiki/SkylakeX#uncore-management-fixed-purpose-counter)
-    - [Uncore management general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeX#uncore-management-general-purpose-counters)
-    - [Last Level cache counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeX#last-level-cache-counters)
-    - [Power control unit fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeX#power-control-unit-fixed-purpose-counters)
-    - [Power control unit general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeX#power-control-unit-general-purpose-counters)
-    - [Memory controller fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeX#memory-controller-fixed-purpose-counters)
-    - [Memory controller general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeX#memory-controller-general-purpose-counters)
+- [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#core-local-counters)
+    - [Fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#fixed-purpose-counters)
+    - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#general-purpose-counters)
+    - [Thermal counter](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#thermal-counter)
+- [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#socket-wide-counters)
+    - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#energy-counters)
+    - [Uncore management fixed-purpose counter](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#uncore-management-fixed-purpose-counter)
+    - [Uncore management general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#uncore-management-general-purpose-counters)
+    - [Last Level cache counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#last-level-cache-counters)
+    - [Power control unit fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#power-control-unit-fixed-purpose-counters)
+    - [Power control unit general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#power-control-unit-general-purpose-counters)
+    - [Memory controller fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#memory-controller-fixed-purpose-counters)
+    - [Memory controller general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#memory-controller-general-purpose-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
