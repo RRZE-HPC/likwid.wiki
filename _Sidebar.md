@@ -53,6 +53,7 @@
         - [[Intel Broadwell EP|BroadwellEP]]
         - [[Intel Skylake|Skylake]]
         - [[Intel Xeon Phi (KNL)|KNL]]
+        - [[Intel Skylake X|SkylakeSP]]
 
 - Tutorials
     - [[Starting with LIKWID|TutorialStart]]
