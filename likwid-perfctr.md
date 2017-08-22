@@ -530,3 +530,20 @@ The output filename is specified as:
 $ mpiexec -np <numberofProcesses> likwid-perfctr -c L:N:0 -g BRANCH -o test_%h_%p.txt  ./a.out
 ```
 A more detailed explanation of the combination LIKWID and MPI can be found at [[this page|TutorialMPI]].
+
+# Using the perf_event backend with likwid-perfctr
+
+Before building LIKWID set `USE_PERF_EVENT` in `config.mk` to `true`. This disables the native backend of LIKWID and integrates `perf_event`. While initializing the file `/proc/sys/kernel/perf_event_paranoid` is checked and some functions restricted to do only stuff allowed by the paranoid value:
+
+  - `-1` - Allows measurements of the whole CPU, not only a specific PID. Allows reading of Uncore counters. The additional functionality of reading raw trancepoints is not supported by LIKWID, so no change to `0`.
+  - `0` - Allows measurements of the whole CPU, not only a specific PID. Allows reading of Uncore counters.
+  - `1` - Allows measurements of the PID identifying the started application (user- and kernel-space possible). No Uncore!
+  - `2` - Allows measurements of the PID identifying the started application (only user-space possible). No Uncore!
+
+For the paranoid levels `1` and `2` it is required to set the `--execpid` option on the command line to ensure only the started application is measured. For `0` and `-1` the `--execpid` option can be left out to measure anything that happens on the selected CPU (like the default backend of LIKWID does).
+
+Specific flags for perf_event can be set with the `--perfflags` command line option.
+
+Options are currently not supported because a translation table for LIKWID option names to perf_event option names is required.
+
+If you want to measure some different application, you can use the command line option `--perfpid`.
