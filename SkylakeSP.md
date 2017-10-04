@@ -22,9 +22,16 @@ The input file for the events on Intel&reg; Skylake X can be found [here](https:
     - [Power control unit general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#power-control-unit-general-purpose-counters)
     - [Memory controller fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#memory-controller-fixed-purpose-counters)
     - [Memory controller general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#memory-controller-general-purpose-counters)
+    - [UPI Link Layer counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#upi-link-layer-counters)
+    - [M3UPI counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#m3upi-counters)
+    - [IIO general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#iio-general-purpose-counters)
+    - [IIO fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#iio-fixed-purpose-counters)
+    - [IRP general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP#irp-general-purpose-counters)
 
 ### Core-local counters
+
 #### Fixed-purpose counters
+
 Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event.
 
 ##### Counters
@@ -72,7 +79,9 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
 </TABLE>
 
 #### General-purpose counters
+
 The Intel&reg; Skylake X microarchitecture provides 4-8 general-purpose counters consisting of a config and a counter register.
+
 ##### Counters
 <TABLE>
 <TR>
@@ -114,6 +123,7 @@ The Intel&reg; Skylake X microarchitecture provides 4-8 general-purpose counters
 </TABLE>
 
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -166,6 +176,7 @@ The Intel&reg; Skylake X microarchitecture provides 4-8 general-purpose counters
 </TABLE>
 
 ##### Special handling for events
+
 The Intel&reg; Skylake X microarchitecture provides measureing of offcore events in PMC counters. Therefore the stream of offcore events must be filtered using the OFFCORE_RESPONSE registers. The Intel&reg; Skylake microarchitecture has two of those registers. LIKWID defines some events that perform the filtering according to the event name. Although there are many bitmasks possible, LIKWID natively provides only the ones with response type ANY. Own filtering can be applied with the OFFCORE_RESPONSE_0_OPTIONS and OFFCORE_RESPONSE_1_OPTIONS events. Only for those events two more counter options are available:
 <TABLE>
 <TR>
@@ -565,6 +576,7 @@ The PCU performance counters are exposed to the operating system through the MSR
 
 
 #### Memory controller fixed-purpose counters
+
 The Intel&reg; Skylake X microarchitecture provides measurements of the integrated Memory Controllers (iMC) in the uncore. The description from Intel&reg;:<BR>
 <I>The Intel® Xeon® Processor Scalable Memory Family integrated Memory Controller
 provides the interface to DRAM and communicates to the rest of the Uncore through
@@ -641,6 +653,401 @@ The integrated Memory Controllers performance counters are exposed to the operat
   <TD>N</TD>
   <TD>Set bit 18 in config register</TD>
   <TD></TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD>N</TD>
+  <TD>Set bit 23 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD>8 bit hex value</TD>
+  <TD>Set bits 24-31 in config register</TD>
+  <TD></TD>
+</TR>
+</TABLE>
+
+#### UPI Link Layer counters
+
+The Intel&reg; Skylake X microarchitecture uses a new intersocket communication
+network. The name changed from QPI to UPI. The description from Intel&reg;:<BR>
+<I>
+Intel® Xeon® Processor Scalable Memory Family uses a new coherent interconnect
+for scaling to multiple sockets known as Intel® Ultra Path Interconnect (Intel
+UPI). Intel® UPI technology provides a cache coherent socket to socket
+external communication interface between processors. The processor
+implements 2 Intel® UPI links on -EP or 3 Intel® UPI links on -EX. Figures
+below show a 2-socket or 4-socket server systems, as examples. Intel® UPI
+is also used as a coherent communication interface between processors and
+OEM 3rd party Node Controllers (XNC).
+</I>
+The SBOX hardware performance counters are exposed to the operating system
+through PCI devices. There are 3 possible links, each providing three
+general-purpose counters. The name SBOX was first used in Nehalem
+architectures.<BR>
+Description from Intel&reg;: <I>There are two Intel® UPI agents that share a
+single mesh stop and a third agent in the EX part with its own mesh stop. These
+links can be connected to a single destination (such as in DP), or can be
+connected to two separate destinations (4s Ring or sDP). Therefore, it will be
+necessary to count Intel® UPI statistics for each agent separately.</I>
+
+##### Counters
+
+<TABLE>
+<TR>
+<TH>Counter name</TH>
+<TH>Event name</TH>
+</TR>
+<TR>
+<TD>SBOX&lt;0-2&gt;C0</TD>
+<TD>*</TD>
+</TR>
+<TR>
+<TD>SBOX&lt;0-2&gt;C1</TD>
+<TD>*</TD>
+</TR>
+<TR>
+<TD>SBOX&lt;0-2&gt;C2</TD>
+<TD>*</TD>
+</TR>
+</TABLE>
+
+##### Available Options
+
+<TABLE>
+<TR>
+<TH>Option</TH>
+<TH>Argument</TH>
+<TH>Description</TH>
+<TH>Comment</TH>
+</TR>
+<TR>
+<TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+<TD>N</TD>
+<TD>Set bit 18 in config register</TD>
+<TD></TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD>N</TD>
+  <TD>Set bit 23 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD>8 bit hex value</TD>
+  <TD>Set bits 24-31 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#nid0xxxxx">nid</A></TD>
+  <TD>4 bit hex value</TD>
+  <TD>Set bits 40-43 in config register and mandatory bit 45</TD>
+  <TD>Note: Node 0 has value 0x1</TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
+  <TD>8 bit hex address</TD>
+  <TD>Set bits 32-39 in config register</TD>
+  <TD>See the <A HREF="https://www.intel.com/content/www/us/en/processors/xeon/scalable/xeon-scalable-uncore-performance-monitoring-manual.html">Intel&reg; Xeon&reg; Processor Scalable Family Uncore Reference Manual</A> for more information.</TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match1</A></TD>
+  <TD>10 bit hex address</TD>
+  <TD>Set bits 46-55 in config register</TD>
+  <TD>See the <A HREF="https://www.intel.com/content/www/us/en/processors/xeon/scalable/xeon-scalable-uncore-performance-monitoring-manual.html">Intel&reg; Xeon&reg; Processor Scalable Family Uncore Reference Manual</A> for more information.</TD>
+</TR>
+</TABLE>
+
+#### M3UPI counters
+
+The Intel&reg; Skylake X microarchitecture uses a new intrasocket communication
+network. Instead of a ring topology it uses now a mesh topology. The description from Intel&reg;:<BR>
+<I>
+M3UPI is the interface between the mesh and the Intel&reg; UPI Link Layer. It is
+responsible for translating between mesh protocol packets and flits that are used for
+transmitting data across the Intel&reg; UPI interface. It performs credit checking between
+the local Intel&reg; UPI LL, the remote Intel&reg; UPI LL and other agents on the local mesh.
+</I>
+The RBOX hardware performance counters are exposed to the operating system
+through PCI devices. There are up to 3 devices, each providing three
+general-purpose counters. The name RBOX was first used in Nehalem
+architectures.<BR>
+
+##### Counters
+
+<TABLE>
+<TR>
+<TH>Counter name</TH>
+<TH>Event name</TH>
+</TR>
+<TR>
+<TD>RBOX&lt;0-2&gt;C0</TD>
+<TD>*</TD>
+</TR>
+<TR>
+<TD>RBOX&lt;0-2&gt;C1</TD>
+<TD>*</TD>
+</TR>
+<TR>
+<TD>RBOX&lt;0-2&gt;C2</TD>
+<TD>*</TD>
+</TR>
+</TABLE>
+
+##### Available Options
+
+<TABLE>
+<TR>
+<TH>Option</TH>
+<TH>Argument</TH>
+<TH>Description</TH>
+<TH>Comment</TH>
+</TR>
+<TR>
+<TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+<TD>N</TD>
+<TD>Set bit 18 in config register</TD>
+<TD></TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD>N</TD>
+  <TD>Set bit 23 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD>8 bit hex value</TD>
+  <TD>Set bits 24-31 in config register</TD>
+  <TD></TD>
+</TR>
+</TABLE>
+
+#### IIO general-purpose counters
+
+<I>
+IIO stacks are responsible for managing traffic between the PCIe domain and the Mesh
+domain. The IIO PMON block is situated near the IIO stack’s traffic controller capturing
+traffic controller as well as PCIe root port information. The traffic controller is
+responsible for translating traffic coming in from the Mesh (through M2PCIe) and
+processed by IRP into the PCIe domain to IO agents such as CBDMA, PCIe and MCP.
+</I>
+The IBOX hardware performance counters are exposed to the operating system
+through MSR registers.<BR>
+<ul>
+<li>IBOX0*,IBAND0* and IUTIL0* is part of the CBDMA Stack</li>
+<li>IBOX&lt;1-3&gt;*, IBAND&lt;1-3&gt;* and IUTIL&lt;1-3&gt;* is part of PCIe stack 0-2</li>
+<li>IIO4 is part of the MCP stack 0</li>
+</ul>
+
+##### Counters
+
+<TABLE>
+<TR>
+<TH>Counter name</TH>
+<TH>Event name</TH>
+</TR>
+<TR>
+<TD>IBOX&lt;0-4&gt;C0</TD>
+<TD>*</TD>
+</TR>
+<TR>
+<TD>IBOX&lt;0-4&gt;C1</TD>
+<TD>*</TD>
+</TR>
+<TR>
+<TD>IBOX&lt;0-4&gt;C2</TD>
+<TD>*</TD>
+</TR>
+<TR>
+<TD>IBOX&lt;0-4&gt;C3</TD>
+<TD>*</TD>
+</TR>
+</TABLE>
+
+##### Available Options
+
+<TABLE>
+<TR>
+<TH>Option</TH>
+<TH>Argument</TH>
+<TH>Description</TH>
+<TH>Comment</TH>
+</TR>
+<TR>
+<TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+<TD>N</TD>
+<TD>Set bit 18 in config register</TD>
+<TD></TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD>N</TD>
+  <TD>Set bit 23 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD>12 bit hex value</TD>
+  <TD>Set bits 24-35 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#mask0-30xxxxx">mask0</A></TD>
+  <TD>8 bit hex mask</TD>
+  <TD>Channel mask filter, sets bits 36-43 in config register</TD>
+  <TD>Check <A HREF="https://www.intel.com/content/www/us/en/processors/xeon/scalable/xeon-scalable-uncore-performance-monitoring-manual.html">Intel&reg; Xeon&reg; Processor Scalable Family Uncore Reference Manual</A> for bit fields.</TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#mask0-30xxxxx">mask1</A></TD>
+  <TD>3 bit hex address</TD>
+  <TD>FC mask, sets bits 44-46 in config register</TD>
+  <TD>Check <A HREF="https://www.intel.com/content/www/us/en/processors/xeon/scalable/xeon-scalable-uncore-performance-monitoring-manual.html">Intel&reg; Xeon&reg; Processor Scalable Family Uncore Reference Manual</A> for bit fields.</TD>
+</TR>
+</TABLE>
+
+#### IIO fixed-purpose counters
+
+<I>
+IIO stacks are responsible for managing traffic between the PCIe domain and the Mesh
+domain. The IIO PMON block is situated near the IIO stack’s traffic controller capturing
+traffic controller as well as PCIe root port information. The traffic controller is
+responsible for translating traffic coming in from the Mesh (through M2PCIe) and
+processed by IRP into the PCIe domain to IO agents such as CBDMA, PCIe and MCP.
+</I>
+The IBOX hardware performance counters are exposed to the operating system
+through MSR registers.<BR>
+<ul>
+<li>IBOX0*,IBAND0* and IUTIL0* is part of the CBDMA Stack</li>
+<li>IBOX&lt;1-3&gt;*, IBAND&lt;1-3&gt;* and IUTIL&lt;1-3&gt;* is part of PCIe stack 0-2</li>
+<li>IBOX4 is part of the MCP stack 0</li>
+</ul>
+
+##### Counters
+
+<TABLE>
+<TR>
+<TH>Counter name</TH>
+<TH>Event name</TH>
+</TR>
+<TR>
+<TD>IBOX&lt;0-4&gt;CLK</TD>
+<TD>IUNIT_CLOCKTICKS</TD>
+</TR>
+<TR>
+<TD>IBAND&lt;0-4&gt;PI0</TD>
+<TD>BANDWIDTH_PORT0_IN</TD>
+</TR>
+<TR>
+<TD>IBAND&lt;0-4&gt;PI1</TD>
+<TD>BANDWIDTH_PORT1_IN</TD>
+</TR>
+<TR>
+<TD>IBAND&lt;0-4&gt;PI2</TD>
+<TD>BANDWIDTH_PORT2_IN</TD>
+</TR>
+<TR>
+<TD>IBAND&lt;0-4&gt;PI3</TD>
+<TD>BANDWIDTH_PORT3_IN</TD>
+</TR>
+<TR>
+<TD>IBAND&lt;0-4&gt;PO0</TD>
+<TD>BANDWIDTH_PORT0_OUT</TD>
+</TR>
+<TR>
+<TD>IBAND&lt;0-4&gt;PO1</TD>
+<TD>BANDWIDTH_PORT1_OUT</TD>
+</TR>
+<TR>
+<TD>IBAND&lt;0-4&gt;PO2</TD>
+<TD>BANDWIDTH_PORT2_OUT</TD>
+</TR>
+<TR>
+<TD>IBAND&lt;0-4&gt;PO3</TD>
+<TD>BANDWIDTH_PORT3_OUT</TD>
+</TR>
+<TR>
+<TD>IUTIL&lt;0-4&gt;PI0</TD>
+<TD>UTLILIZATION_PORT0_IN</TD>
+</TR>
+<TR>
+<TD>IUTIL&lt;0-4&gt;PI1</TD>
+<TD>UTLILIZATION_PORT1_IN</TD>
+</TR>
+<TR>
+<TD>IUTIL&lt;0-4&gt;PI2</TD>
+<TD>UTLILIZATION_PORT2_IN</TD>
+</TR>
+<TR>
+<TD>IUTIL&lt;0-4&gt;PI3</TD>
+<TD>UTLILIZATION_PORT3_IN</TD>
+</TR>
+<TR>
+<TD>IUTIL&lt;0-4&gt;PO0</TD>
+<TD>UTLILIZATION_PORT0_OUT</TD>
+</TR>
+<TR>
+<TD>IUTIL&lt;0-4&gt;P1</TD>
+<TD>UTLILIZATION_PORT1_OUT</TD>
+</TR>
+<TR>
+<TD>IUTIL&lt;0-4&gt;P2</TD>
+<TD>UTLILIZATION_PORT2_OUT</TD>
+</TR>
+<TR>
+<TD>IUTIL&lt;0-4&gt;P3</TD>
+<TD>UTLILIZATION_PORT3_OUT</TD>
+</TR>
+</TABLE>
+
+
+#### IRP general-purpose counters
+
+<I>
+IRP is responsible for maintaining coherency for IIO traffic targeting coherent memory.
+</I>
+The IBOX hardware performance counters are exposed to the operating system
+through MSR registers. Each device provides two counters<BR>
+<ul>
+<li>IRP0* is part of the CBDMA Stack</li>
+<li>IRP&lt;1-3&gt;* is part of PCIe stack 0-2</li>
+<li>IRP&lt;4-5&gt; is part of the MCP stack 0-1</li>
+</ul>
+
+##### Counters
+
+<TABLE>
+<TR>
+<TH>Counter name</TH>
+<TH>Event name</TH>
+</TR>
+<TR>
+<TD>IRP&lt;0-5&gt;C0</TD>
+<TD>*</TD>
+</TR>
+<TR>
+<TD>IRP&lt;0-5&gt;C1</TD>
+<TD>*</TD>
+</TR>
+
+</TABLE>
+
+##### Available Options
+
+<TABLE>
+<TR>
+<TH>Option</TH>
+<TH>Argument</TH>
+<TH>Description</TH>
+<TH>Comment</TH>
+</TR>
+<TR>
+<TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+<TD>N</TD>
+<TD>Set bit 18 in config register</TD>
+<TD></TD>
 </TR>
 <TR>
   <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
