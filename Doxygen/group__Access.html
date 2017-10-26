@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
-<title>LIKWID: Access client module</title>
+<title>LIKWID: Access module</title>
 
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
@@ -77,24 +77,26 @@ var searchBox = new SearchBox("searchBox", "search",false,'Search');
 <a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle">
-<div class="title">Access client module</div>  </div>
+<div class="title">Access module</div>  </div>
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
 <tr><td colspan="2"><h2><a name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__AccessClient.html#gab22d35ed086a478dd91e93ac78037f40">AccessMode</a> { <a class="el" href="group__AccessClient.html#ggab22d35ed086a478dd91e93ac78037f40a3d69f4b5587040e452d12494bb6ae79b">ACCESSMODE_DIRECT</a> =  0, 
-<a class="el" href="group__AccessClient.html#ggab22d35ed086a478dd91e93ac78037f40aee38d8bf9593a6062f44405669197dd7">ACCESSMODE_DAEMON</a> =  1
+<tr><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Access.html#gab22d35ed086a478dd91e93ac78037f40">AccessMode</a> { <a class="el" href="group__Access.html#ggab22d35ed086a478dd91e93ac78037f40a3d69f4b5587040e452d12494bb6ae79b">ACCESSMODE_DIRECT</a> =  0, 
+<a class="el" href="group__Access.html#ggab22d35ed086a478dd91e93ac78037f40aee38d8bf9593a6062f44405669197dd7">ACCESSMODE_DAEMON</a> =  1
  }</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Enum for the access modes.  <a href="group__AccessClient.html#gab22d35ed086a478dd91e93ac78037f40">More...</a><br/></td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Enum for the access modes.  <a href="group__Access.html#gab22d35ed086a478dd91e93ac78037f40">More...</a><br/></td></tr>
 <tr><td colspan="2"><h2><a name="func-members"></a>
 Functions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__AccessClient.html#ga70bb35706e225266565a851213ca20d5">accessClient_finalize</a> (int socket_fd)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy socket for communication with the access daemon.  <a href="#ga70bb35706e225266565a851213ca20d5"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__AccessClient.html#ga5621b88c2def408afc8337d913504dd2">accessClient_init</a> (int *socket_fd)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize socket for communication with the access daemon.  <a href="#ga5621b88c2def408afc8337d913504dd2"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__AccessClient.html#ga193bfc00776ba6955879813d93da5fbb">accessClient_setaccessmode</a> (int mode)</td></tr>
-<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Set accessClient mode.  <a href="#ga193bfc00776ba6955879813d93da5fbb"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Access.html#gac5d111e4b3557f68a41d2ca70196c811">HPMaddThread</a> (int cpu_id) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Add CPU to access module.  <a href="#gac5d111e4b3557f68a41d2ca70196c811"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Access.html#ga0d8ced667297afbe975d50a4d985d57b">HPMfinalize</a> () <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Close connections.  <a href="#ga0d8ced667297afbe975d50a4d985d57b"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Access.html#ga90edc277fb892c5dbbb5fcf397581d50">HPMinit</a> () <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize access module.  <a href="#ga90edc277fb892c5dbbb5fcf397581d50"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Access.html#ga5428737519f6ff636b5f6cd56d0c0350">HPMmode</a> (int mode) <a class="el" href="group__PowerMon.html#ga831e87005a48426483b681a4c7f607c8">__attribute__</a>((visibility(&quot;default&quot;)))</td></tr>
+<tr><td class="mdescLeft">&#160;</td><td class="mdescRight">Set access mode.  <a href="#ga5428737519f6ff636b5f6cd56d0c0350"></a><br/></td></tr>
 </table>
 <hr/><h2>Enumeration Type Documentation</h2>
 <a class="anchor" id="gab22d35ed086a478dd91e93ac78037f40"></a><!-- doxytag: member="likwid.h::AccessMode" ref="gab22d35ed086a478dd91e93ac78037f40" args="" -->
@@ -102,7 +104,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">enum <a class="el" href="group__AccessClient.html#gab22d35ed086a478dd91e93ac78037f40">AccessMode</a></td>
+          <td class="memname">enum <a class="el" href="group__Access.html#gab22d35ed086a478dd91e93ac78037f40">AccessMode</a></td>
         </tr>
       </table>
 </div>
@@ -124,64 +126,78 @@ Functions</h2></td></tr>
 </div>
 </div>
 <hr/><h2>Function Documentation</h2>
-<a class="anchor" id="ga70bb35706e225266565a851213ca20d5"></a><!-- doxytag: member="likwid.h::accessClient_finalize" ref="ga70bb35706e225266565a851213ca20d5" args="(int socket_fd)" -->
+<a class="anchor" id="gac5d111e4b3557f68a41d2ca70196c811"></a><!-- doxytag: member="likwid.h::HPMaddThread" ref="gac5d111e4b3557f68a41d2ca70196c811" args="(int cpu_id) __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="group__AccessClient.html#ga70bb35706e225266565a851213ca20d5">accessClient_finalize</a> </td>
+          <td class="memname">int <a class="el" href="group__Access.html#gac5d111e4b3557f68a41d2ca70196c811">HPMaddThread</a> </td>
           <td>(</td>
           <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>socket_fd</em></td><td>)</td>
+          <td class="paramname"><em>cpu_id</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div>
 <div class="memdoc">
 
-<p>Destroy socket for communication with the access daemon. </p>
-<p>Destroys the file descriptor by disconnecting and shutting down the access daemon </p>
+<p>Add CPU to access module. </p>
+<p>Add the given CPU to the access module. This opens the commnunication to either the MSR/PCI files or the access daemon. </p>
 <dl class="params"><dt><b>Parameters:</b></dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">socket_fd</td><td>socket file descriptor </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cpu_id</td><td>CPU that should be enabled for measurements </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="return"><dt><b>Returns:</b></dt><dd>error code (0 for success, -ENODEV if access cannot be initialized </dd></dl>
 
 </div>
 </div>
-<a class="anchor" id="ga5621b88c2def408afc8337d913504dd2"></a><!-- doxytag: member="likwid.h::accessClient_init" ref="ga5621b88c2def408afc8337d913504dd2" args="(int *socket_fd)" -->
+<a class="anchor" id="ga0d8ced667297afbe975d50a4d985d57b"></a><!-- doxytag: member="likwid.h::HPMfinalize" ref="ga0d8ced667297afbe975d50a4d985d57b" args="() __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="group__AccessClient.html#ga5621b88c2def408afc8337d913504dd2">accessClient_init</a> </td>
+          <td class="memname">void <a class="el" href="group__Access.html#ga0d8ced667297afbe975d50a4d985d57b">HPMfinalize</a> </td>
           <td>(</td>
-          <td class="paramtype">int *&#160;</td>
-          <td class="paramname"><em>socket_fd</em></td><td>)</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div>
 <div class="memdoc">
 
-<p>Initialize socket for communication with the access daemon. </p>
-<p>Initializes the file descriptor by starting and connecting to a new access daemon. </p>
-<dl class="params"><dt><b>Parameters:</b></dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">socket_fd</td><td>Pointer to socket file descriptor </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Close connections. </p>
+<p>Close the connections to the MSR/PCI files or the access daemon </p>
 
 </div>
 </div>
-<a class="anchor" id="ga193bfc00776ba6955879813d93da5fbb"></a><!-- doxytag: member="likwid.h::accessClient_setaccessmode" ref="ga193bfc00776ba6955879813d93da5fbb" args="(int mode)" -->
+<a class="anchor" id="ga90edc277fb892c5dbbb5fcf397581d50"></a><!-- doxytag: member="likwid.h::HPMinit" ref="ga90edc277fb892c5dbbb5fcf397581d50" args="() __attribute__((visibility(&quot;default&quot;)))" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="group__AccessClient.html#ga193bfc00776ba6955879813d93da5fbb">accessClient_setaccessmode</a> </td>
+          <td class="memname">int <a class="el" href="group__Access.html#ga90edc277fb892c5dbbb5fcf397581d50">HPMinit</a> </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Initialize access module. </p>
+<p>Initialize the module internals to either the MSR/PCI files or the access daemon </p>
+<dl class="return"><dt><b>Returns:</b></dt><dd>error code (0 for sccess) </dd></dl>
+
+</div>
+</div>
+<a class="anchor" id="ga5428737519f6ff636b5f6cd56d0c0350"></a><!-- doxytag: member="likwid.h::HPMmode" ref="ga5428737519f6ff636b5f6cd56d0c0350" args="(int mode) __attribute__((visibility(&quot;default&quot;)))" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="group__Access.html#ga5428737519f6ff636b5f6cd56d0c0350">HPMmode</a> </td>
           <td>(</td>
           <td class="paramtype">int&#160;</td>
           <td class="paramname"><em>mode</em></td><td>)</td>
@@ -191,8 +207,8 @@ Functions</h2></td></tr>
 </div>
 <div class="memdoc">
 
-<p>Set accessClient mode. </p>
-<p>Sets the mode how the MSR and PCI registers should be accessed. 0 for direct access (propably root priviledges required) and 1 for accesses through the access daemon. It must be called before <a class="el" href="group__AccessClient.html#ga5621b88c2def408afc8337d913504dd2" title="Initialize socket for communication with the access daemon.">accessClient_init()</a> </p>
+<p>Set access mode. </p>
+<p>Sets the mode how the MSR and PCI registers should be accessed. 0 for direct access (propably root priviledges required) and 1 for accesses through the access daemon. It must be called before <a class="el" href="group__Access.html#ga90edc277fb892c5dbbb5fcf397581d50" title="Initialize access module.">HPMinit()</a> </p>
 <dl class="params"><dt><b>Parameters:</b></dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">mode</td><td>(0=direct, 1=daemon) </td></tr>
@@ -220,7 +236,7 @@ Functions</h2></td></tr>
 
 
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Jun 25 2015 09:15:35 for LIKWID by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Tue May 31 2016 10:48:07 for LIKWID by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.7.6.1
 </small></address>

@@ -1,12 +1,12 @@
 
 # Introduction
 
-Likwid is build using GNU make and Perl. Besides the Linux kernel and the standard C library, all required dependencies are shipped with the archive ([Lua](http://www.lua.org/) and [hwloc](http://www.open-mpi.org/projects/hwloc/)). It should build on any Linux distribution with a recent GCC or CLANG compiler and 2.6 or newer Linux kernel without any changes.
+Likwid is built using GNU make and Perl. Besides the Linux kernel and the standard C library, all required dependencies are shipped with the archive ([Lua](http://www.lua.org/) and [hwloc](http://www.open-mpi.org/projects/hwloc/)). It should build on any Linux distribution with a recent GCC or CLANG compiler and 2.6 or newer Linux kernel without any changes.
 
 There is one generic top level Makefile and one .mk configuration file for each
 compiler (at the moment GCC, CLANG and ICC). Please note that we test LIKWID only with GCC. CLANG and ICC is only tested for basic functionality.    
 
-There is one exception: If you want to use LIKWID on a Intel Xeon Phi card you have
+There is one exception: If you want to use LIKWID on a Intel Xeon Phi card (KNC) you have
 to choose the MIC as Compiler in `config.mk`, which is based on Intel ICC compiler.
 
 
@@ -24,7 +24,7 @@ Usually the only thing you have to configure is the `PREFIX` install path in the
 ## Changing color of [[likwid-pin|likwid-pin]] output
 
 Depending on the background of your terminal window you can choose a color 
-for [[likwid-pin|likwid-pin]] output.
+for [[likwid-pin|likwid-pin]] output. It can be set in the build config file `config.mk` at the variable `COLOR`. Possible colors are: `NONE`, `BLACK`, `RED`, `GREEN`, `YELLOW`, `BLUE`, `MAGENTA`, `CYAN` or `WHITE`.
 
 ## Usage of access daemon [[likwid-accessD|likwid-accessD]]
 
@@ -39,22 +39,29 @@ To enable using the access daemon, configure in `config.mk`:
 `ACCESSMODE` can be `direct`, `accessdaemon` and `sysdaemon` (not yet officially supported).
 You can overwrite the default setting on the command line with the `-M` commandline option.
 
-If you want to access Uncore performance counters that are located in the PCI memory range, like they are implemented in Intel SandyBridge EP and IvyBridge EP, you have to use the access daemon or have root privileges because access to the PCI space is only permitted for highly privileged users.
+If you want to access Uncore performance counters that are located in the PCI memory range, like they are implemented in Intel SandyBridge EP and IvyBridge EP and newer architectures, you have to use the access daemon or have root privileges because access to the PCI space is only permitted for high privileged users.
 
 ## Usage of frequency daemon [[likwid-setFreq|likwid-setFreq]]
 The application [[likwid-setFrequencies|likwid-setFrequencies]] uses another daemon to modify the frequency of CPUs. The daemon is build and later installed if `BUILDFREQ` is set to `true` in `config.mk`.
 
 ## Build LIKWID as shared library
 
-Per default the LIKWID library is build as a shared library. You need the library if you want to use the Marker API. You can also use the LIKWID modules like `perfmon` directly. This is not officially supported at the moment. In some settings it is necessary to build LIKWID as a shared library. To do so set `SHARED_LIBRARY` to `true` in `config.mk`.
+Per default the LIKWID library is build as a shared library. You need the library if you want to use the Marker API. You can also use the LIKWID modules like `perfmon` directly. In some settings it is necessary to build LIKWID as a shared library. To do so set `SHARED_LIBRARY` to `true` in `config.mk`.
 
 ## Instrument [[likwid-bench|likwid-bench]] for usage with [[likwid-perfctr|likwid-perfctr]]
 
 [[likwid-bench|likwid-bench]] is instrumented for use with [[likwid-perfctr|likwid-perfctr]]. This allows you to measure various metrics of your [[likwid-bench|likwid-bench]] kernels. Enable instrumentation by setting `INSTRUMENT_BENCH` to `true` in `config.mk`.
 
+## Build LIKWID with perf_event backend instead of native access
+LIKWID can be built to run on top of `perf_event` (`USE_PERF_EVENT` in `config.mk`), an interface of the Linux kernel to the hardware performance monitors. The events and counters are the same but not all might be supported. The thermal and energy module are currently not supported with perf_event, most Uncore monitors are experimental.
+For core-local measurements the paranoid level of 1 is enough to measure applications. To get the same behavior as native access, the paranoid level must be 0 or less. 0 or less is also required for Uncore measurements.
+
 ## Enabling Fortran interface for Marker API
 
-If you want to use the Marker API in Fortran programs, LIKWID offers a native Fortran90 interface. To enable it, set `FORTRAN_INTERFACE`  to `true` in `config.mk`. More information using LIKWID with Fortran look at [[Marker API with Fortran90|TutorialMarkerF90]].
+If you want to use the Marker API in Fortran programs, LIKWID offers a native Fortran90 interface. To enable it, set `FORTRAN_INTERFACE`  to `true` in `config.mk`. More information using LIKWID with Fortran look at [[Marker API with Fortran90|TutorialMarkerF90]]. 
+
+# Use system Lua instead of internal Lua
+By setting the variables `LUA_INCLUDE_DIR`, `LUA_LIB_DIR`, `LUA_LIB_NAME` (Lua interpreter has to use the same name, e.g. lua5.1) and `LUA_BIN` (directory of the Lua interpreter) in `config.mk`, the internal Lua library and interpreter are deactivated. The LIKWID library is linked against the provided Lua library and the Shebang of all Lua scripts is changed to the system Lua interpreter. LIKWID's Lua interface was patched to support Lua 5.1, 5.2 and 5.3. It is still recommended to use the internal Lua and only basic tests are done before a release.
 
 # Dependencies
 Although we tried to minimize the external dependencies of LIKWID, some advanced tools or only specific tool options require external packages.
@@ -73,12 +80,13 @@ The following make targets are available:
  - **make likwid-accessD** - Build likwid-accessD
  - **make likwid-setFreq** - Build likwid-setFreq
  - **make docs** - Create HTML documentation using doxygen
- - **make clean** - Remove the object file directory *./GCC*, keep the executables
+ - **make clean** - Remove the object file directory *./GCC*, keep the executables. If you encounter problems after **make clean**, please try **make distclean**
  - **make distclean** - Remove all generated files
- - **make local** - Adjust paths in Lua scripts to work from the build directory. Requires the daemons to be already installed. Mainly used for testing.
+ - **make local** - Adjust paths in Lua scripts to work from the build directory. Requires the daemons to be already installed. Mainly used for testing. 
 
 The build system has a working dependency tracking, therefore **make clean** is only
 needed if you change the Makefile configuration.
+
 
 # Installing
 
@@ -86,8 +94,14 @@ NOTE: The pinning functionality and the daemons only work if configured in `conf
 installed with **make install**. If you do not use the pinning functionality the tools
 can be used without installation.
 
- - **make install** - Installs the executables, libraries, man pages and headers to the path you configured in config.mk.
+ - **make install** - Installs the executables, libraries, man pages and headers to the `PREFIX` path you configured in config.mk.
  - **make uninstall** - Delete all installed files.
+If you changed the `INSTALLED_PREFIX` in config.mk you can use:
+ - **make move** - Copy all files from the `PREFIX` path to the `INSTALLED_PREFIX` path defined in config.mk
+ - **make uninstall_moved** - Delete all installed and moved files from the `INSTALLED_PREFIX` path
+
+
+Normal configuration in config.mk sets `INSTALLED_PREFIX` = `PREFIX`, so in most cases, `make && (sudo) make install` is sufficient to build and install LIKWID.
 
 # Setting up access for hardware performance monitoring
 
@@ -116,4 +130,11 @@ sudo setcap cap_sys_rawio+ep EXECUTABLE
 This is only possible on local file systems. A feasible way is to use the [[likwid-accessD|likwid-accessD]] for all accesses and just enable the capabilities for this one binary. This will enable the usage for all LIKWID tools and also for all instrumented binaries. If the [[likwid-perfctr|likwid-perfctr]] utility should only be used in wrapper mode, it is suitable to set the capabilities for [[likwid-perfctr|likwid-perfctr]] only. Please remember to set the file permission of the MSR device file to read/write for all users, even if capabilites are configured correctly.
 
 
- 
+# Installation on Intel Xeon Phi (KNC)
+In order to build LIKWID for the Xeon Phi, set the `COMPILER` option in config.mk to `MIC` and build it on a host that has a MIC-aware Intel compiler and the MPSS installed. Moreover, there might be the problem that the required Intel libraries are not present on the Xeon Phi and you need to copy them. Commonly the libraries are `libimf.so`, `libsvml.so`, `libirng.so` and `libintlc.so.5`. LIKWID assumes that they are copied in the same path as the LIKWID library `liblikwid.so` (`$INSTALLED_PREFIX/lib`). If you install them somewhere different, please set the `RPATHS` variable in config.mk or make/include_MIC.mk to point to the location.
+
+Moreover, the Intel Xeon Phi has some limit of running processes and since every CPU needs its access daemon, LIKWID would start many processes. Therefore, LIKWID allows only direct access to the MSR device files on Xeon Phi. In order to allow this, set the suid-root bit for the Lua interpreter (`sudo chmod u+s $INSTALLED_PREFIX/bin/likwid-lua`).
+
+# Installation on Intel Xeon Phi (KNL)
+The successor of the KNC has more similarities with normal system CPUs. Therefore, no special compiler flags are needed during the build process, the default compiler `GCC` can be used. The only thing that needs to be adjusted is the number of supported hardware threads. In `config.mk` the variable `MAX_NUM_THREADS` must be at least the number of hardware threads, so for a 72 core KNL you have to set the variable to minimum 288.
+Moreover, there might be the problem that the required Intel libraries are not present on the Xeon Phi and you need to copy them. Commonly the libraries are `libimf.so`, `libsvml.so`, `libirng.so` and `libintlc.so.5`. LIKWID assumes that they are copied in the same path as the LIKWID library `liblikwid.so` (`$INSTALLED_PREFIX/lib`). If you install them somewhere different, please set the `RPATHS` variable in config.mk or make/include_<COMPILER>.mk to point to the location.

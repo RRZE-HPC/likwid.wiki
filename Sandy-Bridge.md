@@ -15,6 +15,8 @@ The input file for the events on Intel&reg; SandyBridge can be found [here](http
     - [Thermal counter](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge#thermal-counter)
 - [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge#socket-wide-counters)
     - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge#energy-counters)
+    - [Uncore global counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge#uncore-global-counters)
+    - [Last level cache counters](https://github.com/RRZE-HPC/likwid/wiki/Sandy-Bridge#last-level-cache-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
@@ -38,7 +40,9 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD>CPU_CLK_UNHALTED_REF</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -59,9 +63,12 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD></TD>
 </TR>
 </TABLE>
+
 #### General-purpose counters
 The Intel&reg; SandyBridge microarchitecture provides 4 general-purpose counters consisting of a config and a counter register.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -83,8 +90,26 @@ The Intel&reg; SandyBridge microarchitecture provides 4 general-purpose counters
   <TD>PMC3</TD>
   <TD>*</TD>
 </TR>
+<TR>
+  <TD>PMC4</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC5</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC6</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC7</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
 </TABLE>
+
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -123,6 +148,7 @@ The Intel&reg; SandyBridge microarchitecture provides 4 general-purpose counters
   <TD></TD>
 </TR>
 </TABLE>
+
 ##### Special handling for events
 The Intel&reg; SandyBridge microarchitecture provides measureing of offcore events in PMC counters. Therefore the stream of offcore events must be filtered using the OFFCORE_RESPONSE registers. The Intel&reg; SandyBridge microarchitecture has two of those registers. LIKWID defines some events that perform the filtering according to the event name. Although there are many bitmasks possible, LIKWID natively provides only the ones with response type ANY. Own filtering can be applied with the OFFCORE_RESPONSE_0_OPTIONS and OFFCORE_RESPONSE_1_OPTIONS events. Only for those events two more counter options are available:
 <TABLE>
@@ -139,7 +165,7 @@ The Intel&reg; SandyBridge microarchitecture provides measureing of offcore even
   <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/SNB">https://download.01.org/perfmon/SNB</A>.</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match1</A></TD>
   <TD>22 bit hex value</TD>
   <TD>Input value is written to bits 16-37 in the OFFCORE_RESPONSE register</TD>
   <TD>Check the <A HREF="http://www.Intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/SNB">https://download.01.org/perfmon/SNB</A>.</TD>
@@ -161,9 +187,12 @@ The Intel&reg; SandyBridge microarchitecture provides one register for the curre
 </TABLE>
 
 ### Socket-wide counters
+
 #### Energy counters
 The Intel&reg; SandyBridge microarchitecture provides measurements of the current energy consumption through the RAPL interface.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -187,3 +216,105 @@ The Intel&reg; SandyBridge microarchitecture provides measurements of the curren
 </TR>
 </TABLE>
 *) The PWR2 counter is often not implemented by Intel&reg; SandyBridge systems
+
+#### Uncore global counters
+The Intel&reg; SandyBridge microarchitecture provides measurements for the global uncore management unit.
+
+##### Counters
+
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>UBOX0</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>UBOX1</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>UBOXFIX</TD>
+  <TD>UNCORE_CLOCK</TD>
+</TR>
+</TABLE>
+
+##### Available Options
+
+<TABLE>
+<TR>
+  <TH>Option</TH>
+  <TH>Argument</TH>
+  <TH>Description</TH>
+  <TH>Comment</TH>
+</TR>
+<TR>
+  <TD>edgedetect</TD>
+  <TD>N</TD>
+  <TD>Set bit 18 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>threshold</TD>
+  <TD>8 bit hex value</TD>
+  <TD>Set bits 24-28 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>invert</TD>
+  <TD>N</TD>
+  <TD>Set bit 23 in config register</TD>
+  <TD></TD>
+</TR>
+</TABLE>
+
+#### Last level cache counters
+The Intel&reg; SandyBridge microarchitecture provides measurements for the last level cache segments.
+
+##### Counters
+
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>CBOX&lt;0-3&gt;C0</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>CBOX&lt;0-3&gt;C1</TD>
+  <TD>*</TD>
+</TR>
+</TABLE>
+
+##### Available Options
+
+<TABLE>
+<TR>
+  <TH>Option</TH>
+  <TH>Argument</TH>
+  <TH>Description</TH>
+  <TH>Comment</TH>
+</TR>
+<TR>
+  <TD>edgedetect</TD>
+  <TD>N</TD>
+  <TD>Set bit 18 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>threshold</TD>
+  <TD>8 bit hex value</TD>
+  <TD>Set bits 24-28 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>invert</TD>
+  <TD>N</TD>
+  <TD>Set bit 23 in config register</TD>
+  <TD></TD>
+</TR>
+</TABLE>

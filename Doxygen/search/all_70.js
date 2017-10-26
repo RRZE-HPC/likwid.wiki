@@ -18,6 +18,5 @@ var searchData=
   ['powerunit',['powerUnit',['../structPowerInfo.html#abfe0c4cc8ce6e828ac28f559afc0b0bb',1,'PowerInfo']]],
   ['processorid',['processorId',['../structPerfmonThread.html#a90414dceb3aaa7832dc9b99e0fd3518f',1,'PerfmonThread']]],
   ['processorlist',['processorList',['../structAffinityDomain.html#a254dedb17ced288444223665244a9340',1,'AffinityDomain']]],
-  ['processors',['processors',['../structNumaNode.html#a255fd421476ffd5e5879e47997000804',1,'NumaNode']]],
-  ['processorscompact',['processorsCompact',['../structNumaNode.html#a4b19ffef972f3dceeed7b26efeb31547',1,'NumaNode']]]
+  ['processors',['processors',['../structNumaNode.html#a255fd421476ffd5e5879e47997000804',1,'NumaNode']]]
 ];

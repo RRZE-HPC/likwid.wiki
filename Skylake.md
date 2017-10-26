@@ -15,6 +15,9 @@ The input file for the events on Intel&reg; Skylake can be found [here](https://
     - [Thermal counter](https://github.com/RRZE-HPC/likwid/wiki/Skylake#thermal-counter)
 - [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Skylake#socket-wide-counters)
     - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/Skylake#energy-counters)
+    - [Uncore management fixed-purpose counter](https://github.com/RRZE-HPC/likwid/wiki/Skylake#uncore-management-fixed-purpose-counter)
+    - [Uncore management general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Skylake#uncore-management-general-purpose-counters)
+    - [Last Level cache counters](https://github.com/RRZE-HPC/likwid/wiki/Skylake#last-level-cache-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
@@ -38,6 +41,7 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD>CPU_CLK_UNHALTED_REF</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
 <TABLE>
 <TR>
@@ -83,6 +87,22 @@ The Intel&reg; Skylake microarchitecture provides 4 general-purpose counters con
 <TR>
   <TD>PMC3</TD>
   <TD>*</TD>
+</TR>
+<TR>
+  <TD>PMC4</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC5</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC6</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC7</TD>
+  <TD>* (only available without HyperThreading)</TD>
 </TR>
 </TABLE>
 
@@ -202,4 +222,90 @@ The Intel&reg; Skylake microarchitecture provides measurements of the current en
   <TD>PWR3</TD>
   <TD>PWR_DRAM_ENERGY</TD>
 </TR>
+<TR>
+  <TD>PWR4</TD>
+  <TD>PWR_PLATFORM_ENERGY</TD>
+</TR>
 </TABLE>
+
+#### Uncore management fixed-purpose counter
+The Intel&reg; Skylake microarchitecture provides measurements of the management box in the uncore.<BR>
+The single fixed-purpose counter counts the clock frequency of the clock source of the uncore.
+The uncore management performance counters are exposed to the operating system through the MSR interface. The name UBOX originates from the Nehalem EX uncore monitoring.
+##### Counter
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>UBOXFIX</TD>
+  <TD>UNCORE_CLOCK</TD>
+</TR>
+</TABLE>
+
+### Uncore management general-purpose counters
+The Intel&reg; Skylake microarchitecture provides measurements of the management box in the uncore.<BR>
+The uncore management performance counters are exposed to the operating system through the MSR interface. The name UBOX originates from the Nehalem EX uncore monitoring.
+##### Counter
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>UBOX0</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>UBOX1</TD>
+  <TD>*</TD>
+</TR>
+</TABLE>
+
+
+#### Last Level cache counters
+The Intel&reg; Skylake microarchitecture provides measurements of the LLC coherency engine in the uncore.<BR>
+The LLC hardware performance counters are exposed to the operating system through the MSR interface. The maximal amount of supported coherency engines for the Intel&reg; Skylake microarchitecture is 4. It may be possible that your systems does not have all CBOXes, LIKWID will skip the unavailable ones in the setup phase. The name CBOX originates from the Nehalem EX uncore monitoring.
+##### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>CBOX&lt;0-3&gt;C0</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>CBOX&lt;0-3&gt;C1</TD>
+  <TD>*</TD>
+</TR>
+</TABLE>
+
+##### Available Options
+<TABLE>
+<TR>
+  <TH>Option</TH>
+  <TH>Argument</TH>
+  <TH>Operation</TH>
+  <TH>Comment</TH>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
+  <TD>N</TD>
+  <TD>Set bit 18 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
+  <TD>N</TD>
+  <TD>Set bit 23 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
+  <TD>5 bit hex value</TD>
+  <TD>Set bits 24-28 in config register</TD>
+  <TD></TD>
+</TR>

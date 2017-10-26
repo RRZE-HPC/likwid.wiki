@@ -95,6 +95,22 @@ The Intel&reg; SandyBridge EP/EN microarchitecture provides 4 general-purpose co
   <TD>PMC3</TD>
   <TD>*</TD>
 </TR>
+<TR>
+  <TD>PMC4</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC5</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC6</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC7</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
 </TABLE>
 ##### Available Options
 <TABLE>
@@ -151,7 +167,7 @@ The Intel&reg; SandyBridge EP/EN microarchitecture provides measureing of offcor
   <TD>Check the <A HREF="http://www.Intel&reg;&reg;.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg;&reg;&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/JKT">https://download.01.org/perfmon/JKT</A>.</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0-30xxxxx">match1</A></TD>
   <TD>22 bit hex value</TD>
   <TD>Input value is written to bits 16-37 in the OFFCORE_RESPONSE register</TD>
   <TD>Check the <A HREF="http://www.Intel&reg;&reg;.com/content/www/us/en/processors/architectures-software-developer-manuals.html">Intel&reg;&reg;&reg; Software Developer System Programming Manual, Vol. 3, Chapter Performance Monitoring</A> and <A HREF="https://download.01.org/perfmon/JKT">https://download.01.org/perfmon/JKT</A>.</TD>
@@ -374,7 +390,7 @@ The uncore management performance counters are exposed to the operating system t
 </TR>
 <TR>
   <TD>UBOXFIX</TD>
-  <TD>UBOX_CLOCKTICKS</TD>
+  <TD>UNCORE_CLOCK</TD>
 </TR>
 </TABLE>
 

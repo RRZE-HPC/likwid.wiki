@@ -18,7 +18,7 @@ Register a region name `tag` to the Marker API. This creates an entry in the int
 Start a named region identified by `tag`. This reads the counters are stores the values in the thread's hash table. If the hash table entry `tag` does not exist, it is created.
 - `LIKWID_MARKER_STOP(char* tag)` or `likwid_markerStopRegion(char* tag)`<BR>
 Stop a named region identified by `tag`. This reads the counters are stores the values in the thread's hash table. It is assumed that a STOP can only follow a START, hence no existence check of the hash table entry is performed.
-- `LIKWID_MARKER_GET(char* tag, int* nevents, double* events, double* time, int* count)` or `likwid_markerGetResult(char* tag, int* nevents, double* events, double* time, double* count)`<BR>
+- `LIKWID_MARKER_GET(char* tag, int* nevents, double* events, double* time, int* count)` or `likwid_markerGetRegion(char* tag, int* nevents, double* events, double* time, int* count)`<BR>
 If you want to process a code regions measurement results in the instrumented application itself, you can call this function to get the intermediate results. The region is identified by `tag`. The `nevents` parameter is used to specify the length of the `events` array. After the function returns, `nevents` is the number of events filled in the `events` array. The aggregated measurement time is returned in `time` and the amount of measurements is returned in `count`.
 - `LIKWID_MARKER_SWITCH` or `likwid_markerNextGroup()`<BR>
 Switch to the next eventset. If only a single eventset is given, the function performs no operation. If multiple eventsets are configured, this function switches through the eventsets in a round-robin fashion. <BR>**Notice:** This function creates the biggest overhead of all Marker API functions as it has to setup the register to the next eventset.
@@ -51,7 +51,19 @@ We want to measure the parallel for loop. We need to perform some transformation
 #include <stdlib.h>
 #include <stdio.h>
 #include <omp.h>
+// This block enables compilation of the code with and without LIKWID in place
+#ifdef LIKWID_PERFMON
 #include <likwid.h>
+#else
+#define LIKWID_MARKER_INIT
+#define LIKWID_MARKER_THREADINIT
+#define LIKWID_MARKER_SWITCH
+#define LIKWID_MARKER_REGISTER(regionTag)
+#define LIKWID_MARKER_START(regionTag)
+#define LIKWID_MARKER_STOP(regionTag)
+#define LIKWID_MARKER_CLOSE
+#define LIKWID_MARKER_GET(regionTag, nevents, events, time, count)
+#endif
 
 #define N 10000
 

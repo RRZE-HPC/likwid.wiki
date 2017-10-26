@@ -1,5 +1,5 @@
 
-# likwid-perfctr: Measuring application using the hardware performance counters
+# likwid-perfctr: Measuring applications' interaction with the hardware using the hardware performance counters
 
 While there are already a bunch of tools around to measure hardware performance counters, a lightweight command line tool for simple end-to-end measurements was still missing. The Linux MSR module, providing an interface to access model specific registers from user space, allows us to read out hardware performance counters with an unmodified Linux kernel. Moreover, recent Intel systems provide Uncore hardware counter through PCI interfaces.
 
@@ -31,16 +31,17 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[Westmere|Westmere]] : Full support for Uncore.
  - [[WestmereEX|WestmereEX]] : Full support for Uncore.
  - [[Silvermont|Silvermont]] : Support for energy counters.
+ - [[Goldmont|Goldmont]] : Support for energy counters.
  - [[SandyBridge|Sandy-Bridge]] : Support for energy counters.
  - [[SandyBridge EP/EN|Sandy-Bridge-EP]] :  Support for energy counters. Full support for Uncore.
  - [[IvyBridge|Ivy-Bridge]] : Support for energy counters.
  - [[IvyBridge EP/EN/EX|Ivy-Bridge-EP]] : Support for energy counters. Full support for Uncore.
- - [[Haswell|Haswell]] : Support for energy counters.
+ - [[Haswell|Haswell]] : Support for energy counters. Full support for Uncore.
  - [[Haswell EP/EN/EX|Haswell-EP]] : Support for energy counters. Full support for Uncore.
  - [[Broadwell|Broadwell]] : Support for energy counters.
  - [[Broadwell Xeon D|BroadwellD]] : Support for energy counters. Full support for Uncore.
- - [[Broadwell Xeon EP|BroadwellEP]] : Support for energy counters. No Uncore support.
- - [[Skylake|Skylake]] : Support for energy counters.
+ - [[Broadwell EP|BroadwellEP]] : Support for energy counters. Full support for Uncore.
+ - [[Skylake|Skylake]] : Support for energy counters. Full support for Uncore.
  - [[Intel Xeon Phi|KNC]] : Intel Xeon Phi KNC
 
 ### AMD:
@@ -313,7 +314,19 @@ $ gcc -O3 -fopenmp -pthread -o test dofp.c -DLIKWID_PERFMON -I<PATH_TO_LIKWID>/i
 Below is an example showing the usage of the Marker API for a serial code:
 
 ```
+// This block enables to compile the code with and without the likwid header in place
+#ifdef LIKWID_PERFMON
 #include <likwid.h>
+#else
+#define LIKWID_MARKER_INIT
+#define LIKWID_MARKER_THREADINIT
+#define LIKWID_MARKER_SWITCH
+#define LIKWID_MARKER_REGISTER(regionTag)
+#define LIKWID_MARKER_START(regionTag)
+#define LIKWID_MARKER_STOP(regionTag)
+#define LIKWID_MARKER_CLOSE
+#define LIKWID_MARKER_GET(regionTag, nevents, events, time, count)
+#endif
 
 LIKWID_MARKER_INIT;
 LIKWID_MARKER_THREADINIT;
@@ -358,7 +371,7 @@ Moreover, if you want to reduce the influences of `LIKWID_MARKER_START` you can 
 ```
 LIKWID_MARKER_REGISTER("Compute")
 ```
-If you want to process the current measurement values inside of your application:
+If you want to process the aggregated measurement values inside of your application:
 ```
 LIKWID_MARKER_GET("Compute", nevents, events, time, count)
 ```
@@ -366,11 +379,13 @@ where `nevents` is `int*` defining the length of the given array `events` (type 
 
 **Note**: No whitespace characters are allowed in the region tag!
 
-In order to run am executable with instrumentation, you have to activate the Marker API for `likwid-perfctr` using the `-m` switch:
+In order to run an executable with instrumentation, you have to activate the Marker API for `likwid-perfctr` using the `-m` switch:
 ```
 $ likwid-perfctr -C 0-3 -g BRANCH -m ./a.out
 ```
 Since the CPU list and the event set is given to `likwid-perfctr` and not programmed into the executable, you have the full flexibility for measurements without further modifying the executable itself.
+
+**Notice**: Each threads read the counters individually, so when one thread has less work, it will read the counters before the other thread(s). This can be crucial in the case where the little-work-thread is the thread that performs the reading of Uncore counters. The Uncore counters are socket-specific. Likwid uses commonly the first hardware thread in the affinity list of a socket. For example you have 2 sockets 0,1,2,3 and 4,5,6,7 and you run with 1,2,3,5,6,7 the cores 1 and 5 will measure the Uncore counters. If 1 and 5 are doing less work than the others, the results of the Uncore measurements are not complete. Please use a barrier before stop to reduce this case. If the work is equally distributed, the effect is commonly so small that you don't need a barrier.
 
 ## Using the Marker API with Fortran 90
 
@@ -389,19 +404,32 @@ Code example:
 call likwid_markerInit()
 call likwid_markerThreadInit()
 
-call likwid_markerStart("sub")
+call likwid_markerStartRegion("sub")
 ! Do stuff
-call likwid_markerStop("sub")
+call likwid_markerStopRegion("sub")
 
 call likwid_markerClose()
 ```
 
-All functions that are available in the C Marker API are also available for Fortran 90, including switch and get.
+All functions that are available in the C Marker API are also available for Fortran 90, including `likwid_markerRegisterRegion`, `likwid_markerNextGroup` and `likwid_markerGetRegion`.
+## Syntax of the intermediate Marker API file
+When the instrumented code closes the Marker API it writes a file with the results to disc. By default, the `/tmp` directory is used and the common file name is `likwid_<PID_OF_PERFCTR>.txt`. The syntax of the file is:
+```
+<nrThreads> <nrRegions> <nrGroups>
+<regionID_1>:<regionName_1>
+[...]
+<regionID_n>:<regionName_n>
+<regionID_1> <groupID> <cpuID_1> <callCount> <regionTime> <nrEvents> <event1> <event2> ... <eventM_g>
+<regionID_1> <groupID> <cpuID_2> <callCount> <regionTime> <nrEvents> <event1> <event2> ... <eventM_g>
+[...]
+<regionID_n> <groupID> <cpuID_L-1> <callCount> <regionTime> <nrEvents> <event1> <event2> ... <eventM_g>
+<regionID_n> <groupID> <cpuID_L> <callCount> <regionTime> <nrEvents> <event1> <event2> ... <eventM_g>
+```
 
 ## Marker API in other programming languages
 The LIKWID team currently has no plans to provide the Marker API for other programming languages. But since LIKWID is open-source, everybody is welcome to create a module for his/her favorite programming language. Here is a list of projects offering the API in other languages:
 - Java: https://github.com/jlewandowski/likwid-java-api
-- Python: https://github.com/TomTheBear/likwid-python-api
+- Python: https://github.com/RRZE-HPC/pylikwid
 
 ## Defining custom performance groups
 
@@ -502,3 +530,20 @@ The output filename is specified as:
 $ mpiexec -np <numberofProcesses> likwid-perfctr -c L:N:0 -g BRANCH -o test_%h_%p.txt  ./a.out
 ```
 A more detailed explanation of the combination LIKWID and MPI can be found at [[this page|TutorialMPI]].
+
+# Using the perf_event backend with likwid-perfctr
+
+Before building LIKWID set `USE_PERF_EVENT` in `config.mk` to `true`. This disables the native backend of LIKWID and integrates `perf_event`. While initializing the file `/proc/sys/kernel/perf_event_paranoid` is checked and some functions restricted to do only stuff allowed by the paranoid value:
+
+  - `-1` - Allows measurements of the whole CPU, not only a specific PID. Allows reading of Uncore counters. The additional functionality of reading raw trancepoints is not supported by LIKWID, so no change to `0`.
+  - `0` - Allows measurements of the whole CPU, not only a specific PID. Allows reading of Uncore counters.
+  - `1` - Allows measurements of the PID identifying the started application (user- and kernel-space possible). No Uncore!
+  - `2` - Allows measurements of the PID identifying the started application (only user-space possible). No Uncore!
+
+For the paranoid levels `1` and `2` it is required to set the `--execpid` option on the command line to ensure only the started application is measured. For `0` and `-1` the `--execpid` option can be left out to measure anything that happens on the selected CPU (like the default backend of LIKWID does).
+
+Specific flags for perf_event can be set with the `--perfflags` command line option.
+
+Options are currently not supported because a translation table for LIKWID option names to perf_event option names is required.
+
+If you want to measure some different application, you can use the command line option `--perfpid`.

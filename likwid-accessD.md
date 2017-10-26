@@ -37,3 +37,7 @@ The daemon has the following error handling:
   - To prevent daemons not stopped correctly the daemon has a timeout on startup.
   - If the client prematurely disconnects the daemon terminates.
   - If the client disconnects between a read and write the daemon catches SIGPIPE and disconnects.
+
+# Security
+The daemon was written with security in mind. The allowed registers are hardcoded in the access daemon code for MSR and PCI devices, so it is not possible to read or write to a register that may harm the system.
+In April 2015 the code was checked by the IT security department of the University Erlangen-Nuremburg and some changes were made based on their comments. Of course, still there might be problematic sections in the code and we the developer take no responsibility for any security problems but of course we will fix possible bugs as fast as possible.

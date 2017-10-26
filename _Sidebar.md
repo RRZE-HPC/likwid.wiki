@@ -1,5 +1,6 @@
 - [[Home|Home]]
 - [[Build instructions|Build]]
+- [[Release Process|ReleaseProcess]]
 - [[FAQ|FAQ]]
 - [API documentation](http://RRZE-HPC.github.io/likwid/Doxygen/index.html)
 - [Quick reference sheet](https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/quick-reference/likwidquickreference.pdf)
@@ -14,7 +15,11 @@
     - [[likwid-perfscope|likwid-perfscope]]
     - [[likwid-setFrequencies|likwid-setFrequencies]]
     - [[likwid-genTopoCfg|likwid-genTopoCfg]]
+    - [[likwid-features|likwid-features]]
     - [[likwid-agent|likwid-agent]]
+- Config files
+    - [[likwid.cfg|likwid.cfg]]
+    - [[likwid_topo.cfg|likwid_topo.cfg]]
 - Daemons
     - [[likwid-accessD|likwid-accessD]]
     - [[likwid-setFreq|likwid-setFreq]]
@@ -25,6 +30,7 @@
         - [[AMD K10|K10]]
         - [[AMD Interlagos|Interlagos]]
         - [[AMD Kabini|Kabini]]
+        - [[AMD Zen|Zen]]
     - Intel
         - [[Intel Atom|Atom]]
         - [[Intel Pentium M|PentiumM]]
@@ -33,8 +39,9 @@
         - [[Intel NehalemEX|NehalemEX]]
         - [[Intel Westmere|Westmere]]
         - [[Intel WestmereEX|WestmereEX]]
-        - [[Intel Xeon Phi|KNC]]
-        - [[Intel Silvermont|Silvermont]]
+        - [[Intel Xeon Phi (KNC)|KNC]]
+        - [[Intel Silvermont & Airmont|Silvermont]]
+        - [[Intel Goldmont|Goldmont]]
         - [[Intel SandyBridge|Sandy Bridge]]
         - [[Intel SandyBridge EP/EN|Sandy Bridge EP]]
         - [[Intel IvyBridge|Ivy Bridge]]
@@ -45,6 +52,8 @@
         - [[Intel Broadwell D|BroadwellD]]
         - [[Intel Broadwell EP|BroadwellEP]]
         - [[Intel Skylake|Skylake]]
+        - [[Intel Xeon Phi (KNL)|KNL]]
+        - [[Intel Skylake X|SkylakeSP]]
 
 - Tutorials
     - [[Starting with LIKWID|TutorialStart]]
@@ -58,3 +67,4 @@
 
 - [[Metric/Counter validation|TestAccuracy]]
 - [[Performance Patterns|PerformancePatterns]]
+- [[FLOPs on Intel Haswell|FlopsHaswell]]

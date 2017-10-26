@@ -15,6 +15,8 @@ The input file for the events on Intel&reg; Haswell can be found [here](https://
     - [Thermal counter](https://github.com/RRZE-HPC/likwid/wiki/Haswell#thermal-counter)
 - [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Haswell#socket-wide-counters)
     - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/Haswell#energy-counters)
+    - [Uncore global counters](https://github.com/RRZE-HPC/likwid/wiki/Haswell#uncore-global-counters)
+    - [Last level cache counters](https://github.com/RRZE-HPC/likwid/wiki/Haswell#last-level-cache-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
@@ -83,6 +85,22 @@ The Intel&reg; Haswell microarchitecture provides 4 general-purpose counters con
 <TR>
   <TD>PMC3</TD>
   <TD>*</TD>
+</TR>
+<TR>
+  <TD>PMC4</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC5</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC6</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC7</TD>
+  <TD>* (only available without HyperThreading)</TD>
 </TR>
 </TABLE>
 
@@ -218,5 +236,99 @@ The Intel&reg; Haswell microarchitecture provides measurements of the current en
 <TR>
   <TD>PWR3</TD>
   <TD>PWR_DRAM_ENERGY</TD>
+</TR>
+</TABLE>
+
+#### Uncore global counters
+The Intel&reg; Haswell microarchitecture provides measurements for the global uncore management unit.
+##### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>UBOX0</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>UBOX1</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>UBOXFIX</TD>
+  <TD>UNCORE_CLOCK</TD>
+</TR>
+</TABLE>
+##### Available Options
+<TABLE>
+<TR>
+  <TH>Option</TH>
+  <TH>Argument</TH>
+  <TH>Description</TH>
+  <TH>Comment</TH>
+</TR>
+<TR>
+  <TD>edgedetect</TD>
+  <TD>N</TD>
+  <TD>Set bit 18 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>threshold</TD>
+  <TD>8 bit hex value</TD>
+  <TD>Set bits 24-28 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>invert</TD>
+  <TD>N</TD>
+  <TD>Set bit 23 in config register</TD>
+  <TD></TD>
+</TR>
+</TABLE>
+
+#### Last level cache counters
+The Intel&reg; Haswell microarchitecture provides measurements for the last level cache segments.
+##### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>CBOX&lt;0-3&gt;C0</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>CBOX&lt;0-3&gt;C1</TD>
+  <TD>*</TD>
+</TR>
+</TABLE>
+##### Available Options
+<TABLE>
+<TR>
+  <TH>Option</TH>
+  <TH>Argument</TH>
+  <TH>Description</TH>
+  <TH>Comment</TH>
+</TR>
+<TR>
+  <TD>edgedetect</TD>
+  <TD>N</TD>
+  <TD>Set bit 18 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>threshold</TD>
+  <TD>8 bit hex value</TD>
+  <TD>Set bits 24-28 in config register</TD>
+  <TD></TD>
+</TR>
+<TR>
+  <TD>invert</TD>
+  <TD>N</TD>
+  <TD>Set bit 23 in config register</TD>
+  <TD></TD>
 </TR>
 </TABLE>

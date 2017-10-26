@@ -1,4 +1,12 @@
-# Motivation
+
+<div align=center><img src="https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/images/likwid-logo.png" alt="LIKWID logo" width="150px"/></div>
+
+# Download
+<a href=ftp://ftp.fau.de/mirrors/likwid/>FTP server of University Erlangen-Nuremberg</a>
+
+<a href=https://github.com/RRZE-HPC/likwid/releases>Release page at GitHub</a>
+
+# Motivation 
 
 This is an effort to develop easy to use but yet powerful performance tools for
 the GNU Linux operating system. While the focus of LIKWID is on x86 processors
@@ -24,8 +32,8 @@ LIKWID includes the following tools:
  * [[likwid-agent|likwid-agent]] : Monitoring agent for LIKWID with multiple output backends.
  * [[likwid-genTopoCfg|likwid-genTopoCfg]] : Config file writer that saves system topology to file for faster startup.
  * [[likwid-perfscope|likwid-perfscope]] : Tool to perform live plotting of performance data using [gnuplot](http://www.gnuplot.info/).
- 
-  
+
+
 There was a BOF session on LIKWID at the ISC 13 conference. You can find the slides here: [BOF-slides](https://github.com/RRZE-HPC/likwid/wiki/BOF-slides.pdf)
 
 Papers you may find useful while using LIKWID:
@@ -46,13 +54,17 @@ This is done by calling
 
 on the executables. This is only possible on local file systems.
 
-# Wiki Overview 
+# Wiki Overview
 
  * How to [[Build|Build]] and install LIKWID.
  * [[Known Issues|Known Issues]] for latest stable release
  * The [[Changelog|Changelog]] of the current release
  * Be involved in the development of LIKWID on the [[Ideapad|Ideapad]].
  * Planning of upcoming releases on the [[ProjectPad|ProjectPad]].
+
+# Video
+
+![LIKWID SC16 video](https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/likwid-sc16-video.gif)
 
 # Acknowledgement
 
@@ -84,3 +96,9 @@ pages={176-185},<BR>
 doi={10.1109/ICPPW.2014.34},<BR>
 ISSN={1530-2016},<BR>
 }
+
+# Funding
+
+Likwid development was funded by BMBF Germany under the FEPA project, grant 01IH13009, and the SeASiTe project, grant 01IH16012A.
+
+<div align=center><img src="https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/images/BMBF.png" alt="BMBF logo"/></div>

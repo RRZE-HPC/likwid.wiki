@@ -97,6 +97,22 @@ The Intel&reg; IvyBridge microarchitecture provides 4 general-purpose counters c
   <TD>PMC3</TD>
   <TD>*</TD>
 </TR>
+<TR>
+  <TD>PMC4</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC5</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC6</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
+<TR>
+  <TD>PMC7</TD>
+  <TD>* (only available without HyperThreading)</TD>
+</TR>
 </TABLE>
 ##### Available Options
 <TABLE>
@@ -468,7 +484,7 @@ The uncore management performance counters are exposed to the operating system t
 </TR>
 <TR>
   <TD>UBOXFIX</TD>
-  <TD>UBOX_CLOCKTICKS</TD>
+  <TD>UNCORE_CLOCK</TD>
 </TR>
 </TABLE>
 
