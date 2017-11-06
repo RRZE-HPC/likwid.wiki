@@ -285,7 +285,7 @@
  %
  %
 \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr}{likwid-perfctr}} \hfill }]
- \footnotesize{
+ \footnotesize{%
  Count hardware performance events. It can be used as wrapper application without modifying the source code of the or with a marker API to restrict counting to parts of the code.
  }
 % \begin{center}
@@ -321,10 +321,16 @@
  \end{smalltabular}
  \begin{smalltabular}{p{4cm}p{4.2cm}}
  \multicolumn{2}{l}{\textbf{Event set syntax (multiple \texttt{-g} options allowed):} } \\
-\lstinline!-g <group>!	 & Measure performance group \lstinline!<group>!\\
- \lstinline!-g <event>:<counter>!	 & Measure event \lstinline!<event>! at counter \lstinline!<counter>!\\
- \lstinline!-g <e1>:<c1>,<e2>:<c2>,..!	 & Combine multiple events using \lstinline!,!\\
- \lstinline!-g <event>:<counter>:<opt>!	 & Measure event \lstinline!<event>! at counter \lstinline!<counter>! with additional option \lstinline!<opt>!
+\lstinline!-g <group>!	 & Count performance group \\
+ \lstinline!-g <event>:<counter>!	 & Count event \lstinline!<event>! with counter \lstinline!<counter>!\\
+ \lstinline!-g <e1>:<c1>,<e2>:<c2>,..!	 & Combine multiple events using `\lstinline!,!'\\
+ \lstinline!-g <event>:<counter>:<opt>!	 & Count event \lstinline!<event>! with counter \lstinline!<counter>! and additional option \lstinline!<opt>!\\
+ \multicolumn{2}{l}{\textbf{Example: Multiplex two event sets @ 10\,Hz (wrapper)} } \\
+ \multicolumn{2}{l}{\lstinline!likwid-perfctr -C S0:0-3 -g L2 -g L3 -T 100ms ./a.out! } \\
+ \multicolumn{2}{l}{\textbf{Example: Count flops on all cores for 10\,s (stethoscope)} } \\
+ \multicolumn{2}{l}{\lstinline!likwid-perfctr -g FLOPS_DP -S 10s! } \\
+ \multicolumn{2}{l}{\textbf{Example: Monitor memory BW on socket 1 @ 2\,Hz (timeline)} } \\
+ \multicolumn{2}{l}{\lstinline!likwid-perfctr -C S1:0-9 -g MEM -t 500ms ./a.out! } \\
  
  \end{smalltabular}
 % \end{center}
