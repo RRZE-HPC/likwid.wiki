@@ -197,10 +197,8 @@
 \lstinline! -c <list>!	& Specify NUMA domain ID(s) to sweep (default: all)\\
  \end{smalltabular}
  %\end{center} 
-
  \end{mybox}
 %\hspace*{1cm}
- 
   \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-setFrequencies}{likwid-setFrequencies}} \hfill }]
 % \footnotesize{
 % manipulate CPU clock frequencies and governors}\\
@@ -210,7 +208,7 @@
 \textbf{Syntax}: & \lstinline!likwid-setFrequencies [options]! \\
 %\lstinline!-h!&	 Help message\\
 %\lstinline!-v!&	 Version information\\
-\lstinline!-c <dom>!&	 Likwid thread domain to apply settings to (default are all cores)\\
+\lstinline!-c <dom>!&	 Domain to apply settings to (default are all cores)\\
 \lstinline!-g <gov>!&	 Set governor (conservative, ondemand, powersave, performance, turbo)\\
 \lstinline!-f, --freq <f>!&	 Set fixed core frequency (min/cur/max), implicitly sets userspace governor\\
 \lstinline!-x, --min <f>!&	 Set min core frequency\\
@@ -219,15 +217,12 @@
 \lstinline!--umax <f>!&	 Set max Uncore frequency\\
 \lstinline!-p!	& Print current frequencies\\
 \lstinline!-l!	& List available frequencies\\
-\lstinline!-m!	& List available governors\\
-
+\lstinline!-m!	& List available governors
 \end{smalltabular}
  %\end{center} 
-
  \end{mybox} 
 %\hspace*{1cm}
 %\hspace*{1cm}
- 
  \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Bench}{likwid-bench}} \hfill }]
 %\footnotesize{
 % allowing rapid prototyping of threaded assembly kernels
@@ -242,7 +237,7 @@
  \lstinline!-a! & List all available benchmark kernels\\
 \lstinline!-d!&		 Delimiter used for physical core list\\
  \lstinline!-p! &  List available thread domains\\
-\lstinline!-s <TIME>!	& Seconds to run the test minimally\\
+\lstinline!-s <TIME>!	& Minimum time to run the test [sec]\\
 \lstinline!-i <ITERS>!	& Specify the number of iterations per thread manually.\\ 
 \lstinline!-l <TEST>!	& List properties of benchmark \\
 \lstinline!-t <TEST>!	& Type of test \\
@@ -250,23 +245,15 @@
 \multicolumn{2}{l}{\textbf{Example: STREAM Triad, AVX w/FMA, 4 cores in socket 0}} \\
 \multicolumn{2}{l}{\lstinline!likwid-bench -t stream_avx_fma -w S0:100MB:4:1:2!}\\
 \multicolumn{2}{l}{\textbf{Example: load-only, AVX-512, 64 cores, 2 threads/core}} \\
-\multicolumn{2}{l}{\lstinline!likwid-bench -t load_avx512 -w N:28MB:64:2:4!}
+\multicolumn{2}{l}{\lstinline!likwid-bench -t load_avx512 -w N:28MB:64:2:4!}\\
+\multicolumn{2}{l}{\textbf{Example: cross-NUMA STREAM Copy}} \\
+\multicolumn{2}{l}{\lstinline!likwid-bench -t copy -w M0:100MB:7:1:2-0:M1,1:M1!}
  \end{smalltabular}
  %\end{center}
 
  
  \end{mybox} 
  
- 
-
- 
-
- 
-
-  
-%
- 
-  
  
  %
  %
