@@ -110,7 +110,20 @@
  %\href{mailto:gerbes@csc.uni-frankfurt.de}{gerbes@csc.uni-frankfurt.de}
  \end{mybox}
  %
- 
+
+  \begin{mybox}[frametitle={\textbf{Generic options (all tools)} \hfill }]
+% \footnotesize{sweep OS buffer cache from memory and evict LLC}\\
+ %\begin{center}
+ \rowcolors{1}{tcA}{}
+ \begin{smalltabular}{p{2.2cm}p{6.0cm}}
+\lstinline! -h, --help! &		 Help message\\
+\lstinline! -v, --version!	&	 Version information\\
+ \end{smalltabular}
+ %\end{center} 
+
+ \end{mybox}
+
+  
  \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-topology}{likwid-topology}} \hfill}]
  %\footnotesize{display the thread \& cache topology on multicore/-socket computers}
  %display the thread and cache topology on multicore/multisocket computers
@@ -119,8 +132,8 @@
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{3.3cm}p{4.9cm}}
  \textbf{Syntax}: & \lstinline!likwid-topology [options]! \\
- \lstinline!-h, --help! & Help message\\
- \lstinline!-v, --version! & Version information\\
+% \lstinline!-h, --help! & Help message\\
+% \lstinline!-v, --version! & Version information\\
  \lstinline!-V, --verbose <level> ! & Set verbosity\\
  \lstinline!-c, --caches! & List cache information\\
  
@@ -134,21 +147,21 @@
  \end{mybox}
  %
 
-\begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin}{likwid-pin}} \hfill for pthreads and OpenMP }]
-\footnotesize{
- pin your threaded application without changing your code
- }
+\begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin}{likwid-pin}} \hfill  }]
+%\footnotesize{
+% pin your threaded application without changing your code
+% }
  
  %\begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{3.3cm}p{4.9cm}}
 \multicolumn{2}{l}{\textbf{Syntax}: ~~~~~~~~~ \lstinline!likwid-pin [options] your_binary [args]! }\\
- \lstinline!-h, --help! & Help message\\
- \lstinline!-v, --version! & Version information\\
+% \lstinline!-h, --help! & Help message\\
+% \lstinline!-v, --version! & Version information\\
  \lstinline!-V, --verbose <level> ! & Verbose output\\ % , 0 (only errors), 1 (info), 2 (details), 3 (developer)
 \lstinline!-i! &  Set NUMA interleave policy across domains selected by \verb.-c.\\
 \lstinline!-S, --sweep! &  Sweep memory \& LLC of involved NUMA nodes \\
-\lstinline!-c <list>	!	& Specify core ID list\\
+\lstinline!-c, -C <list>	!	& Specify core ID list\\
 \lstinline!-s, --skip <hex>!	 &Bitmask with threads to skip\\
 \lstinline!-p! & Print available domains with mapping on physical IDs\\
  \lstinline!-d <string> ! &  Delimiter in physical processor list\\%, default is comma. % used for using -p 
@@ -174,32 +187,36 @@
  
  
  \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Memsweeper}{likwid-memsweeper}} \hfill }]
- \footnotesize{sweep OS buffer cache from memory and evict LLC}\\
+% \footnotesize{sweep OS buffer cache from memory and evict LLC}\\
  %\begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{1.5cm}p{6.7cm}}
 \textbf{Syntax}: & \lstinline!likwid-memsweeper [options]! \\
-\lstinline! -h! &		 Help message\\
-\lstinline! -v!	&	 Version information\\
+%\lstinline! -h! &		 Help message\\
+%\lstinline! -v!	&	 Version information\\
 \lstinline! -c <list>!	& Specify NUMA domain ID(s) to sweep (default: all)\\
  \end{smalltabular}
  %\end{center} 
 
  \end{mybox}
-\hspace*{1cm}
+%\hspace*{1cm}
  
   \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-setFrequencies}{likwid-setFrequencies}} \hfill }]
- \footnotesize{
- manipulate CPU clock frequencies and governors}\\
+% \footnotesize{
+% manipulate CPU clock frequencies and governors}\\
  %\begin{center}
  \rowcolors{1}{tcA}{}
- \begin{smalltabular}{p{1.5cm}p{6.7cm}}
+ \begin{smalltabular}{p{2.1cm}p{6.1cm}}
 \textbf{Syntax}: & \lstinline!likwid-setFrequencies [options]! \\
-\lstinline!-h!&	 Help message\\
-\lstinline!-v!&	 Version information\\
-\lstinline!-c dom!&	 Likwid thread domain to apply settings to (default are all cores)\\
-\lstinline!-g gov!&	 Set governor (conservative, ondemand, powersave, performance, turbo) (set to ondemand if omitted)\\
-\lstinline!-f freq!&	 Set fixed frequency, implicitly sets userspace governor\\
+%\lstinline!-h!&	 Help message\\
+%\lstinline!-v!&	 Version information\\
+\lstinline!-c <dom>!&	 Likwid thread domain to apply settings to (default are all cores)\\
+\lstinline!-g <gov>!&	 Set governor (conservative, ondemand, powersave, performance, turbo)\\
+\lstinline!-f, --freq <f>!&	 Set fixed core frequency (min/cur/max), implicitly sets userspace governor\\
+\lstinline!-x, --min <f>!&	 Set min core frequency\\
+\lstinline!-y, --max <f>!&	 Set max core frequency\\
+\lstinline!--umin <f>!&	 Set min Uncore frequency\\
+\lstinline!--umax <f>!&	 Set max Uncore frequency\\
 \lstinline!-p!	& Print current frequencies\\
 \lstinline!-l!	& List available frequencies\\
 \lstinline!-m!	& List available governors\\
@@ -208,20 +225,20 @@
  %\end{center} 
 
  \end{mybox} 
-\hspace*{1cm}
-\hspace*{1cm}
+%\hspace*{1cm}
+%\hspace*{1cm}
  
- \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Bench}{likwid-bench}} \hfill Benchmarking framework}]
-\footnotesize{
- allowing rapid prototyping of threaded assembly kernels
- }\\
+ \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Bench}{likwid-bench}} \hfill }]
+%\footnotesize{
+% allowing rapid prototyping of threaded assembly kernels
+% }\\
  %\footnotesize
 % likwid-bench is a basic bandwidth benchmarking tool.
  %\begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{1.5cm}p{6.7cm}}
  \textbf{Syntax}: & \lstinline!likwid-bench [options]! \\
- \lstinline!-h, --help! & Help message\\
+% \lstinline!-h, --help! & Help message\\
  \lstinline!-a! & List all available benchmark kernels\\
 \lstinline!-d!&		 Delimiter used for physical core list\\
  \lstinline!-p! &  List available thread domains\\
@@ -230,6 +247,10 @@
 \lstinline!-l <TEST>!	& List properties of benchmark \\
 \lstinline!-t <TEST>!	& Type of test \\
 \lstinline!-w <GROUP>!	& \pbox{6.7cm}{Specify thread group:\\\lstinline!<dom>:<size>[:<nThreads>[:<chunk>:<stride>]] [-<streamId>:<dom_id>[:<offset>]]!\\ \lstinline!<size>! in kB, MB or GB}\\
+\multicolumn{2}{l}{\textbf{Example: STREAM Triad, AVX w/FMA, 4 cores in socket 0}} \\
+\multicolumn{2}{l}{\lstinline!likwid-bench -t stream_avx_fma -w S0:100MB:4:1:2!}\\
+\multicolumn{2}{l}{\textbf{Example: load-only, AVX-512, 64 cores, 2 threads/core}} \\
+\multicolumn{2}{l}{\lstinline!likwid-bench -t load_avx512 -w N:28MB:64:2:4!}
  \end{smalltabular}
  %\end{center}
 
@@ -278,14 +299,14 @@
  %
 \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr}{likwid-perfctr}} \hfill }]
  \footnotesize{
- measure hardware performance counters. It can be used as wrapper application without modifying the profiled code or with a marker API to measure only parts of the code.
+ Count hardware performance events. It can be used as wrapper application without modifying the source code of the or with a marker API to restrict counting to parts of the code.
  }
 % \begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{3.3cm}p{4.9cm}}
- \textbf{Syntax}: & \lstinline!likwid-perfctr [options]! \\
- \lstinline!-h, --help! & Help message\\
- \lstinline!-v, --version! & Version information\\
+ \multicolumn{2}{l}{\textbf{Syntax}: ~~~~\lstinline!likwid-perfctr [options] [[your_binary] [args]]!} \\
+% \lstinline!-h, --help! & Help message\\
+% \lstinline!-v, --version! & Version information\\
  \lstinline!-V, --verbose <level> ! & Verbose output\\ % , 0 (only errors), 1 (info), 2 (details), 3 (developer)
  \lstinline!-c <list>! &  Processor ids to measure \\
  
@@ -356,15 +377,15 @@
  
  
 \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Powermeter}{likwid-powermeter}} \hfill}]
- \footnotesize{
- RAPL counters \& query Turbo mode steps on Intel processor
- }
+% \footnotesize{
+% RAPL counters \& query Turbo mode steps on Intel processor
+% }
 % \begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{3.3cm}p{4.9cm}}
  \textbf{Syntax}: & \lstinline!likwid-powermeter [options]! \\
- \lstinline!-h, --help! & Help message\\
- \lstinline!-v, --version! & Version information\\
+% \lstinline!-h, --help! & Help message\\
+% \lstinline!-v, --version! & Version information\\
  \lstinline!-V, --verbose <level> ! & Verbose output\\ % , 0 (only errors), 1 (info), 2 (details), 3 (developer)
  \lstinline!-M <0|1>! &  Set how MSR registers are accessed\\ %, 0=direct, 1=accessDaemon
  \lstinline!-c <list>! &  Specify sockets to measure \\
@@ -380,13 +401,13 @@
  
 
 \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-genTopoCfg}{likwid-genTopoCfg}} \hfill } ]
- \footnotesize{dumps topology information to a file }\\
+% \footnotesize{dumps topology information to a file }\\
 % \begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{3.3cm}p{4.9cm}}
  \textbf{Syntax}: & \lstinline!likwid-genTopoCfg [options]! \\
- \lstinline!-h, --help! & Help message\\
- \lstinline!-v, --version! & Version information\\
+% \lstinline!-h, --help! & Help message\\
+% \lstinline!-v, --version! & Version information\\
 \lstinline!-o, --output <file>! & Use \lstinline!<file>! instead of default\\
 \end{smalltabular}
 % \end{center}
@@ -400,16 +421,16 @@
  
  
   \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Mpirun}{likwid-mpirun}} \hfill }]
-  \footnotesize{
- flexible pinning of MPI and MPI/threaded hybrid applications
- }
+%  \footnotesize{
+% flexible pinning of MPI and MPI/threaded hybrid applications
+% }
  
 % \begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{3.1cm}p{5.1cm}}
  \textbf{Syntax}: & \lstinline!likwid-mpirun [options]! \\
- \lstinline!-h, --help! & Help message\\
- \lstinline!-v, --version! & Version information\\
+% \lstinline!-h, --help! & Help message\\
+% \lstinline!-v, --version! & Version information\\
  \lstinline!-d, --debug ! & Debugging output\\
  \lstinline!-n/-np <count> ! &  Set the number of processes\\
  \lstinline!-nperdomain <domain>! & Set the number of processes per node by giving an affinity domain and count
@@ -430,13 +451,13 @@
  \thinspace
  \thinspace
  \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-perfscope}{likwid-perfscope}} \hfill }]
- \footnotesize{
- create graphs out of likwid-perfctr timeline mode measurements
- }
+% \footnotesize{
+% create graphs out of likwid-perfctr timeline mode measurements
+% }
  \begin{smalltabular}{p{3.2cm}p{5cm}}
 \textbf{Syntax}: & \lstinline!likwid-perfscope [options]! \\
-\lstinline!-h, --help	!	 &Help message\\
-\lstinline!-v, --version	!	& Version information\\
+%\lstinline!-h, --help	!	 &Help message\\
+%\lstinline!-v, --version	!	& Version information\\
 \lstinline!-V, --verbose <level>!	& Verbose output\\
 \lstinline!-a	!		 &Print all preconfigured plot configurations for the current system.\\
 \lstinline!-c <list>!		 &Processor ids to measure\\
