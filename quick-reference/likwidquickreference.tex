@@ -286,7 +286,7 @@
  %
 \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr}{likwid-perfctr}} \hfill }]
  \footnotesize{%
- Count hardware performance events. It can be used as wrapper application without modifying the source code of the or with a marker API to restrict counting to parts of the code.
+ Count hardware performance events. Can be used as wrapper application without modifying the source of the monitored code or with a marker API to restrict counting to parts of the code.
  }
 % \begin{center}
  \rowcolors{1}{tcA}{}
@@ -340,30 +340,30 @@
  \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/TutorialMarkerC}{MarkerAPI}} \hfill }]
  \footnotesize{
  Instrument code region for C/C++. Get MarkerAPI macros from LIKWID header \lstinline!<likwid.h>!. Link code to the LIKWID library and define \lstinline!LIKWID_PERFMON! during build.\\
- There exist LIKWID Marker APIs for \href{https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-marker-api-with-fortran-90}{Fortran}, \href{https://github.com/TomTheBear/likwid-python-api}{Python} and \href{https://github.com/jlewandowski/likwid-java-api}{Java}.\\
+ LIKWID Marker API bindings exist also for \href{https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-marker-api-with-fortran-90}{Fortran}, \href{https://github.com/TomTheBear/likwid-python-api}{Python}, and \href{https://github.com/jlewandowski/likwid-java-api}{Java}.\\
  }
 
 % \begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{4.2cm}p{4.0cm}}
  \textbf{Macro}: & Comment \\
- \lstinline!LIKWID_MARKER_INIT*! & Initialize LIKWID Marker API.\\
+ \lstinline!LIKWID_MARKER_INIT!$^*$ & Initialize LIKWID Marker API.\\
  \lstinline!LIKWID_MARKER_THREADINIT! & Add thread to Marker API\\
  \lstinline!LIKWID_MARKER_START(tag)! & Start code region named \lstinline!tag!\\
  \lstinline!LIKWID_MARKER_STOP(tag)! & Stop code region named \lstinline!tag!\\
- \lstinline!LIKWID_MARKER_CLOSE*! & Finalize LIKWID Marker API.\\
+ \lstinline!LIKWID_MARKER_CLOSE!$^*$ & Finalize LIKWID Marker API.\\
  \end{smalltabular}
  \begin{smalltabular}{p{4.2cm}p{4.0cm}}
  \textbf{Optional Macro}: & Comment \\
  \lstinline!LIKWID_MARKER_REGISTER(tag)! & Register code region identifier \lstinline!tag! (less \lstinline!START! overhead)\\
  \lstinline!LIKWID_MARKER_GET(tag)! & Get results for code region \lstinline!tag!\\
- \lstinline!LIKWID_MARKER_SWITCH*! & Switch to next event set\\
+ \lstinline!LIKWID_MARKER_SWITCH!$^*$ & Switch to next event set\\
  \end{smalltabular}
 % \end{center}
  \footnotesize{
- Execute application wrapped by \textbf{likwid-perfctr} with the \textbf{-m} option.\\
- Macros with '{\tt *}' must be called in a serial section, all others in parallel execution.
- }
+   {}$^*$~must be called in a serial region\\[1mm]
+   Markers are recognized if the application is wrapped by \textbf{likwid-perfctr} with
+   the \textbf{-m} option.}
  \end{mybox}
  
  
