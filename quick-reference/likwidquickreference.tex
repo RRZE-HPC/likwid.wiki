@@ -327,11 +327,10 @@
  \lstinline!-g <event>:<counter>:<opt>!	 & Count event \lstinline!<event>! with counter \lstinline!<counter>! and additional option \lstinline!<opt>!\\
  \multicolumn{2}{l}{\textbf{Example: Multiplex two event sets @ 10\,Hz (wrapper)} } \\
  \multicolumn{2}{l}{\lstinline!likwid-perfctr -C S0:0-3 -g L2 -g L3 -T 100ms ./a.out! } \\
- \multicolumn{2}{l}{\textbf{Example: Count flops on all cores for 10\,s (stethoscope)} } \\
- \multicolumn{2}{l}{\lstinline!likwid-perfctr -g FLOPS_DP -S 10s! } \\
+ \multicolumn{2}{l}{\textbf{Example: Measure energy on all cores for 10\,s (stethoscope)} } \\
+ \multicolumn{2}{l}{\lstinline!likwid-perfctr -g ENERGY -S 10s! } \\
  \multicolumn{2}{l}{\textbf{Example: Monitor memory BW on socket 1 @ 2\,Hz (timeline)} } \\
- \multicolumn{2}{l}{\lstinline!likwid-perfctr -C S1:0-9 -g MEM -t 500ms ./a.out! } \\
- 
+ \multicolumn{2}{l}{\lstinline!likwid-perfctr -C S1:0-9 -g MEM -t 500ms ./a.out! }
  \end{smalltabular}
 % \end{center}
  \end{mybox} 
@@ -341,8 +340,8 @@
  \footnotesize{
  Instrument code region for C/C++. Get MarkerAPI macros from LIKWID header \lstinline!<likwid.h>!. Link code to the LIKWID library and define \lstinline!LIKWID_PERFMON! during build.\\
  LIKWID Marker API bindings exist also for \href{https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-marker-api-with-fortran-90}{Fortran}, \href{https://github.com/TomTheBear/likwid-python-api}{Python}, and \href{https://github.com/jlewandowski/likwid-java-api}{Java}.\\
+ 
  }
-
 % \begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{4.2cm}p{4.0cm}}
@@ -366,28 +365,28 @@
    the \textbf{-m} option.}
  \end{mybox}
  
- 
- 
- 
-\begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Powermeter}{likwid-powermeter}} \hfill}]
+\begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Powermeter}{likwid-powermeter}} }]
 % \footnotesize{
 % RAPL counters \& query Turbo mode steps on Intel processor
 % }
 % \begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{3.3cm}p{4.9cm}}
- \textbf{Syntax}: & \lstinline!likwid-powermeter [options]! \\
+ \multicolumn{2}{l}{\textbf{Syntax}: \lstinline!likwid-powermeter [options] [[your_binary] [args]]!} \\
 % \lstinline!-h, --help! & Help message\\
 % \lstinline!-v, --version! & Version information\\
  \lstinline!-V, --verbose <level> ! & Verbose output\\ % , 0 (only errors), 1 (info), 2 (details), 3 (developer)
  \lstinline!-M <0|1>! &  Set how MSR registers are accessed\\ %, 0=direct, 1=accessDaemon
- \lstinline!-c <list>! &  Specify sockets to measure \\
+ \lstinline!-c <list>! &  Specify socket(s) to measure \\
  \lstinline!-i, --info ! &  Print power-related processor info\\ % MSR\_PKG\_POWER\_INFO 
- \lstinline!-s <duration> ! &   Set measure duration \\%in us, ms or s\\ % (default 2s)
- \lstinline!-p! & Print dynamic clocking \& CPI values\\ %, uses likwid-perfctr\\
- \lstinline!-t! & Print current temperatures\\
- \lstinline!-f! & Print temperatures in Fahrenheit\\
+ \lstinline!-s <time> ! & Measure for specified time \\%in us, ms or s\\ % (default 2s)
+ \lstinline!-p! & Print dynamic clocking \& CPI values (uses \textbf{likwid-perfctr} with ENERGY group)\\ %, uses likwid-perfctr\\
+ \lstinline!-t! & Print current core temperatures [$^\circ$C]\\
+ \lstinline!-f! & Print current core temperatures [$^\circ$F]\\
   \end{smalltabular}
+ \footnotesize{\\[1mm]
+   When used as a wrapper, \textbf{likwid-powermeter} does not do any pinning
+   of application threads. }
 % \end{center} 
  \end{mybox} 
  
