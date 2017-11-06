@@ -295,12 +295,12 @@
 % \lstinline!-h, --help! & Help message\\
 % \lstinline!-v, --version! & Version information\\
  \lstinline!-V, --verbose <level> ! & Verbose output\\ % , 0 (only errors), 1 (info), 2 (details), 3 (developer)
- \lstinline!-c <list>! &  Processor ids to measure \\
+ \lstinline!-c <list>! &  Core ids to count events on \\
  
- \lstinline!-C <list>! &   Processor ids to pin threads \& measure\\
+ \lstinline!-C <list>! &  Like \verb.-c. but also pin threads\\
  \lstinline!-g, --group <string>! & Performance group or custom event\\% set string\\
  \lstinline!-H! &  Get group help\\
- \lstinline!-s, --skip <hex>! &	 Bitmask with threads to skip\\
+ \lstinline!-s, --skip <hex>! &	 Bitmask with threads to skip for pinning\\
  \lstinline!-M <0|1>! &  Set how MSR registers are accessed\\ %, 0=direct, 1=accessDaemon
  
  \lstinline!-a! & List available performance groups\\
@@ -308,19 +308,19 @@
  \lstinline!-E <string>! & List available events \& corresponding counters that match <string>\\ %  (case-insensitive)
  \lstinline!-i, --info ! &  Print CPU info\\
  
- \lstinline!-T <time>! &  Switch eventsets with given frequency\\
+ \lstinline!-T <time>! &  Switch to next event set after \verb.<time>.\\
  \lstinline!-f, --force! & Force overwrite of registers if they are in use \\
 \textbf{Modes:}&\\
- \lstinline!-S <time>!	&	 Stethoscope mode with duration \\
- \lstinline!-t <time>!	&	 Timeline mode with frequency \\
- \lstinline!-m, --marker! & Use Marker API inside code\\
+ \lstinline!-S <time>!	& Stethoscope mode with duration (in s or ms)\\
+ \lstinline!-t <time>!	& Timeline mode, measure after \verb.<time>.\\
+ \lstinline!-m, --marker! & Recognize LIKWID markers in code\\
 \textbf{Output options:}&\\
  \lstinline!-o, --output <file>! &  Store output to file\\
  \lstinline!-O! & CSV output\\ %Output easily parseable CSV instead of fancy tables\\
  \lstinline!--stats! &  Always print statistics table\\
  \end{smalltabular}
  \begin{smalltabular}{p{4cm}p{4.2cm}}
- \textbf{Event set syntax}: &  \\
+ \multicolumn{2}{l}{\textbf{Event set syntax (multiple \texttt{-g} options allowed):} } \\
 \lstinline!-g <group>!	 & Measure performance group \lstinline!<group>!\\
  \lstinline!-g <event>:<counter>!	 & Measure event \lstinline!<event>! at counter \lstinline!<counter>!\\
  \lstinline!-g <e1>:<c1>,<e2>:<c2>,..!	 & Combine multiple events using \lstinline!,!\\
@@ -333,7 +333,7 @@
  
  \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/TutorialMarkerC}{MarkerAPI}} \hfill }]
  \footnotesize{
- instrument code region for C/C++. Get MarkerAPI macros from LIKWID header \lstinline!<likwid.h>!. Link code to the LIKWID library and define \lstinline!LIKWID_PERFMON! during build.\\
+ Instrument code region for C/C++. Get MarkerAPI macros from LIKWID header \lstinline!<likwid.h>!. Link code to the LIKWID library and define \lstinline!LIKWID_PERFMON! during build.\\
  There exist LIKWID Marker APIs for \href{https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-marker-api-with-fortran-90}{Fortran}, \href{https://github.com/TomTheBear/likwid-python-api}{Python} and \href{https://github.com/jlewandowski/likwid-java-api}{Java}.\\
  }
 
