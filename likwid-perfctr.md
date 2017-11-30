@@ -52,13 +52,16 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[Kabini|Kabini]] : Full support including L2 and NorthBridge counters
 
 ## Prerequisites
+
 Depending on the selection of the access mode (direct or accessdaemon) the prerequisites are different.
 
 ### Always required prerequisites
+
 The MSR device files must be present. This can be checked with `ls /dev/cpu/*/msr` and should list one msr device file per available CPU. If you don't have the files, try to load the msr kernel module `sudo modprobe msr` and check the MSR device files again. In order to load the module at startup, you can add a line with `msr` to `/etc/modules` (the filename might be different for your distribution).
 
 
 ### Prerequisites for direct access mode
+
 The direct access mode has less overhead compared to the access daemon way but it requires higher privileges for the users. Set `ACCESSMODE=direct` in `config.mk` to use this feature.
 - Make sure your user has enough rights to read and write the MSR device files. You can grant read and write access to the MSR device files like this: `sudo chmod +rw /dev/cpu/*/msr`
 - The MSR device files are strongly protected to avoid security vulnerabilites. To overcome these protections do either one of the following:
@@ -66,6 +69,7 @@ The direct access mode has less overhead compared to the access daemon way but i
     - You can set the Lua interpreter setuid root. This is **not recommended** since this allows anybody who uses LIKWID's Lua interpreter to execute code with root privileges.
 
 ###Prerequisites for access daemon mode
+
 In order to provide common users access to the hardware performance registers, you can use the access daemon. It is written with security in mind. It restricts accesses to hardware performance related registers, so users cannot read or write system related registers.
 When you select `ACCESSMODE=accessdaemon` in `config.mk` you only need install LIKWID with `sudo make install`. This sets the proper rights for the access daemon. Do not change the `CHOWN` variables in `config.mk` unless you want to use different permissions (group that is allowed to access the MSR device files, different name of the root user, etc.)
 
@@ -427,6 +431,7 @@ When the instrumented code closes the Marker API it writes a file with the resul
 ```
 
 ## Marker API in other programming languages
+
 The LIKWID team currently has no plans to provide the Marker API for other programming languages. But since LIKWID is open-source, everybody is welcome to create a module for his/her favorite programming language. Here is a list of projects offering the API in other languages:
 - Java: https://github.com/jlewandowski/likwid-java-api
 - Python: https://github.com/RRZE-HPC/pylikwid
@@ -465,6 +470,20 @@ The order of the statements is important. The first tag marks a `SHORT` descript
 one metric per line, is specified. Every metric is made up of a formula (without spaces) and an short description (as it will appear in the table). The formula must follow C syntax. Preset variables that can be used in a metric are `time` for the runtime and `inverseClock` for the inverse clock of the current processor. Since the performance groups are interpreted by Lua, no rebuilding of LIKWID is needed anymore.
 
 With the commit https://github.com/RRZE-HPC/likwid/commit/4849571d833315c96e2e14c8e16ea1a222587730 we added an additional folder that is checked for performance group files. Since every user should be able to create its own custom groups, LIKWID now checks also the folder $HOME/.likwid/groups/ARCH .
+
+With the commits https://github.com/RRZE-HPC/likwid/commit/75bb5737f039c0bf739ebfe728f78768d5748eeb and https://github.com/RRZE-HPC/likwid/commit/88dedc39e02d3b7e171503807836a1d70f1b13ec we changed the internal calculator to a Lua-based version. Starting with these commits, you don't need to specify event options anymore in the metric formulas. All performance groups were changed to reflect this. Moreover, you can now use functions in the metric formulas.
+These functions are currently offered:
+* `SUM(c1,c2,...)`: Sum up counter values
+* `ARGS(c1,c2,...)`: Counts arguments
+* `AVG(c1,c2,...)`: Mean of counter values
+* `MEAN(c1,c2,...)`: Mean of counter values
+* `MIN(c1,c2,...)`: Minimum of counter values
+* `MAX(c1,c2,...)`: Maximum of counter values
+* `MEDIAN(c1,c2,...)`: Median of counter values
+* `PERCENTILE(perc,c1,c2,...)`: `perc` percentile of counter values (`perc` in range 0-100)
+* `IFELSE(condition, when_true, when_false)`: Common if-else condition
+
+Moreover, there is a simple expansion mode. You can write something like `PMC[0,1,2,3]` which is expanded to `PMC0,PMC1,PMC2,PMC3` and can be used inside the functions. It is possible to use `[]` multiple times in a definition, like `MBOX[0,1]C[0,2]` which expands to `MBOX0C0,MBOX0C2,MBOX1C0,MBOX1C2`. The order of counters in the resulting list might be random.
 
 ## The timeline mode
 
