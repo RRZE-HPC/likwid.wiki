@@ -471,19 +471,7 @@ one metric per line, is specified. Every metric is made up of a formula (without
 
 With the commit https://github.com/RRZE-HPC/likwid/commit/4849571d833315c96e2e14c8e16ea1a222587730 we added an additional folder that is checked for performance group files. Since every user should be able to create its own custom groups, LIKWID now checks also the folder $HOME/.likwid/groups/ARCH .
 
-With the commits https://github.com/RRZE-HPC/likwid/commit/75bb5737f039c0bf739ebfe728f78768d5748eeb and https://github.com/RRZE-HPC/likwid/commit/88dedc39e02d3b7e171503807836a1d70f1b13ec we changed the internal calculator to a Lua-based version. Starting with these commits, you don't need to specify event options anymore in the metric formulas. All performance groups were changed to reflect this. Moreover, you can now use functions in the metric formulas.
-These functions are currently offered:
-* `SUM(c1,c2,...)`: Sum up counter values
-* `ARGS(c1,c2,...)`: Counts arguments
-* `AVG(c1,c2,...)`: Mean of counter values
-* `MEAN(c1,c2,...)`: Mean of counter values
-* `MIN(c1,c2,...)`: Minimum of counter values
-* `MAX(c1,c2,...)`: Maximum of counter values
-* `MEDIAN(c1,c2,...)`: Median of counter values
-* `PERCENTILE(perc,c1,c2,...)`: `perc` percentile of counter values (`perc` in range 0-100)
-* `IFELSE(condition, when_true, when_false)`: Common if-else condition
-
-Moreover, there is a simple expansion mode. You can write something like `PMC[0,1,2,3]` which is expanded to `PMC0,PMC1,PMC2,PMC3` and can be used inside the functions. It is possible to use `[]` multiple times in a definition, like `MBOX[0,1]C[0,2]` which expands to `MBOX0C0,MBOX0C2,MBOX1C0,MBOX1C2`. The order of counters in the resulting list might be random.
+With the commits https://github.com/RRZE-HPC/likwid/commit/75bb5737f039c0bf739ebfe728f78768d5748eeb and https://github.com/RRZE-HPC/likwid/commit/88dedc39e02d3b7e171503807836a1d70f1b13ec we changed the internal calculator to a Lua-based version. Starting with these commits, you don't need to specify event options anymore in the metric formulas. All performance groups were changed to reflect this.
 
 ## The timeline mode
 
