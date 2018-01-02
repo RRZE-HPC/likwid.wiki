@@ -1,5 +1,6 @@
 TARGET	=	likwidquickreference
 
+
 L	=	latex
 M	=	makeindex
 B	=	bibtex

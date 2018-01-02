@@ -184,7 +184,7 @@
 % \footnotesize{sweep OS buffer cache from memory and evict LLC}\\
  %\begin{center}
  \rowcolors{1}{tcA}{}
- \begin{smalltabular}{p{1.5cm}L{6.7cm}}
+ \begin{smalltabular}{p{1.8cm}L{6.4cm}}
 \textbf{Syntax}: & \lstinline!likwid-memsweeper [options]! \\
 %\lstinline! -h! &		 Help message\\
 %\lstinline! -v!	&	 Version information\\
@@ -198,13 +198,14 @@
 % manipulate CPU clock frequencies and governors}\\
  %\begin{center}
  \rowcolors{1}{tcA}{}
- \begin{smalltabular}{p{2.1cm}L{6.1cm}}
+ \begin{smalltabular}{p{2.8cm}L{5.4cm}}
 \textbf{Syntax}: & \lstinline!likwid-setFrequencies [options]! \\
 %\lstinline!-h!&	 Help message\\
 %\lstinline!-v!&	 Version information\\
-\lstinline!-c <dom>!&	 Domain to apply settings to (default are all cores)\\
+\lstinline!-c <dom>!&	 Domain to apply settings to (default all)\\
 \lstinline!-g <gov>!&	 Set governor (conservative, ondemand, powersave, performance, turbo)\\
 \lstinline!-f, --freq <f>!&	 Set fixed core frequency (min/cur/max), implicitly sets userspace governor\\
+\lstinline!-t, --turbo <0|1>! &  (De-)activate turbo mode\\
 \lstinline!-x, --min <f>!&	 Set min core frequency\\
 \lstinline!-y, --max <f>!&	 Set max core frequency\\
 \lstinline!--umin <f>!&	 Set min Uncore frequency\\
