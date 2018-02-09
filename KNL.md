@@ -548,7 +548,9 @@ supported by 8 MCDRAM Controllers (EDC). The EDC's are connected to the other
 components (clusters) within the processor by the internal mesh interconnect fabric.
 </I><BR>
 
-The Embedded DRAM Controllers (EDC) performance counters are exposed to the operating system through PCI interfaces. There are eight embedded memory controllers in the system. There are two different PCI devices per memory controller, one for the mesh side (EUBOX*FIX)and one on the DRAM side (EDBOX*FIX). 
+The Embedded DRAM Controllers (EDC) performance counters are exposed to the operating system through PCI interfaces. There are eight embedded memory controllers in the system. There are two different PCI devices per memory controller, one for the mesh side (EUBOX*FIX)and one on the DRAM side (EDBOX*FIX).
+
+NOTE: For the EUBOX counters it is recommended to use the perf_event backend as there are problems when accessing the corresponding PCI devices from user-space. When running the KNL in cache mode and you want to measure the MCDRAM bandwidth, you should use perf_event.
 
 ##### Counters
 <TABLE>
