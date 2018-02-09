@@ -64,6 +64,7 @@
     - [[LIKWID API with C/C++|TutorialLikwidC]]
     - [[LIKWID API with Lua|TutorialLikwidLua]]
     - [[Event options in practice|TutorialOptions]]
+    - [[LIKWID and perf_event|TutorialLikwidPerf]]
 
 - [[Metric/Counter validation|TestAccuracy]]
 - [[Performance Patterns|PerformancePatterns]]
