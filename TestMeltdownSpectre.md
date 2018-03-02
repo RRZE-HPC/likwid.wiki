@@ -45,6 +45,9 @@ The results can be seen in the following picture. Hosts e0301 and e0302 are not
 patched while e0136 has the patches installed. The measurements are in cycles per
 call and plotted is the minimum, maximum and mean with errorbars and the median.
 
+![meltdown_spectre_access_client](./images/meltdownspectre/overhead_stats_cyc.png)
+
+
 The minimum execution time is increased by the patches by around 5000 cycles for
 reads, an increase of 17%, and about 1000 cycles for writes, an increase of 4%.
 When just looking at the mean, the call time increase is 5% for reads and 7% for
