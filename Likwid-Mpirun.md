@@ -99,6 +99,10 @@ There are three slots on `localhost`, one slot on `host1` and two slots on `host
 
 Besides the correct pinning of MPI processes and their threads, the application execution can be measured using [[likwid-perfctr|likwid-perfctr]]. By setting a performance group or custom event set on the command line, the call of [[likwid-pin|likwid-pin]] is substituted with [[likwid-perfctr|likwid-perfctr]]. By now, you can perform end-to-end measurements and instrumented code using the LIKWID Marker API.
 
+Measure the double-precision floating-point operations used by all participating systems running a hybrid application with one MPI process per socket and 10 threads per MPI process:
+```
+$ likwid-mpirun -pin S0:0-9_S1:0-9 -g FLOPS_DP ./a.out
+```
 Measure the energy used by all participating systems running one process per socket:
 ```
 $ likwid-mpirun -nperdomain S:1 -g ENERGY ./a.out
