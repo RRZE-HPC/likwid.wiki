@@ -350,12 +350,12 @@ LIKWID_MARKER_INIT;
 LIKWID_MARKER_CLOSE;
 ```
 
-If you use the Marker API together with [[likwid-accessD|likwid-accessD]], it is necessary
-to also call an initialization routine in a parallel region for each thread:
+If you use the Marker API together with [[likwid-accessD|likwid-accessD]], it is **highly** recommended to call
 
 ```
-LIKWID_MARKER_THREADINIT;
+LIKWID_MARKER_REGISTER(string);
 ```
+for each code region you want to measure with the used identifier strings. This creates basic structures and establishes the connection to the access daemon. If you don't do it and your code runs only for a short time, the values of the first region in the code will be off/lower.
 
 For convenience there is also a simple API to pin your code or process or get
 the processor id.
@@ -371,7 +371,7 @@ Switch between multiple event sets (causes much overhead compared to the other A
 ```
 LIKWID_MARKER_SWITCH;
 ```
-Moreover, if you want to reduce the influences of `LIKWID_MARKER_START` you can register the region names in prior. This avoids creating the hash tables serially which can cause timing problems. It is optional!
+Moreover, if you want to reduce the overhead of `LIKWID_MARKER_START` you can register the region names in prior. This avoids creating the hash tables serially which can cause timing problems. It is optional but **highly** recommended!
 ```
 LIKWID_MARKER_REGISTER("Compute")
 ```
