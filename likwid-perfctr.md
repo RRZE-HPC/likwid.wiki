@@ -389,7 +389,13 @@ $ likwid-perfctr -C 0-3 -g BRANCH -m ./a.out
 ```
 Since the CPU list and the event set is given to `likwid-perfctr` and not programmed into the executable, you have the full flexibility for measurements without further modifying the executable itself.
 
-**Notice**: Each threads read the counters individually, so when one thread has less work, it will read the counters before the other thread(s). This can be crucial in the case where the little-work-thread is the thread that performs the reading of Uncore counters. The Uncore counters are socket-specific. Likwid uses commonly the first hardware thread in the affinity list of a socket. For example you have 2 sockets 0,1,2,3 and 4,5,6,7 and you run with 1,2,3,5,6,7 the cores 1 and 5 will measure the Uncore counters. If 1 and 5 are doing less work than the others, the results of the Uncore measurements are not complete. Please use a barrier before stop to reduce this case. If the work is equally distributed, the effect is commonly so small that you don't need a barrier.
+**Notice**: Each threads read the counters individually, so when one thread has less work, it will read the counters before the other thread(s). This can be crucial in the case where the little-work-thread is the thread that performs the reading of Uncore counters. The Uncore counters are socket-specific. Likwid uses commonly the first hardware thread in the affinity list of a socket. For example you have 2 sockets 0,1,2,3 and 4,5,6,7 and you run with 1,2,3,5,6,7 the cores 1 and 5 will measure the Uncore counters. Consequently, their execution of user code is delayed and it might be that the other threads perform already some of their iterations until the Uncore-threads start to execute the user code.
+
+Example:You want the memory data volume of a loop executed by multiple threads. While the threads responsible to read the Uncore counters still reads the _stopped_ counters, the other threads already load and store data from/to memory. This data volume is not counted and consequently the memory data volume will be lower as expected.
+
+Use barriers or conditional waits to synchronize the threads if you want exact measurements.
+
+We are currently thinking about to provide MarkerAPI calls that include barriers and/or some environment variable that activates barriers in all MarkerAPI calls.
 
 ## Using the Marker API with Fortran 90
 
