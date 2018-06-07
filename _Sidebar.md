@@ -66,6 +66,8 @@
     - [[Event options in practice|TutorialOptions]]
     - [[LIKWID and perf_event|TutorialLikwidPerf]]
 
-- [[Metric/Counter validation|TestAccuracy]]
-- [[Performance Patterns|PerformancePatterns]]
-- [[FLOPs on Intel Haswell|FlopsHaswell]]
+- Miscellaneous
+    - [[Metric/Counter validation|TestAccuracy]]
+    - [[Performance Patterns|PerformancePatterns]]
+    - [[FLOPs on Intel Haswell|FlopsHaswell]]
+    - [[Environment variables|EnvVariables]]
