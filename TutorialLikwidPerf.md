@@ -24,6 +24,32 @@ you can use the `--perfpid <PID>` option.
 With `--perfflags <FLAGS>` you can specific additional flags handed over to the
 perf_event backend (see `flags` field for perf_event_open syscall).
 
+
+### Feature limitations
+LIKWID does more than reading just the performance counter registers. There are
+other registers that contain useful information like the CPU turbo frequency
+limits, the state of prefetchers, Uncore frequency (Intel only), ...
+
+Here is a list of features that don't work:
+- No thermal readings (likwid-perfctr, counter TMP0 always returns 0)
+- No event/counter options except `KERNEL` option (likwid-perfctr, fixed in https://github.com/RRZE-HPC/likwid/commit/21249995f4c7abb0d026ee199180f5896a8aab79 and https://github.com/RRZE-HPC/likwid/commit/793339176eed8d6627b08fc158d61abac7d982e0)
+- No reading and writing of CPU prefetcher settings (no likwid-features)
+- No reading and writing of CPU and Uncore frequencies (no likwid-setFrequencies)
+- No CPU turbo frequency limits (likwid-powermeter -i)
+- No reading of the performance energy bias (likwid-powermeter -i)
+
+
+LIKWID specifies counter names so you can address in which counter the event should
+be measured. Perf_event doesn't allow to specify the counter as it schedules the
+events more freely and decides itself where to count the event (at least I havn't found a way).
+Although you cannot specify more counters that are available on your system as
+LIKWID limits it, perf_event might schedule them differently as you think, e.g.
+the `instructions` event of perf_event does not always use the fixed-purpose counter
+that counts only instructions but uses a general-purpose counter for that. If you
+have specified additional events that *have to* use the general-purpose counters,
+perf_event might multiplex the events on the general-purpose counters (commonly no
+problem but in rare cases the counts might be off a little).
+
 ## Using LIKWID's information with perf
 The great commandline tool for perf_event is `perf`. It provides a set of pre-
 defined events but it is also possible to add raw events. If you want to measure
