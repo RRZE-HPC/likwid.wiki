@@ -55,6 +55,7 @@
         - [[Intel Xeon Phi (KNL)|KNL]]
         - [[Intel Skylake X|SkylakeSP]]
     - ARM
+        - [[ARM A15|ARM A15]]
         - [[ARM A57|ARM A57]]
 
 - Tutorials
