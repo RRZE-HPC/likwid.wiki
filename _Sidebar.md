@@ -54,6 +54,8 @@
         - [[Intel Skylake|Skylake]]
         - [[Intel Xeon Phi (KNL)|KNL]]
         - [[Intel Skylake X|SkylakeSP]]
+    - ARM
+        - [[ARM A57|ARM A57]]
 
 - Tutorials
     - [[Starting with LIKWID|TutorialStart]]
