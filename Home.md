@@ -1,5 +1,5 @@
 
-<div align=center><img src="https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/images/likwid-logo.png" alt="LIKWID logo" width="150px"/></div>
+<div align=center><img src="https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/images/likwid-logo.png" alt="LIKWID logo" width="150px"/><br><a href=https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/images/likwid-logo.png>[PNG]</a><a href=https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/images/likwid-logo.svg>[SVG]</a><a href=https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/images/likwid-logo.pdf>[PDF]</a></div>
 
 # Download
 <a href=ftp://ftp.fau.de/mirrors/likwid/>FTP server of University Erlangen-Nuremberg</a>
