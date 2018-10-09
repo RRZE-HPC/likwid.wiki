@@ -89,7 +89,8 @@ triad_mem
 In order to specify the number of threads and where these threads should be
 placed we already used the term "thread domain." A thread domain is a number of
 threads sharing a topological entity. This can be a socket or a shared cache or
-a NUMA domain.
+a NUMA domain. Note that if hyper-threading (i.e., simultaneous multi-threading) is enabled, 
+the numbering within a domain is compact. This means that SMT threads are numbered consecutively within a core (in contrast to the default behavior of other tools, such as `likwid-pin`).
 
 To get a list of thread domains call:
 
