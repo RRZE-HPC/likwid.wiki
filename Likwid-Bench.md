@@ -3,14 +3,14 @@
 ## Introduction
 
 likwid-bench is a benchmarking application together with a framework to enable
-rapid prototyping of multi-threaded assembly kernels. Adding a new benchmark is
-nothing more than to create a simple text file and recompile. The framework
-cares for threaded execution and pinning, data allocation and placement, time
+rapid prototyping of multi-threaded assembly kernels. Adding a new benchmark amounts 
+to creating a simple text file and recompiling. The framework
+takes care of threaded execution and pinning, data allocation and placement, time
 measurement and result presentation.
 
 ## Build
 
-Because likwid-bench uses x86-64 instructions in its benchmark kernels. In order to build it on a 32 bit machine, you have to set the `COMPILER` option in `config.mk` to `GCCX86`. To build it call:
+Likwid-bench uses x86-64 instructions in its benchmark kernels. In order to build it on a 32 bit machine, you have to set the `COMPILER` option in `config.mk` to `GCCX86`. To build it call:
 
 ```
 make likwid-bench
@@ -18,13 +18,13 @@ make likwid-bench
 
 ## Limitiations
 
-likwid-bench supports up to 38 streams. Also notice that at the moment only
-plains streams are supported. This makes it not possible to emulate the
-behavior of multi dimensional data structures with their spatial locality. 
+likwid-bench supports up to 38 streams. Also note that at the moment only
+plain (one-dimensional) streams are supported. This makes it impossible to emulate the
+behavior of multi-dimensional data structures. 
 
 ## Usage
 
-likwid-bench out of the box has already a bunch of kernels included. You can
+likwid-bench comes with a bunch of kernels included. You can
 use it as a basic bandwidth benchmarking tool.
 
 You can get a help message with
@@ -33,7 +33,7 @@ You can get a help message with
 $ likwid-bench -h
 ```
 
-A list with all available benchmark kernels is available when calling:
+A list with all available benchmark kernels is available with:
 
 ```
 $ likwid-bench -a
@@ -41,9 +41,9 @@ $ likwid-bench -a
 
 You have to specify a benchmark kernel you want to use. This kernel will
 operate on a number of streams. Streams are one dimensional arrays (or
-vectors). Lets assume you only use one workgroup (thread group), then all
+vectors). Let's assume you only use one workgroup (thread group), then all
 threads of a workgroup will divide the stream in portions and every thread will
-update its fraction of the total vector.
+update its part of the total vector.
 
 Each assembly kernel has a number of properties.
 These are:
@@ -64,11 +64,11 @@ Bytes: 16
 Data Type: Double precision float
 ```
 
-You have to specify how many threads you want to use, where these threads should be placed and how large the total data set should be. Per default the memory is allocated in the same domain as the threads
-are running in, optionally you can place the memory in another domain. All vectors are per default page aligned.
+When running a benchmark, you have to specify how many threads you want to use, where these threads should be placed and how large the total data set should be. Per default the memory is allocated in the same domain as the threads
+are running in; optionally you can place the memory in another domain. All vectors are page aligned by default.
 
-Lets try some examples to illustrate this.
-Get the default list of benchmark kernels (only a excerpt):
+Let's try some examples to illustrate this.
+Get the default list of benchmark kernels (output shortened):
 
 ```
 $ likwid-bench -a
@@ -87,9 +87,10 @@ triad_mem
 ```
 
 In order to specify the number of threads and where these threads should be
-placed we already used the term thread domain. A thread domain is a number of
+placed we already used the term "thread domain." A thread domain is a number of
 threads sharing a topological entity. This can be a socket or a shared cache or
-a NUMA domain.
+a NUMA domain. Note that if hyper-threading (i.e., simultaneous multi-threading) is enabled, 
+the numbering within a domain is compact. This means that SMT threads are numbered consecutively within a core (in contrast to the default behavior of other tools, such as `likwid-pin`).
 
 To get a list of thread domains call:
 
@@ -108,7 +109,7 @@ Domain 3:
 
 This a machine with two sockets and six CPUs per socket. There is a shared L3 cache which is
 equivalent to the socket domains. There are two socket groups S0 and S1 and two
-cache groups C0 and C1. Depending on a UMA or NUMA system, you have either one memory domain M0 covering all CPUs or two memory domains M0 and M1 similar to S0 and S1. Starting with Intel Haswell EP there can be more memory domains than socket domains if Cluster-on-Die is enabled. This splits up a socket in two memory domains.
+cache groups C0 and C1. Depending on whether it is a UMA or NUMA system, you have either one memory domain M0 covering all CPUs or two memory domains M0 and M1 similar to S0 and S1. Some processors have more memory domains than socket domains (for example, on Intel Xeons with Cluster-on-Die [or sub-NUMA clustering] enabled or on AMD Epyc). This splits up a socket in two or more memory domains.
 
 The simplest form to run a benchmark is:
 
@@ -146,15 +147,15 @@ Cycles per cacheline:	1.558316
 --------------------------------------------------------------------------------
 ```
 
-This example used the `copy` kernel and run it on socket 1 with all threads
-available there. The working set size is set to 100 kB (Unit can be either kB, KB,
-MB or GB). You get a output where the streams are placed, how the threads are
-pinned and and on what part of the vector each thread operates. The amount of iterations is determined automatically before running the actual benchmark to run the benchmark at least for one second.
+This example uses the `copy` kernel and runs it on socket 1 with all threads
+available there. The working set size is set to 100 kB (the unit can be either kB, KB,
+MB or GB). You get diagnostic output about where the streams are placed, how the threads are
+pinned and and on what part of the vector each thread operates. The number of iterations is determined automatically before running the actual benchmark so that the runtime is at least one second.
 
-The result section contains following outputs:
-- `Cycles`: The cycles are measurements with the `RDTSC` instruction. On modern processors with Turbo mode the RDTSC clock is invariant. This means that it can be different from the actual clock. To make the cycles metrics meaningful you have to fix the frequency to the nominal frequency.
+The result section contains the following output:
+- `Cycles`: The cycles are measurements with the `RDTSC` instruction. On modern processors with Turbo mode the RDTSC clock is invariant. This means that it can be different from the actual clock frequency. To make the cycle metrics meaningful you have to fix the frequency to the nominal frequency.
 - `CPU Clock`: The CPU frequency at startup
-- `Cycle clock`: The frequency used to count the invariant `RDTSC` cycles. By comparing this value with `CPU Clock` you can see if the CPU frequency is fixed to something different than the invariant cycle counters
+- `Cycle clock`: The frequency used to count the invariant `RDTSC` cycles. By comparing this value with `CPU Clock` you can see if the CPU frequency is different from the invariant (base) frequency.
 - `Time`: Runtime of the benchmark determined using the `Cycles` and `Cycle clock` values.
 - `Iterations`: Sum of iterations performed by all threads
 - `Iterations per thread`: Executions of the inner loop performed by each thread
@@ -175,7 +176,7 @@ The result section contains following outputs:
 - `Instructions`: Amount of instructions executed during the benchmark. This contains only the instructions of the assembly kernel and is a calculated value.
 - `UOPs`: Amount of micro-ops executed during the benchmark. This contains only the instructions of the assembly kernel and is a calculated value.
 
-Let try a single threaded example with the stream benchmark in L1 cache:
+Let's try a single threaded example with the stream benchmark in L1 cache:
 
 ```
 $ likwid-bench  -t stream -w S1:20kB:1
@@ -287,8 +288,8 @@ Cycles per cacheline:	23.086132
 --------------------------------------------------------------------------------
 ```
 
-This example runs the copy kernel on two threads per socket but overrides the default setting with placing all vectors in the socket 0 domain. Notice that you either specify no stream arguments or all stream arguments. This means that if your kernel operated on two stream you have to specify two streams in the
-optional memory arguments. The syntax is `<domain>:<size>:[<threads>](<threads>]`)-<stream-id>:<domain>:<offset>,<stream-id>:...`. You can offset the array by a multiple of type. If the kernel operated on doubles you can offset the array by a multiple of `sizeof(double)`. Notice that this offset is also checked against the stride of the loop. Offsetting can be of advantage if you think you have associativity problems.
+This example runs the copy kernel on two threads per socket but overrides the default setting with placing all vectors in the socket 0 domain. Note that you either specify no stream arguments or all stream arguments. This means that if your kernel operates on two streams you have to specify two streams in the
+optional memory arguments. The syntax is `<domain>:<size>:[<threads>](<threads>]`)-<stream-id>:<domain>:<offset>,<stream-id>:...`. You can offset the array by a multiple of type, i.e., if the kernel operates on doubles you can offset the array by a multiple of `sizeof(double)`. Notice that this offset is also checked against the stride of the loop. Offsetting can be of advantage if you think you have cache associativity problems (thrashing).
 
 Of course this is not too smart on a NUMA machine. If placing the data correctly and using all threads with the kernel employing non-temporal stores, you get the peak memory bandwidth of this system:
 
