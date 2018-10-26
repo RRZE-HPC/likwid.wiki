@@ -13,18 +13,44 @@ Not all performance groups can be tested for accuracy. We don't have a test appl
 
 | Group | Tests |
 |-------|-------|
+| FLOPS_DP | triad_sse |
 | FLOPS_SP | ddot_sp_sse, triad_sp_avx512, sum_sp_avx512, daxpy_sp_avx512, sum_sp_sse, sum_sp, ddot_sp_avx, triad_sp, ddot_sp_avx512, stream_sp_avx512, stream_sp_sse, ddot_sp, stream_sp, sum_sp_avx, triad_sp_avx, triad_sp_sse, daxpy_sp, daxpy_sp_avx, daxpy_sp_sse, stream_sp_avx |
-| FLOPS_AVX | daxpy_avx, ddot_avx512, stream_avx512, sum_avx, triad_avx, stream_avx, daxpy_avx512, ddot_avx, triad_avx512, sum_avx512 |
-| CLOCK | load, daxpy, stream, ddot, triad, copy, store |
-| BRANCH | load, triad, copy, store, stream |
 | MEM | load, load_avx512, triad_sse, stream, load_avx, copy_mem_avx, ddot, store_mem_avx, ddot_mem_avx, copy_sse, load_sse, stream_avx512, triad_avx, stream_avx, copy_avx, daxpy, store, stream_sse, triad_mem_avx, store_avx, daxpy_avx512, daxpy_sse, copy, triad_avx512, store_avx512, store_sse, daxpy_avx, ddot_avx512, daxpy_mem_avx, ddot_sse, copy_avx512, triad, ddot_avx, stream_mem_avx |
 | L3 | load, copy, stream, ddot, triad, daxpy, store |
 | L2 | load, copy, stream, ddot, triad, daxpy, store |
+| DATA | triad, copy, stream, store |
+| FLOPS_AVX | daxpy_avx, ddot_avx512, stream_avx512, sum_avx, triad_avx, stream_avx, daxpy_avx512, ddot_avx, triad_avx512, sum_avx512 |
+| CLOCK | load, daxpy, stream, ddot, triad, copy, store |
+| BRANCH | load, triad, copy, store, stream |
 | UOPS | triad, daxpy, ddot, stream |
 
 
 ## Information about the pictures
 For memory bandwidth accuracy tests, the result of likwid-bench needs to be scaled to represent the real values. The reason is traffic caused by write-allocates (the store operation on a cache line that is not present at the L1 cache must be loaded first before the store operation can complete). In these cases, the figures contain three curves, the original output of likwid-bench, the scaled version and the derived metrics of likwid-perfctr measurements.
+
+### Verification of Group FLOPS_DP
+
+#### Verification of Group FLOPS_DP with Test triad_sse
+
+
+Benchmark performed with data sizes: 12kB, 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 12kB and so on.
+
+
+
+![skylakeX_FLOPS_DP_triad_sse](./images/accuracy/skylakeX/FLOPS_DP_triad_sse.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 4051.00 | 4051.08 | 0.00% | 4055.00 | 4055.90 | 0.02% | 3980.60 | 3981.11 | 0.01% |
+| 24kB | 3930.00 | 3930.02 | 0.00% | 4072.00 | 4072.93 | 0.02% | 4017.00 | 4017.70 | 0.02% |
+| 128kB | 2803.00 | 2803.12 | 0.00% | 2799.00 | 2799.79 | 0.03% | 2796.70 | 2797.16 | 0.02% |
+| 2MB | 1527.00 | 1527.06 | 0.00% | 1526.00 | 1526.98 | 0.06% | 1533.20 | 1533.77 | 0.04% |
+| 1GB | 788.00 | 788.02 | 0.00% | 787.00 | 787.98 | 0.13% | 789.10 | 789.72 | 0.08% |
+
 
 ### Verification of Group FLOPS_SP
 
@@ -43,10 +69,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 7153.00 | 0.00 | -100.00% | 7153.00 | 0.00 | -100.00% | 7132.40 | 0.00 | -100.00% |
-| 128kB | 6525.00 | 0.00 | -100.00% | 6525.00 | 0.00 | -100.00% | 6585.40 | 0.00 | -100.00% |
-| 2MB | 5625.00 | 0.00 | -100.00% | 5625.00 | 0.00 | -100.00% | 5633.70 | 0.00 | -100.00% |
-| 1GB | 2894.00 | 0.00 | -100.00% | 2894.00 | 0.00 | -100.00% | 2906.60 | 0.00 | -100.00% |
+| 24kB | 7134.00 | 7133.98 | 0.00% | 7149.00 | 7149.87 | 0.01% | 7142.90 | 7143.17 | 0.00% |
+| 128kB | 6621.00 | 6621.01 | 0.00% | 6623.00 | 6623.92 | 0.01% | 6564.60 | 6565.08 | 0.01% |
+| 2MB | 5625.00 | 5625.12 | 0.00% | 5634.00 | 5634.95 | 0.02% | 5631.20 | 5631.85 | 0.01% |
+| 1GB | 2841.00 | 2841.15 | 0.01% | 2850.00 | 2850.83 | 0.03% | 2836.90 | 2837.35 | 0.02% |
 
 
 #### Verification of Group FLOPS_SP with Test triad_sp_avx512
@@ -64,10 +90,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 34485.00 | 0.00 | -100.00% | 34485.00 | 0.00 | -100.00% | 34668.20 | 0.00 | -100.00% |
-| 128kB | 10996.00 | 0.00 | -100.00% | 10996.00 | 0.00 | -100.00% | 10900.10 | 0.00 | -100.00% |
-| 2MB | 3079.00 | 0.00 | -100.00% | 3079.00 | 0.00 | -100.00% | 3073.60 | 0.00 | -100.00% |
-| 1GB | 1526.00 | 0.00 | -100.00% | 1526.00 | 0.00 | -100.00% | 1529.10 | 0.00 | -100.00% |
+| 24kB | 35496.00 | 35496.02 | 0.00% | 34481.00 | 34481.66 | 0.00% | 34955.20 | 34955.43 | 0.00% |
+| 128kB | 10754.00 | 10754.01 | 0.00% | 10928.00 | 10928.94 | 0.01% | 10927.10 | 10927.46 | 0.00% |
+| 2MB | 3066.00 | 3066.05 | 0.00% | 3114.00 | 3114.82 | 0.03% | 3088.90 | 3089.42 | 0.02% |
+| 1GB | 1526.00 | 1526.17 | 0.01% | 1524.00 | 1524.99 | 0.06% | 1524.90 | 1525.46 | 0.04% |
 
 
 #### Verification of Group FLOPS_SP with Test sum_sp_avx512
@@ -85,10 +111,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 39225.00 | 0.00 | -100.00% | 39225.00 | 0.00 | -100.00% | 39599.30 | 0.00 | -100.00% |
-| 128kB | 30581.00 | 0.00 | -100.00% | 30581.00 | 0.00 | -100.00% | 30838.40 | 0.00 | -100.00% |
-| 2MB | 6102.00 | 0.00 | -100.00% | 6102.00 | 0.00 | -100.00% | 6126.30 | 0.00 | -100.00% |
-| 1GB | 3299.00 | 0.00 | -100.00% | 3299.00 | 0.00 | -100.00% | 3284.80 | 0.00 | -100.00% |
+| 24kB | 40574.00 | 40574.04 | 0.00% | 39221.00 | 39221.73 | 0.00% | 39515.20 | 39515.57 | 0.00% |
+| 128kB | 30946.00 | 30945.91 | 0.00% | 30674.00 | 30674.64 | 0.00% | 30751.50 | 30751.72 | 0.00% |
+| 2MB | 6113.00 | 6113.00 | 0.00% | 6366.00 | 6366.72 | 0.01% | 6191.40 | 6191.71 | 0.00% |
+| 1GB | 3254.00 | 3253.99 | 0.00% | 3255.00 | 3255.95 | 0.03% | 3249.00 | 3249.57 | 0.02% |
 
 
 #### Verification of Group FLOPS_SP with Test daxpy_sp_avx512
@@ -106,10 +132,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 41556.00 | 0.00 | -100.00% | 41556.00 | 0.00 | -100.00% | 41434.30 | 0.00 | -100.00% |
-| 128kB | 17430.00 | 0.00 | -100.00% | 17430.00 | 0.00 | -100.00% | 17401.30 | 0.00 | -100.00% |
-| 2MB | 6085.00 | 0.00 | -100.00% | 6085.00 | 0.00 | -100.00% | 6102.50 | 0.00 | -100.00% |
-| 1GB | 3194.00 | 0.00 | -100.00% | 3194.00 | 0.00 | -100.00% | 3199.70 | 0.00 | -100.00% |
+| 24kB | 41300.00 | 41299.91 | 0.00% | 41302.00 | 41302.54 | 0.00% | 41573.00 | 41573.27 | 0.00% |
+| 128kB | 17260.00 | 17260.06 | 0.00% | 17208.00 | 17208.91 | 0.01% | 17314.70 | 17315.22 | 0.00% |
+| 2MB | 6103.00 | 6103.09 | 0.00% | 6169.00 | 6169.94 | 0.02% | 6138.50 | 6139.02 | 0.01% |
+| 1GB | 3175.00 | 3175.05 | 0.00% | 3142.00 | 3142.83 | 0.03% | 3161.20 | 3161.65 | 0.01% |
 
 
 #### Verification of Group FLOPS_SP with Test sum_sp_sse
@@ -127,10 +153,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 9559.00 | 0.00 | -100.00% | 9559.00 | 0.00 | -100.00% | 9559.90 | 0.00 | -100.00% |
-| 128kB | 8545.00 | 0.00 | -100.00% | 8545.00 | 0.00 | -100.00% | 8545.10 | 0.00 | -100.00% |
-| 2MB | 5950.00 | 0.00 | -100.00% | 5950.00 | 0.00 | -100.00% | 5940.10 | 0.00 | -100.00% |
-| 1GB | 3115.00 | 0.00 | -100.00% | 3115.00 | 0.00 | -100.00% | 3068.90 | 0.00 | -100.00% |
+| 24kB | 9561.00 | 9561.30 | 0.00% | 9560.00 | 9560.75 | 0.01% | 9559.40 | 9559.97 | 0.01% |
+| 128kB | 8545.00 | 8545.00 | 0.00% | 8546.00 | 8546.94 | 0.01% | 8545.50 | 8545.83 | 0.00% |
+| 2MB | 5955.00 | 5955.11 | 0.00% | 5968.00 | 5968.94 | 0.02% | 5954.80 | 5955.33 | 0.01% |
+| 1GB | 3141.00 | 3141.20 | 0.01% | 3005.00 | 3005.98 | 0.03% | 3044.70 | 3045.24 | 0.02% |
 
 
 #### Verification of Group FLOPS_SP with Test sum_sp
@@ -148,10 +174,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 2396.00 | 0.00 | -100.00% | 2396.00 | 0.00 | -100.00% | 2395.90 | 0.00 | -100.00% |
-| 128kB | 2395.00 | 0.00 | -100.00% | 2395.00 | 0.00 | -100.00% | 2394.90 | 0.00 | -100.00% |
-| 2MB | 2394.00 | 0.00 | -100.00% | 2394.00 | 0.00 | -100.00% | 2393.80 | 0.00 | -100.00% |
-| 1GB | 1794.00 | 0.00 | -100.00% | 1794.00 | 0.00 | -100.00% | 1845.60 | 0.00 | -100.00% |
+| 24kB | 2396.00 | 2395.98 | 0.00% | 2395.00 | 2395.95 | 0.04% | 2395.80 | 2396.21 | 0.02% |
+| 128kB | 2395.00 | 2395.07 | 0.00% | 2394.00 | 2394.88 | 0.04% | 2394.90 | 2395.24 | 0.01% |
+| 2MB | 2394.00 | 2394.19 | 0.01% | 2394.00 | 2394.62 | 0.03% | 2394.00 | 2394.43 | 0.02% |
+| 1GB | 1863.00 | 1862.99 | 0.00% | 1837.00 | 1837.95 | 0.05% | 1847.30 | 1847.81 | 0.03% |
 
 
 #### Verification of Group FLOPS_SP with Test ddot_sp_avx
@@ -169,10 +195,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 19255.00 | 0.00 | -100.00% | 19255.00 | 0.00 | -100.00% | 19276.60 | 0.00 | -100.00% |
-| 128kB | 17564.00 | 0.00 | -100.00% | 17564.00 | 0.00 | -100.00% | 17545.00 | 0.00 | -100.00% |
-| 2MB | 6240.00 | 0.00 | -100.00% | 6240.00 | 0.00 | -100.00% | 6158.50 | 0.00 | -100.00% |
-| 1GB | 3225.00 | 0.00 | -100.00% | 3225.00 | 0.00 | -100.00% | 3231.20 | 0.00 | -100.00% |
+| 24kB | 19415.00 | 19415.16 | 0.00% | 19252.00 | 19252.73 | 0.00% | 19312.00 | 19312.42 | 0.00% |
+| 128kB | 17533.00 | 17532.97 | 0.00% | 17524.00 | 17524.73 | 0.00% | 17539.00 | 17539.39 | 0.00% |
+| 2MB | 6290.00 | 6290.01 | 0.00% | 6098.00 | 6098.79 | 0.01% | 6148.50 | 6148.93 | 0.01% |
+| 1GB | 3226.00 | 3226.03 | 0.00% | 3250.00 | 3250.69 | 0.02% | 3251.50 | 3251.82 | 0.01% |
 
 
 #### Verification of Group FLOPS_SP with Test triad_sp
@@ -190,10 +216,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 2378.00 | 0.00 | -100.00% | 2378.00 | 0.00 | -100.00% | 2377.90 | 0.00 | -100.00% |
-| 128kB | 2368.00 | 0.00 | -100.00% | 2368.00 | 0.00 | -100.00% | 2377.00 | 0.00 | -100.00% |
-| 2MB | 2150.00 | 0.00 | -100.00% | 2150.00 | 0.00 | -100.00% | 2166.30 | 0.00 | -100.00% |
-| 1GB | 1349.00 | 0.00 | -100.00% | 1349.00 | 0.00 | -100.00% | 1361.40 | 0.00 | -100.00% |
+| 24kB | 2378.00 | 2377.99 | 0.00% | 2378.00 | 2378.68 | 0.03% | 2378.00 | 2378.43 | 0.02% |
+| 128kB | 2381.00 | 2381.15 | 0.01% | 2377.00 | 2377.94 | 0.04% | 2376.80 | 2377.49 | 0.03% |
+| 2MB | 2163.00 | 2163.16 | 0.01% | 2175.00 | 2175.89 | 0.04% | 2149.40 | 2149.87 | 0.02% |
+| 1GB | 1350.00 | 1350.01 | 0.00% | 1349.00 | 1349.97 | 0.07% | 1361.70 | 1362.13 | 0.03% |
 
 
 #### Verification of Group FLOPS_SP with Test ddot_sp_avx512
@@ -211,10 +237,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 40718.00 | 0.00 | -100.00% | 40718.00 | 0.00 | -100.00% | 39425.70 | 0.00 | -100.00% |
-| 128kB | 26746.00 | 0.00 | -100.00% | 26746.00 | 0.00 | -100.00% | 26745.60 | 0.00 | -100.00% |
-| 2MB | 6272.00 | 0.00 | -100.00% | 6272.00 | 0.00 | -100.00% | 6286.10 | 0.00 | -100.00% |
-| 1GB | 3450.00 | 0.00 | -100.00% | 3450.00 | 0.00 | -100.00% | 3438.50 | 0.00 | -100.00% |
+| 24kB | 39250.00 | 39249.98 | 0.00% | 40412.00 | 40412.63 | 0.00% | 40015.30 | 40015.53 | 0.00% |
+| 128kB | 26829.00 | 26828.95 | 0.00% | 26385.00 | 26385.83 | 0.00% | 26619.50 | 26620.03 | 0.00% |
+| 2MB | 6121.00 | 6121.04 | 0.00% | 6144.00 | 6144.89 | 0.01% | 6145.40 | 6145.76 | 0.01% |
+| 1GB | 3456.00 | 3456.08 | 0.00% | 3456.00 | 3456.89 | 0.03% | 3458.20 | 3458.65 | 0.01% |
 
 
 #### Verification of Group FLOPS_SP with Test stream_sp_avx512
@@ -232,10 +258,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 44069.00 | 0.00 | -100.00% | 44069.00 | 0.00 | -100.00% | 44070.50 | 0.00 | -100.00% |
-| 128kB | 13588.00 | 0.00 | -100.00% | 13588.00 | 0.00 | -100.00% | 13512.20 | 0.00 | -100.00% |
-| 2MB | 4078.00 | 0.00 | -100.00% | 4078.00 | 0.00 | -100.00% | 4087.10 | 0.00 | -100.00% |
-| 1GB | 1869.00 | 0.00 | -100.00% | 1869.00 | 0.00 | -100.00% | 1874.80 | 0.00 | -100.00% |
+| 24kB | 43997.00 | 43996.95 | 0.00% | 44154.00 | 44154.76 | 0.00% | 44037.00 | 44037.35 | 0.00% |
+| 128kB | 13372.00 | 13371.97 | 0.00% | 13585.00 | 13585.72 | 0.01% | 13542.50 | 13542.82 | 0.00% |
+| 2MB | 4093.00 | 4092.98 | 0.00% | 4091.00 | 4091.89 | 0.02% | 4131.10 | 4131.38 | 0.01% |
+| 1GB | 1875.00 | 1875.10 | 0.01% | 1871.00 | 1871.93 | 0.05% | 1870.90 | 1871.44 | 0.03% |
 
 
 #### Verification of Group FLOPS_SP with Test stream_sp_sse
@@ -253,10 +279,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 2129.00 | 0.00 | -100.00% | 2129.00 | 0.00 | -100.00% | 2129.00 | 0.00 | -100.00% |
-| 128kB | 2130.00 | 0.00 | -100.00% | 2130.00 | 0.00 | -100.00% | 2130.00 | 0.00 | -100.00% |
-| 2MB | 2031.00 | 0.00 | -100.00% | 2031.00 | 0.00 | -100.00% | 2020.00 | 0.00 | -100.00% |
-| 1GB | 1759.00 | 0.00 | -100.00% | 1759.00 | 0.00 | -100.00% | 1743.10 | 0.00 | -100.00% |
+| 24kB | 2129.00 | 2129.06 | 0.00% | 2129.00 | 2129.46 | 0.02% | 2129.00 | 2129.19 | 0.01% |
+| 128kB | 2130.00 | 2130.14 | 0.01% | 2130.00 | 2130.69 | 0.03% | 2130.00 | 2130.40 | 0.02% |
+| 2MB | 2016.00 | 2016.00 | 0.00% | 2034.00 | 2034.98 | 0.05% | 2020.90 | 2021.37 | 0.02% |
+| 1GB | 1758.00 | 1758.08 | 0.00% | 1727.00 | 1727.89 | 0.05% | 1743.90 | 1744.41 | 0.03% |
 
 
 #### Verification of Group FLOPS_SP with Test ddot_sp
@@ -274,10 +300,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 2394.00 | 0.00 | -100.00% | 2394.00 | 0.00 | -100.00% | 2394.00 | 0.00 | -100.00% |
-| 128kB | 2393.00 | 0.00 | -100.00% | 2393.00 | 0.00 | -100.00% | 2393.00 | 0.00 | -100.00% |
-| 2MB | 2368.00 | 0.00 | -100.00% | 2368.00 | 0.00 | -100.00% | 2367.90 | 0.00 | -100.00% |
-| 1GB | 1999.00 | 0.00 | -100.00% | 1999.00 | 0.00 | -100.00% | 1993.10 | 0.00 | -100.00% |
+| 24kB | 2394.00 | 2394.07 | 0.00% | 2394.00 | 2394.93 | 0.04% | 2394.00 | 2394.60 | 0.03% |
+| 128kB | 2393.00 | 2393.06 | 0.00% | 2393.00 | 2393.71 | 0.03% | 2393.00 | 2393.34 | 0.01% |
+| 2MB | 2368.00 | 2367.99 | 0.00% | 2368.00 | 2368.95 | 0.04% | 2367.40 | 2367.88 | 0.02% |
+| 1GB | 1985.00 | 1985.09 | 0.00% | 1983.00 | 1983.90 | 0.05% | 1983.60 | 1984.10 | 0.03% |
 
 
 #### Verification of Group FLOPS_SP with Test stream_sp
@@ -295,10 +321,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 2387.00 | 0.00 | -100.00% | 2387.00 | 0.00 | -100.00% | 2385.90 | 0.00 | -100.00% |
-| 128kB | 2390.00 | 0.00 | -100.00% | 2390.00 | 0.00 | -100.00% | 2389.60 | 0.00 | -100.00% |
-| 2MB | 2373.00 | 0.00 | -100.00% | 2373.00 | 0.00 | -100.00% | 2368.30 | 0.00 | -100.00% |
-| 1GB | 1702.00 | 0.00 | -100.00% | 1702.00 | 0.00 | -100.00% | 1707.50 | 0.00 | -100.00% |
+| 24kB | 2387.00 | 2387.09 | 0.00% | 2386.00 | 2386.93 | 0.04% | 2386.30 | 2386.80 | 0.02% |
+| 128kB | 2390.00 | 2390.03 | 0.00% | 2389.00 | 2389.89 | 0.04% | 2389.60 | 2390.02 | 0.02% |
+| 2MB | 2360.00 | 2359.99 | 0.00% | 2369.00 | 2369.73 | 0.03% | 2358.60 | 2358.99 | 0.02% |
+| 1GB | 1719.00 | 1719.03 | 0.00% | 1726.00 | 1726.94 | 0.05% | 1724.80 | 1725.17 | 0.02% |
 
 
 #### Verification of Group FLOPS_SP with Test sum_sp_avx
@@ -316,10 +342,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 19277.00 | 0.00 | -100.00% | 19277.00 | 0.00 | -100.00% | 19278.50 | 0.00 | -100.00% |
-| 128kB | 18831.00 | 0.00 | -100.00% | 18831.00 | 0.00 | -100.00% | 18816.90 | 0.00 | -100.00% |
-| 2MB | 6108.00 | 0.00 | -100.00% | 6108.00 | 0.00 | -100.00% | 6115.00 | 0.00 | -100.00% |
-| 1GB | 3135.00 | 0.00 | -100.00% | 3135.00 | 0.00 | -100.00% | 3190.00 | 0.00 | -100.00% |
+| 24kB | 19379.00 | 19378.96 | 0.00% | 19275.00 | 19275.82 | 0.00% | 19298.40 | 19298.68 | 0.00% |
+| 128kB | 18775.00 | 18774.92 | 0.00% | 18791.00 | 18791.88 | 0.00% | 18820.80 | 18821.20 | 0.00% |
+| 2MB | 6133.00 | 6133.09 | 0.00% | 6454.00 | 6454.64 | 0.01% | 6234.20 | 6234.62 | 0.01% |
+| 1GB | 3151.00 | 3151.13 | 0.00% | 3128.00 | 3128.92 | 0.03% | 3134.70 | 3135.30 | 0.02% |
 
 
 #### Verification of Group FLOPS_SP with Test triad_sp_avx
@@ -337,10 +363,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 17944.00 | 0.00 | -100.00% | 17944.00 | 0.00 | -100.00% | 17944.40 | 0.00 | -100.00% |
-| 128kB | 9448.00 | 0.00 | -100.00% | 9448.00 | 0.00 | -100.00% | 9476.20 | 0.00 | -100.00% |
-| 2MB | 3067.00 | 0.00 | -100.00% | 3067.00 | 0.00 | -100.00% | 3071.10 | 0.00 | -100.00% |
-| 1GB | 1637.00 | 0.00 | -100.00% | 1637.00 | 0.00 | -100.00% | 1639.60 | 0.00 | -100.00% |
+| 24kB | 17945.00 | 17944.92 | 0.00% | 17941.00 | 17941.89 | 0.00% | 17943.90 | 17944.37 | 0.00% |
+| 128kB | 9462.00 | 9462.06 | 0.00% | 9499.00 | 9499.93 | 0.01% | 9474.70 | 9475.28 | 0.01% |
+| 2MB | 3065.00 | 3065.07 | 0.00% | 3121.00 | 3121.81 | 0.03% | 3092.40 | 3092.76 | 0.01% |
+| 1GB | 1633.00 | 1633.05 | 0.00% | 1633.00 | 1633.95 | 0.06% | 1634.60 | 1635.08 | 0.03% |
 
 
 #### Verification of Group FLOPS_SP with Test triad_sp_sse
@@ -358,10 +384,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 7913.00 | 0.00 | -100.00% | 7913.00 | 0.00 | -100.00% | 8032.20 | 0.00 | -100.00% |
-| 128kB | 5590.00 | 0.00 | -100.00% | 5590.00 | 0.00 | -100.00% | 5595.40 | 0.00 | -100.00% |
-| 2MB | 3044.00 | 0.00 | -100.00% | 3044.00 | 0.00 | -100.00% | 3055.10 | 0.00 | -100.00% |
-| 1GB | 1589.00 | 0.00 | -100.00% | 1589.00 | 0.00 | -100.00% | 1587.10 | 0.00 | -100.00% |
+| 24kB | 8161.00 | 8161.02 | 0.00% | 8145.00 | 8145.91 | 0.01% | 8035.70 | 8036.06 | 0.00% |
+| 128kB | 5591.00 | 5591.00 | 0.00% | 5590.00 | 5590.80 | 0.01% | 5596.60 | 5596.97 | 0.01% |
+| 2MB | 3130.00 | 3129.98 | 0.00% | 3223.00 | 3223.71 | 0.02% | 3137.00 | 3137.41 | 0.01% |
+| 1GB | 1588.00 | 1588.05 | 0.00% | 1584.00 | 1584.98 | 0.06% | 1583.90 | 1584.36 | 0.03% |
 
 
 #### Verification of Group FLOPS_SP with Test daxpy_sp
@@ -379,10 +405,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 2385.00 | 0.00 | -100.00% | 2385.00 | 0.00 | -100.00% | 2385.00 | 0.00 | -100.00% |
-| 128kB | 2392.00 | 0.00 | -100.00% | 2392.00 | 0.00 | -100.00% | 2392.30 | 0.00 | -100.00% |
-| 2MB | 2393.00 | 0.00 | -100.00% | 2393.00 | 0.00 | -100.00% | 2393.30 | 0.00 | -100.00% |
-| 1GB | 2043.00 | 0.00 | -100.00% | 2043.00 | 0.00 | -100.00% | 2050.00 | 0.00 | -100.00% |
+| 24kB | 2385.00 | 2385.04 | 0.00% | 2385.00 | 2385.98 | 0.04% | 2384.70 | 2385.19 | 0.02% |
+| 128kB | 2393.00 | 2393.06 | 0.00% | 2392.00 | 2392.89 | 0.04% | 2392.10 | 2392.71 | 0.03% |
+| 2MB | 2393.00 | 2393.11 | 0.00% | 2393.00 | 2393.94 | 0.04% | 2393.10 | 2393.68 | 0.02% |
+| 1GB | 2110.00 | 2110.01 | 0.00% | 2111.00 | 2111.83 | 0.04% | 2093.70 | 2094.07 | 0.02% |
 
 
 #### Verification of Group FLOPS_SP with Test daxpy_sp_avx
@@ -400,10 +426,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 21123.00 | 0.00 | -100.00% | 21123.00 | 0.00 | -100.00% | 21121.90 | 0.00 | -100.00% |
-| 128kB | 16307.00 | 0.00 | -100.00% | 16307.00 | 0.00 | -100.00% | 16280.40 | 0.00 | -100.00% |
-| 2MB | 6218.00 | 0.00 | -100.00% | 6218.00 | 0.00 | -100.00% | 6149.70 | 0.00 | -100.00% |
-| 1GB | 3102.00 | 0.00 | -100.00% | 3102.00 | 0.00 | -100.00% | 3068.30 | 0.00 | -100.00% |
+| 24kB | 21117.00 | 21117.01 | 0.00% | 21122.00 | 21122.74 | 0.00% | 21122.10 | 21122.59 | 0.00% |
+| 128kB | 16260.00 | 16260.00 | 0.00% | 16302.00 | 16302.76 | 0.00% | 16272.40 | 16272.66 | 0.00% |
+| 2MB | 6157.00 | 6157.01 | 0.00% | 6126.00 | 6126.92 | 0.02% | 6166.60 | 6167.24 | 0.01% |
+| 1GB | 2996.00 | 2996.05 | 0.00% | 3035.00 | 3035.81 | 0.03% | 3004.10 | 3004.55 | 0.02% |
 
 
 #### Verification of Group FLOPS_SP with Test daxpy_sp_sse
@@ -421,10 +447,10 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 12485.00 | 0.00 | -100.00% | 12485.00 | 0.00 | -100.00% | 12484.60 | 0.00 | -100.00% |
-| 128kB | 8641.00 | 0.00 | -100.00% | 8641.00 | 0.00 | -100.00% | 8631.30 | 0.00 | -100.00% |
-| 2MB | 5723.00 | 0.00 | -100.00% | 5723.00 | 0.00 | -100.00% | 5728.00 | 0.00 | -100.00% |
-| 1GB | 2729.00 | 0.00 | -100.00% | 2729.00 | 0.00 | -100.00% | 2777.10 | 0.00 | -100.00% |
+| 24kB | 12486.00 | 12485.99 | 0.00% | 12484.00 | 12484.90 | 0.01% | 12485.10 | 12485.51 | 0.00% |
+| 128kB | 8633.00 | 8633.03 | 0.00% | 8632.00 | 8632.95 | 0.01% | 8629.90 | 8630.37 | 0.01% |
+| 2MB | 5730.00 | 5730.01 | 0.00% | 5767.00 | 5767.84 | 0.01% | 5752.30 | 5752.58 | 0.00% |
+| 1GB | 2899.00 | 2899.05 | 0.00% | 2894.00 | 2894.94 | 0.03% | 2883.90 | 2884.38 | 0.02% |
 
 
 #### Verification of Group FLOPS_SP with Test stream_sp_avx
@@ -442,481 +468,34 @@ The table contains the values after scaling the original values up using the sca
 
 | Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 23534.00 | 0.00 | -100.00% | 23534.00 | 0.00 | -100.00% | 23565.50 | 0.00 | -100.00% |
-| 128kB | 13141.00 | 0.00 | -100.00% | 13141.00 | 0.00 | -100.00% | 13131.40 | 0.00 | -100.00% |
-| 2MB | 4073.00 | 0.00 | -100.00% | 4073.00 | 0.00 | -100.00% | 4078.20 | 0.00 | -100.00% |
-| 1GB | 2135.00 | 0.00 | -100.00% | 2135.00 | 0.00 | -100.00% | 2136.00 | 0.00 | -100.00% |
-
-
-### Verification of Group FLOPS_AVX
-
-#### Verification of Group FLOPS_AVX with Test daxpy_avx
-
-
-Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
-
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
-
-
-
-![skylakeX_FLOPS_AVX_daxpy_avx](./images/accuracy/skylakeX/FLOPS_AVX_daxpy_avx.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 12270.00 | 12270.05 | 0.00% | 12268.00 | 12268.83 | 0.01% | 12271.30 | 12271.76 | 0.00% |
-| 128kB | 8097.00 | 8096.99 | 0.00% | 8061.00 | 8061.68 | 0.01% | 8085.30 | 8085.69 | 0.00% |
-| 2MB | 3044.00 | 3044.00 | 0.00% | 3065.00 | 3065.83 | 0.03% | 3058.20 | 3058.67 | 0.02% |
-| 1GB | 1546.00 | 1546.02 | 0.00% | 1547.00 | 1547.81 | 0.05% | 1545.60 | 1546.06 | 0.03% |
-
-
-#### Verification of Group FLOPS_AVX with Test ddot_avx512
-
-
-Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
-
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
-
-
-
-![skylakeX_FLOPS_AVX_ddot_avx512](./images/accuracy/skylakeX/FLOPS_AVX_ddot_avx512.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 29679.00 | 29678.97 | 0.00% | 30429.00 | 30429.63 | 0.00% | 29821.70 | 29822.07 | 0.00% |
-| 128kB | 13106.00 | 13105.94 | 0.00% | 13210.00 | 13210.82 | 0.01% | 13133.80 | 13134.34 | 0.00% |
-| 2MB | 3063.00 | 3063.01 | 0.00% | 3094.00 | 3094.76 | 0.02% | 3083.60 | 3083.97 | 0.01% |
-| 1GB | 1721.00 | 1720.99 | 0.00% | 1722.00 | 1722.86 | 0.05% | 1721.70 | 1722.08 | 0.02% |
-
-
-#### Verification of Group FLOPS_AVX with Test stream_avx512
-
-
-Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
-
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
-
-
-
-![skylakeX_FLOPS_AVX_stream_avx512](./images/accuracy/skylakeX/FLOPS_AVX_stream_avx512.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 22043.00 | 22043.01 | 0.00% | 21950.00 | 21950.86 | 0.00% | 21974.20 | 21974.56 | 0.00% |
-| 128kB | 6790.00 | 6790.09 | 0.00% | 6658.00 | 6658.86 | 0.01% | 6739.00 | 6739.40 | 0.01% |
-| 2MB | 2036.00 | 2035.99 | 0.00% | 2051.00 | 2051.76 | 0.04% | 2044.70 | 2044.95 | 0.01% |
-| 1GB | 940.00 | 940.14 | 0.01% | 938.00 | 938.92 | 0.10% | 940.10 | 940.68 | 0.06% |
-
-
-#### Verification of Group FLOPS_AVX with Test sum_avx
-
-
-Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
-
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
-
-
-
-![skylakeX_FLOPS_AVX_sum_avx](./images/accuracy/skylakeX/FLOPS_AVX_sum_avx.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 16548.00 | 16547.99 | 0.00% | 16560.00 | 16560.60 | 0.00% | 16435.90 | 16436.24 | 0.00% |
-| 128kB | 8509.00 | 8509.01 | 0.00% | 8545.00 | 8545.93 | 0.01% | 8523.90 | 8524.40 | 0.01% |
-| 2MB | 3061.00 | 3061.01 | 0.00% | 3054.00 | 3054.94 | 0.03% | 3130.20 | 3130.59 | 0.01% |
-| 1GB | 1591.00 | 1591.05 | 0.00% | 1595.00 | 1595.93 | 0.06% | 1589.70 | 1590.20 | 0.03% |
-
-
-#### Verification of Group FLOPS_AVX with Test triad_avx
-
-
-Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
-
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
-
-
-
-![skylakeX_FLOPS_AVX_triad_avx](./images/accuracy/skylakeX/FLOPS_AVX_triad_avx.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 9141.00 | 9141.06 | 0.00% | 9092.00 | 9092.91 | 0.01% | 9110.40 | 9110.88 | 0.01% |
-| 128kB | 4785.00 | 4785.11 | 0.00% | 4789.00 | 4789.91 | 0.02% | 4800.70 | 4801.27 | 0.01% |
-| 2MB | 1525.00 | 1525.06 | 0.00% | 1528.00 | 1528.98 | 0.06% | 1533.60 | 1534.17 | 0.04% |
-| 1GB | 804.00 | 804.01 | 0.00% | 803.00 | 803.82 | 0.10% | 809.60 | 809.95 | 0.04% |
-
-
-#### Verification of Group FLOPS_AVX with Test stream_avx
-
-
-Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
-
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
-
-
-
-![skylakeX_FLOPS_AVX_stream_avx](./images/accuracy/skylakeX/FLOPS_AVX_stream_avx.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 11877.00 | 11877.00 | 0.00% | 11756.00 | 11756.76 | 0.01% | 11793.60 | 11793.92 | 0.00% |
-| 128kB | 6540.00 | 6540.04 | 0.00% | 6584.00 | 6584.84 | 0.01% | 6561.80 | 6562.41 | 0.01% |
-| 2MB | 2033.00 | 2033.04 | 0.00% | 2036.00 | 2036.95 | 0.05% | 2037.00 | 2037.53 | 0.03% |
-| 1GB | 1063.00 | 1063.00 | 0.00% | 1059.00 | 1059.98 | 0.09% | 1060.50 | 1061.01 | 0.05% |
-
-
-#### Verification of Group FLOPS_AVX with Test daxpy_avx512
-
-
-Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
-
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
-
-
-
-![skylakeX_FLOPS_AVX_daxpy_avx512](./images/accuracy/skylakeX/FLOPS_AVX_daxpy_avx512.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 23553.00 | 23553.06 | 0.00% | 23553.00 | 23553.84 | 0.00% | 23538.10 | 23538.43 | 0.00% |
-| 128kB | 8689.00 | 8689.01 | 0.00% | 8712.00 | 8712.95 | 0.01% | 8704.10 | 8704.40 | 0.00% |
-| 2MB | 3069.00 | 3069.03 | 0.00% | 3071.00 | 3071.93 | 0.03% | 3055.20 | 3055.51 | 0.01% |
-| 1GB | 1584.00 | 1584.02 | 0.00% | 1586.00 | 1586.74 | 0.05% | 1583.90 | 1584.28 | 0.02% |
-
-
-#### Verification of Group FLOPS_AVX with Test ddot_avx
-
-
-Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
-
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
-
-
-
-![skylakeX_FLOPS_AVX_ddot_avx](./images/accuracy/skylakeX/FLOPS_AVX_ddot_avx.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 15228.00 | 15227.99 | 0.00% | 15221.00 | 15221.62 | 0.00% | 15221.90 | 15222.23 | 0.00% |
-| 128kB | 7812.00 | 7812.01 | 0.00% | 7805.00 | 7805.83 | 0.01% | 7804.10 | 7804.45 | 0.00% |
-| 2MB | 3048.00 | 3048.08 | 0.00% | 3047.00 | 3047.81 | 0.03% | 3080.10 | 3080.44 | 0.01% |
-| 1GB | 1646.00 | 1646.00 | 0.00% | 1645.00 | 1645.92 | 0.06% | 1651.70 | 1652.15 | 0.03% |
-
-
-#### Verification of Group FLOPS_AVX with Test triad_avx512
-
-
-Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
-
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
-
-
-
-![skylakeX_FLOPS_AVX_triad_avx512](./images/accuracy/skylakeX/FLOPS_AVX_triad_avx512.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 17424.00 | 17424.04 | 0.00% | 17425.00 | 17425.75 | 0.00% | 17466.00 | 17466.34 | 0.00% |
-| 128kB | 5519.00 | 5519.00 | 0.00% | 5494.00 | 5494.92 | 0.02% | 5467.70 | 5468.17 | 0.01% |
-| 2MB | 1598.00 | 1598.10 | 0.01% | 1551.00 | 1551.97 | 0.06% | 1540.80 | 1541.36 | 0.04% |
-| 1GB | 800.00 | 800.08 | 0.01% | 799.00 | 799.90 | 0.11% | 800.60 | 801.05 | 0.06% |
-
-
-#### Verification of Group FLOPS_AVX with Test sum_avx512
-
-
-Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
-
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
-
-
-
-![skylakeX_FLOPS_AVX_sum_avx512](./images/accuracy/skylakeX/FLOPS_AVX_sum_avx512.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 24kB | 32519.00 | 32519.03 | 0.00% | 31355.00 | 31355.58 | 0.00% | 31781.80 | 31782.16 | 0.00% |
-| 128kB | 14471.00 | 14470.96 | 0.00% | 14114.00 | 14114.87 | 0.01% | 14297.90 | 14298.35 | 0.00% |
-| 2MB | 3129.00 | 3129.21 | 0.01% | 3057.00 | 3057.96 | 0.03% | 3116.40 | 3117.10 | 0.02% |
-| 1GB | 1650.00 | 1650.05 | 0.00% | 1649.00 | 1649.90 | 0.05% | 1658.80 | 1659.36 | 0.03% |
-
-
-### Verification of Group CLOCK
-
-#### Verification of Event INST_RETIRED_ANY with Test load
-
-
-Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 241253kB and so on.
-
-
-
-![skylakeX_INST_RETIRED_ANY_load](./images/accuracy/skylakeX/INST_RETIRED_ANY_load.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Instructions'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 241253kB | 2653782928.00 | 2653849000.00 | 0.00% | 2653782928.00 | 2653849000.00 | 0.00% | 2653782928.00 | 2653849000.00 | 0.00% |
-| 445233kB | 2448781296.00 | 2448831000.00 | 0.00% | 2448781296.00 | 2448889000.00 | 0.00% | 2448781296.00 | 2448845600.00 | 0.00% |
-| 649213kB | 1785335744.00 | 1785342000.00 | 0.00% | 3570671472.00 | 3570836000.00 | 0.00% | 2142402889.60 | 2142440800.00 | 0.00% |
-| 853193kB | 2346280656.00 | 2346348000.00 | 0.00% | 2346280656.00 | 2346376000.00 | 0.00% | 2346280656.00 | 2346358400.00 | 0.00% |
-
-
-#### Verification of Event INST_RETIRED_ANY with Test daxpy
-
-
-Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 241253kB and so on.
-
-
-
-![skylakeX_INST_RETIRED_ANY_daxpy](./images/accuracy/skylakeX/INST_RETIRED_ANY_daxpy.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Instructions'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 241253kB | 4583806865.00 | 4583873000.00 | 0.00% | 4583806865.00 | 4583873000.00 | 0.00% | 4583806865.00 | 4583873000.00 | 0.00% |
-| 445233kB | 4229713137.00 | 4229762000.00 | 0.00% | 4229713137.00 | 4229766000.00 | 0.00% | 4229713137.00 | 4229763200.00 | 0.00% |
-| 649213kB | 3083761729.00 | 3083768000.00 | 0.00% | 3083761729.00 | 3083768000.00 | 0.00% | 3083761729.00 | 3083768000.00 | 0.00% |
-| 853193kB | 4052666577.00 | 4052839000.00 | 0.00% | 4052666577.00 | 4052862000.00 | 0.00% | 4052666577.00 | 4052850800.00 | 0.00% |
-
-
-#### Verification of Event INST_RETIRED_ANY with Test stream
-
-
-Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 241253kB and so on.
-
-
-
-![skylakeX_INST_RETIRED_ANY_stream](./images/accuracy/skylakeX/INST_RETIRED_ANY_stream.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Instructions'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 241253kB | 3055871249.00 | 3055937000.00 | 0.00% | 3055871249.00 | 3055937000.00 | 0.00% | 3055871249.00 | 3055937000.00 | 0.00% |
-| 445233kB | 2819808561.00 | 2819876000.00 | 0.00% | 2819808561.00 | 2819876000.00 | 0.00% | 2819808561.00 | 2819876000.00 | 0.00% |
-| 649213kB | 4111682097.00 | 4111777000.00 | 0.00% | 4111682097.00 | 4111777000.00 | 0.00% | 4111682097.00 | 4111777000.00 | 0.00% |
-| 853193kB | 2701777825.00 | 2701845000.00 | 0.00% | 2701777825.00 | 2701845000.00 | 0.00% | 2701777825.00 | 2701845000.00 | 0.00% |
-
-
-#### Verification of Event INST_RETIRED_ANY with Test ddot
-
-
-Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 241253kB and so on.
-
-
-
-![skylakeX_INST_RETIRED_ANY_ddot](./images/accuracy/skylakeX/INST_RETIRED_ANY_ddot.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Instructions'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 241253kB | 3618794900.00 | 3618861000.00 | 0.00% | 3618794900.00 | 3618861000.00 | 0.00% | 3618794900.00 | 3618861000.00 | 0.00% |
-| 445233kB | 3339247220.00 | 3339315000.00 | 0.00% | 3339247220.00 | 3339315000.00 | 0.00% | 3339247220.00 | 3339315000.00 | 0.00% |
-| 649213kB | 4869097460.00 | 4869263000.00 | 0.00% | 4869097460.00 | 4869263000.00 | 0.00% | 4869097460.00 | 4869263000.00 | 0.00% |
-| 853193kB | 3199473620.00 | 3199541000.00 | 0.00% | 3199473620.00 | 3199541000.00 | 0.00% | 3199473620.00 | 3199541000.00 | 0.00% |
-
-
-#### Verification of Event INST_RETIRED_ANY with Test triad
-
-
-Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 241253kB and so on.
-
-
-
-![skylakeX_INST_RETIRED_ANY_triad](./images/accuracy/skylakeX/INST_RETIRED_ANY_triad.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Instructions'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 241253kB | 2291903440.00 | 2291970000.00 | 0.00% | 2291903440.00 | 2291970000.00 | 0.00% | 2291903440.00 | 2291970000.00 | 0.00% |
-| 445233kB | 2114856272.00 | 2114924000.00 | 0.00% | 2114856272.00 | 2114924000.00 | 0.00% | 2114856272.00 | 2114924000.00 | 0.00% |
-| 649213kB | 3083761424.00 | 3083856000.00 | 0.00% | 3083761424.00 | 3083857000.00 | 0.00% | 3083761424.00 | 3083856800.00 | 0.00% |
-| 853193kB | 2026333296.00 | 2026370000.00 | 0.00% | 2026333296.00 | 2026378000.00 | 0.00% | 2026333296.00 | 2026374800.00 | 0.00% |
-
-
-#### Verification of Event INST_RETIRED_ANY with Test copy
-
-
-Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 241253kB and so on.
-
-
-
-![skylakeX_INST_RETIRED_ANY_copy](./images/accuracy/skylakeX/INST_RETIRED_ANY_copy.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Instructions'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 241253kB | 2653782928.00 | 2653849000.00 | 0.00% | 2653782928.00 | 2653849000.00 | 0.00% | 2653782928.00 | 2653849000.00 | 0.00% |
-| 445233kB | 2448781296.00 | 2448849000.00 | 0.00% | 2448781296.00 | 2448849000.00 | 0.00% | 2448781296.00 | 2448849000.00 | 0.00% |
-| 649213kB | 3570671472.00 | 3570767000.00 | 0.00% | 3570671472.00 | 3570857000.00 | 0.01% | 3570671472.00 | 3570816600.00 | 0.00% |
-| 853193kB | 2346280656.00 | 2346348000.00 | 0.00% | 2346280656.00 | 2346348000.00 | 0.00% | 2346280656.00 | 2346348000.00 | 0.00% |
-
-
-#### Verification of Event INST_RETIRED_ANY with Test store
-
-
-Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 241253kB and so on.
-
-
-
-![skylakeX_INST_RETIRED_ANY_store](./images/accuracy/skylakeX/INST_RETIRED_ANY_store.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Instructions'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 241253kB | 3377541908.00 | 3377608000.00 | 0.00% | 3377541908.00 | 3377608000.00 | 0.00% | 3377541908.00 | 3377608000.00 | 0.00% |
-| 445233kB | 3116630964.00 | 3116680000.00 | 0.00% | 3116630964.00 | 3116680000.00 | 0.00% | 3116630964.00 | 3116680000.00 | 0.00% |
-| 649213kB | 2272245492.00 | 2272278000.00 | 0.00% | 2272245492.00 | 2272279000.00 | 0.00% | 2272245492.00 | 2272278800.00 | 0.00% |
-| 853193kB | 2986175492.00 | 2986312000.00 | 0.00% | 2986175492.00 | 2986313000.00 | 0.00% | 2986175492.00 | 2986312800.00 | 0.00% |
-
-
-### Verification of Group BRANCH
-
-#### Verification of Group BRANCH with Test load
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![skylakeX_BRANCH_load](./images/accuracy/skylakeX/BRANCH_load.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 11.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 11.00 | 10.95 | -0.43% | 11.00 | 10.95 | -0.43% | 11.00 | 10.95 | -0.43% |
-| 1MB | 11.00 | 11.00 | -0.01% | 11.00 | 11.00 | -0.01% | 11.00 | 11.00 | -0.01% |
-| 4MB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
-| 1GB | 11.00 | 10.99 | -0.07% | 11.00 | 10.99 | -0.07% | 11.00 | 10.99 | -0.07% |
-
-
-#### Verification of Group BRANCH with Test triad
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![skylakeX_BRANCH_triad](./images/accuracy/skylakeX/BRANCH_triad.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 19.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 19.00 | 18.69 | -1.65% | 19.00 | 18.69 | -1.65% | 19.00 | 18.69 | -1.65% |
-| 1MB | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | -0.02% |
-| 4MB | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | -0.01% |
-| 1GB | 19.00 | 18.99 | -0.06% | 19.00 | 18.99 | -0.07% | 19.00 | 18.99 | -0.07% |
-
-
-#### Verification of Group BRANCH with Test copy
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![skylakeX_BRANCH_copy](./images/accuracy/skylakeX/BRANCH_copy.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 11.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 11.00 | 10.96 | -0.38% | 11.00 | 10.96 | -0.38% | 11.00 | 10.96 | -0.38% |
-| 1MB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
-| 4MB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
-| 1GB | 11.00 | 10.99 | -0.07% | 11.00 | 10.99 | -0.07% | 11.00 | 10.99 | -0.07% |
-
-
-#### Verification of Group BRANCH with Test store
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![skylakeX_BRANCH_store](./images/accuracy/skylakeX/BRANCH_store.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 7.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 7.00 | 7.02 | 0.26% | 7.00 | 7.02 | 0.26% | 7.00 | 7.02 | 0.26% |
-| 1MB | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% |
-| 4MB | 7.00 | 7.00 | 0.00% | 0.00 | 0.00 | 0.00% | 7.00 | 7.00 | 0.00% |
-| 1GB | 7.00 | 7.00 | -0.02% | 7.00 | 7.00 | -0.02% | 7.00 | 7.00 | -0.02% |
-
-
-#### Verification of Group BRANCH with Test stream
-
-
-Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
-
-Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
-
-
-
-![skylakeX_BRANCH_stream](./images/accuracy/skylakeX/BRANCH_stream.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 19.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 12kB | 19.00 | 18.77 | -1.19% | 19.00 | 18.77 | -1.19% | 19.00 | 18.77 | -1.19% |
-| 1MB | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | -0.02% |
-| 4MB | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% |
-| 1GB | 19.00 | 18.99 | -0.06% | 19.00 | 18.99 | -0.07% | 19.00 | 18.99 | -0.07% |
+| 24kB | 23719.00 | 23719.14 | 0.00% | 23506.00 | 23506.61 | 0.00% | 23567.60 | 23567.91 | 0.00% |
+| 128kB | 13115.00 | 13114.99 | 0.00% | 13048.00 | 13048.92 | 0.01% | 13106.20 | 13106.60 | 0.00% |
+| 2MB | 4196.00 | 4196.00 | 0.00% | 4322.00 | 4322.95 | 0.02% | 4158.10 | 4158.54 | 0.01% |
+| 1GB | 2132.00 | 2132.00 | 0.00% | 2130.00 | 2130.80 | 0.04% | 2132.80 | 2133.22 | 0.02% |
 
 
 ### Verification of Group MEM
+
+#### Verification of Group MEM with Test load
+
+
+Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 241253kB and so on.
+
+
+
+![skylakeX_MEM_load](./images/accuracy/skylakeX/MEM_load.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 241253kB | 10214.00 | 9344.06 | -8.52% | 10197.00 | 9290.49 | -8.89% | 10194.80 | 9307.06 | -8.71% |
+| 445233kB | 10177.00 | 9714.98 | -4.54% | 10239.00 | 9742.99 | -4.84% | 10224.00 | 9743.10 | -4.70% |
+| 649213kB | 10667.00 | 10428.37 | -2.24% | 11050.00 | 10788.45 | -2.37% | 10701.90 | 10452.99 | -2.33% |
+| 853193kB | 9445.00 | 9281.18 | -1.73% | 10561.00 | 10364.03 | -1.87% | 9576.80 | 9403.28 | -1.81% |
+
 
 #### Verification of Group MEM with Test load_avx512
 
@@ -1063,27 +642,6 @@ The table contains the values after scaling the original values up using the sca
 | 445233kB | 6676.00 | 6678.93 | 0.04% | 6671.00 | 6678.92 | 0.12% | 6649.20 | 6653.07 | 0.06% |
 | 649213kB | 6561.00 | 6563.29 | 0.03% | 6557.00 | 6561.91 | 0.07% | 6561.90 | 6565.17 | 0.05% |
 | 853193kB | 6824.00 | 6827.75 | 0.05% | 6425.00 | 6435.23 | 0.16% | 6455.60 | 6461.42 | 0.09% |
-
-
-#### Verification of Group MEM with Test ddot_mem_avx
-
-
-Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
-
-Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 241253kB and so on.
-
-
-
-![skylakeX_MEM_ddot_mem_avx](./images/accuracy/skylakeX/MEM_ddot_mem_avx.jpg)
-
-The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MByte/s'
-
-| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| 241253kB | 1.00 | 0.00 | -100.00% | 1.00 | 0.00 | -100.00% | 1.00 | 0.00 | -100.00% |
-| 445233kB | 1.00 | 0.00 | -100.00% | 1.00 | 0.00 | -100.00% | 1.00 | 0.00 | -100.00% |
-| 649213kB | 1.00 | 0.00 | -100.00% | 1.00 | 0.00 | -100.00% | 1.00 | 0.00 | -100.00% |
-| 853193kB | 1.00 | 0.00 | -100.00% | 1.00 | 0.00 | -100.00% | 1.00 | 0.00 | -100.00% |
 
 
 #### Verification of Group MEM with Test copy_sse
@@ -1907,6 +1465,560 @@ The table contains the values after scaling the original values up using the sca
 | 437kB | 34038.00 | 34057.34 | 0.06% | 34038.00 | 34058.79 | 0.06% | 34039.20 | 34059.43 | 0.06% |
 | 635kB | 34052.00 | 34065.65 | 0.04% | 34052.00 | 34067.43 | 0.05% | 34052.00 | 34066.32 | 0.04% |
 | 833kB | 34036.00 | 34046.30 | 0.03% | 33598.00 | 33609.78 | 0.04% | 33743.20 | 33754.09 | 0.03% |
+
+
+### Verification of Group DATA
+
+#### Verification of Group DATA with Test triad
+
+
+Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
+
+
+![skylakeX_DATA_triad](./images/accuracy/skylakeX/DATA_triad.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 3.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 3.00 | 2.98 | -0.70% | 3.00 | 2.98 | -0.70% | 3.00 | 2.98 | -0.70% |
+| 1MB | 3.00 | 3.00 | -0.01% | 3.00 | 3.00 | -0.01% | 3.00 | 3.00 | -0.01% |
+| 4MB | 3.00 | 3.00 | 0.00% | 3.00 | 3.00 | 0.00% | 3.00 | 3.00 | 0.00% |
+| 1GB | 3.00 | 3.00 | 0.00% | 3.00 | 3.00 | 0.01% | 3.00 | 3.00 | 0.00% |
+
+
+#### Verification of Group DATA with Test copy
+
+
+Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
+
+
+![skylakeX_DATA_copy](./images/accuracy/skylakeX/DATA_copy.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 1.00 | 1.01 | 0.53% | 1.00 | 1.01 | 0.53% | 1.00 | 1.01 | 0.53% |
+| 1MB | 1.00 | 1.00 | 0.01% | 1.00 | 1.00 | 0.01% | 1.00 | 1.00 | 0.01% |
+| 4MB | 1.00 | 1.00 | 0.00% | 0.00 | 0.00 | 0.00% | 1.00 | 1.00 | 0.00% |
+| 1GB | 1.00 | 1.00 | 0.00% | 1.00 | 1.00 | 0.02% | 1.00 | 1.00 | 0.01% |
+
+
+#### Verification of Group DATA with Test stream
+
+
+Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
+
+
+![skylakeX_DATA_stream](./images/accuracy/skylakeX/DATA_stream.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 2.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 2.00 | 2.00 | -0.10% | 2.00 | 2.00 | -0.10% | 2.00 | 2.00 | -0.10% |
+| 1MB | 2.00 | 2.00 | 0.00% | 0.00 | 0.00 | 0.00% | 2.00 | 2.00 | 0.00% |
+| 4MB | 2.00 | 2.00 | 0.00% | 0.00 | 0.00 | 0.00% | 2.00 | 2.00 | 0.00% |
+| 1GB | 2.00 | 2.00 | 0.00% | 2.00 | 2.00 | 0.01% | 2.00 | 2.00 | 0.01% |
+
+
+#### Verification of Group DATA with Test store
+
+
+Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
+
+
+![skylakeX_DATA_store](./images/accuracy/skylakeX/DATA_store.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 0.00. The table entries for BENCH and LIKWID have the unit 'Load/Store ratio'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.01 | 0.00% |
+| 1MB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
+| 4MB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
+| 1GB | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% | 0.00 | 0.00 | 0.00% |
+
+
+### Verification of Group FLOPS_AVX
+
+#### Verification of Group FLOPS_AVX with Test daxpy_avx
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![skylakeX_FLOPS_AVX_daxpy_avx](./images/accuracy/skylakeX/FLOPS_AVX_daxpy_avx.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 12270.00 | 12270.05 | 0.00% | 12268.00 | 12268.83 | 0.01% | 12271.30 | 12271.76 | 0.00% |
+| 128kB | 8097.00 | 8096.99 | 0.00% | 8061.00 | 8061.68 | 0.01% | 8085.30 | 8085.69 | 0.00% |
+| 2MB | 3044.00 | 3044.00 | 0.00% | 3065.00 | 3065.83 | 0.03% | 3058.20 | 3058.67 | 0.02% |
+| 1GB | 1546.00 | 1546.02 | 0.00% | 1547.00 | 1547.81 | 0.05% | 1545.60 | 1546.06 | 0.03% |
+
+
+#### Verification of Group FLOPS_AVX with Test ddot_avx512
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![skylakeX_FLOPS_AVX_ddot_avx512](./images/accuracy/skylakeX/FLOPS_AVX_ddot_avx512.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 29679.00 | 29678.97 | 0.00% | 30429.00 | 30429.63 | 0.00% | 29821.70 | 29822.07 | 0.00% |
+| 128kB | 13106.00 | 13105.94 | 0.00% | 13210.00 | 13210.82 | 0.01% | 13133.80 | 13134.34 | 0.00% |
+| 2MB | 3063.00 | 3063.01 | 0.00% | 3094.00 | 3094.76 | 0.02% | 3083.60 | 3083.97 | 0.01% |
+| 1GB | 1721.00 | 1720.99 | 0.00% | 1722.00 | 1722.86 | 0.05% | 1721.70 | 1722.08 | 0.02% |
+
+
+#### Verification of Group FLOPS_AVX with Test stream_avx512
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![skylakeX_FLOPS_AVX_stream_avx512](./images/accuracy/skylakeX/FLOPS_AVX_stream_avx512.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 22043.00 | 22043.01 | 0.00% | 21950.00 | 21950.86 | 0.00% | 21974.20 | 21974.56 | 0.00% |
+| 128kB | 6790.00 | 6790.09 | 0.00% | 6658.00 | 6658.86 | 0.01% | 6739.00 | 6739.40 | 0.01% |
+| 2MB | 2036.00 | 2035.99 | 0.00% | 2051.00 | 2051.76 | 0.04% | 2044.70 | 2044.95 | 0.01% |
+| 1GB | 940.00 | 940.14 | 0.01% | 938.00 | 938.92 | 0.10% | 940.10 | 940.68 | 0.06% |
+
+
+#### Verification of Group FLOPS_AVX with Test sum_avx
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![skylakeX_FLOPS_AVX_sum_avx](./images/accuracy/skylakeX/FLOPS_AVX_sum_avx.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 16548.00 | 16547.99 | 0.00% | 16560.00 | 16560.60 | 0.00% | 16435.90 | 16436.24 | 0.00% |
+| 128kB | 8509.00 | 8509.01 | 0.00% | 8545.00 | 8545.93 | 0.01% | 8523.90 | 8524.40 | 0.01% |
+| 2MB | 3061.00 | 3061.01 | 0.00% | 3054.00 | 3054.94 | 0.03% | 3130.20 | 3130.59 | 0.01% |
+| 1GB | 1591.00 | 1591.05 | 0.00% | 1595.00 | 1595.93 | 0.06% | 1589.70 | 1590.20 | 0.03% |
+
+
+#### Verification of Group FLOPS_AVX with Test triad_avx
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![skylakeX_FLOPS_AVX_triad_avx](./images/accuracy/skylakeX/FLOPS_AVX_triad_avx.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 9141.00 | 9141.06 | 0.00% | 9092.00 | 9092.91 | 0.01% | 9110.40 | 9110.88 | 0.01% |
+| 128kB | 4785.00 | 4785.11 | 0.00% | 4789.00 | 4789.91 | 0.02% | 4800.70 | 4801.27 | 0.01% |
+| 2MB | 1525.00 | 1525.06 | 0.00% | 1528.00 | 1528.98 | 0.06% | 1533.60 | 1534.17 | 0.04% |
+| 1GB | 804.00 | 804.01 | 0.00% | 803.00 | 803.82 | 0.10% | 809.60 | 809.95 | 0.04% |
+
+
+#### Verification of Group FLOPS_AVX with Test stream_avx
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![skylakeX_FLOPS_AVX_stream_avx](./images/accuracy/skylakeX/FLOPS_AVX_stream_avx.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 11877.00 | 11877.00 | 0.00% | 11756.00 | 11756.76 | 0.01% | 11793.60 | 11793.92 | 0.00% |
+| 128kB | 6540.00 | 6540.04 | 0.00% | 6584.00 | 6584.84 | 0.01% | 6561.80 | 6562.41 | 0.01% |
+| 2MB | 2033.00 | 2033.04 | 0.00% | 2036.00 | 2036.95 | 0.05% | 2037.00 | 2037.53 | 0.03% |
+| 1GB | 1063.00 | 1063.00 | 0.00% | 1059.00 | 1059.98 | 0.09% | 1060.50 | 1061.01 | 0.05% |
+
+
+#### Verification of Group FLOPS_AVX with Test daxpy_avx512
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![skylakeX_FLOPS_AVX_daxpy_avx512](./images/accuracy/skylakeX/FLOPS_AVX_daxpy_avx512.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 23553.00 | 23553.06 | 0.00% | 23553.00 | 23553.84 | 0.00% | 23538.10 | 23538.43 | 0.00% |
+| 128kB | 8689.00 | 8689.01 | 0.00% | 8712.00 | 8712.95 | 0.01% | 8704.10 | 8704.40 | 0.00% |
+| 2MB | 3069.00 | 3069.03 | 0.00% | 3071.00 | 3071.93 | 0.03% | 3055.20 | 3055.51 | 0.01% |
+| 1GB | 1584.00 | 1584.02 | 0.00% | 1586.00 | 1586.74 | 0.05% | 1583.90 | 1584.28 | 0.02% |
+
+
+#### Verification of Group FLOPS_AVX with Test ddot_avx
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![skylakeX_FLOPS_AVX_ddot_avx](./images/accuracy/skylakeX/FLOPS_AVX_ddot_avx.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 15228.00 | 15227.99 | 0.00% | 15221.00 | 15221.62 | 0.00% | 15221.90 | 15222.23 | 0.00% |
+| 128kB | 7812.00 | 7812.01 | 0.00% | 7805.00 | 7805.83 | 0.01% | 7804.10 | 7804.45 | 0.00% |
+| 2MB | 3048.00 | 3048.08 | 0.00% | 3047.00 | 3047.81 | 0.03% | 3080.10 | 3080.44 | 0.01% |
+| 1GB | 1646.00 | 1646.00 | 0.00% | 1645.00 | 1645.92 | 0.06% | 1651.70 | 1652.15 | 0.03% |
+
+
+#### Verification of Group FLOPS_AVX with Test triad_avx512
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![skylakeX_FLOPS_AVX_triad_avx512](./images/accuracy/skylakeX/FLOPS_AVX_triad_avx512.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 17424.00 | 17424.04 | 0.00% | 17425.00 | 17425.75 | 0.00% | 17466.00 | 17466.34 | 0.00% |
+| 128kB | 5519.00 | 5519.00 | 0.00% | 5494.00 | 5494.92 | 0.02% | 5467.70 | 5468.17 | 0.01% |
+| 2MB | 1598.00 | 1598.10 | 0.01% | 1551.00 | 1551.97 | 0.06% | 1540.80 | 1541.36 | 0.04% |
+| 1GB | 800.00 | 800.08 | 0.01% | 799.00 | 799.90 | 0.11% | 800.60 | 801.05 | 0.06% |
+
+
+#### Verification of Group FLOPS_AVX with Test sum_avx512
+
+
+Benchmark performed with data sizes: 24kB, 128kB, 2MB, 1GB.
+
+Each data size is tested 10 times, hence the first 10 entries on the x-axis correspond to the 10 runs for the first data size of 24kB and so on.
+
+
+
+![skylakeX_FLOPS_AVX_sum_avx512](./images/accuracy/skylakeX/FLOPS_AVX_sum_avx512.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'MFLOP/s'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 24kB | 32519.00 | 32519.03 | 0.00% | 31355.00 | 31355.58 | 0.00% | 31781.80 | 31782.16 | 0.00% |
+| 128kB | 14471.00 | 14470.96 | 0.00% | 14114.00 | 14114.87 | 0.01% | 14297.90 | 14298.35 | 0.00% |
+| 2MB | 3129.00 | 3129.21 | 0.01% | 3057.00 | 3057.96 | 0.03% | 3116.40 | 3117.10 | 0.02% |
+| 1GB | 1650.00 | 1650.05 | 0.00% | 1649.00 | 1649.90 | 0.05% | 1658.80 | 1659.36 | 0.03% |
+
+
+### Verification of Group CLOCK
+
+#### Verification of Event INST_RETIRED_ANY with Test load
+
+
+Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 241253kB and so on.
+
+
+
+![skylakeX_INST_RETIRED_ANY_load](./images/accuracy/skylakeX/INST_RETIRED_ANY_load.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Instructions'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 241253kB | 2653782928.00 | 2653849000.00 | 0.00% | 2653782928.00 | 2653849000.00 | 0.00% | 2653782928.00 | 2653849000.00 | 0.00% |
+| 445233kB | 2448781296.00 | 2448831000.00 | 0.00% | 2448781296.00 | 2448889000.00 | 0.00% | 2448781296.00 | 2448845600.00 | 0.00% |
+| 649213kB | 1785335744.00 | 1785342000.00 | 0.00% | 3570671472.00 | 3570836000.00 | 0.00% | 2142402889.60 | 2142440800.00 | 0.00% |
+| 853193kB | 2346280656.00 | 2346348000.00 | 0.00% | 2346280656.00 | 2346376000.00 | 0.00% | 2346280656.00 | 2346358400.00 | 0.00% |
+
+
+#### Verification of Event INST_RETIRED_ANY with Test daxpy
+
+
+Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 241253kB and so on.
+
+
+
+![skylakeX_INST_RETIRED_ANY_daxpy](./images/accuracy/skylakeX/INST_RETIRED_ANY_daxpy.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Instructions'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 241253kB | 4583806865.00 | 4583873000.00 | 0.00% | 4583806865.00 | 4583873000.00 | 0.00% | 4583806865.00 | 4583873000.00 | 0.00% |
+| 445233kB | 4229713137.00 | 4229762000.00 | 0.00% | 4229713137.00 | 4229766000.00 | 0.00% | 4229713137.00 | 4229763200.00 | 0.00% |
+| 649213kB | 3083761729.00 | 3083768000.00 | 0.00% | 3083761729.00 | 3083768000.00 | 0.00% | 3083761729.00 | 3083768000.00 | 0.00% |
+| 853193kB | 4052666577.00 | 4052839000.00 | 0.00% | 4052666577.00 | 4052862000.00 | 0.00% | 4052666577.00 | 4052850800.00 | 0.00% |
+
+
+#### Verification of Event INST_RETIRED_ANY with Test stream
+
+
+Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 241253kB and so on.
+
+
+
+![skylakeX_INST_RETIRED_ANY_stream](./images/accuracy/skylakeX/INST_RETIRED_ANY_stream.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Instructions'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 241253kB | 3055871249.00 | 3055937000.00 | 0.00% | 3055871249.00 | 3055937000.00 | 0.00% | 3055871249.00 | 3055937000.00 | 0.00% |
+| 445233kB | 2819808561.00 | 2819876000.00 | 0.00% | 2819808561.00 | 2819876000.00 | 0.00% | 2819808561.00 | 2819876000.00 | 0.00% |
+| 649213kB | 4111682097.00 | 4111777000.00 | 0.00% | 4111682097.00 | 4111777000.00 | 0.00% | 4111682097.00 | 4111777000.00 | 0.00% |
+| 853193kB | 2701777825.00 | 2701845000.00 | 0.00% | 2701777825.00 | 2701845000.00 | 0.00% | 2701777825.00 | 2701845000.00 | 0.00% |
+
+
+#### Verification of Event INST_RETIRED_ANY with Test ddot
+
+
+Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 241253kB and so on.
+
+
+
+![skylakeX_INST_RETIRED_ANY_ddot](./images/accuracy/skylakeX/INST_RETIRED_ANY_ddot.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Instructions'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 241253kB | 3618794900.00 | 3618861000.00 | 0.00% | 3618794900.00 | 3618861000.00 | 0.00% | 3618794900.00 | 3618861000.00 | 0.00% |
+| 445233kB | 3339247220.00 | 3339315000.00 | 0.00% | 3339247220.00 | 3339315000.00 | 0.00% | 3339247220.00 | 3339315000.00 | 0.00% |
+| 649213kB | 4869097460.00 | 4869263000.00 | 0.00% | 4869097460.00 | 4869263000.00 | 0.00% | 4869097460.00 | 4869263000.00 | 0.00% |
+| 853193kB | 3199473620.00 | 3199541000.00 | 0.00% | 3199473620.00 | 3199541000.00 | 0.00% | 3199473620.00 | 3199541000.00 | 0.00% |
+
+
+#### Verification of Event INST_RETIRED_ANY with Test triad
+
+
+Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 241253kB and so on.
+
+
+
+![skylakeX_INST_RETIRED_ANY_triad](./images/accuracy/skylakeX/INST_RETIRED_ANY_triad.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Instructions'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 241253kB | 2291903440.00 | 2291970000.00 | 0.00% | 2291903440.00 | 2291970000.00 | 0.00% | 2291903440.00 | 2291970000.00 | 0.00% |
+| 445233kB | 2114856272.00 | 2114924000.00 | 0.00% | 2114856272.00 | 2114924000.00 | 0.00% | 2114856272.00 | 2114924000.00 | 0.00% |
+| 649213kB | 3083761424.00 | 3083856000.00 | 0.00% | 3083761424.00 | 3083857000.00 | 0.00% | 3083761424.00 | 3083856800.00 | 0.00% |
+| 853193kB | 2026333296.00 | 2026370000.00 | 0.00% | 2026333296.00 | 2026378000.00 | 0.00% | 2026333296.00 | 2026374800.00 | 0.00% |
+
+
+#### Verification of Event INST_RETIRED_ANY with Test copy
+
+
+Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 241253kB and so on.
+
+
+
+![skylakeX_INST_RETIRED_ANY_copy](./images/accuracy/skylakeX/INST_RETIRED_ANY_copy.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Instructions'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 241253kB | 2653782928.00 | 2653849000.00 | 0.00% | 2653782928.00 | 2653849000.00 | 0.00% | 2653782928.00 | 2653849000.00 | 0.00% |
+| 445233kB | 2448781296.00 | 2448849000.00 | 0.00% | 2448781296.00 | 2448849000.00 | 0.00% | 2448781296.00 | 2448849000.00 | 0.00% |
+| 649213kB | 3570671472.00 | 3570767000.00 | 0.00% | 3570671472.00 | 3570857000.00 | 0.01% | 3570671472.00 | 3570816600.00 | 0.00% |
+| 853193kB | 2346280656.00 | 2346348000.00 | 0.00% | 2346280656.00 | 2346348000.00 | 0.00% | 2346280656.00 | 2346348000.00 | 0.00% |
+
+
+#### Verification of Event INST_RETIRED_ANY with Test store
+
+
+Benchmark performed with data sizes: 241253kB, 445233kB, 649213kB, 853193kB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 241253kB and so on.
+
+
+
+![skylakeX_INST_RETIRED_ANY_store](./images/accuracy/skylakeX/INST_RETIRED_ANY_store.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 1.00. The table entries for BENCH and LIKWID have the unit 'Instructions'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 241253kB | 3377541908.00 | 3377608000.00 | 0.00% | 3377541908.00 | 3377608000.00 | 0.00% | 3377541908.00 | 3377608000.00 | 0.00% |
+| 445233kB | 3116630964.00 | 3116680000.00 | 0.00% | 3116630964.00 | 3116680000.00 | 0.00% | 3116630964.00 | 3116680000.00 | 0.00% |
+| 649213kB | 2272245492.00 | 2272278000.00 | 0.00% | 2272245492.00 | 2272279000.00 | 0.00% | 2272245492.00 | 2272278800.00 | 0.00% |
+| 853193kB | 2986175492.00 | 2986312000.00 | 0.00% | 2986175492.00 | 2986313000.00 | 0.00% | 2986175492.00 | 2986312800.00 | 0.00% |
+
+
+### Verification of Group BRANCH
+
+#### Verification of Group BRANCH with Test load
+
+
+Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
+
+
+![skylakeX_BRANCH_load](./images/accuracy/skylakeX/BRANCH_load.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 11.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 11.00 | 10.95 | -0.43% | 11.00 | 10.95 | -0.43% | 11.00 | 10.95 | -0.43% |
+| 1MB | 11.00 | 11.00 | -0.01% | 11.00 | 11.00 | -0.01% | 11.00 | 11.00 | -0.01% |
+| 4MB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
+| 1GB | 11.00 | 10.99 | -0.07% | 11.00 | 10.99 | -0.07% | 11.00 | 10.99 | -0.07% |
+
+
+#### Verification of Group BRANCH with Test triad
+
+
+Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
+
+
+![skylakeX_BRANCH_triad](./images/accuracy/skylakeX/BRANCH_triad.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 19.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 19.00 | 18.69 | -1.65% | 19.00 | 18.69 | -1.65% | 19.00 | 18.69 | -1.65% |
+| 1MB | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | -0.02% |
+| 4MB | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | -0.01% | 19.00 | 19.00 | -0.01% |
+| 1GB | 19.00 | 18.99 | -0.06% | 19.00 | 18.99 | -0.07% | 19.00 | 18.99 | -0.07% |
+
+
+#### Verification of Group BRANCH with Test copy
+
+
+Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
+
+
+![skylakeX_BRANCH_copy](./images/accuracy/skylakeX/BRANCH_copy.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 11.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 11.00 | 10.96 | -0.38% | 11.00 | 10.96 | -0.38% | 11.00 | 10.96 | -0.38% |
+| 1MB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
+| 4MB | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% | 11.00 | 11.00 | 0.00% |
+| 1GB | 11.00 | 10.99 | -0.07% | 11.00 | 10.99 | -0.07% | 11.00 | 10.99 | -0.07% |
+
+
+#### Verification of Group BRANCH with Test store
+
+
+Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
+
+
+![skylakeX_BRANCH_store](./images/accuracy/skylakeX/BRANCH_store.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 7.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 7.00 | 7.02 | 0.26% | 7.00 | 7.02 | 0.26% | 7.00 | 7.02 | 0.26% |
+| 1MB | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% | 7.00 | 7.00 | 0.00% |
+| 4MB | 7.00 | 7.00 | 0.00% | 0.00 | 0.00 | 0.00% | 7.00 | 7.00 | 0.00% |
+| 1GB | 7.00 | 7.00 | -0.02% | 7.00 | 7.00 | -0.02% | 7.00 | 7.00 | -0.02% |
+
+
+#### Verification of Group BRANCH with Test stream
+
+
+Benchmark performed with data sizes: 12kB, 1MB, 4MB, 1GB.
+
+Each data size is tested 5 times, hence the first 5 entries on the x-axis correspond to the 5 runs for the first data size of 12kB and so on.
+
+
+
+![skylakeX_BRANCH_stream](./images/accuracy/skylakeX/BRANCH_stream.jpg)
+
+The table contains the values after scaling the original values up using the scaling factor 19.00. The table entries for BENCH and LIKWID have the unit 'Instructions per branch'
+
+| Variant | BENCH (Min) | LIKWID (Min) | Error (Min) | BENCH (Max) | LIKWID (Max) | Error (Max) | BENCH (Avg) | LIKWID (Avg) | Error (Avg) |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| 12kB | 19.00 | 18.77 | -1.19% | 19.00 | 18.77 | -1.19% | 19.00 | 18.77 | -1.19% |
+| 1MB | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | -0.02% | 19.00 | 19.00 | -0.02% |
+| 4MB | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% | 19.00 | 19.00 | 0.00% |
+| 1GB | 19.00 | 18.99 | -0.06% | 19.00 | 18.99 | -0.07% | 19.00 | 18.99 | -0.07% |
 
 
 ### Verification of Group UOPS
