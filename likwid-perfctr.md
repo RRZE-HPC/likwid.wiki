@@ -42,7 +42,9 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[Broadwell Xeon D|BroadwellD]] : Support for energy counters. Full support for Uncore.
  - [[Broadwell EP|BroadwellEP]] : Support for energy counters. Full support for Uncore.
  - [[Skylake|Skylake]] : Support for energy counters. Full support for Uncore.
- - [[Intel Xeon Phi|KNC]] : Intel Xeon Phi KNC
+ - [[Skylake X|SkylakeSP]] : Support for energy counters. Full support for Uncore.
+ - [[Intel Xeon Phi (KNC)|KNC]] : Intel Xeon Phi KNC, support for energy counters. Full support for Uncore.
+ - [[Intel Xeon Phi (KNL, KNM)|KNL]] : Intel Xeon Phi KNL and KNM, support for energy counters. Full support for Uncore.
 
 ### AMD:
 
@@ -50,6 +52,7 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[K10|K10]] : Barcelona, Shanghai, Istanbul and MagnyCours
  - [[Interlagos|Interlagos]] : Full support including NorthBridge counters
  - [[Kabini|Kabini]] : Full support including L2 and NorthBridge counters
+ - [[Zen|Zen]]: Support for energy counters. Full support for Core and L3 counters. No data fabric counters
 
 ## Prerequisites
 
