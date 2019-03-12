@@ -42,7 +42,9 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[Broadwell Xeon D|BroadwellD]] : Support for energy counters. Full support for Uncore.
  - [[Broadwell EP|BroadwellEP]] : Support for energy counters. Full support for Uncore.
  - [[Skylake|Skylake]] : Support for energy counters. Full support for Uncore.
- - [[Intel Xeon Phi|KNC]] : Intel Xeon Phi KNC
+ - [[Skylake X|SkylakeSP]] : Support for energy counters. Full support for Uncore.
+ - [[Intel Xeon Phi (KNC)|KNC]] : Intel Xeon Phi KNC, support for energy counters. Full support for Uncore.
+ - [[Intel Xeon Phi (KNL, KNM)|KNL]] : Intel Xeon Phi KNL and KNM, support for energy counters. Full support for Uncore.
 
 ### AMD:
 
@@ -50,6 +52,7 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[K10|K10]] : Barcelona, Shanghai, Istanbul and MagnyCours
  - [[Interlagos|Interlagos]] : Full support including NorthBridge counters
  - [[Kabini|Kabini]] : Full support including L2 and NorthBridge counters
+ - [[Zen|Zen]]: Support for energy counters. Full support for Core and L3 counters. No data fabric counters
 
 ## Prerequisites
 
@@ -68,7 +71,7 @@ The direct access mode has less overhead compared to the access daemon way but i
     - You can set the capabilities of the LIKWID's Lua interpreter: `sudo setcap cap_sys_rawio+ep <PREFIX>/bin/likwid-lua` where `<PREFIX>` is the installation path. Since the capabilities system is kind of strange and operating system dependent, this might not be enough for your system. This provides access only to core-local counters, no Uncore support. 
     - You can set the Lua interpreter setuid root. This is **not recommended** since this allows anybody who uses LIKWID's Lua interpreter to execute code with root privileges.
 
-###Prerequisites for access daemon mode
+### Prerequisites for access daemon mode
 
 In order to provide common users access to the hardware performance registers, you can use the access daemon. It is written with security in mind. It restricts accesses to hardware performance related registers, so users cannot read or write system related registers.
 When you select `ACCESSMODE=accessdaemon` in `config.mk` you only need install LIKWID with `sudo make install`. This sets the proper rights for the access daemon. Do not change the `CHOWN` variables in `config.mk` unless you want to use different permissions (group that is allowed to access the MSR device files, different name of the root user, etc.)
@@ -382,6 +385,12 @@ LIKWID_MARKER_GET("Compute", nevents, events, time, count)
 where `nevents` is `int*` defining the length of the given array `events` (type `double*`) and contains the number of filled entries at return. `time` has type `double*` and `count` has type `int*`.
 
 **Note**: No whitespace characters are allowed in the region tag!
+
+If you want to reset the counts for a region: (available in 4.3.3 and later)
+```
+LIKWID_MARKER_RESET("Compute")
+```
+The call has to be performed by each thread to reset its own values.
 
 In order to run an executable with instrumentation, you have to activate the Marker API for `likwid-perfctr` using the `-m` switch:
 ```

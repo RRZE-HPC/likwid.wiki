@@ -78,7 +78,7 @@ At the moment all pinning uses block distribution, round robin variants for node
 -m/-marker               Activate marker API mode
 ```
 ## MPI not recognized
-likwid-mpirun checks for some known MPI implementations (OpenMPI, IntelMPI and Mvapich2) in the file system and the [module system](http://modules.sourceforge.net/)]]. It searches for the executables like `mpiexec` in the path that can be either in the environment variable `MPIHOME`, `MPI_ROOT` or `MPI_BASE`. If it does not find it, try to set it on the command line with `-mpi [openmpi, intelmpi or mvapich2]`.
+likwid-mpirun checks for some known MPI implementations (OpenMPI, IntelMPI and Mvapich2) in the file system and the [module system](http://modules.sourceforge.net/). It searches for the executables like `mpiexec` in the path that can be either in the environment variable `MPIHOME`, `MPI_ROOT` or `MPI_BASE`. If it does not find it, try to set it on the command line with `-mpi [openmpi, intelmpi, mvapich2 or slurm]`.
 
 
 ## Hostfile format
@@ -110,3 +110,13 @@ $ likwid-mpirun -nperdomain S:1 -g ENERGY ./a.out
 likwid-mpirun is intelligent enough to measure socket-wide performance counters on one CPU, the others skip the reading of the hardware registers, they just read the core-local performance counters.
 
 When measuring is activated, no overloading of the hosts is allowed. Multiple processes would read the hardware performance counters so that the final results wouldn't be valid anymore. There are plans to substitute [[likwid-perfctr|likwid-perfctr]] with [[likwid-pin|likwid-pin]] for the overloaded processes.
+
+## Using likwid-mpirun with SLURM job scheduler
+likwid-mpirun is able to run applications through SLURM.
+```
+$ salloc -N X
+$ likwid-mpirun -np 2 ./a.out
+```
+likwid-mpirun recognizes the SLURM environment and calls `srun` instead of `mpiexec` or `mpirun`. You can see the `srun` command when using the `-d` command line switch. Some MPI implementations require special parameters and there is currently no way to add custom options to `srun`. One common switch is `--mpi=pmi2` (at least on our cluster). You can either change the Lua code (likwid-4.3.3: `cp $(which likwid-mpirun) .; vi -n 592 likwid-mpirun; ./likwid-mpirun ...`) or you set the environment variable `SLURM_MPI_TYPE=pmi2` before running `likwid-mpirun`.
+
+In some rare cases it might be required to use the MPI implementation specific way of starting applications (`mpiexec`, `mpirun`, ...). You can force using this way by using the `--mpi` command line switch.
