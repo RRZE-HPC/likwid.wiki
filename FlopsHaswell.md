@@ -26,8 +26,11 @@ There are probably other non-calculation instructions that is included in the ev
 
 # Listing of all subevents
 AVX_INSTS.LOAD: Event 0xC6, Umask 0x01
+
 AVX_INSTS.STORE: Event 0xC6, Umask 0x02
+
 AVX_INSTS.CALC: Event 0xC6, Umask 0x04
+
 AVX_INSTS.ALL: Event 0xC6, Umask 0x07
 
 ## Using the events with LIKWID:
