@@ -4,7 +4,7 @@ Currently no options are available for Marvell&reg; Thunder X2 (ARMv8). All hand
 
 ## Performance groups
 
-[ARM&reg; A57 Performance groups](https://github.com/RRZE-HPC/likwid/tree/master/groups/arm8_tx2)
+[Marvell&reg; Thunder X2 Performance groups](https://github.com/RRZE-HPC/likwid/tree/master/groups/arm8_tx2)
 
 ## Events
 The input file for the events on Marvell&reg; Thunder X2 (ARMv8) can be found [here](https://github.com/RRZE-HPC/likwid/blob/master/src/includes/perfmon_cavtx2_events.txt).
@@ -14,7 +14,7 @@ The input file for the events on Marvell&reg; Thunder X2 (ARMv8) can be found [h
   - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/ARM-A57#general-purpose-counters)
 - [Socket-local counters](https://github.com/RRZE-HPC/likwid/wiki/ARM-A57#socket-local-counter)
   - [Last-level-cache counters](https://github.com/RRZE-HPC/likwid/wiki/Marvell-Thunder-X2#last-level-cache-counters)
-  - [Memory controller counters](https://github.com/RRZE-HPC/likwid/wiki/Marvell-Thunder-X2#memory-controller-counters)
+  - [DDR4 Memory Controller (DMC) counters](https://github.com/RRZE-HPC/likwid/wiki/Marvell-Thunder-X2#ddr4-memory-controller-counters-dmc-counters)
   - [Marvell Coherent Processor Interconnect (CCPI) counters](https://github.com/RRZE-HPC/likwid/wiki/Marvell-Thunder-X2#marvell-coherent-processor-interconnect-ccpi-counters)
 
 
@@ -81,7 +81,7 @@ The Marvell&reg; Thunder X2 (ARMv8) microarchitecture has a last level cache com
 </TR>
 </TABLE>
 
-#### Memory controller counters
+#### DDR4 Memory Controller (DMC)
 In the Marvell&reg; Thunder X2 (ARMv8) microarchitecture each CPU socket is equipped with two memory controllers. Each controller provides 4 counters.
 
 <TABLE>
