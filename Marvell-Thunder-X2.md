@@ -13,9 +13,9 @@ The input file for the events on Marvell&reg; Thunder X2 (ARMv8) can be found [h
 - [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/ARM-A57#core-local-counter)
   - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/ARM-A57#general-purpose-counters)
 - [Socket-local counters](https://github.com/RRZE-HPC/likwid/wiki/ARM-A57#socket-local-counter)
-  - [Last-level-cache counters]
-  - [Memory controller counters]
-  - [Marvell Coherent Processor Interconnect (CCPI) counters]
+  - [Last-level-cache counters](https://github.com/RRZE-HPC/likwid/wiki/Marvell-Thunder-X2#last-level-cache-counters)
+  - [Memory controller counters](https://github.com/RRZE-HPC/likwid/wiki/Marvell-Thunder-X2#memory-controller-counters)
+  - [Marvell Coherent Processor Interconnect (CCPI) counters](https://github.com/RRZE-HPC/likwid/wiki/Marvell-Thunder-X2#marvell-coherent-processor-interconnect-ccpi-counters)
 
 
 ### Core-local counters
@@ -64,19 +64,19 @@ The Marvell&reg; Thunder X2 (ARMv8) microarchitecture has a last level cache com
   <TH>Event name</TH>
 </TR>
 <TR>
-  <TD>CBOXlt;0,1&gt;C0</TD>
+  <TD>CBOX&lt;0,1&gt;C0</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>CBOXlt;0,1&gt;C1</TD>
+  <TD>CBOX&lt;0,1&gt;C1</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>CBOXlt;0,1&gt;C2</TD>
+  <TD>CBOX&lt;0,1&gt;C2</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>CBOXlt;0,1&gt;C3</TD>
+  <TD>CBOX&lt;0,1&gt;C3</TD>
   <TD>*</TD>
 </TR>
 </TABLE>
@@ -90,19 +90,19 @@ In the Marvell&reg; Thunder X2 (ARMv8) microarchitecture each CPU socket is equi
   <TH>Event name</TH>
 </TR>
 <TR>
-  <TD>MBOXlt;0,1&gt;C0</TD>
+  <TD>MBOX&lt;0,1&gt;C0</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>MBOXlt;0,1&gt;C1</TD>
+  <TD>MBOX&lt;0,1&gt;C1</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>MBOXlt;0,1&gt;C2</TD>
+  <TD>MBOX&lt;0,1&gt;C2</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>MBOXlt;0,1&gt;C3</TD>
+  <TD>MBOX&lt;0,1&gt;C3</TD>
   <TD>*</TD>
 </TR>
 </TABLE>
@@ -117,35 +117,35 @@ The Marvell&reg; Thunder X2 (ARMv8) microarchitecture connects CPU sockets with 
   <TH>Event name</TH>
 </TR>
 <TR>
-  <TD>SBOXlt;0,1&gt;C0</TD>
+  <TD>SBOX&lt;0,1&gt;C0</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>SBOXlt;0,1&gt;C1</TD>
+  <TD>SBOX&lt;0,1&gt;C1</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>SBOXlt;0,1&gt;C2</TD>
+  <TD>SBOX&lt;0,1&gt;C2</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>SBOXlt;0,1&gt;C3</TD>
+  <TD>SBOX&lt;0,1&gt;C3</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>SBOXlt;0,1&gt;C4</TD>
+  <TD>SBOX&lt;0,1&gt;C4</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>SBOXlt;0,1&gt;C5</TD>
+  <TD>SBOX&lt;0,1&gt;C5</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>SBOXlt;0,1&gt;C6</TD>
+  <TD>SBOX&lt;0,1&gt;C6</TD>
   <TD>*</TD>
 </TR>
 <TR>
-  <TD>SBOXlt;0,1&gt;C7</TD>
+  <TD>SBOX&lt;0,1&gt;C7</TD>
   <TD>*</TD>
 </TR>
 </TABLE>
