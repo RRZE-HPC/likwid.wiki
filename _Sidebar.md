@@ -57,6 +57,7 @@
     - ARM
         - [[ARM A15|ARM A15]]
         - [[ARM A57|ARM A57]]
+        - [[Marvell Thunder X2|Marvell Thunder X2]]
 
 - Tutorials
     - [[Starting with LIKWID|TutorialStart]]
