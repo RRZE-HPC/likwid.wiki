@@ -68,7 +68,7 @@ At the moment all pinning uses block distribution, round robin variants for node
 -n/-np <count>		 Set the number of processes
 -nperdomain <domain>	 Set the number of processes per node by giving an affinity domain and count
 -pin <list>		 Specify pinning of threads. CPU expressions like likwid-pin separated with '_'
--t <count>               Set the number of threads for each MPI process.
+-t/-tpp <count>          Set the number of threads for each MPI process.
 -s, --skip <hex>	 Bitmask with threads to skip
 -mpi <id>		 Specify which MPI should be used. Possible values: openmpi, intelmpi and mvapich2
 			 If not set, module system is checked
