@@ -19,14 +19,14 @@ with all relevant performance parameters for all cores.
 Use automatic instrumentation to gain a quick overview about runtime distribution, call
 chains and performance properties.
 
-## More flexibility for likwid-bench
+## Latency benchmarks for likwid-bench
 
-Do not compile the assembly kernels into the executable. The binary needs to be recompiled with each addition of a new kernel. Integrate a memory latency benchmark and maybe instruction benchmarks.
+Integrate a memory latency benchmark and maybe instruction benchmarks.
 
 ## Use interrupt feature of HPM
 
 This would enable LIKWID to perform instruction-based, cycle-based or even UOPs based sampling.
-PROBLEM: Not working without kernel module. Either perf_event or own module. We don't want to use perf_event for HW events, but maybe we could use it only for interrupt-enabled events.
+PROBLEM: Not working without kernel module. Either perf_event or own module.
 
 ## Use software events provided by perf_event
-Added Support for Intel Haswell Desktop Systems in Commit https://github.com/RRZE-HPC/likwid/commit/12212d14ee1df5ec155df128859b062d06af9559 . Other Architectures follow.
+Hardware events are already supported using perf_event. Some of the software events might be interesting.
