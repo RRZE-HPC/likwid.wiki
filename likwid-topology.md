@@ -8,7 +8,8 @@ and each core can support multiple hardware threads.  Because cores share
 caches and main memory, it is important to pin threads to dedicated
 cores. To understand and use the performance properties of a compute node, it is
 important to know the machine's topology. likwid-topology extracts this
-information from the [hwloc](http://www.open-mpi.org/projects/hwloc/) library or the `cpuid` instruction. 
+information from the [hwloc](http://www.open-mpi.org/projects/hwloc/) library or
+directly from procfs/sysfs. Some information is read with the `cpuid` instruction.
 
 likwid-topology reports on:
 
@@ -16,6 +17,7 @@ likwid-topology reports on:
   * Cache topology: How processors share the cache hierarchy
   * Cache properties: Detailed information about all cache levels
   * NUMA topology: NUMA domains and memory sizes
+  * GPU topology: GPU information
 
 The numbering of the hardware threads as they appear in the Linux kernel depend
 on the BIOS and can be different even on machines with identical hardware.
@@ -1104,6 +1106,3 @@ Socket 1:
 | +-------------------------------------------------------------------------------------------------------------------------------------------------------+ |
 +-----------------------------------------------------------------------------------------------------------------------------------------------------------+
 ```
-
-
-

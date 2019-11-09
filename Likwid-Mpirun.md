@@ -45,7 +45,7 @@ For debugging use the debug option:
 ```
 $ likwid-mpirun -debug -np 16 -nperdomain M:2 ./a.out
 ```
-This will output all command which would be executed. 
+This will output all command which would be executed.
 
 Pinning of hybrid applications:
 ```
@@ -68,8 +68,10 @@ At the moment all pinning uses block distribution, round robin variants for node
 -n/-np <count>		 Set the number of processes
 -nperdomain <domain>	 Set the number of processes per node by giving an affinity domain and count
 -pin <list>		 Specify pinning of threads. CPU expressions like likwid-pin separated with '_'
+-d, --dist <count>(:<order>) Specify distance between MPI processes. Orders can be 'close' or 'spread'. Default is 'close'.
+-t, -tpp <count>		 Set number of thread for each process
 -s, --skip <hex>	 Bitmask with threads to skip
--mpi <id>		 Specify which MPI should be used. Possible values: openmpi, intelmpi and mvapich2
+-mpi <id>		 Specify which MPI should be used. Possible values: openmpi, intelmpi, slurm and mvapich2
 			 If not set, module system is checked
 -omp <id>		 Specify which OpenMP should be used. Possible values: gnu and intel
 			 Only required for statically linked executables.

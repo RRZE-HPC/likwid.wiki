@@ -34,7 +34,7 @@ likwid-pin offers three different syntax flavors to specify how to pin threads t
  2. Specify a expression based thread list
  3. Use scatter policy
 
-Usually processors are numbered within the Linux kernel, we refer to this ordering as physical numbering.  
+Usually processors are numbered within the Linux kernel, we refer to this ordering as physical numbering.
 LIKWID introduces thread groups throughout all tools to enable logical pinning. A thread group are processors sharing a topological entity on a node or chip. This may be the socket, or a ccNUMA domain or a shared cache.
 likwid-pin supports four different ways of numbering the cores when using the thread group syntax:
 
@@ -47,7 +47,7 @@ likwid-pin supports four different ways of numbering the cores when using the th
 
 For all numberings apart from one and six physical cores come first. If you
 have two sockets with 4 cores each and every core has 2 SMT threads with `-c
-N:0-7` you get all physical cores. To also use SMT threads use `N:0-15`. 
+N:0-7` you get all physical cores. To also use SMT threads use `N:0-15`.
 
 Since version 3.1 LIKWID also supports an alternative expression based syntax variant.
 If you use an expression based thread list definition compact ordering is used. So the processors will be in consecutive ordering with regard to SMT threads.
@@ -70,7 +70,8 @@ likwid-pin always set `KMP_AFFINITY` to `disabled` to avoid interference with ot
 -h, --help		 Help message
 -v, --version		 Version information
 -V, --verbose <level>	 Verbose output, 0 (only errors), 1 (info), 2 (details), 3 (developer)
--i			 Set numa interleave policy with all involved numa nodes
+-i			 Set NUMA interleave policy with all involved numa nodes
+-m			 Set NUMA membind policy with all involved numa nodes
 -S, --sweep		 Sweep memory and LLC of involved NUMA nodes
 -c <list>		 Comma separated processor IDs or expression
 -s, --skip <hex>	 Bitmask with threads to skip
@@ -92,7 +93,7 @@ With a pthread application type (in this example with 5 threads)
 $ likwid-pin -c 0,2,4-6  ./myApp parameters
 ```
 
-With pthread it is important that you also have to include the process in your processor list. 
+With pthread it is important that you also have to include the process in your processor list.
 This is because for pthreads it is also possible to use the process as a worker.
 You can omit the -c option now. likwid-pin will then automatically use -c N:0-maxProcessors.
 
@@ -166,7 +167,7 @@ Sweeping domain 3: Using 104858 MB of 131072 MB
 Cleaning LLC with 50 MB
 ```
 
-Starting from version 3.1 likwid-pin also supports thread expressions. 
+Starting from version 3.1 likwid-pin also supports thread expressions.
 
 Expressions based thread list generation with compact processor numbering.
 Example usage expression: likwid-pin -c E:N:8 ./myApp
@@ -224,9 +225,9 @@ With version 4.2.1 the shepard threads are detected automatically. Many OpenMP r
 ```
 # Example with Intel C/C++ compiler 11.1
 $ likwid-pin -c 3,4,5,6 -s 0x1 a.out
-[pthread wrapper] 
+[pthread wrapper]
 [pthread wrapper] MAIN -> 3
-[pthread wrapper] PIN_MASK: 0->4  1->5  2->6  
+[pthread wrapper] PIN_MASK: 0->4  1->5  2->6
 [pthread wrapper] SKIP MASK: 0x0
     threadid 140177980745472 -> core 4 - OK
     threadid 140177980479232 -> core 5 - OK
@@ -247,9 +248,9 @@ Everytime you see the message `Roundrobin placement triggered` more threads than
 
 ```
 $ likwid-pin -c 3,4,5,6 -s 0x1 a.out
-[pthread wrapper] 
+[pthread wrapper]
 [pthread wrapper] MAIN -> 3
-[pthread wrapper] PIN_MASK: 0->4  1->5  2->6  
+[pthread wrapper] PIN_MASK: 0->4  1->5  2->6
 [pthread wrapper] SKIP MASK: 0x1
     threadid 140457091475200 -> SKIP
     threadid 140457091208960 -> core 4 - OK

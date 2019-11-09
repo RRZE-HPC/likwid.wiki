@@ -159,6 +159,7 @@
 % \lstinline!-v, --version! & Version information\\
  \lstinline!-V, --verbose <level> ! & Verbose output\\ % , 0 (only errors), 1 (info), 2 (details), 3 (developer)
 \lstinline!-i! &  Set NUMA interleave policy across domains selected by \verb.-c.\\
+\lstinline!-m! &  Set NUMA membind policy across domains selected by \verb.-c.\\
 \lstinline!-S, --sweep! &  Sweep memory \& LLC of involved NUMA nodes \\
 \lstinline!-c, -C <list>	!	& Specify core ID list\\
 \lstinline!-s, --skip <hex>!	 &Bitmask with threads to skip\\
@@ -172,7 +173,6 @@
 \lstinline!-c S1:0-3!	 & First four physical cores on socket 1\\
 \lstinline!-c M0:0-3@M1:0-3!	 & First four physical cores each on NUMA domains 0 and 1 \\
 \lstinline!-c M:scatter!	 & Scattered binding, physical cores first, across all NUMA domains\\
-\lstinline!-c L:0-3!	 & First four physical cores in current CPUset or cgroup\\
 \multicolumn{2}{l}{\textbf{Examples: expression syntax (compact numbering)}} \\
 \lstinline!-c E:M0:24!	 & First 24 SMT threads in NUMA domain 0\\
 \lstinline!-c E:N:120:2:4!	 & Pin 120 threads in chunks of 2 with stride 4 in whole node
@@ -286,17 +286,18 @@
 % \lstinline!-h, --help! & Help message\\
 % \lstinline!-v, --version! & Version information\\
  \lstinline!-V, --verbose <level> ! & Verbose output\\ % , 0 (only errors), 1 (info), 2 (details), 3 (developer)
- \lstinline!-c <list>! &  Core ids to count events on \\
- 
- \lstinline!-C <list>! &  Like \verb.-c. but also pin threads\\
- \lstinline!-g, --group <string>! & Performance group or custom event\\% set string\\
+ \lstinline!-c,-C <list>! &  Core ids to count events on. \lstinline!-C! pins the threads\\
+ \lstinline! <list>! &  Like \verb.-c. but also pin threads\\
+ \lstinline!-G <list>! &  GPU ids to count events on\\
+ \lstinline!-g, --group <string>! & CPU performance group or custom event\\% set string\\
+ \lstinline!-W, --gpugroup <string>! & GPU performance group or custom event\\
  \lstinline!-H! &  Get group help\\
  \lstinline!-s, --skip <hex>! &	 Bitmask with threads to skip for pinning\\
  \lstinline!-M <0|1>! &  Set how MSR registers are accessed\\ %, 0=direct, 1=accessDaemon
  
  \lstinline!-a! & List available performance groups\\
  \lstinline!-e! & List available events \& counter registers\\
- \lstinline!-E <string>! & List available events \& corresponding counters that match <string>\\ %  (case-insensitive)
+ \lstinline!-E <string>! & List available events \& corresponding counters that match \lstinline!<string>!\\ %  (case-insensitive)
  \lstinline!-i, --info ! &  Print CPU info\\
  
  \lstinline!-T <time>! &  Switch to next event set after \verb.<time>.\\
@@ -316,12 +317,12 @@
  \lstinline!-g <event>:<counter>!	 & Count event \lstinline!<event>! with counter \lstinline!<counter>!\\
  \lstinline!-g <e1>:<c1>,<e2>:<c2>,..!	 & Combine multiple events using `\lstinline!,!'\\
  \lstinline!-g <event>:<counter>:<opt>!	 & Count event \lstinline!<event>! with counter \lstinline!<counter>! and additional option \lstinline!<opt>!\\
- \multicolumn{2}{l}{\textbf{Example: Multiplex two event sets @ 10\,Hz (wrapper)} } \\
- \multicolumn{2}{l}{\lstinline!likwid-perfctr -C S0:0-3 -g L2 -g L3 -T 100ms ./a.out! } \\
- \multicolumn{2}{l}{\textbf{Example: Measure energy on all cores for 10\,s (stethoscope)} } \\
- \multicolumn{2}{l}{\lstinline!likwid-perfctr -g ENERGY -S 10s! } \\
- \multicolumn{2}{l}{\textbf{Example: Monitor memory BW on socket 1 @ 2\,Hz (timeline)} } \\
- \multicolumn{2}{l}{\lstinline!likwid-perfctr -C S1:0-9 -g MEM -t 500ms ./a.out! }
+% \multicolumn{2}{l}{\textbf{Example: Multiplex two event sets @ 10\,Hz (wrapper)} } \\
+% \multicolumn{2}{l}{\lstinline!likwid-perfctr -C S0:0-3 -g L2 -g L3 -T 100ms ./a.out! } \\
+% \multicolumn{2}{l}{\textbf{Example: Measure energy on all cores for 10\,s (stethoscope)} } \\
+% \multicolumn{2}{l}{\lstinline!likwid-perfctr -g ENERGY -S 10s! } \\
+% \multicolumn{2}{l}{\textbf{Example: Monitor memory BW on socket 1 @ 2\,Hz (timeline)} } \\
+% \multicolumn{2}{l}{\lstinline!likwid-perfctr -C S1:0-9 -g MEM -t 500ms ./a.out! }
  \end{smalltabular}
 % \end{center}
  \end{mybox} 
@@ -415,15 +416,15 @@
 % \lstinline!-v, --version! & Version information\\
  \lstinline!-d, --debug ! & Debugging output\\
  \lstinline!-n, -np <count> ! &  Set the number of processes\\
- \lstinline!--nperdomain <domain>! & Set the number of processes per node by affinity domain and count
-    \newline (N: node, S: socket, C: last level shared cache, M: ccNUMA domain% (interesting e.g. for AMD Magny Cours)\\
-    )\\
+ \lstinline!-nperdomain <domain>:<count>! & Set the number of processes per node by affinity domain and count; see \textbf{likwid-pin} for domains\\
  \lstinline!--pin <list> ! & Specify pinning of threads\\
-\lstinline!-s, --skip <hex>!	 &Bitmask with threads to skip\\
+ \lstinline!-d,--dist <count>(:<order>) ! & Specify distance between MPI processes. \lstinline!<order>!: 'close' or 'spread'.\\
+ \lstinline!-t,-tpp <count> ! & Specify threads per process\\
+\lstinline!-s, --skip <hex>!	 & Bitmask with threads to skip\\
  \lstinline!--mpi <id>! & Specify which MPI should be used\\ % Possible values: openmpi, intelmpi and mvapich2
  \lstinline!--omp <id>! & Specify which OpenMP should be used\\  % Possible values: gnu and intel
- \lstinline!--hostfile! & Use custom hostfile instead of searching the environment\\
- \lstinline!-g, --group <string> ! & Activate event counting; see \textbf{likwid-perfctr} for event set syntax\\
+ \lstinline!--hostfile! & Use custom hostfile\\
+ \lstinline!-g, --group <string> ! & Activate event counting; see \textbf{likwid-perfctr}\\
  \lstinline!-m, --marker! &  Activate marker API mode\\
  \lstinline!-O! &  CSV output\\
  \lstinline!-f, --force! & Force overwrite of in-use registers\\

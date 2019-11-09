@@ -54,6 +54,15 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[Kabini|Kabini]] : Full support including L2 and NorthBridge counters
  - [[Zen|Zen]]: Support for energy counters. Full support for Core and L3 counters. No data fabric counters
 
+### ARM:
+ - [[ARM A15|ARM-A15]]: ARM A15 core
+ - [[ARM A57|ARM-A57]]: ARM A57 core
+ - [[Marvell Thunder X2|Marvell-Thunder-X2]]: Marvell Thunder X2. With uncore support
+
+### IBM:
+ - [[POWER8|POWER8]]: IBM POWER8
+ - [[POWER9|POWER9]]: IBM POWER8
+
 ## Prerequisites
 
 Depending on the selection of the access mode (direct or accessdaemon) the prerequisites are different.
@@ -68,7 +77,7 @@ The MSR device files must be present. This can be checked with `ls /dev/cpu/*/ms
 The direct access mode has less overhead compared to the access daemon way but it requires higher privileges for the users. Set `ACCESSMODE=direct` in `config.mk` to use this feature.
 - Make sure your user has enough rights to read and write the MSR device files. You can grant read and write access to the MSR device files like this: `sudo chmod +rw /dev/cpu/*/msr`
 - The MSR device files are strongly protected to avoid security vulnerabilites. To overcome these protections do either one of the following:
-    - You can set the capabilities of the LIKWID's Lua interpreter: `sudo setcap cap_sys_rawio+ep <PREFIX>/bin/likwid-lua` where `<PREFIX>` is the installation path. Since the capabilities system is kind of strange and operating system dependent, this might not be enough for your system. This provides access only to core-local counters, no Uncore support. 
+    - You can set the capabilities of the LIKWID's Lua interpreter: `sudo setcap cap_sys_rawio+ep <PREFIX>/bin/likwid-lua` where `<PREFIX>` is the installation path. Since the capabilities system is kind of strange and operating system dependent, this might not be enough for your system. This provides access only to core-local counters, no Uncore support.
     - You can set the Lua interpreter setuid root. This is **not recommended** since this allows anybody who uses LIKWID's Lua interpreter to execute code with root privileges.
 
 ### Prerequisites for access daemon mode
@@ -87,7 +96,9 @@ See also the file `INSTALL` for further details. In security sensitive areas, as
 -c <list>		 Processor ids to measure (required), e.g. 1,2-4,8
 -C <list>		 Processor ids to pin threads and measure, e.g. 1,2-4,8
 			 For information about the <list> syntax, see likwid-pin
--g, --group <string>	 Performance group or custom event set string
+-G <list>		 GPU ids to measure
+-g, --group <string>	 Performance group or custom event set string for CPUs
+-W <string>		 Performance group or custom event set string for Nvidia GPUs
 -H			 Get group help (together with -g switch)
 -s, --skip <hex>	 Bitmask with threads to skip
 -M <0|1>		 Set how MSR registers are accessed, 0=direct, 1=accessDaemon
@@ -108,7 +119,7 @@ Output options:
 
 ## Basic Usage (Wrapper mode)
 
-Output help text with 
+Output help text with
 ```
 $ likwid-perfctr -h
 ```
@@ -256,7 +267,7 @@ On newer processors there is one issue related to Uncore events. The Uncore coun
 
 ## Using custom event sets
 
-`likwid-perfctr` allows you to specify custom event sets. You can measure as many events in one event set as there are physical counters on an architecture. You specify the event set as a comma separated list of event/counter pairs. **This is highly architecture dependent!** On Intel architectures, the fixed purpose events are added automatically to the event set if not already present. These fixed events are retired instructions (`INSTR_RETIRED_ANY:FIXC0`), clock cycles with the current frequency (`CPU_CLK_UNHALTED_CORE:FIXC1`) and clock cycles of the reference clock (`CPU_CLK_UNHALTED_REF:FIXC2`) while the CPU is running in unhalted state. 
+`likwid-perfctr` allows you to specify custom event sets. You can measure as many events in one event set as there are physical counters on an architecture. You specify the event set as a comma separated list of event/counter pairs. **This is highly architecture dependent!** On Intel architectures, the fixed purpose events are added automatically to the event set if not already present. These fixed events are retired instructions (`INSTR_RETIRED_ANY:FIXC0`), clock cycles with the current frequency (`CPU_CLK_UNHALTED_CORE:FIXC1`) and clock cycles of the reference clock (`CPU_CLK_UNHALTED_REF:FIXC2`) while the CPU is running in unhalted state.
 
 This could look like:
 ```
@@ -271,25 +282,25 @@ YOUR PROGRAM OUTPUT
 --------------------------------------------------------------------------------
 Group 1:
 +--------------------------------------+---------+--------------+--------------+--------------+--------------+
-|                 Event                | Counter |    Core 0    |    Core 1    |    Core 2    |    Core 3    | 
+|                 Event                | Counter |    Core 0    |    Core 1    |    Core 2    |    Core 3    |
 +--------------------------------------+---------+--------------+--------------+--------------+--------------+
-|          Runtime (RDTSC) [s]         |   TSC   | 2.058991e+01 | 2.058991e+01 | 2.058991e+01 | 2.058991e+01 | 
-|           INSTR_RETIRED_ANY          |  FIXC0  |  99177052283 |  70451946660 |  42327093707 |  14201949658 | 
-|         CPU_CLK_UNHALTED_CORE        |  FIXC1  |  52549591060 |  37828491423 |  23914813640 |  9075382636  | 
-|         CPU_CLK_UNHALTED_REF         |  FIXC2  |  45643583430 |  33342410670 |  21380293590 |  8250340590  | 
-| FP_COMP_OPS_EXE_SSE_FP_PACKED_DOUBLE |   PMC0  |  23240920556 |  16616581676 |  9974859861  |  3342307010  | 
-| FP_COMP_OPS_EXE_SSE_FP_SCALAR_DOUBLE |   PMC1  |    9889323   |   10181092   |   10184277   |   10276947   | 
+|          Runtime (RDTSC) [s]         |   TSC   | 2.058991e+01 | 2.058991e+01 | 2.058991e+01 | 2.058991e+01 |
+|           INSTR_RETIRED_ANY          |  FIXC0  |  99177052283 |  70451946660 |  42327093707 |  14201949658 |
+|         CPU_CLK_UNHALTED_CORE        |  FIXC1  |  52549591060 |  37828491423 |  23914813640 |  9075382636  |
+|         CPU_CLK_UNHALTED_REF         |  FIXC2  |  45643583430 |  33342410670 |  21380293590 |  8250340590  |
+| FP_COMP_OPS_EXE_SSE_FP_PACKED_DOUBLE |   PMC0  |  23240920556 |  16616581676 |  9974859861  |  3342307010  |
+| FP_COMP_OPS_EXE_SSE_FP_SCALAR_DOUBLE |   PMC1  |    9889323   |   10181092   |   10184277   |   10276947   |
 +--------------------------------------+---------+--------------+--------------+--------------+--------------+
 
 +-------------------------------------------+---------+--------------+-------------+-------------+----------------+
-|                   Event                   | Counter |      Sum     |     Min     |     Max     |       Avg      | 
+|                   Event                   | Counter |      Sum     |     Min     |     Max     |       Avg      |
 +-------------------------------------------+---------+--------------+-------------+-------------+----------------+
-|          Runtime (RDTSC) [s] STAT         |   TSC   |   82.35964   |   20.58991  |   20.58991  |    20.58991    | 
-|           INSTR_RETIRED_ANY STAT          |  FIXC0  | 226158042308 | 14201949658 | 99177052283 |   56539510577  | 
-|         CPU_CLK_UNHALTED_CORE STAT        |  FIXC1  | 123368278759 |  9075382636 | 52549591060 | 30842069689.75 | 
-|         CPU_CLK_UNHALTED_REF STAT         |  FIXC2  | 108616628280 |  8250340590 | 45643583430 |   27154157070  | 
-| FP_COMP_OPS_EXE_SSE_FP_PACKED_DOUBLE STAT |   PMC0  |  53174669103 |  3342307010 | 23240920556 | 13293667275.75 | 
-| FP_COMP_OPS_EXE_SSE_FP_SCALAR_DOUBLE STAT |   PMC1  |   40531639   |   9889323   |   10276947  |   10132909.75  | 
+|          Runtime (RDTSC) [s] STAT         |   TSC   |   82.35964   |   20.58991  |   20.58991  |    20.58991    |
+|           INSTR_RETIRED_ANY STAT          |  FIXC0  | 226158042308 | 14201949658 | 99177052283 |   56539510577  |
+|         CPU_CLK_UNHALTED_CORE STAT        |  FIXC1  | 123368278759 |  9075382636 | 52549591060 | 30842069689.75 |
+|         CPU_CLK_UNHALTED_REF STAT         |  FIXC2  | 108616628280 |  8250340590 | 45643583430 |   27154157070  |
+| FP_COMP_OPS_EXE_SSE_FP_PACKED_DOUBLE STAT |   PMC0  |  53174669103 |  3342307010 | 23240920556 | 13293667275.75 |
+| FP_COMP_OPS_EXE_SSE_FP_SCALAR_DOUBLE STAT |   PMC1  |   40531639   |   9889323   |   10276947  |   10132909.75  |
 +-------------------------------------------+---------+--------------+-------------+-------------+----------------+
 ```
 The custom event set is `FP_COMP_OPS_EXE_SSE_FP_PACKED_DOUBLE:PMC0,FP_COMP_OPS_EXE_SSE_FP_SCALAR_DOUBLE:PMC1`. It defines two events programmed at the counters `PMC0` and `PMC1`. The automatically added events for the counters `FIXC0`, `FIXC0` abd `FIXC2` for Intel platforms. The event `Runtime (RDTSC) [s]` and its counter `TSC` is a virtual event. It is not possible to define this event or counter in a custom event set. Normally the runtime of an application is printed in the metrics tables defined by performance groups. Custom event sets have no derived metrics. To give a complete overview also for custom event sets, the runtime is printed as virtual event.
@@ -537,7 +548,7 @@ monitoring backend.
 **Notice:** [[likwid-mpirun|likwid-mpirun]] offers an easier interface to measure hardware performance counters for MPI and hybrid applications.
 
 To use likwid-perfctr for a MPI program, the most important issue is to care for the pinning of the processes to cores and to instruct likwid-perfctr which core belong to which process. The current solution to this problem is to pin the MPI process with a taskset and call likwid-perfctr with `-c N:0` notation to
-enable logical pinning inside this cpuset. In order to distinguish the output for multiple processes the `-o` option allows to output all results to a file. 
+enable logical pinning inside this cpuset. In order to distinguish the output for multiple processes the `-o` option allows to output all results to a file.
 
 The following placeholders can be used in the output file name:
 
@@ -569,3 +580,9 @@ Specific flags for perf_event can be set with the `--perfflags` command line opt
 Options are currently not supported because a translation table for LIKWID option names to perf_event option names is required.
 
 If you want to measure some different application, you can use the command line option `--perfpid`.
+
+# Using the Nvidia GPU backend
+
+With LIKWID 5.0 the Nvidia GPU backend is introduced. It allows measurements of single kernels using the GPU MarkerAPI (and later for all kernels in an application). In order to work, the library paths of CUDA and CUPTI must be in $LD_LIBRARY_PATH. In order to check whether it works, you can run [[likwid-topology|likwid-topology]] whether it lists your GPU.
+
+**Notice:** Currently, LIKWID uses the CUPTI Event API which is deprecated and cannot be used on GPU chip generations more recent than Nvidia Volta. For Volta, Turing and newer, there should be the Nvidia PerfWorks API but it is not released to the public yet.
