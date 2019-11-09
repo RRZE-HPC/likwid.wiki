@@ -1,4 +1,4 @@
-# Architecture specific notes for Intel&reg; Broadwell
+# Architecture specific notes for IBM&reg; POWER9
 
 ## Performance groups
 
@@ -12,8 +12,10 @@ The input file for the events on IBM&reg; POWER9 can be found [here](https://git
 - [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/POWER9#core-local-counter)
     - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/POWER9#general-purpose-counters)
 - [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/POWER9#socket-wide-counter)
-    - [Uncore global counters](https://github.com/RRZE-HPC/likwid/wiki/POWER9#uncore-global-counters)
-    - [Last level cache counters](https://github.com/RRZE-HPC/likwid/wiki/POWER9#last-level-cache-counters)
+    - [Memory controller general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/POWER9#memory-controller-general-purpose-counters)
+    - [Xlink interface counters](https://github.com/RRZE-HPC/likwid/wiki/POWER9#xlink-interface-counters)
+    - [PowerBus interface counters](https://github.com/RRZE-HPC/likwid/wiki/POWER9#powerbus-interface-counters)
+    - [Memory controller synchronous counters](https://github.com/RRZE-HPC/likwid/wiki/POWER9#memory-controller-synchronous-counters)
 
 ### Core-local counters
 
@@ -87,6 +89,7 @@ The IBM&reg; POWER9 microarchitecture provides 4 counters per memory channel.
   <TD>*</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
 No options provided for IBM&reg; POWER9 memory controller general-purpose counters.
 
@@ -112,8 +115,8 @@ The IBM&reg; POWER9 microarchitecture provides 32 counters for all three Xlink i
   <TD>QBOX&lt;0-2&gt;C2</TD>
   <TD>*</TD>
 </TR>
-
 </TABLE>
+
 ##### Available Options
 No options provided for IBM&reg; POWER9 Xlink interface counters.
 
@@ -140,5 +143,35 @@ The IBM&reg; POWER9 microarchitecture provides 32 counters for the PowerBus (SMP
 </TR>
 
 </TABLE>
+
 ##### Available Options
 No options provided for IBM&reg; POWER9 Xlink interface counters.
+
+
+
+#### Memory controller synchronous counters
+The IBM&reg; POWER9 microarchitecture provides some counters for the Memory controller synchronous. LIKWID reduces it to 3 counters per port pair (0+1 and 2+3).
+
+##### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>BBOX&lt;0-1&gt;C0</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>BBOX&lt;0-1&gt;C1</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>BBOX&lt;0-1&gt;C2</TD>
+  <TD>*</TD>
+</TR>
+
+</TABLE>
+
+##### Available Options
+No options provided for IBM&reg; POWER9 Memory controller synchronous counters.
