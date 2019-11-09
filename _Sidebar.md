@@ -58,6 +58,9 @@
         - [[ARM A15|ARM A15]]
         - [[ARM A57|ARM A57]]
         - [[Marvell Thunder X2|Marvell Thunder X2]]
+    - POWER
+        - [[IBM POWER8|POWER8]]
+        - [[IBM POWER9|POWER9]]
 
 - Tutorials
     - [[Starting with LIKWID|TutorialStart]]
