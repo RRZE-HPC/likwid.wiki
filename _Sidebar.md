@@ -16,7 +16,6 @@
     - [[likwid-setFrequencies|likwid-setFrequencies]]
     - [[likwid-genTopoCfg|likwid-genTopoCfg]]
     - [[likwid-features|likwid-features]]
-    - [[likwid-agent|likwid-agent]]
 - Config files
     - [[likwid.cfg|likwid.cfg]]
     - [[likwid_topo.cfg|likwid_topo.cfg]]
