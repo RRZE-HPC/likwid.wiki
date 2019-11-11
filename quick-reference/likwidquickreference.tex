@@ -290,7 +290,7 @@
  \lstinline! <list>! &  Like \verb.-c. but also pin threads\\
  \lstinline!-G <list>! &  GPU ids to count events on\\
  \lstinline!-g, --group <string>! & CPU performance group or custom event\\% set string\\
- \lstinline!-W, --gpugroup <string>! & GPU performance group or custom event\\
+ \lstinline!-W, --gpugroup!\par\lstinline!<string>! & GPU performance group or custom event\\
  \lstinline!-H! &  Get group help\\
  \lstinline!-s, --skip <hex>! &	 Bitmask with threads to skip for pinning\\
  \lstinline!-M <0|1>! &  Set how MSR registers are accessed\\ %, 0=direct, 1=accessDaemon
@@ -416,9 +416,9 @@
 % \lstinline!-v, --version! & Version information\\
  \lstinline!-d, --debug ! & Debugging output\\
  \lstinline!-n, -np <count> ! &  Set the number of processes\\
- \lstinline!-nperdomain <domain>:<count>! & Set the number of processes per node by affinity domain and count; see \textbf{likwid-pin} for domains\\
+ \lstinline!-nperdomain!\par\lstinline!<domain>:<count>! & Set the number of processes per node by affinity domain and count; see \textbf{likwid-pin} for domains\\
  \lstinline!--pin <list> ! & Specify pinning of threads\\
- \lstinline!-d,--dist <count>(:<order>) ! & Specify distance between MPI processes. \lstinline!<order>!: 'close' or 'spread'.\\
+ \lstinline!-d,--dist!\par\lstinline!<count>(:<order>) ! & Specify distance between MPI processes. \lstinline!<order>!: 'close' or 'spread'.\\
  \lstinline!-t,-tpp <count> ! & Specify threads per process\\
 \lstinline!-s, --skip <hex>!	 & Bitmask with threads to skip\\
  \lstinline!--mpi <id>! & Specify which MPI should be used\\ % Possible values: openmpi, intelmpi and mvapich2
