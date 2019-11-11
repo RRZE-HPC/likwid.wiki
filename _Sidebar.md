@@ -52,8 +52,11 @@
         - [[Intel Broadwell D|BroadwellD]]
         - [[Intel Broadwell EP|BroadwellEP]]
         - [[Intel Skylake|Skylake]]
+        - [[Intel Coffeelake|Skylake]]
+        - [[Intel Kabylake|Skylake]]
         - [[Intel Xeon Phi (KNL)|KNL]]
         - [[Intel Skylake X|SkylakeSP]]
+        - [[Intel Cascadelake SP|SkylakeSP]]
     - ARM
         - [[ARM A15|ARM A15]]
         - [[ARM A57|ARM A57]]
