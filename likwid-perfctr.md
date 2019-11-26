@@ -17,6 +17,26 @@ Because likwid-perfctr performs simple end-to-end measurements and does not know
 
 `likwid-perfctr`'s performance groups are simple text files and can be easily changed or extended. It is simple to create your own performance groups with custom derived metrics. In contrast to previous versions of LIKWID, no recompilation is needed anymore after changing a performance group.
 
+## Content
+
+* [Supported architectures](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#supported-architectures)
+* [Prerequisites](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#prerequisites)
+* [Options](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#options)
+* [Basic Usage (Wrapper mode)](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#basic-usage-wrapper-mode)
+* [Basic threaded usage](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#basic-threaded-usage)
+* [Using custom event sets](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-custom-event-sets)
+* [Performance groups](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#performance-groups)
+* [Using the Marker API](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-marker-api)
+* [Using the Marker API with Fortran 90](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-marker-api-with-fortran-90)
+* [Marker API in other programming languages](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#marker-api-in-other-programming-languages)
+* [Defining custom performance groups](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#defining-custom-performance-groups)
+* [The timeline mode](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#the-timeline-mode)
+* [The stethoscope mode](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#the-stethoscope-mode)
+* [Output filters](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#output-filters)
+* [Using the perf_event backend with likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-perf_event-backend-with-likwid-perfctr)
+* [Using the Nvidia GPU backend](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-nvidia-gpu-backend)
+
+
 ## Supported architectures
 
 For architecture specific information for `likwid-perfctr` about available counters and related counter options click on the architecture links below.
