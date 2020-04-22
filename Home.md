@@ -22,7 +22,7 @@ LIKWID follows the philosophy:
 LIKWID includes the following tools:
 
  * [[likwid-topology|likwid-topology]] : A tool to display the thread and cache topology on multicore/multisocket computers
- * [[likwid-perfctr|likwid-perfctr]] : A tool to measure hardware performance counters on recent Intel and AMD processors. It can be used as wrapper application without modifying the profiled code or with a marker API to measure only parts of the code.
+ * [[likwid-perfctr|likwid-perfctr]] : A tool to measure hardware performance counters on recent Intel and AMD processors. It can be used as wrapper application without modifying the profiled code or with a marker API to measure only parts of the code. An introduction can be found in [here](./TutorialStart).
  * [[likwid-pin|likwid-pin]] : A tool to pin your threaded application without changing your code. Works for pthreads and OpenMP.
  * [[likwid-bench|likwid-bench]] : Benchmarking framework allowing rapid prototyping of threaded assembly kernels
  * [[likwid-mpirun|likwid-mpirun]] : Script enabling simple and flexible pinning of MPI and MPI/threaded hybrid applications. With integrated [[likwid-perfctr|likwid-perfctr]] support.
@@ -32,6 +32,7 @@ LIKWID includes the following tools:
  * [[likwid-agent|likwid-agent]] : Monitoring agent for LIKWID with multiple output backends.
  * [[likwid-genTopoCfg|likwid-genTopoCfg]] : Config file writer that saves system topology to file for faster startup.
  * [[likwid-perfscope|likwid-perfscope]] : Tool to perform live plotting of performance data using [gnuplot](http://www.gnuplot.info/).
+
 
 
 There was a BOF session on LIKWID at the ISC 13 conference. You can find the slides here: [BOF-slides](https://github.com/RRZE-HPC/likwid/wiki/BOF-slides.pdf)
