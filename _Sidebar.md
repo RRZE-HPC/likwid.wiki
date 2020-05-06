@@ -56,7 +56,7 @@
         - [[Intel Kabylake|Skylake]]
         - [[Intel Xeon Phi (KNL)|KNL]]
         - [[Intel Skylake X|SkylakeSP]]
-        - [[Intel Cascadelake SP|SkylakeSP]]
+        - [[Intel Cascadelake SP/AP|SkylakeSP]]
     - ARM
         - [[ARM A15|ARM A15]]
         - [[ARM A57|ARM A57]]
