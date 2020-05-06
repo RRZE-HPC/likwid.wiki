@@ -17,6 +17,7 @@ The input file for the events on AMD Zen2 can be found [here](https://github.com
     - [L3 general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Zen2#l3-general-purpose-counters)
 - [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Zen2#socket-wide-counters)
     - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/Zen2#energy-counters)
+    - [Data fabric counters](https://github.com/RRZE-HPC/likwid/wiki/Zen2#data-fabric-counters)
 
 ### Core-local counters
 #### Fixed-purpose counters
@@ -176,10 +177,12 @@ shared L3 cache (or Compute Complex), hence you get only one value per L3 cache 
 
 
 ### Socket-wide counters
+
 #### Energy counters
 The AMD&reg; Zen2 microarchitecture provides 2 energy counters (RAPL) for CPU core
 and package energy. Keep in mind, that the CPU core counter returns one value
 per CPU core, the package counter once per CPU socket.
+
 ##### Counters
 <TABLE>
 <TR>
@@ -193,5 +196,33 @@ per CPU core, the package counter once per CPU socket.
 <TR>
   <TD>PWR1</TD>
   <TD>RAPL_PKG_ENERGY</TD>
+</TR>
+</TABLE>
+
+
+#### Data fabric counters
+The AMD&reg; Zen2 microarchitecture provides 4 data fabric counters (RAPL) once per socket. AMD&reg; does not provide any named events for these counters. Some metric configurations are listed in the documentations. Those events are named by the LIKWID team without guarantees.
+
+##### Counters
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>DFC0</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>DFC1</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>DFC2</TD>
+  <TD>*</TD>
+</TR>
+<TR>
+  <TD>DFC3</TD>
+  <TD>*</TD>
 </TR>
 </TABLE>
