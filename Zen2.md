@@ -201,7 +201,7 @@ per CPU core, the package counter once per CPU socket.
 
 
 #### Data fabric counters
-The AMD&reg; Zen2 microarchitecture provides 4 data fabric counters (RAPL) once per socket. AMD&reg; does not provide any named events for these counters. Some metric configurations are listed in the documentations. Those events are named by the LIKWID team without guarantees.
+The AMD&reg; Zen2 microarchitecture provides 4 data fabric counters (DF) once per socket. AMD&reg; does not provide any named events for these counters. Some metric configurations are listed in the documentations. Those events are named by the LIKWID team without guarantees.
 
 ##### Counters
 <TABLE>
