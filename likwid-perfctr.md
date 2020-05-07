@@ -606,3 +606,6 @@ If you want to measure some different application, you can use the command line 
 With LIKWID 5.0 the Nvidia GPU backend is introduced. It allows measurements of single kernels using the GPU MarkerAPI (and later for all kernels in an application). In order to work, the library paths of CUDA and CUPTI must be in $LD_LIBRARY_PATH. In order to check whether it works, you can run [[likwid-topology|likwid-topology]] whether it lists your GPU.
 
 **Notice:** Currently, LIKWID uses the CUPTI Event API which is deprecated and cannot be used on GPU chip generations more recent than Nvidia Volta. For Volta, Turing and newer, there should be the Nvidia PerfWorks API but it is not released to the public yet.
+
+# Using the GENERIC_EVENT
+With LIKWID 5.0, there exists a new event called `GENERIC_EVENT` which exists for all supported counter types. Sometimes, event definitions is not an event name but the setting for the configuration registers in hexadecimal format, either one value for the whole register `0x437805` or separated in fields `config=0x05,umask=0x78`. For cases like this the `GENERIC_EVENT` can be used: `GENERIC_EVENT:<COUNTER>:CONFIG=0x05:UMASK=0x78`. The `<COUNTER>` tells LIKWID which unit and counter to use. If the `<COUNTER>` provides additional options like `THRESHOLD` or `EDGEDETECT`, you can use them as well.
