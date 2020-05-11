@@ -81,7 +81,7 @@
     - [[Performance Patterns|PerformancePatterns]]
     - [[FLOPs on Intel Haswell|FlopsHaswell]]
     - [[Environment variables|EnvVariables]]
-    - [[Measure cache traffic for Intel Skylake SP|L2-L3-MEM-traffic-on-Intel-Skylake-SP-CascadeLake-SP]]
+    - [[Measure cache traffic for Intel Skylake/Cascadelake SP|L2-L3-MEM-traffic-on-Intel-Skylake-SP-CascadeLake-SP]]
 
 - Contributing
     - [[Adding ARM chips|AddARMSupport]]
