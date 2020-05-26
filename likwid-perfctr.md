@@ -554,8 +554,7 @@ $ likwid-perfctr -c N:0-7 -g BRANCH  -S 10s
 ## Output filters
 
 You can use the option -o to specify output to a file. As described in the next section this file can also include placeholders for things as PID (process ID) or MPI rank. You must also give a file extension and here comes the output subsystem of LIKWID into play. LIKWID supports the common text output and the CSV format natively. If you specify `.txt` as suffix the raw text output is written to this file. If you specify another suffix likwid-perfctr will write the CSV output to a temporary file and call a script with the name of the suffix to convert the output to an arbitrary format or apply filtering of results. In the LIKWID
-tree all filters are located in the filters directory. At the moment there is only
-a filter for XML output. You can add further output filters by just adding new scripts to this directory. My scripts uses Perl but you can of course use any scripting language. If no filter script can be found,
+tree all filters are located in the `filters` directory. At the moment there are filters for XML and JSON output. You can add further output filters by just adding new scripts to this directory. My scripts uses Perl but you can of course use any scripting language. If no filter script can be found,
 the temporary file is renamed to the desired file name and consequently contains CSV output.
 
 This allows you to tailor the output of likwid-perfctr, so that it fits well
