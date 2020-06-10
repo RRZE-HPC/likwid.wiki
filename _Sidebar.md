@@ -82,6 +82,7 @@
     - [[FLOPs on Intel Haswell|FlopsHaswell]]
     - [[Environment variables|EnvVariables]]
     - [[Measure cache traffic for Intel Skylake/Cascadelake SP|L2-L3-MEM-traffic-on-Intel-Skylake-SP-CascadeLake-SP]]
+    - [[Memory Measurements on Intel Broadwell EP/EX|MemoryMeasurementsBDX]]
 
 - Contributing
     - [[Adding ARM chips|AddARMSupport]]
