@@ -1,9 +1,3 @@
-**This document is a draft and not finished yet. As soon as it is finished, it will be accessible through the menu**
-
-Todos:
-* LIKWID_MARKER_SWITCH
-* LIKWID_MARKER_GET
-* LIKWID_MARKER_RESET
 
 # Motivation 
 
