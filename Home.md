@@ -65,6 +65,8 @@ on the executables. This is only possible on local file systems.
 
 # Video
 
+[LIKWID playlist (Youtube)](https://www.youtube.com/playlist?list=PLxVedhmuwLq2CqJpAABDMbZG8Whi7pKsk)
+
 ![LIKWID SC16 video](https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/likwid-sc16-video.gif)
 
 # Acknowledgement
