@@ -65,6 +65,7 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[Skylake X|SkylakeSP]] : Support for energy counters. Full support for Uncore.
  - [[Intel Xeon Phi (KNC)|KNC]] : Intel Xeon Phi KNC, support for energy counters. Full support for Uncore.
  - [[Intel Xeon Phi (KNL, KNM)|KNL]] : Intel Xeon Phi KNL and KNM, support for energy counters. Full support for Uncore.
+ - [[Cascadelake X|SkylakeSP]] : Support for energy counters. Full support for Uncore.
 
 ### AMD:
 
