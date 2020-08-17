@@ -72,7 +72,8 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[K10|K10]] : Barcelona, Shanghai, Istanbul and MagnyCours
  - [[Interlagos|Interlagos]] : Full support including NorthBridge counters
  - [[Kabini|Kabini]] : Full support including L2 and NorthBridge counters
- - [[Zen|Zen]]: Support for energy counters. Full support for Core and L3 counters. No data fabric counters
+ - [[Zen|Zen]]: Full support for core-local, L3, data fabric and energy counters.
+ - [[Zen2|Zen2]]: Full support for core-local, L3, data fabric and energy counters.
 
 ### ARM:
  - [[ARM A15|ARM-A15]]: ARM A15 core
