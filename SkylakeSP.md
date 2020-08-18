@@ -711,6 +711,10 @@ necessary to count Intel® UPI statistics for each agent separately.</I>
 <TD>SBOX&lt;0-2&gt;C2</TD>
 <TD>*</TD>
 </TR>
+<TR>
+<TD>SBOX&lt;0-2&gt;C3</TD>
+<TD>*</TD>
+</TR>
 </TABLE>
 
 ##### Available Options
