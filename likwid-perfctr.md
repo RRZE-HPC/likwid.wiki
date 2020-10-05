@@ -611,5 +611,22 @@ With LIKWID 5.0 the Nvidia GPU backend is introduced. It allows measurements of 
 
 **Notice:** Currently, LIKWID uses the CUPTI Event API which is deprecated and cannot be used on GPU chip generations more recent than Nvidia Volta. For Volta, Turing and newer, there should be the Nvidia PerfWorks API but it is not released to the public yet.
 
+For measurements, you have to specify which GPUs should be measured with `-G <gpulist>` like `-G 0,2` or `-G 0-1`. Moreover, you need to specify an event set with `-W <eventset>` where the events can be comma-separated. In order to see the available events, call `likwid-perfctr -e` and pipe the output to a pager like `less`. In contrast to CPUs, the number of available counters for a GPU and its subdomains is unclear. You still need to specify a counter for LIKWID like `GPU0`, `GPU1`, etc. as LIKWID used them in the metric formulas of the performance groups. So an example evenset could be `WRAPS_ACTIVE:GPU0,INST_ISSUED:GPU1`. For most handy use, the NVIDIA GPU backend also provides performance groups which are listed at `likwid-perfctr -a` below the ones for CPUs. They can be used as an event set and define a list of events and derived metrics.
+
+As noted above, the NVIDIA GPU backend currently supports only measurements of kernels thus marked regions with the NvMarkerAPI. The NvMarkerAPI is very similar to the CPU instrumentation API MarkerAPI. Here are the calls for C:
+
+- `LIKWID_NVMARKER_INIT`: Initialize the library and set up event set for counting
+- `LIKWID_NVMARKER_REGISTER(str)`: Register a code region. Reduces the overhead but _optional_
+- `LIKWID_NVMARKER_START(str)`: Start a code region. The NvMarkerAPI measures only GPU activity, so CPU code in the region is not covered as long as no interaction with the GPU happens (data copy from memory to/from GPU, ...)
+- `LIKWID_NVMARKER_STOP(str)`: Stop a code region. Counter results are summed up for each traversal of the code region
+- `LIKWID_NVMARKER_CLOSE`: Close the library and write out results
+- `LIKWID_NVMARKER_SWITCH`: Switch to next event set in a round-robin fashion (experimental)
+- `LIKWID_NVMARKER_GET(regionTag, ngpus, nevents, events, time, count)`: Get the current results of a code region (not implemented yet)
+
+Compile the code with `-DLIKWID_NVMON` and proper include `-I` and library path `-L` settings.
+
+[Example code](https://github.com/RRZE-HPC/likwid/blob/master/examples/C-nvMarkerAPI.c)
+
+
 # Using the GENERIC_EVENT
 With LIKWID 5.0, there exists a new event called `GENERIC_EVENT` which exists for all supported counter types. Sometimes, event definitions is not an event name but the setting for the configuration registers in hexadecimal format, either one value for the whole register `0x437805` or separated in fields `config=0x05,umask=0x78`. For cases like this the `GENERIC_EVENT` can be used: `GENERIC_EVENT:<COUNTER>:CONFIG=0x05:UMASK=0x78`. The `<COUNTER>` tells LIKWID which unit and counter to use. If the `<COUNTER>` provides additional options like `THRESHOLD` or `EDGEDETECT`, you can use them as well.
