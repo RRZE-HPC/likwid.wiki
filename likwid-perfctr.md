@@ -35,7 +35,7 @@ Because likwid-perfctr performs simple end-to-end measurements and does not know
 * [Output filters](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#output-filters)
 * [Using the perf_event backend with likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-perf_event-backend-with-likwid-perfctr)
 * [Using the Nvidia GPU backend](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-nvidia-gpu-backend)
-
+* [Using the generic event](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-generic_event)
 
 ## Supported architectures
 
