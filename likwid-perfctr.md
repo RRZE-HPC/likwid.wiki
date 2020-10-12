@@ -635,7 +635,7 @@ With LIKWID 5.0, there exists a new event called `GENERIC_EVENT` which exists fo
 # Using custom event or counter-related options
 Some events or counters provide additional [[configuration options|DescOptions]] which can be used to filter or extend the measurement. Some events require specific options to be set by default which is handled by LIKWID. The options are listed in the event and counter list `likwid-perfctr -e` and if you search for a substring in an event `likwid-perfctr -E <str>`:
 
-The options for the counters. Those can be used with every event that is programmable on the counter but setting an option might not make sense for the event.
+The options for the counters. Those can be used with every event that is programmable on the counter but setting an option might not make sense for the event. The following counters and events are for [[Intel Skylake Desktop|Skylake]]
 ```
 FIXC0, Fixed counters, KERNEL|ANYTHREAD
 FIXC1, Fixed counters, KERNEL|ANYTHREAD
@@ -646,7 +646,7 @@ PMC2, Core-local general purpose counters, EDGEDETECT|THRESHOLD|INVERT|KERNEL|AN
 PMC3, Core-local general purpose counters, EDGEDETECT|THRESHOLD|INVERT|KERNEL|ANYTHREAD|IN_TRANSACTION
 ```
 
-Some events require a default configuration for a set of the options. This is shown here by the set of `UOPS_EXECUTED` event on an Intel Skylake Desktop:
+Some events require a default configuration for a set of the options. This is shown here by the set of `UOPS_EXECUTED` events:
 ```
 UOPS_EXECUTED_THREAD, 0xB1, 0x1, PMC
 UOPS_EXECUTED_USED_CYCLES, 0xB1, 0x1, PMC, THRESHOLD=0x1
@@ -666,5 +666,13 @@ likwid-perfctr -C 0 -g ARITH_DIVIDER_ACTIVE:PMC0:EDGEDETECT=0x1|THRESHOLD=0x1 ./
 ```
 
 The event `ARITH_DIVIDER_ACTIVE:PMC0:EDGEDETECT=0x1|THRESHOLD=0x1` count at each activation of the divide unit, it "detects the edges" but only the "start edge" (`THRESHOLD=0x1`) since after the "end edge" the increment would be zero. If this event is not documented by Intel, I add the event+option combination often as `ARITH_DIVIDER_COUNT` for convinience.
+
+In performance groups, you can add options like this:
+```
+[...]
+PMC0:EDGEDETECT=0x1|THRESHOLD=0x1 ARITH_DIVIDER_ACTIVE
+[...]
+Divide unit activations per second PMC0:EDGEDETECT=0x1|THRESHOLD=0x1/time
+```
 
 In order to check what the options mean for a specific architecture and what is happened if you use them, check the "Architectures" section in the Wiki.
