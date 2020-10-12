@@ -36,6 +36,7 @@ Because likwid-perfctr performs simple end-to-end measurements and does not know
 * [Using the perf_event backend with likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-perf_event-backend-with-likwid-perfctr)
 * [Using the Nvidia GPU backend](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-nvidia-gpu-backend)
 * [Using the generic event](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-generic_event)
+* [Using custom event or counter related options](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-custom-event-or-counter-related-options)
 
 ## Supported architectures
 
@@ -631,7 +632,7 @@ Compile the code with `-DLIKWID_NVMON` and proper include `-I` and library path 
 # Using the GENERIC_EVENT
 With LIKWID 5.0, there exists a new event called `GENERIC_EVENT` which exists for all supported counter types. Sometimes, event definitions is not an event name but the setting for the configuration registers in hexadecimal format, either one value for the whole register `0x437805` or separated in fields `config=0x05,umask=0x78`. For cases like this the `GENERIC_EVENT` can be used: `GENERIC_EVENT:<COUNTER>:CONFIG=0x05:UMASK=0x78`. The `<COUNTER>` tells LIKWID which unit and counter to use. If the `<COUNTER>` provides additional options like `THRESHOLD` or `EDGEDETECT`, you can use them as well.
 
-# Setting event or counter-related options
+# Using custom event or counter-related options
 Some events or counters provide additional [[configuration options|DescOptions]] which can be used to filter or extend the measurement. Some events require specific options to be set by default which is handled by LIKWID. The options are listed in the event and counter list `likwid-perfctr -e` and if you search for a substring in an event `likwid-perfctr -E <str>`:
 
 The options for the counters. Those can be used with every event that is programmable on the counter but setting an option might not make sense for the event.
