@@ -630,3 +630,40 @@ Compile the code with `-DLIKWID_NVMON` and proper include `-I` and library path 
 
 # Using the GENERIC_EVENT
 With LIKWID 5.0, there exists a new event called `GENERIC_EVENT` which exists for all supported counter types. Sometimes, event definitions is not an event name but the setting for the configuration registers in hexadecimal format, either one value for the whole register `0x437805` or separated in fields `config=0x05,umask=0x78`. For cases like this the `GENERIC_EVENT` can be used: `GENERIC_EVENT:<COUNTER>:CONFIG=0x05:UMASK=0x78`. The `<COUNTER>` tells LIKWID which unit and counter to use. If the `<COUNTER>` provides additional options like `THRESHOLD` or `EDGEDETECT`, you can use them as well.
+
+# Setting event or counter-related options
+Some events or counters provide additional [[configuration options|DescOptions]] which can be used to filter or extend the measurement. Some events require specific options to be set by default which is handled by LIKWID. The options are listed in the event and counter list `likwid-perfctr -e` and if you search for a substring in an event `likwid-perfctr -E <str>`:
+
+The options for the counters. Those can be used with every event that is programmable on the counter but setting an option might not make sense for the event.
+```
+FIXC0, Fixed counters, KERNEL|ANYTHREAD
+FIXC1, Fixed counters, KERNEL|ANYTHREAD
+FIXC2, Fixed counters, KERNEL|ANYTHREAD
+PMC0, Core-local general purpose counters, EDGEDETECT|THRESHOLD|INVERT|KERNEL|ANYTHREAD|IN_TRANSACTION
+PMC1, Core-local general purpose counters, EDGEDETECT|THRESHOLD|INVERT|KERNEL|ANYTHREAD|IN_TRANSACTION
+PMC2, Core-local general purpose counters, EDGEDETECT|THRESHOLD|INVERT|KERNEL|ANYTHREAD|IN_TRANSACTION|IN_TRANSACTION_ABORTED
+PMC3, Core-local general purpose counters, EDGEDETECT|THRESHOLD|INVERT|KERNEL|ANYTHREAD|IN_TRANSACTION
+```
+
+Some events require a default configuration for a set of the options. This is shown here by the set of `UOPS_EXECUTED` event on an Intel Skylake Desktop:
+```
+UOPS_EXECUTED_THREAD, 0xB1, 0x1, PMC
+UOPS_EXECUTED_USED_CYCLES, 0xB1, 0x1, PMC, THRESHOLD=0x1
+UOPS_EXECUTED_STALL_CYCLES, 0xB1, 0x1, PMC, THRESHOLD=0x1|INVERT=0x1
+UOPS_EXECUTED_TOTAL_CYCLES, 0xB1, 0x1, PMC, THRESHOLD=0xA|INVERT=0x1
+UOPS_EXECUTED_CYCLES_GE_1_UOPS_EXEC, 0xB1, 0x1, PMC, THRESHOLD=0x1
+UOPS_EXECUTED_CYCLES_GE_2_UOPS_EXEC, 0xB1, 0x1, PMC, THRESHOLD=0x2
+UOPS_EXECUTED_CYCLES_GE_3_UOPS_EXEC, 0xB1, 0x1, PMC, THRESHOLD=0x3
+UOPS_EXECUTED_CYCLES_GE_4_UOPS_EXEC, 0xB1, 0x1, PMC, THRESHOLD=0x4
+```
+
+The event `UOPS_EXECUTED_THREAD` "Counts the number of uops to be executed per-thread each cycle" (Intel documentation). In this case the `THRESHOLD` (Intel calls it "cmask") defines a `>=` condition and `INVERT` changes it to `<`. There are other events with default options which use the `THRESHOLD` with a different outcome. The `USED_CYCLES` event increments only if there is at least `0x1` uop to be executed. The `USED_CYCLES` event is consequently equal to the `UOPS_EXECUTED_CYCLES_GE_1_UOPS_EXEC` event (`GE` for Greater-or-Equal). So, the `UOPS_EXECUTED_CYCLES_GE_*_UOPS_EXEC` events count only cycles where are more or equal uops dispatched as specified in `THRESHOLD`. The `STALL_CYCLES` event "Counts cycles during which no uops were dispatched from the Reservation Station (RS) per thread" (Intel documentation), so the it increments in cycles if `uops < 0x1`, so only at cycles with `0` dispatched uop. The `TOTAL_CYCLES` event uses the same method but increments if `uops < 10`, which is all cycles because the hardware cannot dispatch more then "10" uops per cycle (it's less than 10).
+
+You can define own counter options by adding them to the event on the command line:
+```
+likwid-perfctr -C 0 -g ARITH_DIVIDER_ACTIVE:PMC0:EDGEDETECT=0x1|THRESHOLD=0x1 ./app
+```
+
+The event `ARITH_DIVIDER_ACTIVE:PMC0:EDGEDETECT=0x1|THRESHOLD=0x1` count at each activation of the divide unit, it "detects the edges" but only the "start edge" (`THRESHOLD=0x1`) since after the "end edge" the increment would be zero. If this event is not documented by Intel, I add the event+option combination often as `ARITH_DIVIDER_COUNT` for convinience.
+
+In order to check what the options mean for a specific architecture and what is happened if you use them, check the "Architectures" section in the Wiki.
