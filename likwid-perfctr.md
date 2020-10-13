@@ -662,17 +662,17 @@ The event `UOPS_EXECUTED_THREAD` "Counts the number of uops to be executed per-t
 
 You can define own counter options by adding them to the event on the command line:
 ```
-likwid-perfctr -C 0 -g ARITH_DIVIDER_ACTIVE:PMC0:EDGEDETECT=0x1|THRESHOLD=0x1 ./app
+likwid-perfctr -C 0 -g ARITH_DIVIDER_ACTIVE:PMC0:EDGEDETECT=0x1:THRESHOLD=0x1 ./app
 ```
 
-The event `ARITH_DIVIDER_ACTIVE:PMC0:EDGEDETECT=0x1|THRESHOLD=0x1` count at each activation of the divide unit, it "detects the edges" but only the "start edge" (`THRESHOLD=0x1`) since after the "end edge" the increment would be zero. If this event is not documented by Intel, I add the event+option combination often as `ARITH_DIVIDER_COUNT` for convinience.
+The event `ARITH_DIVIDER_ACTIVE:PMC0:EDGEDETECT=0x1:THRESHOLD=0x1` count at each activation of the divide unit, it "detects the edges" but only the "start edge" (`THRESHOLD=0x1`) since after the "end edge" the increment would be zero. If this event is not documented by Intel, I add the event+option combination often as `ARITH_DIVIDER_COUNT` for convinience.
 
 In performance groups, you can add options like this:
 ```
 [...]
-PMC0:EDGEDETECT=0x1|THRESHOLD=0x1 ARITH_DIVIDER_ACTIVE
+PMC0:EDGEDETECT=0x1:THRESHOLD=0x1 ARITH_DIVIDER_ACTIVE
 [...]
-Divide unit activations per second PMC0:EDGEDETECT=0x1|THRESHOLD=0x1/time
+Divide unit activations per second PMC0:EDGEDETECT=0x1:THRESHOLD=0x1/time
 ```
 
 In order to check what the options mean for a specific architecture and what is happened if you use them, check the "Architectures" section in the Wiki.
