@@ -34,7 +34,8 @@ LIKWID includes the following tools:
 
 Getting started guide can be found [[here|TutorialStart]]. There was a [BOF session on LIKWID](https://github.com/RRZE-HPC/likwid/wiki/BOF-slides.pdf) at the ISC 13 conference.
 
-Moreover, all functionality provided by the command line tools, can be acccessed within your own C/C++ code by using [[the LikwidAPI or the MarkerAPI|LikwidAPI-and-MarkerAPI]]. For Fortran90, you can use the Fortran version of the MarkerAPI.
+Most users of LIKWID that want to measure just a region of their code, like to use LIKWID's MarkerAPI. The MarkerAPI is a set of macros/functions that can be embedded in the code and turned on and off at compile time. In contrast to other tools that support measuring regions of code, the MarkerAPI just specifies where to measure but not what to measure. The configuration is done from the outside by using LIKWID's likwid-perfctr or by setting the appropriate environment variables. Moreover, all functionality provided by the command line tools, can be acccessed within your own C/C++ code by using LikwidAPI. If you are not sure which API is suitable for your needs, see [[this page|LikwidAPI-and-MarkerAPI]].
+
 
 Papers you may find useful while using LIKWID:
 
