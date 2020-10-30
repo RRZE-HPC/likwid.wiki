@@ -79,6 +79,7 @@
 
 - Miscellaneous
     - [[Metric/Counter validation|TestAccuracy]]
+    - [[MarkerAPI Pitfalls|LikwidMarkerAPIPitfalls]]
     - [[Performance Patterns|PerformancePatterns]]
     - [[FLOPs on Intel Haswell|FlopsHaswell]]
     - [[Environment variables|EnvVariables]]
