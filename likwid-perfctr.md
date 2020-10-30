@@ -482,6 +482,22 @@ When the instrumented code closes the Marker API it writes a file with the resul
 <regionID_n> <groupID> <cpuID_L> <callCount> <regionTime> <nrEvents> <event1> <event2> ... <eventM_g>
 ```
 
+For parsing this file the LIKWID library provides helper functions:
+
+* `int perfmon_readMarkerFile(const char* filename)`
+* `int perfmon_getNumberOfRegions()`: Get number of regions
+* `int perfmon_getGroupOfRegion(int region)`: If the groups are switched in the application (see `LIKWID_MARKER_SWITCH`), you can get the group identifier of the group. This only works, if you did `perfmon_init()` and `gid = perfmon_addEventSet(group)` before. The group identfier is the same as `gid`.
+* `char* perfmon_getTagOfRegion(int region)`: Get the name tag of the region
+* `int perfmon_getEventsOfRegion(int region)`: Get number of events measured in a region
+* `int perfmon_getMetricsOfRegion(int region)`: Get number of derived metrics measured in a region
+* `int perfmon_getThreadsOfRegion(int region)`: Returns the number of threads that executed the region
+* `int perfmon_getCpulistOfRegion(int region, int count, int* cpulist)`: Get the hardware thread IDs that executed the region.
+* `double perfmon_getTimeOfRegion(int region, int thread)`: Get aggregated runtime of thread in region
+* `int perfmon_getCountOfRegion(int region, int thread)`: Get the count of region executions by a thread
+* `double perfmon_getResultOfRegionThread(int region, int event, int thread)`: Get the measurement for an event for a thread and region
+* `double perfmon_getMetricOfRegionThread(int region, int metricId, int threadId)`: Get the measurment for a derived metric for a thread and region
+
+
 ## Marker API in other programming languages
 
 The LIKWID team currently has no plans to provide the Marker API for other programming languages. But since LIKWID is open-source, everybody is welcome to create a module for his/her favorite programming language. Here is a list of projects offering the API in other languages:
