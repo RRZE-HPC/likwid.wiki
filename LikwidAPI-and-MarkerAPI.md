@@ -12,6 +12,11 @@ Like all shared libraries, the LIKWID library exposes a set of functions that ca
 * Code instrumentation libraries like the MarkerAPI or [timemory](https://github.com/NERSC/timemory)
 * Applications with a specific use-case for finer control of hardware measurements, CPU/Uncore frequencies, manipulate prefetchers, ...
 
+## Helpful links
+
+* [[Embed LIKWID into a C/C++ application|TutorialLikwidC]]
+* [[Embed LIKWID into a Lua application|TutorialLikwidLua]]
+* [LikwidAPI documentation](https://rrze-hpc.github.io/likwid/Doxygen/index.html)
 
 # MarkerAPI
 The code instrumentation API _MarkerAPI_ is one possible use case of the LikwidAPI. The MarkerAPI consists of simple functions/macros that set up LIKWID's performance monitoring module through the LikwidAPI and manage a hash table per thread for the measurement data. The MarkerAPI gets its basic configuration like cpu list, events and output file through environment variables to perform the initialization, set up the events and start the counters. When a marked code region is accessed, the functions read the counters and store the start value. When leaving a marked code region the counters are read again and the difference stored in the per-thread hash table. The hash table uses the region names as key and returns the region data struct for updating. When closing the MarkerAPI, the counters are stopped, the library finalized and the results are written to an output file. 
@@ -19,3 +24,10 @@ The code instrumentation API _MarkerAPI_ is one possible use case of the LikwidA
 ## Possible use cases:
 
 * Code instrumentation
+
+## Helpful links
+
+* [[Marker API with C/C++|TutorialMarkerC]] and [API docs](https://rrze-hpc.github.io/likwid/Doxygen/group__MarkerAPI.html)
+* [[Marker API with Fortran 90|TutorialMarkerF90]] and [API docs](https://rrze-hpc.github.io/likwid/Doxygen/group__Fortran__Interface.html)
+* [[likwid-perfctr and the MarkerAPI|https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-marker-api]]
+* [[MarkerAPI Pitfalls|LikwidMarkerAPIPitfalls]]
