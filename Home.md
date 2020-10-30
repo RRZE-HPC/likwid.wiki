@@ -34,7 +34,7 @@ LIKWID includes the following tools:
 
 Getting started guide can be found [[here|TutorialStart]]. There was a [BOF session on LIKWID](https://github.com/RRZE-HPC/likwid/wiki/BOF-slides.pdf) at the ISC 13 conference.
 
-Moreover, all functionality provided by the command line tools, can be acccessed within your own C/C++ code by using [[the LikwidAPI or the MarkerAPI|LikwidAPI-and-MarkerAPI/]]. For Fortran90, you can use the Fortran version of the MarkerAPI.
+Moreover, all functionality provided by the command line tools, can be acccessed within your own C/C++ code by using [[the LikwidAPI or the MarkerAPI|LikwidAPI-and-MarkerAPI]]. For Fortran90, you can use the Fortran version of the MarkerAPI.
 
 Papers you may find useful while using LIKWID:
 
