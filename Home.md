@@ -8,9 +8,8 @@
 
 # Motivation 
 
-This is an effort to develop easy to use but yet powerful performance tools for
-the GNU Linux operating system. While the focus of LIKWID is on x86 processors
-some of the tools are portable and not limited to any specific architecture.
+This is an effort to develop easy to use but yet powerful performance tools and library for
+the GNU Linux operating system. While the focus of LIKWID was originally on x86 processors, LIKWID supports x86, ARM and POWER CPUs as well as Nvidia co-processors.
 LIKWID follows the philosophy:
 
  * Simple
@@ -33,9 +32,9 @@ LIKWID includes the following tools:
  * [[likwid-genTopoCfg|likwid-genTopoCfg]] : Config file writer that saves system topology to file for faster startup.
  * [[likwid-perfscope|likwid-perfscope]] : Tool to perform live plotting of performance data using [gnuplot](http://www.gnuplot.info/).
 
+Getting started guide can be found [[here|TutorialStart]]. There was a [BOF session on LIKWID](https://github.com/RRZE-HPC/likwid/wiki/BOF-slides.pdf) at the ISC 13 conference.
 
-
-There was a BOF session on LIKWID at the ISC 13 conference. You can find the slides here: [BOF-slides](https://github.com/RRZE-HPC/likwid/wiki/BOF-slides.pdf)
+Moreover, all functionality provided by the command line tools, can be acccessed within your own C/C++ code by using [[the LikwidAPI or the MarkerAPI|LikwidAPI-and-MarkerAPI/]]. For Fortran90, you can use the Fortran version of the MarkerAPI.
 
 Papers you may find useful while using LIKWID:
 
@@ -45,7 +44,7 @@ Papers you may find useful while using LIKWID:
   * Overhead Analysis of Performance Counter Measurements: http://dx.doi.org/10.1109/ICPPW.2014.34
 
 
-A demo for a root exploit involving the MSR device files was published. As a consequence the security settings for access to the MSR device files are tightened in recent kernels.
+A demo for a root exploit involving the MSR device files was published. As a consequence the security settings for access to the MSR device files are tightened in recent kernels. It is not able to exploit this vulnerability with LIKWID!
 
 Just setting the file access rights or using suid root on the access daemon is not sufficient anymore. You have to register your binary now to get access.
 
