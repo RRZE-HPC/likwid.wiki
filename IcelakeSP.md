@@ -1,5 +1,7 @@
 # Architecture specific notes for Intel&reg; Icelake SP
 
+Since the Intel&reg; Icelake SP architecture is not yet published, LIKWID currently only provides the common counters. Uncore counters and events will be added as soon as the public documentation is released.
+
 ## Performance groups
 
 [Intel&reg; Icelake SP Performance groups](https://github.com/RRZE-HPC/likwid/tree/master/groups/ICX)
