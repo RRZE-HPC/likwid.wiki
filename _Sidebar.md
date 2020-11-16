@@ -32,6 +32,7 @@
         - [[AMD Kabini|Kabini]]
         - [[AMD Zen|Zen]]
         - [[AMD Zen2|Zen2]]
+        - [[AMD Zen3|Zen3]]
     - Intel
         - [[Intel Atom|Atom]]
         - [[Intel Pentium M|PentiumM]]
@@ -58,10 +59,15 @@
         - [[Intel Xeon Phi (KNL)|KNL]]
         - [[Intel Skylake X|SkylakeSP]]
         - [[Intel Cascadelake SP/AP|SkylakeSP]]
+        - [[Intel Tigerlake|Tigerlake]]
+        - [[Intel Icelake|Icelake]]
+        - [[Intel Icelake X|IcelakeSP]]
     - ARM
         - [[ARM A15|ARM A15]]
         - [[ARM A57|ARM A57]]
         - [[Marvell Thunder X2|Marvell Thunder X2]]
+        - [[Fujitsu A64FX|A64FX]]
+        - [[ARM Neoverse N1|ARM-NEON-N1]]
     - POWER
         - [[IBM POWER8|POWER8]]
         - [[IBM POWER9|POWER9]]
