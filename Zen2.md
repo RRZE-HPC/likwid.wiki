@@ -162,13 +162,13 @@ shared L3 cache (or Compute Complex), hence you get only one value per L3 cache 
   <TH>Comment</TH>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#tid">tid</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#tid0xXXXX">tid</A></TD>
   <TD>8 bit hex value</TD>
   <TD>Set bits 56 to 63 in config register.</TD>
   <TD>Selects whether the accesses of an attached thread should be counted. Default all threads: 0xFF</TD>
 </TR>
 <TR>
-  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match0">match0</A></TD>
+  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#match&lt;0-3&gt;0xXXXX">match0</A></TD>
   <TD>4 bit hex value</TD>
   <TD>Set bits 48 to 51 in config register</TD>
   <TD>Selects whether accesses to a L3 cache slice should be counted. Default all slices: 0xF</TD>

@@ -344,32 +344,11 @@ The LLC hardware performance counters are exposed to the operating system throug
 
 ##### Available Options
 
-<TABLE>
-<TR>
-  <TH>Option</TH>
-  <TH>Argument</TH>
-  <TH>Operation</TH>
-  <TH>Comment</TH>
-</TR>
-<TR>
-  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect">edgedetect</A></TD>
-  <TD>N</TD>
-  <TD>Set bit 18 in config register</TD>
-  <TD></TD>
-</TR>
-<TR>
-  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert">invert</A></TD>
-  <TD>N</TD>
-  <TD>Set bit 23 in config register</TD>
-  <TD></TD>
-</TR>
-<TR>
-  <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx">threshold</A></TD>
-  <TD>5 bit hex value</TD>
-  <TD>Set bits 24-28 in config register</TD>
-  <TD></TD>
-</TR>
-
+Option | Argument | Operation | Comment
+-------|----------|-----------|---------
+[edgedetect](https://github.com/RRZE-HPC/likwid/wiki/DescOptions#edgedetect)|N|Set bit 18 in config register|
+[invert](https://github.com/RRZE-HPC/likwid/wiki/DescOptions#invert)|N|Set bit 23 in config register|
+[threshold](https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx)|5 bit hex value|Set bits 24-28 in config register|
 
 #### Memory controller counters
 
@@ -377,21 +356,10 @@ The Intel&reg; Icelake microarchitecture provides measurements of the memory con
 The memory controller is exposed through MMIO and provides three free-running counters.
 
 ##### Counters
-<TABLE>
-<TR>
-  <TH>Counter name</TH>
-  <TH>Event name</TH>
-</TR>
-<TR>
-  <TD>MBOX0C0</TD>
-  <TD>IO_REQUESTS</TD>
-</TR>
-<TR>
-  <TD>MBOX0C1</TD>
-  <TD>DRAM_READS</TD>
-</TR>
-<TR>
-  <TD>MBOX0C2</TD>
-  <TD>DRAM_WRITES</TD>
-</TR>
-</TABLE>
+
+Counter name | Event name
+-------------|-----------
+MBOX0C0 | IO_REQUESTS
+MBOX0C1 | DRAM_READS
+MBOX0C2 | DRAM_WRITES
+
