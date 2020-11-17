@@ -12,8 +12,10 @@ The input file for the events on Intel&reg; Tigerlake can be found [here](https:
 
 - [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/Tigerlake#core-local-counters)
     - [Fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Tigerlake#fixed-purpose-counters)
+    - [Performance metric counters](https://github.com/RRZE-HPC/likwid/wiki/Tigerlake#performance-metric-counters)
     - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Tigerlake#general-purpose-counters)
     - [Thermal counter](https://github.com/RRZE-HPC/likwid/wiki/Tigerlake#thermal-counter)
+    - [Core voltage counter](https://github.com/RRZE-HPC/likwid/wiki/Tigerlake#core-voltage-counter)
 - [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Tigerlake#socket-wide-counters)
     - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/Tigerlake#energy-counters)
 
@@ -67,6 +69,36 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
 </TR>
 </TABLE>
 
+#### Performance metric counters
+
+With the Intel&reg; Tigerlake microarchitecture a new class of core-local counters was introduced, the so-called perf-metrics. The reflect the first level of the <A HREF="https://software.intel.com/content/www/us/en/develop/documentation/vtune-cookbook/top/methodologies/top-down-microarchitecture-analysis-method.html">Top-down Microarchitecture Analysis</A> tree.
+
+##### Counters
+
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>TMA0</TD>
+  <TD>RETIRING</TD>
+</TR>
+<TR>
+  <TD>TMA1</TD>
+  <TD>BAD_SPECULATION</TD>
+</TR>
+<TR>
+  <TD>TMA2</TD>
+  <TD>FRONTEND_BOUND</TD>
+</TR>
+<TR>
+  <TD>TMA3</TD>
+  <TD>BACKEND_BOUND</TD>
+</TR>
+</TABLE>
+
+The events return the fraction of slots used by the event. 
 
 #### General-purpose counters
 
@@ -183,7 +215,22 @@ The Intel&reg; Tigerlake microarchitecture provides one register for the current
 </TR>
 </TABLE>
 
+#### Core voltage counter
 
+The Intel&reg; Tigerlake microarchitecture provides one register for the current core voltage.
+
+##### Counters
+
+<TABLE>
+<TR>
+  <TH>Counter name</TH>
+  <TH>Event name</TH>
+</TR>
+<TR>
+  <TD>VTG0</TD>
+  <TD>VOLTAGE_CORE</TD>
+</TR>
+</TABLE>
 
 
 ### Socket-wide counters
