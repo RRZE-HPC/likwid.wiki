@@ -32,7 +32,7 @@ LIKWID includes the following tools:
  * [[likwid-genTopoCfg|likwid-genTopoCfg]] : Config file writer that saves system topology to file for faster startup.
  * [[likwid-perfscope|likwid-perfscope]] : Tool to perform live plotting of performance data using [gnuplot](http://www.gnuplot.info/).
 
-Getting started guide can be found [[here|TutorialStart]]. There was a [BOF session on LIKWID](https://github.com/RRZE-HPC/likwid/wiki/BOF-slides.pdf) at the ISC 13 conference.
+Getting started guide can be found [[here|TutorialStart]]. There was a [BOF session on LIKWID](https://github.com/RRZE-HPC/likwid/wiki/BOF-slides.pdf) at the ISC 13 conference. We started a [Youtube channel](https://www.youtube.com/playlist?list=PLxVedhmuwLq2CqJpAABDMbZG8Whi7pKsk) with video tutorials. 
 
 Most users of LIKWID that want to measure just a region of their code, like to use LIKWID's MarkerAPI. The MarkerAPI is a set of macros/functions that can be embedded in the code and turned on and off at compile time. In contrast to other tools that support measuring regions of code, the MarkerAPI just specifies where to measure but not what to measure. The configuration is done from the outside by using LIKWID's likwid-perfctr or by setting the appropriate environment variables. Moreover, all functionality provided by the command line tools, can be acccessed within your own C/C++ code by using LikwidAPI. If you are not sure which API is suitable for your needs, see [[this page|LikwidAPI-and-MarkerAPI]].
 
