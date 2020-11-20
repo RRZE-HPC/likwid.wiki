@@ -118,7 +118,7 @@ Now you have a complete Roofline plot for your application running on the specif
 ![Roofline model](./images/TutorialRoofline.png)
 
 
-Complete [gnuplot](http://www.gnuplot.info/) script:
+Complete [gnuplot](http://www.gnuplot.info/) script ([download](./likwid-roofline.gnuplot)):
 
 ```
 #!/usr/bin/env gnuplot
