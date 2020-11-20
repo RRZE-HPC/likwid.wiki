@@ -27,7 +27,7 @@ LIKWID includes the following tools:
  * [[likwid-mpirun|likwid-mpirun]] : Script enabling simple and flexible pinning of MPI and MPI/threaded hybrid applications. With integrated [[likwid-perfctr|likwid-perfctr]] support.
  * [[likwid-powermeter|likwid-powermeter]] : Tool for accessing RAPL counters and query Turbo mode steps on Intel processor. RAPL counters are also available in [[likwid-perfctr|likwid-perfctr]].
  * [[likwid-memsweeper|likwid-memsweeper]] : Tool to cleanup ccNUMA domains and last level caches.
- * [[likwid-setFrequencies|likwid-setFrequencies]] : Tool to set the clock frequency of CPU cores.
+ * [[likwid-setFrequencies|likwid-setFrequencies]] : Tool to set the clock frequency of hardware threads.
  * [[likwid-agent|likwid-agent]] : Monitoring agent for LIKWID with multiple output backends.
  * [[likwid-genTopoCfg|likwid-genTopoCfg]] : Config file writer that saves system topology to file for faster startup.
  * [[likwid-perfscope|likwid-perfscope]] : Tool to perform live plotting of performance data using [gnuplot](http://www.gnuplot.info/).
