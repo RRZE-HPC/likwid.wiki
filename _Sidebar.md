@@ -2,6 +2,8 @@
 - [[Build instructions|Build]]
 - [[Release Process|ReleaseProcess]]
 - [[FAQ|FAQ]]
+- [[LikwidAPI and MarkerAPI|LikwidAPI-and-MarkerAPI]]
+- [[Likwid nomenclature|LikwidNomenclature]]
 - [API documentation](http://RRZE-HPC.github.io/likwid/Doxygen/index.html)
 - [Quick reference sheet](https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/quick-reference/likwidquickreference.pdf)
 - Applications
@@ -16,7 +18,6 @@
     - [[likwid-setFrequencies|likwid-setFrequencies]]
     - [[likwid-genTopoCfg|likwid-genTopoCfg]]
     - [[likwid-features|likwid-features]]
-    - [[likwid-agent|likwid-agent]]
 - Config files
     - [[likwid.cfg|likwid.cfg]]
     - [[likwid_topo.cfg|likwid_topo.cfg]]
@@ -31,6 +32,8 @@
         - [[AMD Interlagos|Interlagos]]
         - [[AMD Kabini|Kabini]]
         - [[AMD Zen|Zen]]
+        - [[AMD Zen2|Zen2]]
+        - [[AMD Zen3|Zen3]]
     - Intel
         - [[Intel Atom|Atom]]
         - [[Intel Pentium M|PentiumM]]
@@ -52,12 +55,20 @@
         - [[Intel Broadwell D|BroadwellD]]
         - [[Intel Broadwell EP|BroadwellEP]]
         - [[Intel Skylake|Skylake]]
+        - [[Intel Coffeelake|Skylake]]
+        - [[Intel Kabylake|Skylake]]
         - [[Intel Xeon Phi (KNL)|KNL]]
         - [[Intel Skylake X|SkylakeSP]]
+        - [[Intel Cascadelake SP/AP|SkylakeSP]]
+        - [[Intel Tigerlake|Tigerlake]]
+        - [[Intel Icelake|Icelake]]
+        - [[Intel Icelake X|IcelakeSP]]
     - ARM
         - [[ARM A15|ARM A15]]
         - [[ARM A57|ARM A57]]
         - [[Marvell Thunder X2|Marvell Thunder X2]]
+        - [[Fujitsu A64FX|A64FX]]
+        - [[ARM Neoverse N1|ARM-NEON-N1]]
     - POWER
         - [[IBM POWER8|POWER8]]
         - [[IBM POWER9|POWER9]]
@@ -75,7 +86,12 @@
 
 - Miscellaneous
     - [[Metric/Counter validation|TestAccuracy]]
+    - [[MarkerAPI Pitfalls|LikwidMarkerAPIPitfalls]]
     - [[Performance Patterns|PerformancePatterns]]
     - [[FLOPs on Intel Haswell|FlopsHaswell]]
     - [[Environment variables|EnvVariables]]
-    - [[Measure cache traffic for Intel Skylake SP|L2-L3-MEM-traffic-on-Intel-Skylake-SP-CascadeLake-SP]]
+    - [[Measure cache traffic for Intel Skylake/Cascadelake SP|L2-L3-MEM-traffic-on-Intel-Skylake-SP-CascadeLake-SP]]
+    - [[Memory Measurements on Intel Broadwell EP/EX|MemoryMeasurementsBDX]]
+
+- Contributing
+    - [[Adding ARM chips|AddARMSupport]]

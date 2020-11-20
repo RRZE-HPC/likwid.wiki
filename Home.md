@@ -8,9 +8,8 @@
 
 # Motivation 
 
-This is an effort to develop easy to use but yet powerful performance tools for
-the GNU Linux operating system. While the focus of LIKWID is on x86 processors
-some of the tools are portable and not limited to any specific architecture.
+This is an effort to develop easy to use but yet powerful performance tools and library for
+the GNU Linux operating system. While the focus of LIKWID was originally on x86 processors, LIKWID supports x86, ARM and POWER CPUs as well as Nvidia co-processors.
 LIKWID follows the philosophy:
 
  * Simple
@@ -22,19 +21,21 @@ LIKWID follows the philosophy:
 LIKWID includes the following tools:
 
  * [[likwid-topology|likwid-topology]] : A tool to display the thread and cache topology on multicore/multisocket computers
- * [[likwid-perfctr|likwid-perfctr]] : A tool to measure hardware performance counters on recent Intel and AMD processors. It can be used as wrapper application without modifying the profiled code or with a marker API to measure only parts of the code.
+ * [[likwid-perfctr|likwid-perfctr]] : A tool to measure hardware performance counters on recent Intel and AMD processors. It can be used as wrapper application without modifying the profiled code or with a marker API to measure only parts of the code. An introduction can be found in [here](./TutorialStart).
  * [[likwid-pin|likwid-pin]] : A tool to pin your threaded application without changing your code. Works for pthreads and OpenMP.
  * [[likwid-bench|likwid-bench]] : Benchmarking framework allowing rapid prototyping of threaded assembly kernels
  * [[likwid-mpirun|likwid-mpirun]] : Script enabling simple and flexible pinning of MPI and MPI/threaded hybrid applications. With integrated [[likwid-perfctr|likwid-perfctr]] support.
  * [[likwid-powermeter|likwid-powermeter]] : Tool for accessing RAPL counters and query Turbo mode steps on Intel processor. RAPL counters are also available in [[likwid-perfctr|likwid-perfctr]].
  * [[likwid-memsweeper|likwid-memsweeper]] : Tool to cleanup ccNUMA domains and last level caches.
- * [[likwid-setFrequencies|likwid-setFrequencies]] : Tool to set the clock frequency of CPU cores.
+ * [[likwid-setFrequencies|likwid-setFrequencies]] : Tool to set the clock frequency of hardware threads.
  * [[likwid-agent|likwid-agent]] : Monitoring agent for LIKWID with multiple output backends.
  * [[likwid-genTopoCfg|likwid-genTopoCfg]] : Config file writer that saves system topology to file for faster startup.
  * [[likwid-perfscope|likwid-perfscope]] : Tool to perform live plotting of performance data using [gnuplot](http://www.gnuplot.info/).
 
+Getting started guide can be found [[here|TutorialStart]]. There was a [BOF session on LIKWID](https://github.com/RRZE-HPC/likwid/wiki/BOF-slides.pdf) at the ISC 13 conference. We started a [Youtube channel](https://www.youtube.com/playlist?list=PLxVedhmuwLq2CqJpAABDMbZG8Whi7pKsk) with video tutorials. 
 
-There was a BOF session on LIKWID at the ISC 13 conference. You can find the slides here: [BOF-slides](https://github.com/RRZE-HPC/likwid/wiki/BOF-slides.pdf)
+Most users of LIKWID that want to measure just a region of their code, like to use LIKWID's MarkerAPI. The MarkerAPI is a set of macros/functions that can be embedded in the code and turned on and off at compile time. In contrast to other tools that support measuring regions of code, the MarkerAPI just specifies where to measure but not what to measure. The configuration is done from the outside by using LIKWID's likwid-perfctr or by setting the appropriate environment variables. Moreover, all functionality provided by the command line tools, can be acccessed within your own C/C++ code by using LikwidAPI. If you are not sure which API is suitable for your needs, see [[this page|LikwidAPI-and-MarkerAPI]].
+
 
 Papers you may find useful while using LIKWID:
 
@@ -44,7 +45,7 @@ Papers you may find useful while using LIKWID:
   * Overhead Analysis of Performance Counter Measurements: http://dx.doi.org/10.1109/ICPPW.2014.34
 
 
-A demo for a root exploit involving the MSR device files was published. As a consequence the security settings for access to the MSR device files are tightened in recent kernels.
+A demo for a root exploit involving the MSR device files was published. As a consequence the security settings for access to the MSR device files are tightened in recent kernels. It is not able to exploit this vulnerability with LIKWID!
 
 Just setting the file access rights or using suid root on the access daemon is not sufficient anymore. You have to register your binary now to get access.
 
@@ -60,9 +61,10 @@ on the executables. This is only possible on local file systems.
  * [[Known Issues|Known Issues]] for latest stable release
  * The [[Changelog|Changelog]] of the current release
  * Be involved in the development of LIKWID on the [[Ideapad|Ideapad]].
- * Planning of upcoming releases on the [[ProjectPad|ProjectPad]].
 
 # Video
+
+[LIKWID playlist (Youtube)](https://www.youtube.com/playlist?list=PLxVedhmuwLq2CqJpAABDMbZG8Whi7pKsk)
 
 ![LIKWID SC16 video](https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/likwid-sc16-video.gif)
 

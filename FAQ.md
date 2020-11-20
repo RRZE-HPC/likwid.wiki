@@ -1,16 +1,16 @@
 # FAQ
 
 1. Which architectures are supported?
-> LIKWID supports a range of x86 CPU architectures but likely not all. We concentrated the development effort on Intel and AMD machines. Almost all architecture code is tested. For a list of architectures see section Architectures or call `likwid-perfctr -i`.
+> LIKWID supports a range of x86 CPU architectures but likely not all. We concentrated the development effort on Intel and AMD machines. Almost all architecture code is tested. For a list of architectures see section Architectures or call `likwid-perfctr -i`. With LIKWID 5.0 the support for ARM and POWER architectures was added. Not all features are provided for all types of CPUs, e.g. manipulating hardware prefetchers is currently only available on a range of Intel systems. With LIKWID 5.0 also experimental support for Nvidia GPUs was added.
 
 2. Are all hardware events supported?
-> LIKWID offers almost all events that are defined in the [Intel&reg; Software Developer System Programming Manual](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html), the Intel&reg; Uncore programming guides and the [AMD&reg; BIOS and Kernel Developer’s Guides](http://developer.amd.com/resources/documentation-articles/developer-guides-manuals/). Some may be missing caused by special handling likely with additional registers. But, LIKWID also provides some events that are not documented but we do not guarantee that they count the right stuff.
+> LIKWID offers almost all events that are defined in the [Intel&reg; Software Developer System Programming Manual](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html), the Intel&reg; Uncore programming guides and the [AMD&reg; BIOS and Kernel Developer’s Guides](http://developer.amd.com/resources/documentation-articles/developer-guides-manuals/), the ARM documentation and the documentation of IBM POWER processors. Some may be missing caused by special handling likely with additional registers or PEBS/IBS usage. But, LIKWID also provides some events that are not documented, either derived from previous architectures which are close to each other (Intel SandyBridge and IvyBridge for example). Sometimes they provide even more accurate results as the documented ones but there is no guarantee that they work. Others are events combining multiple sub-events, like all valid umask bits enabled (.e.g. *_ALL events).
 
-3. Does LIKWID support Intel's PEBS?
-> No, PEBS is an interface that must be initialized at kernel level. Since LIKWID is a user-space tool, there is no possibility to maintain PEBS.
+3. Does LIKWID support Intel's PEBS, AMD's IBS or other special sampling interfaces?
+> No, PEBS is an interface that must be initialized at kernel level. Same for IBS. Since LIKWID is a user-space tool, there is no possibility to maintain PEBS. **Update**: With the perf_event backend, it would be possible but there are currently no plans to support it.
 
 4. Which unit does LIKWID use internally for B, kB, MB, GB?
->As the units imply, you get from one unit to the other by multiplying or dividing it by 1000. E.g. 1kB = 1000B. There is no kiB or MiB possible by now.
+>As the units imply, you get from one unit to the other by multiplying or dividing it by 1000. E.g. 1kB = 1000B. There is no kiB or MiB possible by now. For `likwid-perfctr` you can create your own [custom performance groups](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#defining-custom-performance-groups) with 2-based units.
 
 5. Does LIKWID support power capping (Intel only)?
 > No, by now LIKWID does not support limiting the power consumption of your machine using the RAPL interface. We added some functions but they are not exported because they need to be rechecked.
@@ -22,13 +22,13 @@
 > LIKWID does not support multiplexing of eventsets. It rotates through its eventset list and measures each for a specific amount of time. The output contains the results of all measurements of that eventset, no interpolation to the complete runtime is done. Since most other tools that support multiplexing use linear interpolation, you can scale the results yourself with `(1.0 - (measurement_time/all_time)) * result`. As you can see, the calculation is pretty simple, but it introduces a high degree of inaccuracy. You cannot know if the operations that were performed during the measurement of the eventset are similar to the operations that were done when measuring another eventset. As a recommendation, perform the interpolation only with Marker API measurements where you know what the application does.
 
 8. Are there plans to port LIKWID to other operating systems?
-> We do not really plan to port LIKWID to other operating systems. We come from the HPC world and there the main operating systems base on the Linux kernel. The latest Top500 list contains 13 systems using Unix and 1 system with Microsoft&reg; Windows.
+> We do not really plan to port LIKWID to other operating systems. We come from the HPC world and there the main operating systems base on the Linux kernel. Other operating systems might not even provide fundamental functions required by LIKWID like pinning application threads to a specific CPU core.
 
 9. Are there plans to port LIKWID to other CPU architectures?
-> We would like to port LIKWID to other CPU architectures that support hardware performance measurements but currently there is no time for that and we do not have other architectures than x86 inhouse. We follow the developements and if an architecture gets HPC relevant, we will likely port LIKWID to make it work. The highest probability has ARM and with lower probability we will include SPARC.
+> For the CPU side, there are currently no further CPU architectures on the list. For accelerators, we have AMD GPUs, Intel Xe GPUs and NEC Tsubasa on the list but time is limited.
 
 10. Do you plan to introduce a graphical frontend for LIKWID?
-> No, we do not!
+> No, we do not! That's out of scope of LIKWID.
 
 11. Why does the startup of [[likwid-perfctr|likwid-perfctr]] take so long?
 > In order to get reliable time measurements, LIKWID must determine the base clock frequency of your CPU. This is done by a measurement loop that takes about 1 second. You can avoid the measurement loop by creating a topology configuration file with [[likwid-genTopoCfg|likwid-genTopoCfg]].
@@ -44,3 +44,6 @@
 
 15. I want to help, were do I start?
 > The best way is to talk to us at the [mailing list](http://groups.google.com/group/likwid-users). There are a bunch of small work packages on our ToDo list that can be used as a good starting point for learning how LIKWID works. If you are not a programmer but you have a good idea, let us know and we will discuss it.
+
+16. I want to measure memory traffic on my Intel desktop-class system (i3, i5, i7, i9) but LIKWID is only reporting '-' as result. What can I do?
+> The reason might be that the relevant device cannot be opened. If you run `likwid-perfctr -V 1 ...` and you get messages like `DEBUG - [checkAccess:228] WARNING: The device for counter MBOX0C1 does not exist`, try adding `iomem=relaxed` to your Linux boot options (e.g. in `grub.conf`). Also make sure that SecureBoot is disabled in the BIOS of your system. For more information, see [issue 327](https://github.com/RRZE-HPC/likwid/issues/327)

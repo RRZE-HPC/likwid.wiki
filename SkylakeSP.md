@@ -314,9 +314,9 @@ The LLC hardware performance counters are exposed to the operating system throug
 </TR>
 <TR>
   <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#tid0xxxxx">tid</A></TD>
-  <TD>8 bit hex value</TD>
-  <TD>Set bits 0-7 in MSR_UNC_C&lt;0-27&gt;_PMON_BOX_FILTER register and bit 19 in the config register</TD>
-  <TD>Bits 0-2 specify the thread, bits 3-8 the core</TD>
+  <TD>9 bit hex value</TD>
+  <TD>Set bits 0-8 in MSR_UNC_C&lt;0-27&gt;_PMON_BOX_FILTER register and bit 19 in the config register</TD>
+  <TD>Bits 0-2 specify the thread, bits 3-8 the core. LIKWID 5.0 used wrongly an 8 bit hex value in bits 0-7.</TD>
 </TR>
 <TR>
   <TD><A HREF="https://github.com/RRZE-HPC/likwid/wiki/DescOptions#state0xxxxx">state</A></TD>
@@ -709,6 +709,10 @@ necessary to count Intel® UPI statistics for each agent separately.</I>
 </TR>
 <TR>
 <TD>SBOX&lt;0-2&gt;C2</TD>
+<TD>*</TD>
+</TR>
+<TR>
+<TD>SBOX&lt;0-2&gt;C3</TD>
 <TD>*</TD>
 </TR>
 </TABLE>

@@ -56,3 +56,9 @@ Generic options used mainly for setting external filter registers to match somet
 
 ### mask&lt;0-3&gt;=0xXXXX
 Generic options used mainly for setting external filter registers to mask something specific. Often used in combination with the match&lt;0-3&gt; events.
+
+### cid=0xXXXX
+Option used to select core-id.
+
+### slice=0xXXXX
+Option used to select L3 slide

@@ -526,4 +526,4 @@ such packages are the e.g. :
    - more data access patterns should be supported apart from plain streams. E.g. multidimensional arrays for stencil kernels or CRS data formats for sparse matrix computations.
    - provide more assembler backends.
    - Provide more example packages.
-   - Provide a perl skript which generates a *bandwidth map* based on likwid-bench measurements
+   - Provide a perl script which generates a *bandwidth map* based on likwid-bench measurements

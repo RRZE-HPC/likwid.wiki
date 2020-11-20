@@ -30,6 +30,7 @@ on the BIOS and can be different even on machines with identical hardware.
 -V, --verbose <level>	 Set verbosity
 -c, --caches		 List cache information
 -C, --clock		 Measure processor clock
+-G, --gpus		 List extended Nvidia GPU information
 -O			 CSV output
 -o, --output <file>	 Store output to file. (Optional: Apply text filter)
 -g			 Graphical output
@@ -209,6 +210,70 @@ Socket 0:
 | |                 8MB                 | |
 | +-------------------------------------+ |
 +-----------------------------------------+
+```
+
+## Nvidia GPU topology
+
+Starting with version 5.0, LIKWID shows the topology of the Nvidia GPUs attached
+to the system. The general supports needs to be enabled before building LIKWID.
+At runtime, the required libraries need to be present (CUDA and CUPTI
+library paths in `LD_LIBRARY_PATH`). LIKWID dynamically loads the libraries
+using `dlopen`.
+
+The basic output is:
+
+```
+********************************************************************************
+GPU Topology
+********************************************************************************
+GPU count:      1
+--------------------------------------------------------------------------------
+ID:         0
+Name:           Quadro RTX 6000
+Compute capability: 7.5
+L2 size:        6.00 MB
+Memory:         24.00 GB
+SIMD width:     32
+Clock rate:     1770000 kHz
+Memory clock rate:  7001000 kHz
+Attached to NUMA node:  0
+--------------------------------------------------------------------------------
+```
+
+For more information, the `-G` command line switch extends the output to more
+detailed information:
+
+```
+********************************************************************************
+GPU Topology
+********************************************************************************
+GPU count:      1
+--------------------------------------------------------------------------------
+ID:         0
+Name:           Quadro RTX 6000
+Compute capability: 7.5
+L2 size:        6.00 MB
+Memory:         24.00 GB
+SIMD width:     32
+Clock rate:     1770000 kHz
+Memory clock rate:  7001000 kHz
+Attached to NUMA node:  0
+Number of SPs:      72
+Max. threads per SP:    1024
+Max. threads per block: 1024
+Max. thread dimensions: 1024/1024/64
+Max. regs per block:    1651532393
+Shared mem per block:   49152
+Memory bus width:   384
+Texture alignment:  512
+Surface alignment:  512
+ECC:            off
+GPU integrated:     no
+Max. grid sizes:    2147483647/65535/65535
+PCI bus:        0x3b
+PCI domain:     0x0
+PCI device:     0x0
+--------------------------------------------------------------------------------
 ```
 
 ## Examples

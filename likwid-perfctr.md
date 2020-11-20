@@ -17,6 +17,27 @@ Because likwid-perfctr performs simple end-to-end measurements and does not know
 
 `likwid-perfctr`'s performance groups are simple text files and can be easily changed or extended. It is simple to create your own performance groups with custom derived metrics. In contrast to previous versions of LIKWID, no recompilation is needed anymore after changing a performance group.
 
+## Content
+
+* [Supported architectures](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#supported-architectures)
+* [Prerequisites](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#prerequisites)
+* [Options](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#options)
+* [Basic Usage (Wrapper mode)](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#basic-usage-wrapper-mode)
+* [Basic threaded usage](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#basic-threaded-usage)
+* [Using custom event sets](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-custom-event-sets)
+* [Performance groups](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#performance-groups)
+* [Using the Marker API](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-marker-api)
+* [Using the Marker API with Fortran 90](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-marker-api-with-fortran-90)
+* [Marker API in other programming languages](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#marker-api-in-other-programming-languages)
+* [Defining custom performance groups](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#defining-custom-performance-groups)
+* [The timeline mode](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#the-timeline-mode)
+* [The stethoscope mode](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#the-stethoscope-mode)
+* [Output filters](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#output-filters)
+* [Using the perf_event backend with likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-perf_event-backend-with-likwid-perfctr)
+* [Using the Nvidia GPU backend](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-nvidia-gpu-backend)
+* [Using the generic event](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-generic_event)
+* [Using custom event or counter related options](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-custom-event-or-counter-related-options)
+
 ## Supported architectures
 
 For architecture specific information for `likwid-perfctr` about available counters and related counter options click on the architecture links below.
@@ -45,6 +66,7 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[Skylake X|SkylakeSP]] : Support for energy counters. Full support for Uncore.
  - [[Intel Xeon Phi (KNC)|KNC]] : Intel Xeon Phi KNC, support for energy counters. Full support for Uncore.
  - [[Intel Xeon Phi (KNL, KNM)|KNL]] : Intel Xeon Phi KNL and KNM, support for energy counters. Full support for Uncore.
+ - [[Cascadelake X|SkylakeSP]] : Support for energy counters. Full support for Uncore.
 
 ### AMD:
 
@@ -52,7 +74,8 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[K10|K10]] : Barcelona, Shanghai, Istanbul and MagnyCours
  - [[Interlagos|Interlagos]] : Full support including NorthBridge counters
  - [[Kabini|Kabini]] : Full support including L2 and NorthBridge counters
- - [[Zen|Zen]]: Support for energy counters. Full support for Core and L3 counters. No data fabric counters
+ - [[Zen|Zen]]: Full support for core-local, L3, data fabric and energy counters.
+ - [[Zen2|Zen2]]: Full support for core-local, L3, data fabric and energy counters.
 
 ### ARM:
  - [[ARM A15|ARM-A15]]: ARM A15 core
@@ -84,6 +107,9 @@ The direct access mode has less overhead compared to the access daemon way but i
 
 In order to provide common users access to the hardware performance registers, you can use the access daemon. It is written with security in mind. It restricts accesses to hardware performance related registers, so users cannot read or write system related registers.
 When you select `ACCESSMODE=accessdaemon` in `config.mk` you only need install LIKWID with `sudo make install`. This sets the proper rights for the access daemon. Do not change the `CHOWN` variables in `config.mk` unless you want to use different permissions (group that is allowed to access the MSR device files, different name of the root user, etc.)
+
+**Update for Linux kernel 5.9 and newer:**
+With Linux 5.9, the `msr` kernel module got some security fixes. The major change for LIKWID is, that now all MSR are non-writable by default. In order to change that, you have to change the boot options of your operating system to contain `msr.allow_writes=on` to enable writes again. This affects only `ACCESSMODE=direct` and `ACCESSMODE=accessdaemon`. If you use the `perf_event` backend, you don't have to change anything.
 
 See also the file `INSTALL` for further details. In security sensitive areas, as on multi user systems or HPC clusters the uncontrolled access to all MSR registers is a security problem. For solutions to this issue have a look at [[Build]] and [[likwid-accessD]].
 
@@ -456,6 +482,22 @@ When the instrumented code closes the Marker API it writes a file with the resul
 <regionID_n> <groupID> <cpuID_L> <callCount> <regionTime> <nrEvents> <event1> <event2> ... <eventM_g>
 ```
 
+For parsing this file the LIKWID library provides helper functions:
+
+* `int perfmon_readMarkerFile(const char* filename)`
+* `int perfmon_getNumberOfRegions()`: Get number of regions
+* `int perfmon_getGroupOfRegion(int region)`: If the groups are switched in the application (see `LIKWID_MARKER_SWITCH`), you can get the group identifier of the group. This only works, if you did `perfmon_init()` and `gid = perfmon_addEventSet(group)` before. The group identfier is the same as `gid`.
+* `char* perfmon_getTagOfRegion(int region)`: Get the name tag of the region
+* `int perfmon_getEventsOfRegion(int region)`: Get number of events measured in a region
+* `int perfmon_getMetricsOfRegion(int region)`: Get number of derived metrics measured in a region
+* `int perfmon_getThreadsOfRegion(int region)`: Returns the number of threads that executed the region
+* `int perfmon_getCpulistOfRegion(int region, int count, int* cpulist)`: Get the hardware thread IDs that executed the region.
+* `double perfmon_getTimeOfRegion(int region, int thread)`: Get aggregated runtime of thread in region
+* `int perfmon_getCountOfRegion(int region, int thread)`: Get the count of region executions by a thread
+* `double perfmon_getResultOfRegionThread(int region, int event, int thread)`: Get the measurement for an event for a thread and region
+* `double perfmon_getMetricOfRegionThread(int region, int metricId, int threadId)`: Get the measurment for a derived metric for a thread and region
+
+
 ## Marker API in other programming languages
 
 The LIKWID team currently has no plans to provide the Marker API for other programming languages. But since LIKWID is open-source, everybody is welcome to create a module for his/her favorite programming language. Here is a list of projects offering the API in other languages:
@@ -534,8 +576,7 @@ $ likwid-perfctr -c N:0-7 -g BRANCH  -S 10s
 ## Output filters
 
 You can use the option -o to specify output to a file. As described in the next section this file can also include placeholders for things as PID (process ID) or MPI rank. You must also give a file extension and here comes the output subsystem of LIKWID into play. LIKWID supports the common text output and the CSV format natively. If you specify `.txt` as suffix the raw text output is written to this file. If you specify another suffix likwid-perfctr will write the CSV output to a temporary file and call a script with the name of the suffix to convert the output to an arbitrary format or apply filtering of results. In the LIKWID
-tree all filters are located in the filters directory. At the moment there is only
-a filter for XML output. You can add further output filters by just adding new scripts to this directory. My scripts uses Perl but you can of course use any scripting language. If no filter script can be found,
+tree all filters are located in the `filters` directory. At the moment there are filters for XML and JSON output. You can add further output filters by just adding new scripts to this directory. My scripts uses Perl but you can of course use any scripting language. If no filter script can be found,
 the temporary file is renamed to the desired file name and consequently contains CSV output.
 
 This allows you to tailor the output of likwid-perfctr, so that it fits well
@@ -586,3 +627,68 @@ If you want to measure some different application, you can use the command line 
 With LIKWID 5.0 the Nvidia GPU backend is introduced. It allows measurements of single kernels using the GPU MarkerAPI (and later for all kernels in an application). In order to work, the library paths of CUDA and CUPTI must be in $LD_LIBRARY_PATH. In order to check whether it works, you can run [[likwid-topology|likwid-topology]] whether it lists your GPU.
 
 **Notice:** Currently, LIKWID uses the CUPTI Event API which is deprecated and cannot be used on GPU chip generations more recent than Nvidia Volta. For Volta, Turing and newer, there should be the Nvidia PerfWorks API but it is not released to the public yet.
+
+For measurements, you have to specify which GPUs should be measured with `-G <gpulist>` like `-G 0,2` or `-G 0-1`. Moreover, you need to specify an event set with `-W <eventset>` where the events can be comma-separated. In order to see the available events, call `likwid-perfctr -e` and pipe the output to a pager like `less`. In contrast to CPUs, the number of available counters for a GPU and its subdomains is unclear. You still need to specify a counter for LIKWID like `GPU0`, `GPU1`, etc. as LIKWID used them in the metric formulas of the performance groups. So an example evenset could be `WRAPS_ACTIVE:GPU0,INST_ISSUED:GPU1`. For most handy use, the NVIDIA GPU backend also provides performance groups which are listed at `likwid-perfctr -a` below the ones for CPUs. They can be used as an event set and define a list of events and derived metrics.
+
+As noted above, the NVIDIA GPU backend currently supports only measurements of kernels thus marked regions with the NvMarkerAPI. The NvMarkerAPI is very similar to the CPU instrumentation API MarkerAPI. Here are the calls for C:
+
+- `LIKWID_NVMARKER_INIT`: Initialize the library and set up event set for counting
+- `LIKWID_NVMARKER_REGISTER(str)`: Register a code region. Reduces the overhead but _optional_
+- `LIKWID_NVMARKER_START(str)`: Start a code region. The NvMarkerAPI measures only GPU activity, so CPU code in the region is not covered as long as no interaction with the GPU happens (data copy from memory to/from GPU, ...)
+- `LIKWID_NVMARKER_STOP(str)`: Stop a code region. Counter results are summed up for each traversal of the code region
+- `LIKWID_NVMARKER_CLOSE`: Close the library and write out results
+- `LIKWID_NVMARKER_SWITCH`: Switch to next event set in a round-robin fashion (experimental)
+- `LIKWID_NVMARKER_GET(regionTag, ngpus, nevents, events, time, count)`: Get the current results of a code region (not implemented yet)
+
+Compile the code with `-DLIKWID_NVMON` and proper include `-I` and library path `-L` settings.
+
+[Example code](https://github.com/RRZE-HPC/likwid/blob/master/examples/C-nvMarkerAPI.c)
+
+
+# Using the GENERIC_EVENT
+With LIKWID 5.0, there exists a new event called `GENERIC_EVENT` which exists for all supported counter types. Sometimes, event definitions is not an event name but the setting for the configuration registers in hexadecimal format, either one value for the whole register `0x437805` or separated in fields `config=0x05,umask=0x78`. For cases like this the `GENERIC_EVENT` can be used: `GENERIC_EVENT:<COUNTER>:CONFIG=0x05:UMASK=0x78`. The `<COUNTER>` tells LIKWID which unit and counter to use. If the `<COUNTER>` provides additional options like `THRESHOLD` or `EDGEDETECT`, you can use them as well.
+
+# Using custom event or counter-related options
+Some events or counters provide additional [[configuration options|DescOptions]] which can be used to filter or extend the measurement. Some events require specific options to be set by default which is handled by LIKWID. The options are listed in the event and counter list `likwid-perfctr -e` and if you search for a substring in an event `likwid-perfctr -E <str>`:
+
+The options for the counters. Those can be used with every event that is programmable on the counter but setting an option might not make sense for the event. The following counters and events are for [[Intel Skylake Desktop|Skylake]]
+```
+FIXC0, Fixed counters, KERNEL|ANYTHREAD
+FIXC1, Fixed counters, KERNEL|ANYTHREAD
+FIXC2, Fixed counters, KERNEL|ANYTHREAD
+PMC0, Core-local general purpose counters, EDGEDETECT|THRESHOLD|INVERT|KERNEL|ANYTHREAD|IN_TRANSACTION
+PMC1, Core-local general purpose counters, EDGEDETECT|THRESHOLD|INVERT|KERNEL|ANYTHREAD|IN_TRANSACTION
+PMC2, Core-local general purpose counters, EDGEDETECT|THRESHOLD|INVERT|KERNEL|ANYTHREAD|IN_TRANSACTION|IN_TRANSACTION_ABORTED
+PMC3, Core-local general purpose counters, EDGEDETECT|THRESHOLD|INVERT|KERNEL|ANYTHREAD|IN_TRANSACTION
+```
+
+Some events require a default configuration for a set of the options. This is shown here by the set of `UOPS_EXECUTED` events:
+```
+UOPS_EXECUTED_THREAD, 0xB1, 0x1, PMC
+UOPS_EXECUTED_USED_CYCLES, 0xB1, 0x1, PMC, THRESHOLD=0x1
+UOPS_EXECUTED_STALL_CYCLES, 0xB1, 0x1, PMC, THRESHOLD=0x1|INVERT=0x1
+UOPS_EXECUTED_TOTAL_CYCLES, 0xB1, 0x1, PMC, THRESHOLD=0xA|INVERT=0x1
+UOPS_EXECUTED_CYCLES_GE_1_UOPS_EXEC, 0xB1, 0x1, PMC, THRESHOLD=0x1
+UOPS_EXECUTED_CYCLES_GE_2_UOPS_EXEC, 0xB1, 0x1, PMC, THRESHOLD=0x2
+UOPS_EXECUTED_CYCLES_GE_3_UOPS_EXEC, 0xB1, 0x1, PMC, THRESHOLD=0x3
+UOPS_EXECUTED_CYCLES_GE_4_UOPS_EXEC, 0xB1, 0x1, PMC, THRESHOLD=0x4
+```
+
+The event `UOPS_EXECUTED_THREAD` "Counts the number of uops to be executed per-thread each cycle" (Intel documentation). In this case the `THRESHOLD` (Intel calls it "cmask") defines a `>=` condition and `INVERT` changes it to `<`. There are other events with default options which use the `THRESHOLD` with a different outcome. The `USED_CYCLES` event increments only if there is at least `0x1` uop to be executed. The `USED_CYCLES` event is consequently equal to the `UOPS_EXECUTED_CYCLES_GE_1_UOPS_EXEC` event (`GE` for Greater-or-Equal). So, the `UOPS_EXECUTED_CYCLES_GE_*_UOPS_EXEC` events count only cycles where are more or equal uops dispatched as specified in `THRESHOLD`. The `STALL_CYCLES` event "Counts cycles during which no uops were dispatched from the Reservation Station (RS) per thread" (Intel documentation), so the it increments in cycles if `uops < 0x1`, so only at cycles with `0` dispatched uop. The `TOTAL_CYCLES` event uses the same method but increments if `uops < 10`, which is all cycles because the hardware cannot dispatch more then "10" uops per cycle (it's less than 10).
+
+You can define own counter options by adding them to the event on the command line:
+```
+likwid-perfctr -C 0 -g ARITH_DIVIDER_ACTIVE:PMC0:EDGEDETECT=0x1:THRESHOLD=0x1 ./app
+```
+
+The event `ARITH_DIVIDER_ACTIVE:PMC0:EDGEDETECT=0x1:THRESHOLD=0x1` count at each activation of the divide unit, it "detects the edges" but only the "start edge" (`THRESHOLD=0x1`) since after the "end edge" the increment would be zero. If this event is not documented by Intel, I add the event+option combination often as `ARITH_DIVIDER_COUNT` for convinience.
+
+In performance groups, you can add options like this:
+```
+[...]
+PMC0:EDGEDETECT=0x1:THRESHOLD=0x1 ARITH_DIVIDER_ACTIVE
+[...]
+Divide unit activations per second PMC0:EDGEDETECT=0x1:THRESHOLD=0x1/time
+```
+
+In order to check what the options mean for a specific architecture and what is happened if you use them, check the "Architectures" section in the Wiki.
