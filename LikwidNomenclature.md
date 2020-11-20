@@ -16,8 +16,8 @@ The OpenMP specification chooses the term `processor` for an entity which can ru
 # LIKWID Nomenclature
 
 * A `CPU` is the whole thing you can hold in your hands (other names: `package` or `socket`)
-* A `CPU` may contain multiple `memory domains` (other names: `NUMA domain`)
 * A `CPU` may be assembled of multiple `CPU die`s
+* A `CPU die` may contain multiple `memory domains` (other names: `NUMA domain`)
 * A `CPU die` contains nowadays multiple `CPU core`s
 * A `CPU core` may contain multiple `hardware threads` (other names: `logical processor`, `logical core`, `SMT thread` or `hyperthreads`)
 * A `node` may comprise multiple `CPU`s and runs one instance of an operating system
