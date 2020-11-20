@@ -3,6 +3,7 @@
 - [[Release Process|ReleaseProcess]]
 - [[FAQ|FAQ]]
 - [[LikwidAPI and MarkerAPI|LikwidAPI-and-MarkerAPI]]
+- [[Likwid nomenclature|LikwidNomenclature]]
 - [API documentation](http://RRZE-HPC.github.io/likwid/Doxygen/index.html)
 - [Quick reference sheet](https://raw.githubusercontent.com/wiki/RRZE-HPC/likwid/quick-reference/likwidquickreference.pdf)
 - Applications
