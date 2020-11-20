@@ -11,6 +11,8 @@ Let's look at the smallest compute unit in a processor, the thing that executes 
 * `numactl`: `cpus`
 * `likwid-*`: `core` (changed with 5.1.0 to `hardware thread` or short `HWthread`)
 
+The OpenMP specification chooses the term `processor` for an entity which can run a thread. Hence, on today's architectures, an OpenMP `processor` is a `hardware thread`.
+
 # LIKWID Nomenclature
 
 * A `CPU` is the whole thing you can hold in your hands (other names: `package` or `socket`)
