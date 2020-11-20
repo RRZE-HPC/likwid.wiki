@@ -61,7 +61,6 @@ on the executables. This is only possible on local file systems.
  * [[Known Issues|Known Issues]] for latest stable release
  * The [[Changelog|Changelog]] of the current release
  * Be involved in the development of LIKWID on the [[Ideapad|Ideapad]].
- * Planning of upcoming releases on the [[ProjectPad|ProjectPad]].
 
 # Video
 
