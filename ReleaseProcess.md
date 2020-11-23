@@ -13,3 +13,9 @@ and a branch is created. The release tar ball is then created from this branch. 
 
 `<major version>.<minor version>.<bug fix>`
 
+# Further actions after the release
+
+* Inform SPEC Tools team to update their [LIKWID webpage](https://research.spec.org/tools/overview/likwid.html) by writing a mail to <rg-releasemanager@spec.org>
+* Update LIKWID SPEC file in [OpenHPC](https://github.com/openhpc/ohpc)
+* Update LIKWID recipe in the package manager [spack](https://github.com/spack/spack)
+* Inform maintainers for various package managers (Debian, Archlinux, Gentoo, ...)
