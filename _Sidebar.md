@@ -94,4 +94,5 @@
     - [[Memory Measurements on Intel Broadwell EP/EX|MemoryMeasurementsBDX]]
 
 - Contributing
+    - [[Adding x86/x86_64 chips|AddX86Support]]
     - [[Adding ARM chips|AddARMSupport]]
