@@ -1,14 +1,14 @@
 # Introduction
-One of the most famous performance models used in HPC is the [Roofline model](https://en.wikipedia.org/wiki/Roofline_model). During courses I was asked often how to derive the Roofline model with LIKWID.
+One of the most famous performance models used in HPC is the [Roofline model](https://en.wikipedia.org/wiki/Roofline_model). During courses I was asked often how to derive _empirical Roofline models_ with LIKWID. An empirical Roofline model presents measured values of computational intensity and performance in a Roofline diagram together with the machine limits in order to assess to performance of a loop.
 
 # Required inputs
-For the Roofline model you need some inputs (measurements, theoretical values) from hardware and the application. This section tells you how to get these numbers.
+For the empirical Roofline model you need some inputs (measurements, theoretical values) from hardware and the application. This section tells you how to get these numbers.
 
 ## Maximum/Peak performance
-The first value that is required is the maximum or peak performance of the hardware. In HPC, this is commonly FP performance but it can also be anything else that reflects the maximal amount of "work" the hardware can do. For FP performance, you can derive it from the data sheet `<num_cores> * <op_width> * <num_ops_per_cycle> * <num_fma> * <cpu_frequency>`. **Note**: If you calculate the FP performance from the data sheet, it is the peak performance which might not reflect the actual FP performance limited by some hardware contstraint. For realistic values, you can do some measurements with benchmarks like `likwid-bench` with the `peakflops*` kernels, Linpack (HPL) or others. Ensure that you use the same precision as the application.
+The first value that is required is the maximum or peak performance of the hardware. In HPC, this is commonly floating-point (FP) performance but it can also be anything else that reflects the maximal amount of "work" the hardware can do per second. For FP performance, you can derive it from the data sheet `<num_cores> * <op_width> * <num_ops_per_cycle> * <num_fma> * <cpu_frequency>`. **Note**: If you calculate the FP performance from the data sheet, you get the _peak_ performance. This number may not reflect the achievable FP performance, because  you may be limited by some hardware contstraint. For realistic values, you can do some measurements with benchmarks like `likwid-bench` with the `peakflops*` kernels, Linpack (HPL) or others. Ensure that you use the same precision (double, single) as the application.
 
 ### `likwid-bench` with the `peakflops*` kernels
-`likwid-bench` is meant for streaming-access benchmarks but it can be abused to perform a FP performance benchmark. The idea is that the kernel executes that many FP operations on a data value so that the load operation is neglectable. For that, you have to use a stream size that fits into the L1 cache (like 10kB for each core). `likwid-bench` ships a few `peakflops_*` kernel for different vector width and precisions:
+`likwid-bench` is meant for streaming-access benchmarks but it can be used to perform an FP performance benchmark as well. The idea is that the kernel executes so many FP operations on values in registers that the load operations and  is neglectable. For that, you have to use a stream size that fits into the L1 cache (like 10kB for each core). `likwid-bench` ships a few `peakflops_*` kernel for different vector width and precisions:
 
 | Kernel name | Description |
 |-------------|-------------|
