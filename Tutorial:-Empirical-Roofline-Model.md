@@ -8,7 +8,7 @@ For the empirical Roofline model you need some inputs (measurements, theoretical
 The first value that is required is the maximum or peak performance of the hardware. In HPC, this is commonly floating-point (FP) performance but it can also be anything else that reflects the maximal amount of "work" the hardware can do per second. For FP performance, you can derive it from the data sheet `<num_cores> * <op_width> * <num_ops_per_cycle> * <num_fma> * <cpu_frequency>`. **Note**: If you calculate the FP performance from the data sheet, you get the _peak_ performance. This number may not reflect the achievable FP performance, because  you may be limited by some hardware contstraint. For realistic values, you can do some measurements with benchmarks like `likwid-bench` with the `peakflops*` kernels, Linpack (HPL) or others. Ensure that you use the same precision (double, single) as the application.
 
 ### `likwid-bench` with the `peakflops*` kernels
-`likwid-bench` is meant for streaming-access benchmarks but it can be used to perform an FP performance benchmark as well. The idea is that the kernel executes so many FP operations on values in registers that the load operations and  is neglectable. For that, you have to use a stream size that fits into the L1 cache (like 10kB for each core). `likwid-bench` ships a few `peakflops_*` kernel for different vector width and precisions:
+`likwid-bench` is meant for streaming-access benchmarks but it can be used to perform an FP performance benchmark as well. The idea is that the kernel executes so many FP operations on values in registers that everything else, such as load operations and the loop mechanics, is neglectable. For that, you have to use a stream size that fits into the L1 cache (e.g.,  20kB for each core). `likwid-bench` ships with a few `peakflops_*` kernels for different vector width and precision (here shown for x86 instruction sets):
 
 | Kernel name | Description |
 |-------------|-------------|
@@ -41,7 +41,7 @@ Threads per core:   1
 [...]
 ```
 
-So we have 2 x 18 hardware threads on that machine (SMT disabled). We use a stream size of 360kB, 10kB for each of the 36 hardware threads so that each vector chunk fits into the L1 cache of the thread.
+So we have 2 x 18 hardware threads on this machine (SMT disabled). We use a stream size of 360kB, 10kB for each of the 36 hardware threads so that each vector chunk fits into the L1 cache of one core.
 
 ```
 $ likwid-bench -t peakflops -W N:360kB:36
@@ -62,12 +62,12 @@ If you use above formula, you get:
 * AVX (FMA): `36 * 4 * 2 * 2 * 2.3GHz = 1324800 MFlops/s`
 
 ## Maximum/Peak data throughput
-Similar to the performance, you the maximum data throughput value of the system, commonly the memory bandwidth but you could also use the bandwidth of some other unit. You can calculate the peak based on the data sheet (something like that: `<num_sockets> * <num_mem_channels> * <mem_frequency> * <num_mem_controllers> * <data_transfer_unit_size>`) or you can measure it. The common way is to measure it with benchmarks like [STREAM](https://www.cs.virginia.edu/stream/), [TheBandwidthBenchmark](https://github.com/RRZE-HPC/TheBandwidthBenchmark) or `likwid-bench`.
+The bandwidth the Roofline model referes to is commonly the memory bandwidth but you could also use the bandwidth of some other data path. You can calculate the peak based on the data sheet (something like that: `<num_sockets> * <num_mem_channels> * <mem_frequency> * <num_mem_controllers> * <data_transfer_unit_size>`) or you can measure it. The common way is to measure it with benchmarks like [STREAM](https://www.cs.virginia.edu/stream/), [TheBandwidthBenchmark](https://github.com/RRZE-HPC/TheBandwidthBenchmark) or `likwid-bench`.
 
-**Note**: It is beneficial for the meaningfulness of the Roofline model to use a benchmark kernel that somehow relates to your application code.
+**Note**: It is beneficial for the meaningfulness of the Roofline model to use a benchmark kernel that somehow relates to your application code. This is because memory bandwidth can be a moving target; e.g., on Intel and AMD CPUs, you get more bandwidth if the data traffic is dominated by reads. Hence, the bandwidth ceiling in the Roofline model will be more realistic if you choose a streaming kernel with a read/write ratio similar to the loop you want to analyze. There is nothing wrong, of course, with just using the highest possible bandwidth; this will just make the model a little more optimistic for some loops.
 
 ### `likwid-bench` for memory throughput measurements
-`likwid-bench` provides various benchmarks to measure the maximal data throughput. The most common ones are `load*`, `copy*`, `stream*` (`A[i] = B[i] + scalar * C[i]`) and `triad*` (`A[i] = B[i] + C[i] * D[i]`). The `load*` kernel commonly report the highest bandwidth. For proper data placement (aka as local as possible to the accessing hardware thread) you should always use `-W` for the workgroup definitions. Don't use `-w` because only the first thread in the workgroup allocates and initializes the memory which might not be in the same memory domain as other workgroup threads.
+`likwid-bench` provides various benchmarks to measure the maximal data throughput. The most common ones are `load*`, `copy*`, `stream*` (`A[i] = B[i] + scalar * C[i]`) and `triad*` (`A[i] = B[i] + C[i] * D[i]`). The `load*` kernel commonly reports the highest bandwidth on x86 CPUs. For proper data placement (i.e., as local as possible to the accessing hardware thread) you should always use `-W` for the workgroup definitions, which performs proper parallel first-touch placement. With `-w`, the first thread in the workgroup allocates and initializes the memory, which might not be in the same memory domain as other workgroup threads.
 
 ```
 $ likwid-bench -t load -W N:2GB:36
@@ -79,7 +79,7 @@ MByte/s:        133228.15
 ```
 
 ## Constructing Roofline
-With the peak/maximum performance and data throughput, we are able to construct the roofline itself (aka the hardware model).
+With the peak/maximum performance and data throughput, we are able to construct the roofline itself (i.e., the hardware model).
 
 If you use [gnuplot](http://www.gnuplot.info/), you can use the following commands:
 ```
@@ -89,8 +89,8 @@ roof(x) = maxperf > (x * maxband) ? (x * maxband) : maxperf
 plot roof(x) notitle
 ```
 
-## Adding application to the Roofline plot
-For the application, we need the arithmetic intensity and the performance. Assuming floating-point performance, you can use `likwid-perfctr` with the groups `MEM_DP` and `MEM_SP` for double- and single-precision respectively. It is beneficial to use the MarkerAPI around the application region of interest to get more meaningfull measurements.
+## Adding the application to the Roofline plot
+For the application, we need its arithmetic intensity and its performance. Assuming floating-point performance, you can use `likwid-perfctr` with the groups `MEM_DP` and `MEM_SP` for double and single precision, respectively. It is beneficial to use the Marker API around the application region of interest to get more meaningful measurements.
 
 The only required values in the output of `likwid-perfctr -g MEM_*` are the FLOP rate (`DP [MFLOP/s]` or `SP [MFLOP/s]`) and the `Operational intensity` from the statistics table in the `SUM` column.
 
@@ -112,7 +112,7 @@ set object circle at first op_ins,app_perf radius char 0.5 fillcolor rgb 'red' f
 set label at op_ins,app_perf+30 "Testkernel"
 ```
 
-Now you have a complete Roofline plot for your application running on the specific machine. You can reuse the Roofline for all applications on that machine and just add dots for the kernels/applications.
+Now you have a complete Roofline plot for your application (or the marked part of it) running on the specific machine. You can reuse the Roofline for all applications (or loops therein) on that machine and just add dots to it. Keep in mind that if more than one loop kernel is measured for a data point, i.e., if the bandwidth and intensity measurement "integrates" over multiple loops, this data point may not be telling you the real story, especially if it comprises memory-bound and core-bound parts. The best strategy is to plot one data point per relevant loop kernel. This also makes it easier to compare with an analytical Roofline model that you may have constructed. 
 
 # Roofline model with LIKWID
 ![Roofline model](./images/TutorialRoofline.png)
