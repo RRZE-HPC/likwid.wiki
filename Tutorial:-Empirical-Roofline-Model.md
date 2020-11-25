@@ -97,6 +97,9 @@ The only required values in the output of `likwid-perfctr -g MEM_*` are the FLOP
 ```
 $ likwid-perfctr -C E:N:36:1:2 -g MEM_DP -m ./a.out
 [...]
++----------------------------------------+-------------+-----------+------------+-----------+
+|                 Metric                 |     Sum     |    Min    |     Max    |    Avg    |
++----------------------------------------+-------------+-----------+------------+-----------+
 |              MFLOP/s STAT              |   3782.7741 |  103.9862 |   118.6109 |  105.0771 |
 |       Operational intensity STAT       |      0.0666 |    0.0018 |     0.0019 |    0.0019 |
 [...]
