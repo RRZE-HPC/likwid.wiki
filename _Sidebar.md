@@ -83,6 +83,7 @@
     - [[LIKWID API with Lua|TutorialLikwidLua]]
     - [[Event options in practice|TutorialOptions]]
     - [[LIKWID and perf_event|TutorialLikwidPerf]]
+    - [[Tutorial: Empirical Roofline Model|Tutorial:-Empirical-Roofline-Model]]
 
 - Miscellaneous
     - [[Metric/Counter validation|TestAccuracy]]
