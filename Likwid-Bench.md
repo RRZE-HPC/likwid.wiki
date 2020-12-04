@@ -434,9 +434,29 @@ Cycles per cacheline:	19.037758
 
 For Uncore events [[likwid-perfctr|likwid-perfctr]] will only measure on one core per socket.
 
+# Activating thread-local initialization
+
+Modern systems use commonly a hierarchical structure of caches, memory domains (NUMA) and CPU sockets.
+With `likwid-bench` default allocation policy, the first thread in a workgroup initializes the streams, thus the data resides in the memory domain of that thread (first-touch policy).
+But if the workgroup spans multiple memory domains, this could lead to unexpected results because the user expects the throughput of all memory domains.
+
+You can use thread-local initialization of the streams to properly allocated the memory in the memory domain the working thread is running on.
+The thread-local initialization can be actived by using `-W` when defining a workgroup.
+`likwid-bench` prints which allocation policy is used:
+
+```
+$ likwid-bench -t copy -w N:4GB:4:1:2
+Initialization: First thread in domain initializes the whole stream
+
+$ likwid-bench -t copy -W N:4GB:4:1:2
+Initialization: Each thread in domain initializes its own stream chunks
+```
+
 # Adding benchmarks
 
-To add new benchmarks you have to create test files in the directory `<LIKWID_SRC>/bench/<ARCH>` . 
+There are two ways to add new kernels to likwid-bench.
+They can be added to the directory `<LIKWID_SRC>/bench/<ARCH>` for kernels shipped with LIKWID and compiled into `likwid-bench`.
+Or they can be placed in `$HOME/.likwid/bench/<ARCH>` and `likwid-bench` parses and compiles them at runtime for rapid prototyping. 
 The file must have the ending `.ptt`. Lets look on a copy benchmark `bench/x86-86/copy.ptt`.
 Later the benchmark will be name according to the file's name.
 
@@ -496,13 +516,13 @@ You can write plain x86-64 instruction code, but LIKWID provides some predefined
 - `SSCALAR` : Single-precision constant
 - `ISCALAR` : Integer constant
 
-The loop counter is always placed in register `GPR1`!
+For x86-64, the loop counter is always placed in register `GPR1`. For ARMv8, the loop counter is in register `GPR6` and, for POWER, in register `GPR9`.
 
 Technically the text files in the `ptt` format is converted in an intermediate high level assembly format (PAS) and finally to assembly. Both intermediate formats, the `.pas` file and the `.s` are present in the build directory (e.g. `./GCC`). The intermediate assembly format allows to provide different
-assembler backends, e.g. for masm. Still at the moment there is only a backend for gas. 
-
-After recompiling the benchmark code is generated and automatically included in
+assembler backends, e.g. for masm. Still at the moment there is only a backend for gas. After recompiling the benchmark code is generated and automatically included in
 likwid-bench.
+
+If you let `likwid-bench` dynamically load and execute the kernel, you can save the assembly in a file using the `-o <filename>` command line switch. The temporary folder used to load, build and execute the kernel can be configured with the `-f <path>` command line switch (default: `/tmp/<PID>`).
 
 # Community Aspect
 
