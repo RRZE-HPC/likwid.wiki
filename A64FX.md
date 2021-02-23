@@ -48,3 +48,11 @@ The Fujitsu A64FX (ARMv8) microarchitecture provides 6 general-purpose counters 
 </TABLE>
 
 Currently no options are available for Fujitsu A64FX (ARMv8). All handling is managed by perf_event. The code should work for all variants of the Fujitsu A64FX architecture but some events might not work like the `TOFU` events for the FX700 variant as it does not have the Tofu interconnect.
+
+Fujitsu published an [errata document](https://github.com/fujitsu/A64FX/blob/master/doc/A64FX_PMU_Events_Errata_1.0.pdf) but since the link can change:
+| Event | Correction | 
+|-------|------------|
+|`L2D_CACHE_REFILL` | `L2D_CACHE_REFILL - L2D_SWAP_DM - L2D_CACHE_MIBMCH_PRF` |
+|`L2D_CACHE_REFILL_DM` | `L2D_CACHE_REFILL_DM - L2D_SWAP_DM` |
+|`L2D_CACHE_REFILL_PRF` | `L2D_CACHE_REFILL_PRF - L2D_CACHE_MIBMCH_PRF` |
+|`L2_MISS_COUNT` | `L2_MISS_COUNT - L2D_CACHE_SWAP_LOCAL - L2_PIPE_COMP_PF_L2MIB_MCH`
