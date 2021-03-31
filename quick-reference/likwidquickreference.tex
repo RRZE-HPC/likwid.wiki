@@ -33,138 +33,67 @@
  \end{mybox}
  
 
-%   \begin{mybox}[frametitle={\textbf{Contact} \hfill HPC Frankfurt}]
-%   \footnotesize
-%   If you have any HPC-questions about SLURM or debugging \& profiling your code, you encounter any problems  and want help by optimizing your program, please write to
-%   \href{mailto:hpc-support@csc.uni-frankfurt.de}{hpc-support@csc.uni-frankfurt.de}.% or \href{mailto:frankfurt@hpc-hessen.de}{frankfurt@hpc-hessen.de}.
-%   \\
-%   Else, you can contact the system administrators if you need software to be installed: \href{mailto:support@csc.uni-frankfurt.de}{support@csc.uni-frankfurt.de}. 
-%   \\
-%   Detailed documentation on using the LOEWE Cluster can be found at \href{http://csc.uni-frankfurt.de}{CSC-Website}. 
-%   If you have any questions, you can contact the author of LOEWE-CSC Cluster's quick reference guide by email:\\
-%   Contact the author \href{mailto:gerbes@csc.uni-frankfurt.de}{gerbes@csc.uni-frankfurt.de}  
-%   \href{mailto:gerbes@csc.uni-frankfurt.de}{gerbes@csc.uni-frankfurt.de}
-%   \\This is Version 1.0 of LOEWE-CSC Cluster's quick reference sheet.
-%   \\
-%   You get in touch with the HKHLR-members for the Goethe University Frankfurt by mail: \href{mailto:frankfurt@hpc-hessen.de}{frankfurt@hpc-hessen.de}
-%   \end{mybox}
- %
- %\begin{mybox}[frametitle=\textbf{Workshop}  \hfill     ]
- %\footnotesize
- %\href{http://www.hpc.informatik.uni-erlangen.de/wir-ueber-uns/personal.shtml/gerhard-wellein.shtml}{Dr. Jan Eitzinger \& Prof. Dr. Wellein} offers Workshops in Node-Level Performance Engineering  with the topics: Intel \& AMD x86 architectures, 
- %performance modeling, LIKWID tools, microbenchmarking  \& the memory hierarchy.
- %The course list is \href{http://www.hlrs.de/organization/sos/par/services/training/course-list/}{online} available. 
-%  After modulefiles are loaded and resources have been allocated, an \newline application on the assigned node can be started with preceding\\
-%  \begin{center}If you run your application on  the assigned node, you have to run your code with \textbf{command} on \textbf{module}. 
-%  \begin{smalltabular}{R{1.2cm}L{4.65cm}}
-%  \textbf{} & \textbf{} \\
-%   & \\
-%  & \\
-%  \end{smalltabular}
-%  
-%  \end{center}
-%  In this shell window more applications can be started.
-%  
-%  After resources have been allocated, a shell on the assigned computer can be started with preceding \verb|srun|-command (e.g. \verb!srun xterm!). 
-%  MPI applications do not need the \verb|srun| command, they will start directly after calling \verb|mpirun|.
- %\end{mybox}
- %
  \begin{mybox}[frametitle={\textbf{Download, Build and Install}}]
  \parbox[b]{0.7\textwidth}{\footnotesize{%
  You can get the releases of LIKWID at:\\ \href{http://ftp.fau.de/pub/likwid/}{http://ftp.fau.de/likwid/} or\\ \href{https://github.com/RRZE-HPC/likwid/releases}{https://github.com/RRZE-HPC/likwid/releases}\\
  For build and installation hints see the INSTALL file or the build instructions in the Wiki:\\ \href{https://github.com/RRZE-HPC/likwid/wiki/Build}{https://github.com/RRZE-HPC/likwid/wiki/Build}
  }}\hfill\includegraphics*[width=0.22\textwidth]{likwid-QR}
  \end{mybox}
-% \footnotesize{This is Version 1.0 of LIKWID's quick reference sheet.}
- 
-% \begin{multicols*}{2}[]
-% \begin{mybox}[frametitle={\textbf{Likwid Tools}}]%\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-topology}{likwid-topology}} \hfill \\ 
-% \footnotesize{Every likwid tool has the same options to get informations about their version, their verbosity. }
-% display the thread \& cache topology on multicore/-socket computers}
- %display the thread and cache topology on multicore/multisocket computers
- %}
-% \begin{center}
-% \rowcolors{1}{tcA}{}
-% \begin{smalltabular}{p{3.5cm}p{4.7cm}}
-% \textbf{Syntax}: & \lstinline!likwid-<tools> [options]! \\
-% \lstinline!-h, --help! & Help message\\
-% \lstinline!-v, --version! & Version information\\
-% \end{smalltabular}
-% \end{center}
-% \end{mybox}
+
  
  \begin{mybox}[frametitle={\textbf{Contact}}]
  \footnotesize
   If you have any questions about LIKWID, please open a topic at
-  \href{https://groups.google.com/forum/\#!forum/likwid-users}{https://groups.google.com/forum/\#!forum/likwid-users}.% or \href{mailto:frankfurt@hpc-hessen.de}{frankfurt@hpc-hessen.de}.
+  \href{https://groups.google.com/forum/\#!forum/likwid-users}{https://groups.google.com/forum/\#!forum/likwid-users}.
   \\
- %If you have any questions, please write to
- %\begin{itemize}
- % \item \href{mailto:hpc-support@csc.uni-frankfurt.de}{hpc-support@csc.uni-frankfurt.de}
- % \item  \href{mailto:frankfurt@hpc-hessen.de}{frankfurt@hpc-hessen.de}
- %\end{itemize}
+
  If you think you found a bug, please open an issue with as much information as possible:  \href{https://github.com/RRZE-HPC/likwid/issues}{https://github.com/RRZE-HPC/likwid/issues}. 
- %\\
- %If you have any questions, you can contact the author of likwid's quick reference guide  by email: 
- %\href{mailto:gerbes@csc.uni-frankfurt.de}{gerbes@csc.uni-frankfurt.de}
+
  \end{mybox}
- %
+
 
   \begin{mybox}[frametitle={\textbf{Generic options (all tools)} \hfill }]
-% \footnotesize{sweep OS buffer cache from memory and evict LLC}\\
- %\begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{2.2cm}L{6.0cm}}
 \lstinline! -h, --help! &		 Help message\\
 \lstinline! -v, --version!	&	 Version information\\
  \end{smalltabular}
- %\end{center} 
 
  \end{mybox}
 
   
  \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-topology}{likwid-topology}} \hfill}]
- %\footnotesize{display the thread \& cache topology on multicore/-socket computers}
- %display the thread and cache topology on multicore/multisocket computers
- %}
- %\begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{3.3cm}L{4.9cm}}
  \textbf{Syntax}: & \lstinline!likwid-topology [options]! \\
-% \lstinline!-h, --help! & Help message\\
-% \lstinline!-v, --version! & Version information\\
  \lstinline!-V, --verbose <level> ! & Set verbosity\\
  \lstinline!-c, --caches! & List cache information\\
- 
  \lstinline!-C, --clock! &  Measure processor clock \\
+ \lstinline!-G, --gpus! & List GPU information\\
  \lstinline!-O! & CSV output\\
  \lstinline!-o, --output <file>! &  Store output to file\\
  \lstinline!-g ! & Graphical output (ASCII art)\\
  
  \end{smalltabular}
- %\end{center}
  \end{mybox}
- %
+
 
 \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin}{likwid-pin}} \hfill  }]
-%\footnotesize{
-% pin your threaded application without changing your code
-% }
+
  
- %\begin{center}
+
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{3.3cm}L{4.9cm}}
 \multicolumn{2}{l}{\textbf{Syntax}: ~~~~~~~~~ \lstinline!likwid-pin [options] your_binary [args]! }\\
-% \lstinline!-h, --help! & Help message\\
-% \lstinline!-v, --version! & Version information\\
- \lstinline!-V, --verbose <level> ! & Verbose output\\ % , 0 (only errors), 1 (info), 2 (details), 3 (developer)
+
+ \lstinline!-V, --verbose <level> ! & Verbose output\\
 \lstinline!-i! &  Set NUMA interleave policy across domains selected by \verb.-c.\\
 \lstinline!-m! &  Set NUMA membind policy across domains selected by \verb.-c.\\
 \lstinline!-S, --sweep! &  Sweep memory \& LLC of involved NUMA nodes \\
 \lstinline!-c, -C <list>	!	& Specify core ID list\\
 \lstinline!-s, --skip <hex>!	 &Bitmask with threads to skip\\
 \lstinline!-p! & Print available domains with mapping on physical IDs\\
- \lstinline!-d <string> ! &  Delimiter in physical processor list\\%, default is comma. % used for using -p 
+ \lstinline!-d <string> ! &  Delimiter in physical processor list\\
  \lstinline!-q, --quiet! & Silent without output\\
 
 \multicolumn{2}{l}{\textbf{Example: physical numbering (as in likwid-topology)}} \\
@@ -174,7 +103,7 @@
 \lstinline!-c M0:0-3@M1:0-3!	 & First four physical cores each on NUMA domains 0 and 1 \\
 \lstinline!-c M:scatter!	 & Scattered binding, physical cores first, across all NUMA domains\\
 \multicolumn{2}{l}{\textbf{Examples: expression syntax (compact numbering)}} \\
-\lstinline!-c E:M0:24!	 & First 24 SMT threads in NUMA domain 0\\
+%\lstinline!-c E:M0:24!	 & First 24 SMT threads in NUMA domain 0\\
 \lstinline!-c E:N:120:2:4!	 & Pin 120 threads in chunks of 2 with stride 4 in whole node
 \end{smalltabular}
  %\end{center}
@@ -182,118 +111,27 @@
 
 \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Memsweeper}{likwid-memsweeper}} }]
 % \footnotesize{sweep OS buffer cache from memory and evict LLC}\\
- %\begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{1.8cm}L{6.4cm}}
 \textbf{Syntax}: & \lstinline!likwid-memsweeper [options]! \\
-%\lstinline! -h! &		 Help message\\
-%\lstinline! -v!	&	 Version information\\
 \lstinline! -c <list>!	& Specify NUMA domain ID(s) to sweep (default: all)
  \end{smalltabular}
- %\end{center} 
 \end{mybox}\vspace*{-2mm}
-%\hspace*{1cm}
-\begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-setFrequencies}{likwid-setFrequencies}} }]
-% \footnotesize{
-% manipulate CPU clock frequencies and governors}\\
- %\begin{center}
- \rowcolors{1}{tcA}{}
- \begin{smalltabular}{p{2.8cm}L{5.4cm}}
-\textbf{Syntax}: & \lstinline!likwid-setFrequencies [options]! \\
-%\lstinline!-h!&	 Help message\\
-%\lstinline!-v!&	 Version information\\
-\lstinline!-c <dom>!&	 Domain to apply settings to (default all)\\
-\lstinline!-g <gov>!&	 Set governor (conservative, ondemand, powersave, performance, turbo)\\
-\lstinline!-f, --freq <f>!&	 Set fixed core frequency (min/cur/max), implicitly sets userspace governor\\
-\lstinline!-t, --turbo <0|1>! &  (De-)activate turbo mode\\
-\lstinline!-x, --min <f>!&	 Set min core frequency\\
-\lstinline!-y, --max <f>!&	 Set max core frequency\\
-\lstinline!--umin <f>!&	 Set min Uncore frequency\\
-\lstinline!--umax <f>!&	 Set max Uncore frequency\\
-\lstinline!-p!	& Print current frequencies\\
-\lstinline!-l!	& List available frequencies\\
-\lstinline!-m!	& List available governors
-\end{smalltabular}
- %\end{center} 
-\end{mybox}\vspace*{-2mm}
-%\hspace*{1cm}
-%\hspace*{1cm}
-\begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Bench}{likwid-bench}} \hfill }]
-%\footnotesize{
-% allowing rapid prototyping of threaded assembly kernels
-% }\\
- %\footnotesize
-% likwid-bench is a basic bandwidth benchmarking tool.
- %\begin{center}
- \rowcolors{1}{tcA}{}
- \begin{smalltabular}{p{1.5cm}L{6.7cm}}
- \textbf{Syntax}: & \lstinline!likwid-bench [options]! \\
-% \lstinline!-h, --help! & Help message\\
- \lstinline!-a! & List all available benchmark kernels\\
-\lstinline!-d!&		 Delimiter used for physical core list\\
- \lstinline!-p! &  List available thread domains\\
-\lstinline!-s <TIME>!	& Minimum time to run the test [sec]\\
-\lstinline!-i <ITERS>!	& Specify the number of iterations per thread manually.\\ 
-\lstinline!-l <TEST>!	& List properties of benchmark \\
-\lstinline!-t <TEST>!	& Type of test \\
-\lstinline!-w <GROUP>!	& \pbox{6.7cm}{Specify thread group:\\\lstinline!<dom>:<size>[:<nThreads>[:<chunk>:<stride>]] [-<streamId>:<dom_id>[:<offset>]]!\\ \lstinline!<size>! in kB, MB or GB\\[0.5mm]}\\
-\multicolumn{2}{l}{\textbf{Example: STREAM Triad, AVX w/FMA, 4 cores in socket 0}} \\
-\multicolumn{2}{l}{\lstinline!likwid-bench -t stream_avx_fma -w S0:100MB:4:1:2!}\\
-\multicolumn{2}{l}{\textbf{Example: load-only, AVX-512, 64 cores, 2 threads/core}} \\
-\multicolumn{2}{l}{\lstinline!likwid-bench -t load_avx512 -w N:28MB:64:2:4!}\\
-\multicolumn{2}{l}{\textbf{Example: cross-NUMA STREAM Copy}} \\
-\multicolumn{2}{l}{\lstinline!likwid-bench -t copy -w M0:100MB:7:1:2-0:M1,1:M1!}
-\end{smalltabular}
-%\end{center}
-\end{mybox} 
- %
- %
-\end{multicols*}
 
-% \end{multicols*}
-%\columnbreak
-%
-
-\begin{multicols*}{3}[]
-% 
-%  \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Bench}{likwid-bench}} \hfill Benchmarking framework \\
-%  \footnotesize{
-%  allowing rapid prototyping of threaded assembly kernels
-%  }}]
-%  \begin{center}
-%  \rowcolors{1}{tcA}{}
-%  \begin{smalltabular}{p{3.3cm}p{4.9cm}}
-%  \\
-%  \\
-%  \\
-%  \\
-%  \\
-%  \end{smalltabular}
-%  \end{center}
-%  
-%  \end{mybox}
-% % \columnbreak
- %
- %
 \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr}{likwid-perfctr}} \hfill }]
- \footnotesize{%
- Count hardware performance events. Can be used as wrapper application without modifying the source of the monitored code or with a marker API to restrict counting to parts of the code.\\[2mm]
- }
-% \begin{center}
+ %\footnotesize{Count hardware performance events. Can be used as wrapper application without modifying the source of the monitored code or with a marker API to restrict counting to parts of the code.}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{3.2cm}p{5.0cm}}
  \multicolumn{2}{l}{\textbf{Syntax}: ~~~~\lstinline!likwid-perfctr [options] [your_binary [args]]!} \\
-% \lstinline!-h, --help! & Help message\\
-% \lstinline!-v, --version! & Version information\\
- \lstinline!-V, --verbose <level> ! & Verbose output\\ % , 0 (only errors), 1 (info), 2 (details), 3 (developer)
- \lstinline!-c,-C <list>! &  Core ids to count events on. \lstinline!-C! pins the threads\\
- \lstinline! <list>! &  Like \verb.-c. but also pin threads\\
+ \lstinline!-V, --verbose <level> ! & Verbose output\\
+ \lstinline!-c <list>! &  Core ids to count events on.\\
+ \lstinline!-C <list>! &  Like \verb.-c. but also pin threads\\
  \lstinline!-G <list>! &  GPU ids to count events on\\
- \lstinline!-g, --group <string>! & CPU performance group or custom event\\% set string\\
+ \lstinline!-g, --group <string>! & CPU performance group or custom event\\
  \lstinline!-W, --gpugroup!\par\lstinline!<string>! & GPU performance group or custom event\\
  \lstinline!-H! &  Get group help\\
  \lstinline!-s, --skip <hex>! &	 Bitmask with threads to skip for pinning\\
- \lstinline!-M <0|1>! &  Set how MSR registers are accessed\\ %, 0=direct, 1=accessDaemon
+ \lstinline!-M <0|1>! &  Set how MSR registers are accessed\\
  
  \lstinline!-a! & List available performance groups\\
  \lstinline!-e! & List available events \& counter registers\\
@@ -316,7 +154,7 @@
 \lstinline!-g <group>!	 & Count performance group \\
  \lstinline!-g <event>:<counter>!	 & Count event \lstinline!<event>! with counter \lstinline!<counter>!\\
  \lstinline!-g <e1>:<c1>,<e2>:<c2>,..!	 & Combine multiple events using `\lstinline!,!'\\
- \lstinline!-g <event>:<counter>:<opt>!	 & Count event \lstinline!<event>! with counter \lstinline!<counter>! and additional option \lstinline!<opt>!\\
+ \lstinline!-g <event>:<counter>:<opt>!	 & Count \lstinline!<event>! with \lstinline!<counter>! and additional option \lstinline!<opt>!\\
 % \multicolumn{2}{l}{\textbf{Example: Multiplex two event sets @ 10\,Hz (wrapper)} } \\
 % \multicolumn{2}{l}{\lstinline!likwid-perfctr -C S0:0-3 -g L2 -g L3 -T 100ms ./a.out! } \\
 % \multicolumn{2}{l}{\textbf{Example: Measure energy on all cores for 10\,s (stethoscope)} } \\
@@ -327,13 +165,64 @@
 % \end{center}
  \end{mybox} 
  
+ \end{multicols*}
+
+\begin{multicols*}{3}[]
+
+\begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-setFrequencies}{likwid-setFrequencies}} }]
+% \footnotesize{manipulate CPU clock frequencies and governors}\\
+ \rowcolors{1}{tcA}{}
+ \begin{smalltabular}{p{2.8cm}L{5.4cm}}
+\textbf{Syntax}: & \lstinline!likwid-setFrequencies [options]! \\
+\lstinline!-c <dom>!&	 Domain to apply settings to (default all)\\
+\lstinline!-g <gov>!&	 Set governor (conservative, ondemand, powersave, performance, turbo)\\
+\lstinline!-f, --freq <f>!&	 Set fixed core frequency (min/cur/max), implicitly sets userspace governor\\
+\lstinline!-t, --turbo <0|1>! &  (De-)activate turbo mode\\
+\lstinline!-x, --min <f>!&	 Set min core frequency\\
+\lstinline!-y, --max <f>!&	 Set max core frequency\\
+\lstinline!--umin <f>!&	 Set min Uncore frequency\\
+\lstinline!--umax <f>!&	 Set max Uncore frequency\\
+\lstinline!-p!	& Print current frequencies\\
+\lstinline!-l!	& List available frequencies\\
+\lstinline!-m!	& List available governors\\
+\lstinline!-reset!	& Reset CPUs to min/max frequencies with disabled Turbo\\
+\lstinline!-reset!	& Reset Uncore to min/max frequencies\\
+\end{smalltabular}
+\end{mybox}\vspace*{-2mm}
+
+\begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Bench}{likwid-bench}} \hfill }]
+
+ \rowcolors{1}{tcA}{}
+ \begin{smalltabular}{p{1.5cm}L{6.7cm}}
+ \textbf{Syntax}: & \lstinline!likwid-bench [options]! \\
+ \lstinline!-a! & List all available benchmark kernels\\
+\lstinline!-d!&		 Delimiter used for physical core list\\
+ \lstinline!-p! &  List available thread domains\\
+\lstinline!-s <TIME>!	& Minimum time to run the test [sec]\\
+\lstinline!-i <ITERS>!	& Specify the number of iterations per thread manually.\\ 
+\lstinline!-l <TEST>!	& List properties of benchmark \\
+\lstinline!-t <TEST>!	& Type of test \\
+\lstinline!-w <GROUP>!	& \pbox{6.7cm}{Specify thread group:\\\lstinline!<dom>:<size>[:<nThreads>[:<chunk>:<stride>]] [-<streamId>:<dom_id>[:<offset>]]!\\ \lstinline!<size>! in kB, MB or GB\\[0.5mm]}\\
+\multicolumn{2}{l}{\textbf{Example: STREAM Triad, AVX w/FMA, 4 cores in socket 0}} \\
+\multicolumn{2}{l}{\lstinline!likwid-bench -t stream_avx_fma -w S0:100MB:4:1:2!}\\
+\multicolumn{2}{l}{\textbf{Example: load-only, AVX-512, 64 cores, 2 threads/core}} \\
+\multicolumn{2}{l}{\lstinline!likwid-bench -t load_avx512 -w N:28MB:64:2:4!}\\
+\multicolumn{2}{l}{\textbf{Example: cross-NUMA STREAM Copy}} \\
+\multicolumn{2}{l}{\lstinline!likwid-bench -t copy -w M0:100MB:7:1:2-0:M1,1:M1!}
+\end{smalltabular}
+
+\end{mybox} 
+
+
+
+
+
+ 
  
  \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/TutorialMarkerC}{MarkerAPI}} \hfill }]
  \footnotesize{
- Instrument code region for C/C++. Get MarkerAPI macros from LIKWID header \lstinline!<likwid.h>!. Link code to the LIKWID library and define \lstinline!LIKWID_PERFMON! during build.\\
- LIKWID Marker API bindings exist also for \href{https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-marker-api-with-fortran-90}{Fortran}, \href{https://github.com/TomTheBear/likwid-python-api}{Python}, and \href{https://github.com/jlewandowski/likwid-java-api}{Java}.\\[1mm]
+ Instrument code region for C/C++. Get MarkerAPI macros from LIKWID header \lstinline!<likwid-markers.h>!. Link code to the LIKWID library and define \lstinline!LIKWID_PERFMON! during build.\\[1mm]
  }
-% \begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{4.2cm}L{4.0cm}}
  \textbf{Macro}: & Comment \\
@@ -353,67 +242,45 @@
  \footnotesize{
    {}$^*$~must be called in a serial region\\[1mm]
    Markers are recognized if the application is wrapped by \textbf{likwid-perfctr} with
-   the \textbf{-m} option.}
+   the \textbf{-m} option. For Nvidia GPUs, use \lstinline!LIKWID_NVMARKER...! and \lstinline!-DLIKWID_NVMON!}
  \end{mybox}
  
 \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Powermeter}{likwid-powermeter}} }]
-% \footnotesize{
-% RAPL counters \& query Turbo mode steps on Intel processor
-% }
-% \begin{center}
+% \footnotesize{RAPL counters \& query Turbo mode steps on Intel & AMD processors}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{3.3cm}L{4.9cm}}
  \multicolumn{2}{l}{\textbf{Syntax}: \lstinline!likwid-powermeter [options] [your_binary [args]]!} \\
-% \lstinline!-h, --help! & Help message\\
-% \lstinline!-v, --version! & Version information\\
  \lstinline!-V, --verbose <level> ! & Verbose output\\ % , 0 (only errors), 1 (info), 2 (details), 3 (developer)
  \lstinline!-M <0|1>! &  Set how MSR registers are accessed\\ %, 0=direct, 1=accessDaemon
  \lstinline!-c <list>! &  Specify socket(s) to measure on\\
- \lstinline!-i, --info ! &  Print power-related processor info\\ % MSR\_PKG\_POWER\_INFO 
- \lstinline!-s <time> ! & Measure for specified time \\%in us, ms or s\\ % (default 2s)
- \lstinline!-p! & Print dynamic clocking \& CPI values (uses \textbf{likwid-perfctr} with ENERGY group)\\ %, uses likwid-perfctr\\
+ \lstinline!-i, --info ! &  Print power-related processor info\\
+ \lstinline!-s <time> ! & Measure for specified time \\
+ \lstinline!-p! & Print dynamic clocking \& CPI values (uses \textbf{likwid-perfctr} with ENERGY group)\\
  \lstinline!-t! & Print current core temperatures [$^\circ$C]\\
  \lstinline!-f! & Print current core temperatures [$^\circ$F]\\
   \end{smalltabular}
  \footnotesize{\\[1mm]
    When used as a wrapper, \textbf{likwid-powermeter} does not do any pinning
    of application threads. }
-% \end{center} 
  \end{mybox} 
- 
  
 
 \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-genTopoCfg}{likwid-genTopoCfg}} \hfill } ]
 % \footnotesize{dumps topology information to a file }\\
-% \begin{center}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{3.3cm}L{4.9cm}}
  \textbf{Syntax}: & \lstinline!likwid-genTopoCfg [options]! \\
-% \lstinline!-h, --help! & Help message\\
-% \lstinline!-v, --version! & Version information\\
+
 \lstinline!-o, --output <file>! & Use \lstinline!<file>! instead of default\\
 \end{smalltabular}
-% \end{center}
  \end{mybox}
  
- 
 
-
-
- % 
- 
- 
   \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Mpirun}{likwid-mpirun}} \hfill }]
-%  \footnotesize{
-% flexible pinning of MPI and MPI/threaded hybrid applications
-% }
- 
-% \begin{center}
+%  \footnotesize{Flexible pinning of MPI and MPI/threaded hybrid applications}
  \rowcolors{1}{tcA}{}
  \begin{smalltabular}{p{3.2cm}L{5.0cm}}
  \multicolumn{2}{l}{\textbf{Syntax}: ~~~~~~\lstinline!likwid-mpirun [options] your_binary [args]!} \\
-% \lstinline!-h, --help! & Help message\\
-% \lstinline!-v, --version! & Version information\\
  \lstinline!-d, --debug ! & Debugging output\\
  \lstinline!-n, -np <count> ! &  Set the number of processes\\
  \lstinline!-nperdomain!\par\lstinline!<domain>:<count>! & Set the number of processes per node by affinity domain and count; see \textbf{likwid-pin} for domains\\
@@ -433,19 +300,13 @@
 \multicolumn{2}{l}{\textbf{Example: 2 processes per socket, count MEM group}} \\
 \multicolumn{2}{l}{\lstinline!likwid-mpirun -nperdomain S:2 -g MEM ./a.out!}\\
  \end{smalltabular}
-% \end{center}
  \end{mybox}
- %
-% \thinspace
-% \thinspace
+
+
  \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-perfscope}{likwid-perfscope}} \hfill }]
-% \footnotesize{
-% create graphs out of likwid-perfctr timeline mode measurements
-% }
+% \footnotesize{create graphs out of likwid-perfctr timeline mode measurements}
  \begin{smalltabular}{p{3.2cm}L{5cm}}
 \multicolumn{2}{l}{\textbf{Syntax}: ~~~~~~\lstinline!likwid-perfscope [options] your_binary [args]!} \\
-%\lstinline!-h, --help	!	 &Help message\\
-%\lstinline!-v, --version	!	& Version information\\
 \lstinline!-V, --verbose <level>!	& Verbose output\\
 \lstinline!-a	!		 &Print all preconfigured plot configurations for the current system.\\
 \lstinline!-c <list>!		 &Core ids to count events on\\
@@ -455,30 +316,10 @@
 \lstinline!-f, --force! & Force overwrite of in-use registers\\
 \lstinline!-d, --dump!		& Print data as it is sent to feedGnuplot\\
 \lstinline!-p, --plotdump!	& Use dump functionality of feedGnuplot. Outputs plot configurations plus data to directly feed to gnuplot\\
-\lstinline!--host <host>!	& Execute command and measurements on remote host using SSH\\% Run likwid-perfctr on the selected host using SSH. Evaluation and plotting is done locally.\newline
-			         %This can be used for machines that have no gnuplot installed. All paths must be similar to the local machine.\\
-
+\lstinline!--host <host>!	& Execute command and measurements on remote host using SSH\\
 \end{smalltabular}
-
  \end{mybox}  
 
- 
- %
- %\begin{mybox}[frametitle={\textbf{Contact} \hfill HPC Frankfurt}]
- %\footnotesize
-  %If you have any HPC-questions about SLURM or debugging \& profiling your code, you encounter any problems  and want help by optimizing your program, please write to
-  %\href{mailto:hpc-support@csc.uni-frankfurt.de}{hpc-support@csc.uni-frankfurt.de}.% or \href{mailto:frankfurt@hpc-hessen.de}{frankfurt@hpc-hessen.de}.
-  %\\
- %If you have any questions, please write to
- %\begin{itemize}
- % \item \href{mailto:hpc-support@csc.uni-frankfurt.de}{hpc-support@csc.uni-frankfurt.de}
- % \item  \href{mailto:frankfurt@hpc-hessen.de}{frankfurt@hpc-hessen.de}
- %\end{itemize}
- %Else, you can contact the system administrators if you have hardware problem:  \href{mailto:support@csc.uni-frankfurt.de}{support@csc.uni-frankfurt.de}. 
- %\\
- %If you have any questions, you can contact the author of likwid's quick reference guide  by email: 
- %\href{mailto:gerbes@csc.uni-frankfurt.de}{gerbes@csc.uni-frankfurt.de}
- %\end{mybox}
 
 \end{multicols*}
 \end{document}
