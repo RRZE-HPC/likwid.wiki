@@ -203,7 +203,7 @@
 \lstinline!-l <TEST>!	& List properties of benchmark \\
 \lstinline!-t <TEST>!	& Type of test \\
 \lstinline!-w <GROUP>!	& \pbox{6.7cm}{Specify thread group:\\\lstinline!<dom>:<size>[:<nThreads>[:<chunk>:<stride>]] [-<streamId>:<dom_id>[:<offset>]]!\\ \lstinline!<size>! in kB, MB or GB\\[0.5mm]}\\
-\lstinline!-w <TEST>!	& Like \lstinline!-w! but with thread-local initialization (no stream placement with \lstinline!-<streamId>!) \\
+\lstinline!-W <GROUP>!	& Like \lstinline!-w! but with thread-local initialization (no stream placement with \lstinline!-<streamId>!) \\
 \multicolumn{2}{l}{\textbf{Example: STREAM Triad, AVX w/FMA, 4 cores in socket 0}} \\
 \multicolumn{2}{l}{\lstinline!likwid-bench -t stream_avx_fma -w S0:100MB:4:1:2!}\\
 \multicolumn{2}{l}{\textbf{Example: load-only, AVX-512, 64 cores, 2 threads/core}} \\
