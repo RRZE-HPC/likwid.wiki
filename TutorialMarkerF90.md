@@ -13,7 +13,7 @@ The functions are defined by the Fortran module `likwid.mod`. In contrast to the
 - `likwid_markerInit()`<BR>
 Initialize the Marker API and read the configured eventsets from the environment
 - `likwid_markerThreadInit()`<BR>
-Add thread to the Marker API and initialize access to the performance counters (start daemon or open device files)
+Add thread to the Marker API and pin application thread (commonly only required if not pthread based threading)
 - `likwid_markerRegisterRegion(character(*) tag)`<BR>
 Register a region name `tag` to the Marker API. This creates an entry in the internally used hash table to minimize overhead at the start of the named region. This call is optional, the same operations are done by start if not registered previously.
 - `likwid_markerStartRegion(character(*) tag)`<BR>
