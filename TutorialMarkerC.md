@@ -11,7 +11,7 @@ The functions are defined in the header file `likwid.h`. Each function can be ei
 - `LIKWID_MARKER_INIT` or `likwid_markerInit()`<BR>
 Initialize the Marker API and read the configured eventsets from the environment
 - `LIKWID_MARKER_THREADINIT` or `likwid_markerThreadInit()`<BR>
-Add thread to the Marker API and initialize access to the performance counters (start daemon or open device files)
+Add thread to the Marker API and pin the application thread (commonly only required if not pthread based threading).
 - `LIKWID_MARKER_REGISTER(char* tag)` or `likwid_markerRegisterRegion(char* tag)`<BR>
 Register a region name `tag` to the Marker API. This creates an entry in the internally used hash table to minimize overhead at the start of the named region. This call is optional, the same operations are done by start if not registered previously.
 - `LIKWID_MARKER_START(char* tag)` or `likwid_markerStartRegion(char* tag)`<BR>
@@ -74,7 +74,7 @@ int main(int argc, char* argv[])
     LIKWID_MARKER_INIT;
 #pragma omp parallel
 {
-    LIKWID_MARKER_THREADINIT;
+    LIKWID_MARKER_REGISTER("foo");;
 }
 #pragma omp parallel
 {
@@ -90,7 +90,7 @@ int main(int argc, char* argv[])
     return 0;
 }
 ```
-The call to `LIKWID_MARKER_INIT` initializes the Marker API and adds all configured eventsets to the LIKWID library. Each thread has to call `LIKWID_MARKER_THREADINIT`, hence we do that in a parallel region. We could also fuse the two parallel regions but there must be a barrier between `LIKWID_MARKER_THREADINIT` and `LIKWID_MARKER_START(tag)` which is done implicitly here because each parallel region ends with a barrier unless `nowait` is specified. In the second parallel region we perform `LIKWID_MARKER_START("foo")` to start the measurement for each thread and store the start value of the counters using the name `foo`. After the loop we are interested in, each thread stops the measurement phase, stores the stop value of the counters and aggregates the result in the hash table entry `foo`. After the parallel region, we finalize the Marker API and write the results to a file for later evaluation.
+The call to `LIKWID_MARKER_INIT` initializes the Marker API and adds all configured eventsets to the LIKWID library. Each thread registers the upcoming region `foo` and initializes access to the hardware counters. We could also fuse the two parallel regions but there must be a barrier between `LIKWID_MARKER_REGISTER(tag)` and `LIKWID_MARKER_START(tag)` which is done implicitly here because each parallel region ends with a barrier unless `nowait` is specified. In the second parallel region we perform `LIKWID_MARKER_START("foo")` to start the measurement for each thread and store the start value of the counters using the name `foo`. After the loop we are interested in, each thread stops the measurement phase, stores the stop value of the counters and aggregates the result in the hash table entry `foo`. After the parallel region, we finalize the Marker API and write the results to a file for later evaluation.
 
 This is only a basic instrumentation, it does not take multiple eventsets or internal processing of measurement results into account. A slightly enhanced example can be found here: https://github.com/RRZE-HPC/likwid/blob/master/examples/C-markerAPI.c
 
