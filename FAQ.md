@@ -50,3 +50,6 @@
 
 17. What is the difference between LIKWID and PAPI?
 > The main difference is the measurement method. PAPI works on software process/thread basis, so you tell it to start a measurement and independent where the process runs, PAPI (or in reality `perf_event` in the kernel) follows the process, thus is independent of the HW threads. At least that's the default mode of PAPI, it probably has much more features. LIKWID, on the other hand, works on hardware threads and has no clue about application processes. LIKWID uses only a very limited set of kernel features (as long as you don't use the `perf_event` backend). LIKWID measures, for example, all applications running on hwthread X. PAPI would measure application Y on any hwthreads.
+
+18. Why is the groups called `L2` despite measuring the traffic between L1 and L2 cache? Same for the L3 group.
+> The reason for this naming is caused by the way of thinking in our group. We virtually take the perspective of the executing unit(s). So if the execution unit needs data from the L2 cache, we are interested in the data traffic between L1 and L2 cache. Same for the L3 cache where LIKWID measures the data between L2 and L3 cache.
