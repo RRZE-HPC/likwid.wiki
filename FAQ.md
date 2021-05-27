@@ -53,3 +53,6 @@
 
 18. Why is the groups called `L2` despite measuring the traffic between L1 and L2 cache? Same for the L3 group.
 > The reason for this naming is caused by the way of thinking in our group. We virtually take the perspective of the executing unit(s). So if the execution unit needs data from the L2 cache, we are interested in the data traffic between L1 and L2 cache. Same for the L3 cache where LIKWID measures the data between L2 and L3 cache.
+
+19. Can LIKWID be used in virtualized environments?
+> In general, LIKWID runs in all Linux-like environments but the feature set might be reduced. While tools like `likwid-topology` and `likwid-pin` do not require any access to hardware registers, others rely completely on these registers (information registers, hardware performance counter, ...) like `likwid-perfctr`. Builds with `ACCESSMODE=accessdaemon` are probably not working in virtualized environments. Sometimes, you might be lucky with `ACCESSMODE=perf_event` but it depends on the combination of Host-OS, Guest-OS and virtualization layer. In most cases, it does **not** work!
