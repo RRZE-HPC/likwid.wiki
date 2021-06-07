@@ -82,6 +82,7 @@ Since we are working in a computing center, we have a wide range of microarchite
 - [Intel Skylake](./AccuracySkylake)
 - [Intel Xeon Phi (Knights Landing)](./AccuracyKNL)
 - [Intel Skylake X](./AccuracySkylakeX)
+- [Intel Icelake X](./AccuracyIcelakeX)
 
 
 ## Problems and ideas
