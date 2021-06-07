@@ -32,6 +32,7 @@ The input file for the events on Intel&reg; Icelake SP can be found [here](https
     - [IIO fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/IcelakeSP#iio-fixed-purpose-counters)
     - [IRP general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/IcelakeSP#irp-general-purpose-counters)
     - [Mesh-2-Memory general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/IcelakeSP#mesh-2-memory-general-purpose-counters)
+    - [PCIe general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/IcelakeSP#pcie-general-purpose-counters)
 
 
 ### Core-local counters
