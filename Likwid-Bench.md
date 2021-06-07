@@ -10,7 +10,9 @@ measurement and result presentation.
 
 ## Build
 
-Likwid-bench uses x86-64 instructions in its benchmark kernels. In order to build it on a 32 bit machine, you have to set the `COMPILER` option in `config.mk` to `GCCX86`. To build it call:
+Likwid-bench uses x86-64 instructions in its benchmark kernels. In order to build it on a 32 bit machine, you have to set the `COMPILER` option in `config.mk` to `GCCX86`. For ARM8, use `GCCARMv8` or `ARMCLANG`. For POWER8/9 use `GCCPOWER`.
+
+To build it call:
 
 ```
 make likwid-bench
@@ -148,7 +150,7 @@ Cycles per cacheline:	1.558316
 ```
 
 This example uses the `copy` kernel and runs it on socket 1 with all threads
-available there. The working set size is set to 100 kB (the unit can be either kB, KB,
+available there. The working set size is set to 100 kB (the unit can be either B, kB, KB,
 MB or GB). You get diagnostic output about where the streams are placed, how the threads are
 pinned and and on what part of the vector each thread operates. The number of iterations is determined automatically before running the actual benchmark so that the runtime is at least one second.
 
@@ -213,7 +215,7 @@ threads is optional. An efficient spin waiting loop based barrier is employed to
 
 The following example will do the same as above, but this time with two
 workgroups on two different sockets. Notice that also the memory is placed on
-each of the sockets according to the workgroups.
+each of the sockets according to the workgroups (core/hwthread 6 for S1 and core/hwthread 0 for S0).
 
 ```
 $ likwid-bench  -t stream -w S1:20kB:1 -w S0:20kB:1
@@ -441,7 +443,7 @@ With `likwid-bench` default allocation policy, the first thread in a workgroup i
 But if the workgroup spans multiple memory domains, this could lead to unexpected results because the user expects the throughput of all memory domains.
 
 You can use thread-local initialization of the streams to properly allocated the memory in the memory domain the working thread is running on.
-The thread-local initialization can be actived by using `-W` when defining a workgroup.
+The thread-local initialization can be activated by using `-W` when defining a workgroup.
 `likwid-bench` prints which allocation policy is used:
 
 ```
