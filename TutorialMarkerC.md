@@ -53,7 +53,7 @@ We want to measure the parallel for loop. We need to perform some transformation
 #include <omp.h>
 // This block enables compilation of the code with and without LIKWID in place
 #ifdef LIKWID_PERFMON
-#include <likwid.h>
+#include <likwid-marker.h>
 #else
 #define LIKWID_MARKER_INIT
 #define LIKWID_MARKER_THREADINIT
@@ -74,7 +74,7 @@ int main(int argc, char* argv[])
     LIKWID_MARKER_INIT;
 #pragma omp parallel
 {
-    LIKWID_MARKER_REGISTER("foo");;
+    LIKWID_MARKER_REGISTER("foo");
 }
 #pragma omp parallel
 {
