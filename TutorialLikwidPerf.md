@@ -21,9 +21,23 @@ want to limit the counting to the application, you can use the `--execpid` optio
 If you want to measure some other application (not wrapped by likwid-perfctr),
 you can use the `--perfpid <PID>` option.
 
+Usage example:
+SHELL1
+```
+$ ./exec
+```
+
+SHELL2
+```
+$ pgrep exec
+12345
+$ grep -i cpus_allowed_list /proc/12345/status | awk '{print $2}'
+0-7
+$ likwid-perfctr -c 0-7 -g MEM --perfpid 12345 -S 10s
+```
+
 With `--perfflags <FLAGS>` you can specific additional flags handed over to the
 perf_event backend (see `flags` field for perf_event_open syscall).
-
 
 ### Feature limitations
 LIKWID does more than reading just the performance counter registers. There are
