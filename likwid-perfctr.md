@@ -350,8 +350,8 @@ This call measures the application pinned on the first 4 cores of socket 0. It s
 
 The Marker API allows you to measure named regions of your code. Overlap or nesting of the regions is allowed. You can also enter a region multiple times, e.g. in a loop. The counters for each region are accumulated. In the threaded case, you can have serial and threaded regions.
 
-The Marker API only reads out the counters. The configuration of the counters is still handled via the wrapper application `likwid-perfctr`. In order to use the LIKWID Marker API, you must include the file `likwid.h` and link your code against the LIKWID library.
-Additionally you need Pthreads enabled during linking, commonly done by setting `-pthread` on the compilers command line. To allow you to quickly toggle the Marker API, the LIKWID header contains a set of macros which allow you to activate the Marker API by defining `LIKWID_PERFMON` during build of your software. You have to include the LIKWID header to your source code to ensure your code also compiles if LIKWID is not available.
+The Marker API only reads out the counters. The configuration of the counters is still handled via the wrapper application `likwid-perfctr`. In order to use the LIKWID Marker API, you must include the file `likwid-markers.h` and link your code against the LIKWID library.
+Partly you need Pthreads enabled during linking, commonly done by setting `-pthread` on the compilers command line. To allow you to quickly toggle the Marker API, the LIKWID header contains a set of macros which allow you to activate the Marker API by defining `LIKWID_PERFMON` during build of your software. You have to include the LIKWID header to your source code to ensure your code also compiles if LIKWID is not available.
 
 For `gcc` or `icc` this look e.g. as:
 
@@ -364,7 +364,7 @@ Below is an example showing the usage of the Marker API for a serial code:
 ```
 // This block enables to compile the code with and without the likwid header in place
 #ifdef LIKWID_PERFMON
-#include <likwid.h>
+#include <likwid-marker.h>
 #else
 #define LIKWID_MARKER_INIT
 #define LIKWID_MARKER_THREADINIT
