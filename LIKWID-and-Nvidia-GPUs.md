@@ -116,7 +116,7 @@ The NvMarkerAPI is also quite similar to the MarkerAPI:
 * `LIKWID_NVMARKER_STOP(name)`: Stop a region with the name `name`
 * `LIKWID_NVMARKER_RESET(name)`: Reset counter data for the region with the name `name`
 * `LIKWID_NVMARKER_SWITCH`: Switch to next group if any (round-robin fashion)
-* `LIKWID_NVMARKER_GET(name, ngpu, nevents, eventlist, time, count)`: Get the current results of a region. *not implemented yet*
+* `LIKWID_NVMARKER_GET(name, ngpu, nevents, eventlist, time, count)`: Get the current results of a region.
 
 In order to activate the macros, you have to compile with `-DLIKWID_NVMON` and proper include and library paths. Finally you have to link with the LIKWID library.
 
