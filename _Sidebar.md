@@ -84,6 +84,7 @@
     - [[Event options in practice|TutorialOptions]]
     - [[LIKWID and perf_event|TutorialLikwidPerf]]
     - [[Tutorial: Empirical Roofline Model|Tutorial:-Empirical-Roofline-Model]]
+    - [[LIKWID and Nvidia GPUs|LIKWID-and-Nvidia-GPUs]]
 
 - Miscellaneous
     - [[Metric/Counter validation|TestAccuracy]]
