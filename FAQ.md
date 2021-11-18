@@ -56,3 +56,6 @@
 
 19. Can LIKWID be used in virtualized environments?
 > In general, LIKWID runs in all Linux-like environments but the feature set might be reduced. While tools like `likwid-topology` and `likwid-pin` do not require any access to hardware registers, others rely completely on these registers (information registers, hardware performance counter, ...) like `likwid-perfctr`. Builds with `ACCESSMODE=accessdaemon` are probably not working in virtualized environments. Sometimes, you might be lucky with `ACCESSMODE=perf_event` but it depends on the combination of Host-OS, Guest-OS and virtualization layer. In most cases, it does **not** work!
+
+20. Can LIKWID be used in Windows Subsystem for Linux (WSL)?
+> It was never tested but it is likely to **not** work. LIKWID could be ported to Windows and there was already an attempt some years ago but  there are no plans to try again.
