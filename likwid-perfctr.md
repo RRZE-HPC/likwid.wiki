@@ -564,6 +564,8 @@ The output of the timeline mode is different for custom event sets and performan
 
 You can set multiple event sets on the commandline. After each measurement period, the event set is switched to the next one in a round-robin fashion. Please note, that when you want a read out every `2s` with multiple event sets, the read out is performed for each group every `2s*<numberOfEventSets>`.
 
+If you want to cancel the measurement, you can send a `SIGINT` signal to the `likwid-perfctr` process.
+
 **Notice**: Although LIKWID allows measurements in a microsecond granularity, there are some points to consider. Tests have shown that for measurements _below 100 milliseconds_, the periodically printed results are not valid results anymore (they are higher than expected) but the behavior of the results is still valid. E.g. if you try to resolve the burst memory transfers, you need results for small intervals. The memory bandwidth for each measurement may be higher than expected (could even be higher than the theoretical maximum of the machine) but the burst and non-burst traffic is clearly identifiable by highs and lows of the memory bandwidth results.
 
 
@@ -576,6 +578,7 @@ Monitor branching behavior on the first eight processors for 10 seconds:
 $ likwid-perfctr -c N:0-7 -g BRANCH  -S 10s
 ```
 
+If you want to cancel the measurement before the specified duration, you can send a `SIGINT` signal to the `likwid-perfctr` process.
 
 ## Output filters
 
