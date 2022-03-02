@@ -507,6 +507,7 @@ For parsing this file the LIKWID library provides helper functions:
 The LIKWID team currently has no plans to provide the Marker API for other programming languages. But since LIKWID is open-source, everybody is welcome to create a module for his/her favorite programming language. Here is a list of projects offering the API in other languages:
 - Java: https://github.com/jlewandowski/likwid-java-api
 - Python: https://github.com/RRZE-HPC/pylikwid
+- Julia: https://github.com/JuliaPerf/LIKWID.jl ([Doku](https://juliaperf.github.io/LIKWID.jl/dev/))
 
 ## Defining custom performance groups
 
