@@ -79,8 +79,10 @@
     - [[LIKWID and MPI|TutorialMPI]]
     - [[Marker API with C/C++|TutorialMarkerC]]
     - [[Marker API with Fortran90|TutorialMarkerF90]]
+    - [Marker API with Julia](https://juliaperf.github.io/LIKWID.jl/dev/examples/saxpy/)
     - [[LIKWID API with C/C++|TutorialLikwidC]]
     - [[LIKWID API with Lua|TutorialLikwidLua]]
+    - [LIKWID API with Julia](https://juliaperf.github.io/LIKWID.jl/dev/examples/perfmon/)
     - [[Event options in practice|TutorialOptions]]
     - [[LIKWID and perf_event|TutorialLikwidPerf]]
     - [[Tutorial: Empirical Roofline Model|Tutorial:-Empirical-Roofline-Model]]
