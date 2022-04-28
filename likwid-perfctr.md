@@ -654,7 +654,21 @@ Compile the code with `-DLIKWID_NVMON` and proper include `-I` and library path 
 
 
 # Using the GENERIC_EVENT
-With LIKWID 5.0, there exists a new event called `GENERIC_EVENT` which exists for all supported counter types. Sometimes, event definitions is not an event name but the setting for the configuration registers in hexadecimal format, either one value for the whole register `0x437805` or separated in fields `config=0x05,umask=0x78`. For cases like this the `GENERIC_EVENT` can be used: `GENERIC_EVENT:<COUNTER>:CONFIG=0x05:UMASK=0x78`. The `<COUNTER>` tells LIKWID which unit and counter to use. If the `<COUNTER>` provides additional options like `THRESHOLD` or `EDGEDETECT`, you can use them as well.
+
+With LIKWID 5.0, there exists a new event called `GENERIC_EVENT` which exists for **all** supported counter types.
+
+Sometimes, an event definition is not an event name but the setting for the configuration registers in hexadecimal format:
+- all fields are mentioned separately like `config=0x05,umask=0x78`. An example for this are the perf_event event files `/sys/devices/<unit>/events/*`
+- one value for the whole register like `0x437805`. The important part for x86 systems is `0x7805` which can be translated to `config=0x05,umask=0x78`. The `0x430000` refers to the enable bit (`0x400000`), the "count in user-space bit" (`0x10000`) and "count in kernel-space bit" (`0x200000`). These bits are managed by the LIKWID library and are not required when using the GENERIC_EVENT. Be aware that LIKWID by default activates only the "count in user-space bit". If you want to count kernel-space events as well, use the `KERNEL` option. In order to decode which parts of these whole register specifications are required, refer to the vendor documentation or (partly) see `/sys/devices/<unit>/format/*`.
+
+If you know the settings, the `GENERIC_EVENT` can be used:
+
+```
+GENERIC_EVENT:<COUNTER>:CONFIG=0x05:UMASK=0x78
+```
+
+The `<COUNTER>` tells LIKWID which unit and counter to use and how to write the settings to the configuration register. If the `<COUNTER>` provides additional options like `THRESHOLD` or `EDGEDETECT`, you can use them as well.
+
 
 # Using custom event or counter-related options
 Some events or counters provide additional [[configuration options|DescOptions]] which can be used to filter or extend the measurement. Some events require specific options to be set by default which is handled by LIKWID. The options are listed in the event and counter list `likwid-perfctr -e` and if you search for a substring in an event `likwid-perfctr -E <str>`:
