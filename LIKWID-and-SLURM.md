@@ -30,6 +30,29 @@ A suitable way for HPC clusters with Slurm is to configure a prolog that detects
 A corresponding epilog also needs to be created where `modprobe nvidia NVreg_RestrictProfilingToAdminUsers=1` is used instead.
 Be warned that such a prolog and epilog increase the job start/end duration because especially the restart of the nvidia systemd-services can take some time, likely up to one minute. A workaround would be to add a SPANK plugin that makes enabling the access to performance counters optional via a job submission parameter.
 
+## SLURM integration
+
+Integrating hardware performance counting into SLURM is a two-step process. If there is some system monitoring in place that also requires hardware performance counter access, you can allow it for distinct jobs as long as they are using the nodes exclusively. We at NHR@FAU use the SLURM contraint `hwperf` for jobs that require access and otherwise let the system monitoring get the counts. At first, at job submission, a SLURM submit filter checks whether the nodes are requested exclusively in case of `hwperf`. Afterwards in the prologue/epilogue scripts, we set the permissions and ownerships to allow LIKWID and other perf_event-based tools.
+
+### SLURM submit filter
+
+Accessing hardware performance counters should only be allowed in user-exclusive environments due to security reasons. 
+
+```
+-- all jobs with constraint hwperf need to allocate node exclusively
+if ( job_desc.shared ~= 0 ) then
+    for feature in string.gmatch(job_desc.features or "", "[^,]*") do
+        if ( job_desc.features == "hwperf" and job_desc.shared ~= 0 ) then
+            slurm.log_info("slurm_job_submit: job from uid %u with constraint hwperf but not exclusive", job_desc.user_id )
+            slurm.user_msg("--constraint=hwperf only available for node-exclusive jobs with --exclusive")
+            return 2029 --- slurm.ERROR ESLURM_INVALID_FEATURE
+        end
+    end
+end
+
+```
+
+
 ### Epilogue/Prologue
 
 Here is a combined version for CPU profiling. For Nvidia GPU profiling, you have to add the relevant calls. It is helpful to check with a SLURM submit script that only jobs with exclusive node usage can set the `hwperf` flag used here:
