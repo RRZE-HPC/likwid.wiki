@@ -38,7 +38,7 @@ Integrating hardware performance counting into SLURM is a two-step process. If t
 
 Accessing hardware performance counters should only be allowed in user-exclusive environments due to security reasons. 
 
-```
+```lua
 -- all jobs with constraint hwperf need to allocate node exclusively
 if ( job_desc.shared ~= 0 ) then
     for feature in string.gmatch(job_desc.features or "", "[^,]*") do
@@ -57,7 +57,7 @@ end
 
 Here is a combined version for CPU profiling. For Nvidia GPU profiling, you have to add the relevant calls. It is helpful to check with a SLURM submit script that only jobs with exclusive node usage can set the `hwperf` flag used here:
 
-```
+```sh
 if [[ "$SLURM_JOB_CONSTRAINTS" =~ "hwperf" ]] ; then
     chown $SLURM_JOB_USER /var/run/likwid.lock
     # Also grant permission to use performance counters via perf interface (e.g. with vtune)
@@ -65,7 +65,7 @@ if [[ "$SLURM_JOB_CONSTRAINTS" =~ "hwperf" ]] ; then
 fi
 ```
 
-```
+```sh
 if [[ "$SLURM_JOB_CONSTRAINTS" =~ "hwperf" ]] ; then
     chown $MONITORING_USER /var/run/likwid.lock
     # Also disable permission to use performance counters via perf interface (e.g. with vtune)
