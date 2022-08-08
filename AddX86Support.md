@@ -1,6 +1,6 @@
 # Introduction
 Adding new x86_64 architectures to LIKWID is more work than for [[ARM|AddARMSupport]]. The reason is
-that LIKWID provides multiple acounter access backends for x86_64: direct access, daemon access and
+that LIKWID provides multiple counter access backends for x86_64: direct access, daemon access and
 perf_event.
 
 # Add hardware topology information
@@ -25,7 +25,7 @@ When you have these IDs at hand (in hexadecimal format), you add them to `src/in
 [...]
 ```
 
-The IDs with `FAMILY` correspond to `cpu family` and the `Intel P6` and `AMD` sections to `model`. Please use reasonable abbrevations.
+The IDs with `FAMILY` correspond to `cpu family` and the `Intel P6` and `AMD` sections to `model`. Please use reasonable abbreviations.
 
 With this information, the chip can be identified but LIKWID adds some more data for the user like chip architecture description and a short name. The description is only used for output but the short name is used later in the performance monitoring part. Both information has to be added to `src/topology.c`. Snippet:
 
@@ -44,7 +44,7 @@ static char* short_zen2 = "zen2";
 
 So add a nice string here and a short name. If the vendor publishes a short name for the chip, please use them. Intel provides long and short names like `Intel Cascadelake X` and `CLX`. I failed at using them, so please, be better than me and use official names ;)
 
-The file `src/topology.c` contains a function `topology_setName()` which contains a set of switch-case statements based on the IDs we have added to `src/includes/topology.h`before. Search for `P6` (Intel) or `ZEN_FAMILY` because the function is quite long. There you add the description and short name for the new chip. Here is a snippet of it:
+The file `src/topology.c` contains a function `topology_setName()` which contains a set of switch-case statements based on the IDs we have added to `src/includes/topology.h` before. Search for `P6` (Intel) or `ZEN_FAMILY` because the function is quite long. There you add the description and short name for the new chip. Here is a snippet of it:
 
 ```
 switch ( cpuid_info.family )
@@ -63,7 +63,7 @@ switch ( cpuid_info.family )
 }
 ```
 
-With these settings, you should be able to run `likwid-topology` and get proper output (except cache information). The cacheand NUMA  information if provided by hwloc and should "just work" for x86_64 systems.
+With these settings, you should be able to run `likwid-topology` and get proper output (except cache information). The cache and NUMA  information is provided by hwloc and should "just work" for x86_64 systems.
 
 # Adding support for performance monitoring
 In order to get performance monitoring support for your chip, three new files are required:
@@ -75,7 +75,7 @@ In order to get performance monitoring support for your chip, three new files ar
 No underscores or similar allowed in name but please name them reasonably to find it again later. If there are multiple versions of the chip with different counters and/or events (like `Intel Broadwell` desktop class `broadwell`, single-socket server class `broadwellD` and multi-socket server class `broadwellEP`), please put the logic for all chips in the main header e.g. `perfmon_broadwell.h` and separate files for counters and/or events.
 
 ## Counter/register definitions
-The first file should be `perfmon_<name>_counters.h`. It commonly consists of 3 to 4 tables: list of counters, list of units (set of counters using the same device) and a table which maps LIKWID types to the perf_event units and the device information. For the direct and daemon access method, the registers should contain proper MSR and PCI register offsets in the device. In case of two 32 bit registers as one 64 bit register, there are two `COUNTER_REG` slots. Best practise is to define register names in `src/includes/registers.h` and use the named registers here. The first entry in the following tables is the template, the second line an example:
+The first file should be `perfmon_<name>_counters.h`. It commonly consists of 3 to 4 tables: list of counters, list of units (set of counters using the same device) and a table which maps LIKWID types to the perf_event units and the device information. For the direct and daemon access method, the registers should contain proper MSR and PCI register offsets in the device. In case of two 32 bit registers as one 64 bit register, there are two `COUNTER_REG` slots. Best practice is to define register names in `src/includes/registers.h` and use the named registers here. The first entry in the following tables is the template, the second line an example:
 
 * List of counters:
 ```
@@ -425,10 +425,10 @@ There are some other modules in LIKWID which provide functionality for x86 syste
 
 ## Power module
 
-Intel (since SandyBridge) and AMD (since Zen) support the so-called RAPL interface which provides energy consumption measurements. The vendors use the measurements internally for management reasons like hardware-guided power contraints etc. If the system is a successor of previous Intel or AMD systems, check `src/power.c` for switch-case blocks and add your cpu family/model combination there. 
+Intel (since SandyBridge) and AMD (since Zen) support the so-called RAPL interface which provides energy consumption measurements. The vendors use the measurements internally for management reasons like hardware-guided power constraints etc. If the system is a successor of previous Intel or AMD systems, check `src/power.c` for switch-case blocks and add your cpu family/model combination there. 
 
 ## Thermal module
-The thermal module is currently provided only by Intel architectures although the feature should be availble for AMD as well. You don't have to change anything in `src/thermal.c`, just set the `initialize_power` flag in `src/perfmon.c:perfmon_init_funcs()`.
+The thermal module is currently provided only by Intel architectures although the feature should be available for AMD as well. You don't have to change anything in `src/thermal.c`, just set the `initialize_power` flag in `src/perfmon.c:perfmon_init_funcs()`.
 
 # Finalization
 ## Internal list of supported chip architectures
@@ -439,6 +439,6 @@ As a final step, add your chip to the `print_supportedCPUs()` function in `src/t
 Add the new chip to `README.md` in section https://github.com/RRZE-HPC/likwid/blob/master/README.md#supported-architectures. Add a line in `CHANGELOG` like `Support for VENDOR MODEL (LIST_OF_SUPPORTED_UNITS)`.
 
 ## Create counter tables in wiki and Doxygen
-The LIKWID wiki contains one page per supported archictecture with tables of available counters, restrictions and further information. Unfortunately, I had to use HTML tables instead of Markdown tables. Copy one already existing ARM architecture file to get the structure and add all information.
-If you also used the HTML table syntax, you can copy the tables into the Doxygen documentation in `doc/arch/<name>.md. Use the basic layout as the other archictecture files.
+The LIKWID wiki contains one page per supported architecture with tables of available counters, restrictions and further information. Unfortunately, I had to use HTML tables instead of Markdown tables. Copy one already existing ARM architecture file to get the structure and add all information.
+If you also used the HTML table syntax, you can copy the tables into the Doxygen documentation in `doc/arch/<name>.md. Use the basic layout as the other architecture files.
 
