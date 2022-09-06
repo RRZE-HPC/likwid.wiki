@@ -156,6 +156,9 @@ Domain 12:
         Tag M3: 24 25 26 27 28 29 30 31 56 57 58 59 60 61 62 63
 ```
 
+With LIKWID 5.2.0, there are additonal domains for each CPU die using the notion `D0`, `D1`, ...
+
+
 
 ```
 $ likwid-pin  -c S0:0@S3:0 -S ./stream-icc

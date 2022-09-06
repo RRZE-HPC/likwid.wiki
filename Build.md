@@ -58,7 +58,7 @@ Per default the LIKWID library is build as a shared library. You need the librar
 LIKWID can be built to run on top of `perf_event` (`config.mk`: `USE_PERF_EVENT` in 4.2 and `ACCESSMODE=perf_event` in 4.3), an interface of the Linux kernel to the hardware performance monitors. The events and counters are the same but not all might be supported. LIKWID supports the Uncore and RAPL (energy) units provided by perf. The thermal module is currently not supported with perf_event as perf_event does not provide thermal information.
 For core-local measurements the paranoid level of 1 is enough to measure applications. To get the same behavior as native access, the paranoid level must be 0 or less. 0 or less is also required for Uncore measurements.
 
-Be aware that LIKWID reads information out of registers that is not provided by any other source like procfs and sysfs. When switching to perf_event backend, these registers cannot be accessed and less information is printed. An example for this are the different CPU core frequencies in turbo mode (`likwid-powermeter -i`). If you want to use perf_event for measurements and the access daemon for other operations, install LIKWID first with `ACCESSMODE=accessdaemon` and followed by `make distclean`, change `ACCESSMODE=perf_event` in `config.mk` and then build and install LIKWID again.
+Be aware that LIKWID reads information out of registers that is not provided by any other source like procfs and sysfs. When switching to perf_event backend, these registers cannot be accessed and less information is printed. The different CPU core frequencies in turbo mode (`likwid-powermeter -i`) serve as an example. If you want to use perf_event for measurements and the access daemon for other operations, install LIKWID first with `ACCESSMODE=accessdaemon` and followed by `make distclean`, change `ACCESSMODE=perf_event` in `config.mk` and then build and install LIKWID again.
 
 If you have no root permissions for `make install`, please set `BUILDFREQ=false` in config.mk. The build of the access daemon is disabled when `ACCESSMODE=perf_event`. If you encounter problems, you can manually disable it by setting `BUILDDAEMON=false` in config.mk
 
@@ -141,6 +141,12 @@ If you are using cgroups and access is not allowed although you tried all the st
 **Update for Linux kernel 5.9 and newer:**
 With Linux 5.9, the `msr` kernel module got some security fixes. The major change for LIKWID is, that now all MSR are non-writable by default. In order to change that, you have to change the boot options of your operating system to contain `msr.allow_writes=on` to enable writes again. This affects only `ACCESSMODE=direct` and `ACCESSMODE=accessdaemon`. If you use the `perf_event` backend, you don't have to change anything.
 
+**Update for Linux kernel 5.10 and newer:**
+We got [reports](https://github.com/RRZE-HPC/likwid/issues/412), that with Linux 5.10 the PCI accesses are also restricted by security mechanisms. In order to fix this, the access daemon requires an additinal capabilities flag:
+```
+sudo setcap cap_sys_admin,cap_sys_rawio=ep EXECUTABLE
+```
+
 
 # Installation on Intel Xeon Phi (KNC)
 
@@ -166,7 +172,20 @@ If you want to compile LIKWID as static library, you have to set `SHARED_LIBRARY
 
 # LIKWID with NVIDIA GPU support
 In order to build LIKWID with support for NVIDIA GPUs, you have to change `NVIDIA_INTERFACE` in `config.mk`to `true`. The Makefile uses the environment variable `CUDA_HOME` to determine the paths for the compilations but if needed, you can adjust the paths manually in `CUDAINCLUDE` and `CUPTIINCLUDE`. In case of problems, rebuild (`make distclean && make`) with `BUILDAPPDAEMON` set to `true`.
-At runtime, LIKWID uses `dlopen`to load the required functions, so the library paths to CUDA and CUPTI should be in `LD_LIBRARY_PATH`.
+At runtime, LIKWID uses `dlopen` to load the required functions, so the library paths to CUDA and CUPTI should be in `LD_LIBRARY_PATH`.
 
 # LIKWID build fails with Perl errors in `likwid-bench`
 `likwid-bench` uses the Perl Template Toolkit to generate the assembly files that are compiled into. This Perl module is outdated and might cause problems. We have seen errors like `Can't call method "process" on an undefined value at ./perl/generatePas.pl line 202`. The workaround is to delete the included version `rm -r bench/perl/Template*` and install it with the distribution's package manager. For Fedora the package is called `perl-Template-Toolkit`.
+
+# Setting LIKWID build options on the command line
+If you want to minimize changes to the `config.mk` file but still configure the build, most configuration options in `config.mk` can also be set on the command line. This is quite helpful for package managers' build recipes or other scripted installation.
+
+Example build with configuration options on the command line:
+```
+$ make PREFIX=/usr/mylocal COMPILER=GCC ACCESSMODE=perf_event
+```
+
+Make sure that you use the same options when performing other calls to `make`:
+```
+$ make PREFIX=/usr/mylocal COMPILER=GCC ACCESSMODE=perf_event install
+```

@@ -111,6 +111,10 @@ When you select `ACCESSMODE=accessdaemon` in `config.mk` you only need install L
 **Update for Linux kernel 5.9 and newer:**
 With Linux 5.9, the `msr` kernel module got some security fixes. The major change for LIKWID is, that now all MSR are non-writable by default. In order to change that, you have to change the boot options of your operating system to contain `msr.allow_writes=on` to enable writes again. This affects only `ACCESSMODE=direct` and `ACCESSMODE=accessdaemon`. If you use the `perf_event` backend, you don't have to change anything.
 
+**Update for Linux kernel 5.10 and newer:**
+We got reports, that with Linux 5.10 the PCI accesses are also restricted by security mechanisms. In order to fix this, the access daemon requires an additinal capabilities flag: `sudo setcap cap_sys_admin,cap_sys_rawio=ep EXECUTABLE`
+
+
 See also the file `INSTALL` for further details. In security sensitive areas, as on multi user systems or HPC clusters the uncontrolled access to all MSR registers is a security problem. For solutions to this issue have a look at [[Build]] and [[likwid-accessD]].
 
 ## Options
@@ -346,8 +350,8 @@ This call measures the application pinned on the first 4 cores of socket 0. It s
 
 The Marker API allows you to measure named regions of your code. Overlap or nesting of the regions is allowed. You can also enter a region multiple times, e.g. in a loop. The counters for each region are accumulated. In the threaded case, you can have serial and threaded regions.
 
-The Marker API only reads out the counters. The configuration of the counters is still handled via the wrapper application `likwid-perfctr`. In order to use the LIKWID Marker API, you must include the file `likwid.h` and link your code against the LIKWID library.
-Additionally you need Pthreads enabled during linking, commonly done by setting `-pthread` on the compilers command line. To allow you to quickly toggle the Marker API, the LIKWID header contains a set of macros which allow you to activate the Marker API by defining `LIKWID_PERFMON` during build of your software. You have to include the LIKWID header to your source code to ensure your code also compiles if LIKWID is not available.
+The Marker API only reads out the counters. The configuration of the counters is still handled via the wrapper application `likwid-perfctr`. In order to use the LIKWID Marker API, you must include the file `likwid-markers.h` and link your code against the LIKWID library.
+Partly you need Pthreads enabled during linking, commonly done by setting `-pthread` on the compilers command line. To allow you to quickly toggle the Marker API, the LIKWID header contains a set of macros which allow you to activate the Marker API by defining `LIKWID_PERFMON` during build of your software. You have to include the LIKWID header to your source code to ensure your code also compiles if LIKWID is not available.
 
 For `gcc` or `icc` this look e.g. as:
 
@@ -360,7 +364,7 @@ Below is an example showing the usage of the Marker API for a serial code:
 ```
 // This block enables to compile the code with and without the likwid header in place
 #ifdef LIKWID_PERFMON
-#include <likwid.h>
+#include <likwid-marker.h>
 #else
 #define LIKWID_MARKER_INIT
 #define LIKWID_MARKER_THREADINIT
@@ -503,6 +507,7 @@ For parsing this file the LIKWID library provides helper functions:
 The LIKWID team currently has no plans to provide the Marker API for other programming languages. But since LIKWID is open-source, everybody is welcome to create a module for his/her favorite programming language. Here is a list of projects offering the API in other languages:
 - Java: https://github.com/jlewandowski/likwid-java-api
 - Python: https://github.com/RRZE-HPC/pylikwid
+- Julia: https://github.com/JuliaPerf/LIKWID.jl ([Doku](https://juliaperf.github.io/LIKWID.jl/dev/))
 
 ## Defining custom performance groups
 
@@ -560,6 +565,8 @@ The output of the timeline mode is different for custom event sets and performan
 
 You can set multiple event sets on the commandline. After each measurement period, the event set is switched to the next one in a round-robin fashion. Please note, that when you want a read out every `2s` with multiple event sets, the read out is performed for each group every `2s*<numberOfEventSets>`.
 
+If you want to cancel the measurement, you can send a `SIGINT` signal to the `likwid-perfctr` process.
+
 **Notice**: Although LIKWID allows measurements in a microsecond granularity, there are some points to consider. Tests have shown that for measurements _below 100 milliseconds_, the periodically printed results are not valid results anymore (they are higher than expected) but the behavior of the results is still valid. E.g. if you try to resolve the burst memory transfers, you need results for small intervals. The memory bandwidth for each measurement may be higher than expected (could even be higher than the theoretical maximum of the machine) but the burst and non-burst traffic is clearly identifiable by highs and lows of the memory bandwidth results.
 
 
@@ -572,6 +579,7 @@ Monitor branching behavior on the first eight processors for 10 seconds:
 $ likwid-perfctr -c N:0-7 -g BRANCH  -S 10s
 ```
 
+If you want to cancel the measurement before the specified duration, you can send a `SIGINT` signal to the `likwid-perfctr` process.
 
 ## Output filters
 
@@ -646,7 +654,21 @@ Compile the code with `-DLIKWID_NVMON` and proper include `-I` and library path 
 
 
 # Using the GENERIC_EVENT
-With LIKWID 5.0, there exists a new event called `GENERIC_EVENT` which exists for all supported counter types. Sometimes, event definitions is not an event name but the setting for the configuration registers in hexadecimal format, either one value for the whole register `0x437805` or separated in fields `config=0x05,umask=0x78`. For cases like this the `GENERIC_EVENT` can be used: `GENERIC_EVENT:<COUNTER>:CONFIG=0x05:UMASK=0x78`. The `<COUNTER>` tells LIKWID which unit and counter to use. If the `<COUNTER>` provides additional options like `THRESHOLD` or `EDGEDETECT`, you can use them as well.
+
+With LIKWID 5.0, there exists a new event called `GENERIC_EVENT` which exists for **all** supported counter types.
+
+Sometimes, an event definition is not an event name but the setting for the configuration registers in hexadecimal format:
+- all fields are mentioned separately like `config=0x05,umask=0x78`. An example for this are the perf_event event files `/sys/devices/<unit>/events/*`
+- one value for the whole register like `0x437805`. The important part for x86 systems is `0x7805` which can be translated to `config=0x05,umask=0x78`. The `0x430000` refers to the enable bit (`0x400000`), the "count in user-space bit" (`0x10000`) and "count in kernel-space bit" (`0x200000`). These bits are managed by the LIKWID library and are not required when using the GENERIC_EVENT. Be aware that LIKWID by default activates only the "count in user-space bit". If you want to count kernel-space events as well, use the `KERNEL` option. In order to decode which parts of these whole register specifications are required, refer to the vendor documentation or (partly) see `/sys/devices/<unit>/format/*`.
+
+If you know the settings, the `GENERIC_EVENT` can be used:
+
+```
+GENERIC_EVENT:<COUNTER>:CONFIG=0x05:UMASK=0x78
+```
+
+The `<COUNTER>` tells LIKWID which unit and counter to use and how to write the settings to the configuration register. If the `<COUNTER>` provides additional options like `THRESHOLD` or `EDGEDETECT`, you can use them as well.
+
 
 # Using custom event or counter-related options
 Some events or counters provide additional [[configuration options|DescOptions]] which can be used to filter or extend the measurement. Some events require specific options to be set by default which is handled by LIKWID. The options are listed in the event and counter list `likwid-perfctr -e` and if you search for a substring in an event `likwid-perfctr -E <str>`:

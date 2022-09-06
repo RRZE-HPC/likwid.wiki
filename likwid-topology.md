@@ -53,9 +53,9 @@ The output could look like this:
 
 ```
 --------------------------------------------------------------------------------
-CPU name:	Intel(R) Core(TM) i7-4770 CPU @ 3.40GHz
-CPU type:	Intel Core Haswell processor
-CPU stepping:	3
+CPU name:	Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz
+CPU type:	Intel Kabylake processor
+CPU stepping:	10
 ********************************************************************************
 Hardware Thread Topology
 ********************************************************************************
@@ -63,15 +63,15 @@ Sockets:		1
 Cores per socket:	4
 Threads per core:	2
 --------------------------------------------------------------------------------
-HWThread	Thread		Core		Socket		Available
-0		0		0		0		*
-1		0		1		0		*
-2		0		2		0		*
-3		0		3		0		*
-4		1		0		0		*
-5		1		1		0		*
-6		1		2		0		*
-7		1		3		0		*
+HWThread        Thread        Core        Die        Socket        Available
+0               0             0           0          0             *                
+1               0             1           0          0             *                
+2               0             2           0          0             *                
+3               0             3           0          0             *                
+4               1             0           0          0             *                
+5               1             1           0          0             *                
+6               1             2           0          0             *                
+7               1             3           0          0             *                
 --------------------------------------------------------------------------------
 Socket 0:		( 0 4 1 5 2 6 3 7 )
 --------------------------------------------------------------------------------
@@ -87,7 +87,7 @@ Size:			256 kB
 Cache groups:		( 0 4 ) ( 1 5 ) ( 2 6 ) ( 3 7 )
 --------------------------------------------------------------------------------
 Level:			3
-Size:			8 MB
+Size:			6 MB
 Cache groups:		( 0 4 1 5 2 6 3 7 )
 --------------------------------------------------------------------------------
 ********************************************************************************
@@ -98,12 +98,14 @@ NUMA domains:		1
 Domain:			0
 Processors:		( 0 4 1 5 2 6 3 7 )
 Distances:		10
-Free memory:		4734.94 MB
-Total memory:		7868.11 MB
+Free memory:		4303.62 MB
+Total memory:		7829.29 MB
 --------------------------------------------------------------------------------
+
 ```
 
 After some basic machine information, likwid-topology prints the hardware thread topology topology of the machine. It numbers the processors in column `HWThread` as they appear in the Linux OS. `Thread` stands for SMT thread number inside a core. `Core` is the physical CPU core number.
+The `Die` column contains the die IDs. In modern architectures, one socket (=package) might contain one or more dies assembled together.
 The `Socket` column lists the socket numbers of the hardware threads.
 Next the sockets are listed with all hardware thread numbers belonging to them. This machine has a single socket covering all eight hardware threads.
 

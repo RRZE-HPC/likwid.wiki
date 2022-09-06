@@ -56,3 +56,23 @@ Fujitsu published an [errata document](https://github.com/fujitsu/A64FX/blob/mas
 |`L2D_CACHE_REFILL_DM` | `L2D_CACHE_REFILL_DM - L2D_SWAP_DM` |
 |`L2D_CACHE_REFILL_PRF` | `L2D_CACHE_REFILL_PRF - L2D_CACHE_MIBMCH_PRF` |
 |`L2_MISS_COUNT` | `L2_MISS_COUNT - L2D_CACHE_SWAP_LOCAL - L2_PIPE_COMP_PF_L2MIB_MCH`
+
+Despite the `PMC` counters are specific for each hardware thread, some events can only be counted on a CMG basis:
+- `L2_MISS_WAIT`
+- `L2_MISS_COUNT`
+- `L2_PIPE_VAL`
+- `L2_PIPE_COMP_ALL`
+- `L2_PIPE_COMP_PF_L2MIB_MCH`
+- `L2D_CACHE_SWAP_LOCAL`
+- `EA_L2`
+- `EA_MEMORY`
+- `BUS_READ_TOTAL_TOFU`
+- `BUS_WRITE_TOTAL_TOFU`
+- `BUS_READ_TOTAL_MEM`
+- `BUS_WRITE_TOTAL_MEM`
+- `BUS_READ_TOTAL_PCI`
+- `BUS_WRITE_TOTAL_PCI`
+- `BUS_WRITE_TOTAL_CMG0`
+- `BUS_WRITE_TOTAL_CMG1`
+- `BUS_WRITE_TOTAL_CMG2`
+- `BUS_WRITE_TOTAL_CMG3`

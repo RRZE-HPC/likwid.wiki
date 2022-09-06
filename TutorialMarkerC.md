@@ -7,7 +7,7 @@ The Marker API consists of a bunch of function calls and defines that enable the
 The instrumentation is done inside your application but the setup of the performance counters is performed by [[likwid-perfctr|likwid-perfctr]]. After the application run, the results are evaluated by [[likwid-perfctr|likwid-perfctr]].
 
 # Available functions
-The functions are defined in the header file `likwid.h`. Each function can be either called directly or through some defines. Using the defines is recommended because it enables the (dis)activating of the Marker API at build time. The defines are only resolved to the functions if `-DLIKWID_PERFMON` is set as compiler flag.
+The functions are defined in the header file `likwid-marker.h`. Each function can be either called directly or through some defines. Using the defines is recommended because it enables the (dis)activating of the Marker API at build time. The defines are only resolved to the functions if `-DLIKWID_PERFMON` is set as compiler flag.
 - `LIKWID_MARKER_INIT` or `likwid_markerInit()`<BR>
 Initialize the Marker API and read the configured eventsets from the environment
 - `LIKWID_MARKER_THREADINIT` or `likwid_markerThreadInit()`<BR>
@@ -53,7 +53,7 @@ We want to measure the parallel for loop. We need to perform some transformation
 #include <omp.h>
 // This block enables compilation of the code with and without LIKWID in place
 #ifdef LIKWID_PERFMON
-#include <likwid.h>
+#include <likwid-marker.h>
 #else
 #define LIKWID_MARKER_INIT
 #define LIKWID_MARKER_THREADINIT
@@ -74,7 +74,7 @@ int main(int argc, char* argv[])
     LIKWID_MARKER_INIT;
 #pragma omp parallel
 {
-    LIKWID_MARKER_REGISTER("foo");;
+    LIKWID_MARKER_REGISTER("foo");
 }
 #pragma omp parallel
 {

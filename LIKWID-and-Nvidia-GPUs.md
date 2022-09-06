@@ -116,7 +116,7 @@ The NvMarkerAPI is also quite similar to the MarkerAPI:
 * `LIKWID_NVMARKER_STOP(name)`: Stop a region with the name `name`
 * `LIKWID_NVMARKER_RESET(name)`: Reset counter data for the region with the name `name`
 * `LIKWID_NVMARKER_SWITCH`: Switch to next group if any (round-robin fashion)
-* `LIKWID_NVMARKER_GET(name, ngpu, nevents, eventlist, time, count)`: Get the current results of a region. *not implemented yet*
+* `LIKWID_NVMARKER_GET(name, ngpu, nevents, eventlist, time, count)`: Get the current results of a region.
 
 In order to activate the macros, you have to compile with `-DLIKWID_NVMON` and proper include and library paths. Finally you have to link with the LIKWID library.
 
@@ -157,6 +157,15 @@ Example calls:
 
 There are a few exceptions like `nvmon_getEventsOfGpu(gpuId, NvmonEventList_t* list)` because each GPU might provide a different set of events/metrics. The Perfmon equivalent would be `perfmon_init_maps(); perfmon_check_counter_map(cpuId)` and a directly readable list of events.
 
+# Performance groups
+When LIKWID is compiled with `NVIDIA_INTERFACE=true`, the output of `likwid-perfctr -a` contains multiple section, the first for CPU related groups and the second with the Nvidia GPU related performance groups. The groups for the different backends are different.
+
+* compute capability `< 7.0`: `$LIKWID_SRC/groups/nvidia_gpu_cc_lt_7`
+* compute capability `>= 7.0`: `$LIKWID_SRC/groups/nvidia_gpu_cc_ge_7`
+
+If you want to create own performance groups, put them in `$HOME/.likwid/groups/nvidia_gpu_cc_lt_7` and `$HOME/.likwid/groups/nvidia_gpu_cc_ge_7` respectively.
+
+
 # Internals
 
 Internally, LIKWID uses different backends to access the performance events on Nvidia GPUs. For GPUs with compute capability `< 7.0`, LIKWID uses the CUPTI Event API (Metrics API upcoming) while for GPUs with compute capability `>= 7.0`, it uses the CUpti Profiling API in combination with the PerfWorks API. Which backend is used for a GPU is determined once in the initialization phase. The PerfWorks API is not published yet (no documentation) but there is some example code which was the basis for the LIKWID backend.
@@ -165,7 +174,6 @@ Internally, LIKWID uses different backends to access the performance events on N
 
 General:
 * No CUPTI Metrics API for GPUs with compute capability `< 7.0`.
-* No separation for performance groups for the different backends.
 
 CUpti Profiling backend:
 * Only works if GPU 0 is part of the GPU list. Only measuring on GPU 1 does not work.
