@@ -211,9 +211,11 @@ You may also chain expression using the following syntax:
 $ likwid-pin -c E:S0:20:2:4@S1:4:1:2  ./myApp parameters
 ```
 
-Another option is to use a scatter policy among a thread domain type.
-Example usage scatter: likwid-pin -c M:scatter ./myApp
+Another option is to use pinning policies among a thread domain type.
+The general syntax is `<domainType>:<policy>(:<numThreads>)`. If `<numThreads>` is not given, it assumes all available hardware threads.
+Example usage scatter policy: `likwid-pin -c M:scatter ./myApp`
 This will generate a thread to processor mapping scattered among all memory domains with physical cores first.
+Other policies are `balanced` and `cbalanced`.
 
 You can also use likwid-pin to convert logical thread expressions into physical processor lists. This may be handy for other tools which do not support logical processor IDs. Optionally you can specify a custom delimiter for this list with the -d option.
 
