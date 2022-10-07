@@ -488,9 +488,9 @@ And these fields are optional. They are only used for output:
    - `LOADS`: The amount of load operations required for one "output value"
    - `STORES`: The amount of store operations required for one "output value". Commonly the storing of the "output value" itself
    - `DESC`: Descriptive string for the benchmark kernel 
-   - `INSTR_CONST`: The instruction count performed before the `LOOP` statement plus `16` for the function logic
-   - `INSTR_LOOP`: The instruction count in the loop body plus `3` for the loop logic (initial counter register zeroing and final compare & jump)
-   - `UOPS`: The amount of micro-ops in the loop body plus `2` for the loop logic (initial counter register zeroing and final merged compare & jump)
+   - `INSTR_CONST`: The instruction count performed before the `LOOP` statement plus (x86_64: `16`) for the function logic
+   - `INSTR_LOOP`: The instruction count in the loop body plus (x86_64: `3`) for the loop logic (initial counter register zeroing and final compare & jump)
+   - `UOPS`: The amount of micro-ops in the loop body plus (x86_64: `2`) for the loop logic (initial counter register zeroing and final merged compare & jump)
 
 Everything else before the `LOOP` tag is taken as instruction code and placed before the actual loop code. Everything after `LOOP` is placed inside the loop kernel. The argument behind `LOOP` indicates the stride of the loop, means how many updates are performed in one loop iteration. 
 
