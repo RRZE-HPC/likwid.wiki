@@ -367,3 +367,8 @@ This code does a vector summation (`sum += A[i]`) in a seperate function and if 
 
 # LIKWID measures FP operations with MarkerAPI for non-FP code
 When you have an application that does not perform any FP operations, like an array copy, but measure `FLOPS_DP` (and on some systems even `FLOPS_SP` as there is no differentiation between SP and DP) with the MarkerAPI, the regions will always show some scalar FP operations. This is a result of the MarkerAPI internal calculations. In every `LIKWID_MARKER_START`, the MarkerAPI calls `perfmon_getResult()` to get the current value as start value. At `LIKWID_MARKER_STOP`, the MarkerAPI calls `perfmon_getResult()` again and add the start/stop difference to the MarkerAPI internal value. As `perfmon_getResult()` returns the values as `double`, the MarkerAPI also uses `double` types internally. These calculations cause scalar double-precision FP operations which can be seen in the region results. With each event/counter in the eventset and the number of region calls, the value increases. The LIKWID library uses `double` to return also floating-point values like the energy in joules from the Intel/AMD RAPL interface.
+
+
+# My application _hangs_ when using the MarkerAPI
+
+This might happen with more recent Intel compilers. With the first OpenMP call, the Intel OpenMP runtime changes some memory allocator. This memory allocator does not like some operations. When calling `LIKWID_MARKER_INIT` after the first OpenMP call, this allocator causes the application to hang. Move `LIKWID_MARKER_INIT` in front of that call and it should work.
