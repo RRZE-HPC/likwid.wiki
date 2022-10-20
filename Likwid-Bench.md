@@ -22,7 +22,9 @@ make likwid-bench
 
 likwid-bench supports up to 38 streams. Also note that at the moment only
 plain (one-dimensional) streams are supported. This makes it impossible to emulate the
-behavior of multi-dimensional data structures. 
+behavior of multi-dimensional data structures.
+
+ARM CPUs do not provide a cycle clock readable in user-space, so cycle measurements are probably wrong and should not be trusted.
 
 ## Usage
 
