@@ -97,6 +97,7 @@
     - [[Measure cache traffic for Intel Skylake/Cascadelake SP|L2-L3-MEM-traffic-on-Intel-Skylake-SP-CascadeLake-SP]]
     - [[Memory Measurements on Intel Broadwell EP/EX|MemoryMeasurementsBDX]]
     - [[LIKWID and SLURM|LIKWID-and-SLURM]]
+    - [[LIKWID and Monitoring|LIKWID-and-Monitoring]]
 
 - Contributing
     - [[Adding x86/x86_64 chips|AddX86Support]]
