@@ -399,7 +399,7 @@ If you use the Marker API together with [[likwid-accessD|likwid-accessD]], it is
 ```
 LIKWID_MARKER_REGISTER(string);
 ```
-for each code region you want to measure with the used identifier strings. This creates basic structures and establishes the connection to the access daemon. If you don't do it and your code runs only for a short time, the values of the first region in the code will be off/lower.
+for each code region and application thread you want to measure with the used identifier strings. This creates basic structures and establishes the connection to the access daemon. If you don't do it and your code runs only for a short time, the values of the first region in the code will be off/lower.
 
 For convenience there is also a simple API to pin your code or process or get
 the processor id.
