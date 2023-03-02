@@ -6,6 +6,7 @@
 [Intel&reg; Broadwell EP Performance groups](https://github.com/RRZE-HPC/likwid/tree/master/groups/broadwellEP)
 
 ## Events
+
 The input file for the events on Intel&reg; Broadwell EP/EN/EX can be found [here](https://github.com/RRZE-HPC/likwid/blob/master/src/includes/perfmon_broadwellEP_events.txt). 
 
 ## Counters
@@ -31,8 +32,11 @@ The input file for the events on Intel&reg; Broadwell EP/EN/EX can be found [her
     - [IRP box counters](https://github.com/RRZE-HPC/likwid/wiki/BroadwellEP#irp-box-counters)
 
 ### Core-local counters
+
 #### Fixed-purpose counters
+
 Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event.
+
 ##### Counters
 <TABLE>
 <TR>
@@ -52,7 +56,9 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD>CPU_CLK_UNHALTED_REF</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -75,7 +81,9 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
 </TABLE>
 
 #### General-purpose counters
+
 The Intel&reg; Broadwell EP microarchitecture provides 4 general-purpose counters consisting of a config and a counter register.
+
 ##### Counters
 <TABLE>
 <TR>
@@ -116,9 +124,10 @@ The Intel&reg; Broadwell EP microarchitecture provides 4 general-purpose counter
 </TR>
 </TABLE>
 
-**WARNING**: Counters PMC4-7 can only be measured if the 'kernel' option is set. LIKWID does that automatically for these counters. Be aware that the registers are incremented in user- as well as in kernel-space and thus probably have much higher counts. For comparisons with on event in PMC0-3 it is recommended to add the 'kernel' option there as well.
+**WARNING**: Counters PMC4-7 can only be measured if the 'kernel' option is set. LIKWID does that automatically for these counters. Be aware that the registers are incremented in user- as well as in kernel-space and thus probably have much higher counts. For comparisons with on event in PMC0-3 it is recommended to add the 'kernel' option there as well. (src: [Intel® Xeon® E7-8800/4800 v4 Processor Product Family Spec Update](https://www.intel.com/content/www/us/en/processors/xeon/xeon-e7-v4-spec-update.html))
 
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -171,6 +180,7 @@ The Intel&reg; Broadwell EP microarchitecture provides 4 general-purpose counter
 </TABLE>
 
 ##### Special handling for events
+
 The Intel&reg; Broadwell microarchitecture provides measureing of offcore events in PMC counters. Therefore the stream of offcore events must be filtered using the OFFCORE_RESPONSE registers. The Intel&reg; Broadwell microarchitecture has two of those registers. LIKWID defines some events that perform the filtering according to the event name. Although there are many bitmasks possible, LIKWID natively provides only the ones with response type ANY. Own filtering can be applied with the OFFCORE_RESPONSE_0_OPTIONS and OFFCORE_RESPONSE_1_OPTIONS events. Only for those events two more counter options are available:
 <TABLE>
 <TR>
@@ -196,7 +206,9 @@ The event MEM_TRANS_RETIRED_LOAD_LATENCY is not available because it needs progr
 
 
 #### Thermal counter
+
 The Intel&reg; Broadwell microarchitecture provides one register for the current core temperature.
+
 ##### Counters
 <TABLE>
 <TR>
@@ -210,8 +222,11 @@ The Intel&reg; Broadwell microarchitecture provides one register for the current
 </TABLE>
 
 ### Socket-wide counters
+
 #### Energy counters
+
 The Intel&reg; Broadwell microarchitecture provides measurements of the current energy consumption through the RAPL interface.
+
 ##### Counters
 <TABLE>
 <TR>
@@ -237,11 +252,14 @@ The Intel&reg; Broadwell microarchitecture provides measurements of the current 
 </TABLE>
 
 #### Home Agent counters
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture provides measurements of the Home Agent (HA) in the uncore. The description from Intel&reg;:<BR>
 <I>Each HA is responsible for the protocol side of memory interactions, including coherent and non-coherent home agent protocols (as defined in the Intel® QuickPath Interconnect Specification). Additionally, the HA is responsible for ordering memory reads/writes, coming in from the modular Ring, to a given address such that the IMC (memory controller).
 </I><BR>
 The Home Agent performance counters are exposed to the operating system through PCI interfaces. There are two of those interfaces for the HA. For systems where each socket has 12 or more cores, there are both HAs available. The name BBOX originates from the Nehalem EX uncore monitoring.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -266,6 +284,7 @@ The Home Agent performance counters are exposed to the operating system through 
 </TABLE>
 
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -306,12 +325,15 @@ The Home Agent performance counters are exposed to the operating system through 
 </TABLE>
 
 #### Ring-to-Ring interface counters
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture manages the socket internal traffic through ring-based networks. Depending on the system's configuration there are multiple rings in one socket. The SBOXes organizes the traffic between the rings. The description from Intel&reg;:<BR>
 <I>The SBox manages the interface between the two Rings.<BR>
 The processor is composed of two independent rings connected via two sets of bi-directional buffered switches. Each set of bi-directional buffered switches is partitioned into two ingress/egress pairs. Further, each ingress/egress pair is associated with a ring stop on adjacent rings. This ring stop is termed an Sbo. The processor has up to 4 SBos depending on SKU. The Sbo can be simply thought of as a conduit for the ring, but must also help maintain ordering of traffic to ensure functional correctness in certain cases.
 </I><BR>
 The SBOX hardware performance counters are exposed to the operating system through the MSR interface. There are maximal four of those interfaces but not all must be present. The name SBOX originates from the Nehalem EX uncore monitoring where the functional unit to the QPI network is called SBOX but it had a different duty.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -336,6 +358,7 @@ The SBOX hardware performance counters are exposed to the operating system throu
 </TABLE>
 
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -370,11 +393,14 @@ The SBOX hardware performance counters are exposed to the operating system throu
 </TABLE>
 
 #### QPI interface fixed-purpose counters
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture provides measurements of the QPI Link layer (QPI) in the uncore. The description from Intel&reg;:<BR>
 <I>The Intel&reg; QPI Link Layer is responsible for packetizing requests from the caching agent on the way out to the system interface. As such, it shares responsibility with the CBo(s) as the Intel&reg; QPI caching agent(s). It is responsible for converting CBo requests to Intel&reg; QPI messages (i.e. snoop generation and data response messages from the snoop response) as well as converting/forwarding ring messages to Intel&reg; QPI packets and vice versa. On Intel&reg; Xeon processor E5 v3 family, Intel&reg; QPI is split into two separate layers. The Intel&reg; QPI LL (link layer) is responsible for generating, transmitting, and receiving packets with the Intel&reg; QPI link.
 </I><BR>
 The QPI hardware performance counters are exposed to the operating system through PCI interfaces. There are two of those interfaces for the QPI. The actual amount of QBOX counters depend on the CPU core count of one socket. If your system has not all interfaces but interface 0 does not work, try the other ones. The QBOX was introduced for the Haswell EP microarchitecture, for older uncore-aware architectures the QBOX and the SBOX are the same.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -395,6 +421,7 @@ The QPI hardware performance counters are exposed to the operating system throug
 </TABLE>
 
 #### QPI interface general-purpose counters
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture provides measurements of the QPI Link layer (QPI) in the uncore. The description from Intel&reg;:<BR>
 <I>
 The Intel&reg; QPI Link Layer is responsible for packeting requests from the caching agent
@@ -419,7 +446,9 @@ each cycle. It is not possible to monitor Rx (received) and Tx (transmitted) fli
 information at the same time on the same counter.
 </I><BR>
 The QPI hardware performance counters are exposed to the operating system through PCI interfaces. There are three of those interfaces for the QPI (Device 0: Link 0,1 and Device 1: Link 0). The actual amount of QBOX counters depend on the CPU core count of one socket. If your system has not all interfaces but interface 0 does not work, try the other ones. The QBOX was introduced for the Haswell EP microarchitecture, for older uncore-aware architectures the QBOX and the SBOX are the same.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -444,6 +473,7 @@ The QPI hardware performance counters are exposed to the operating system throug
 </TABLE>
 
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -520,6 +550,7 @@ The QPI hardware performance counters are exposed to the operating system throug
 </TABLE>
 
 #### Last Level cache counters
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture provides measurements of the LLC coherency engine in the uncore. The description from Intel&reg;:<BR>
 <I>
 The LLC coherence engine (CBo) manages the interface between the core and the last
@@ -553,7 +584,9 @@ managing its slice of the physical address space without any CBo in a given sock
 needing to communicate with the other CBos in that same socket.
 </I><BR>
 The LLC hardware performance counters are exposed to the operating system through the MSR interface. The maximal amount of supported coherency engines for the Intel&reg; Haswell EP/EN/EX microarchitecture is 24. It may be possible that your systems does not have all CBOXes, LIKWID will skip the unavailable ones in the setup phase. The name CBOX originates from the Nehalem EX uncore monitoring.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -636,9 +669,11 @@ The LLC hardware performance counters are exposed to the operating system throug
 </TABLE>
 
 ##### Special handling for events
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture provides an event LLC_LOOKUP which can be filtered with the 'state' option. If no 'state' is set, LIKWID sets the state to 0x1F, the default value to measure all lookups.
 
 #### Uncore management fixed-purpose counter
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture provides measurements of the management box in the uncore. The description from Intel&reg;:<BR>
 <I>The UBox serves as the system configuration controller for the Intel® Xeon® Processor E5 and E7 v4 Product Families<BR>
 In this capacity, the UBox acts as the central unit for a variety of functions:</I>
@@ -648,7 +683,9 @@ In this capacity, the UBox acts as the central unit for a variety of functions:<
 
 The single fixed-purpose counter counts the clock frequency of the clock source of the uncore.
 The uncore management performance counters are exposed to the operating system through the MSR interface. The name UBOX originates from the Nehalem EX uncore monitoring.
+
 ##### Counter
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -661,6 +698,7 @@ The uncore management performance counters are exposed to the operating system t
 </TABLE>
 
 ### Uncore management general-purpose counters
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture provides measurements of the management box in the uncore. The description from Intel&reg;:<BR>
 <I>The UBox serves as the system configuration controller for the Intel® Xeon® Processor E5 and E7 v4 Product Families<BR>
 In this capacity, the UBox acts as the central unit for a variety of functions:</I>
@@ -669,7 +707,9 @@ In this capacity, the UBox acts as the central unit for a variety of functions:<
 - <I>The UBox serves as the system lock master used when quiescing the platform (e.g., Intel® QPI bus lock).</I>
 
 The uncore management performance counters are exposed to the operating system through the MSR interface. The name UBOX originates from the Nehalem EX uncore monitoring.
+
 ##### Counter
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -684,7 +724,9 @@ The uncore management performance counters are exposed to the operating system t
   <TD>*</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -713,6 +755,7 @@ The uncore management performance counters are exposed to the operating system t
 </TABLE>
 
 #### Power control unit fixed-purpose counters
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture provides measurements of the power control unit (PCU) in the uncore. The description from Intel&reg;:<BR>
 <I>
 The PCU is the primary Power Controller for the Intel&reg; Xeon&reg; Processor E5 and E7 v4
@@ -742,7 +785,9 @@ South Bridge for system power management.<BR>
 
 The PCU offers two fixed-purpose counters to retrieve the cycles CPU cores stay in state C6 and C3.
 The uncore management performance counters are exposed to the operating system through the MSR interface. The name WBOX originates from the Nehalem EX uncore monitoring.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -760,6 +805,7 @@ The uncore management performance counters are exposed to the operating system t
 
 
 #### Power control unit general-purpose counters
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture provides measurements of the power control unit (PCU) in the uncore. The description from Intel&reg;:<BR>
 <I>
 The PCU is the primary Power Controller for the Intel&reg; Xeon&reg; Processor E5 and E7 v4
@@ -788,7 +834,9 @@ South Bridge for system power management.<BR>
 </I>
 
 The PCU performance counters are exposed to the operating system through the MSR interface. The name WBOX originates from the Nehalem EX uncore monitoring.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -813,6 +861,7 @@ The PCU performance counters are exposed to the operating system through the MSR
 </TABLE>
 
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -866,6 +915,7 @@ The PCU performance counters are exposed to the operating system through the MSR
 
 
 #### Memory controller fixed-purpose counters
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture provides measurements of the integrated Memory Controllers (iMC) in the uncore. The description from Intel&reg;:<BR>
 <I>The Intel&reg; Xeon&reg; Processor E5 and E7 v4 Product Families integrated Memory
 Controller provides the interface to DRAM and communicates to the rest of the Uncore
@@ -876,7 +926,9 @@ throttling, mirroring, and rank sparing.
 </I>
 
 The integrated Memory Controllers performance counters are exposed to the operating system through PCI interfaces. There may be two memory controllers in the system. There are four different PCI devices per memory controller, each covering one memory channel. Each channel has one fixed counter for the DRAM clock. The four channels of the first memory controller are MBOX0-3, the four channels of the second memory controller (if available) are named MBOX4-7. The name MBOX originates from the Nehalem EX uncore monitoring.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -889,6 +941,7 @@ The integrated Memory Controllers performance counters are exposed to the operat
 </TABLE>
 
 #### Memory controller general-purpose counters
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture provides measurements of the integrated Memory Controllers (iMC) in the uncore. The description from Intel&reg;:<BR>
 <I>The Intel&reg; Xeon&reg; Processor E5 and E7 v4 Product Families integrated Memory
 Controller provides the interface to DRAM and communicates to the rest of the Uncore
@@ -899,7 +952,9 @@ throttling, mirroring, and rank sparing.
 </I>
 
 The integrated Memory Controllers performance counters are exposed to the operating system through PCI interfaces. There may be two memory controllers in the system. There are four different PCI devices per memory controller, each covering one memory channel. Each channel has four different general-purpose counters. The four channels of the first memory controller are MBOX0-3, the four channels of the second memory controller (if available) are named MBOX4-7. The name MBOX originates from the Nehalem EX uncore monitoring.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -924,6 +979,7 @@ The integrated Memory Controllers performance counters are exposed to the operat
 </TABLE>
 
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -953,6 +1009,7 @@ The integrated Memory Controllers performance counters are exposed to the operat
 
 
 #### Ring-to-QPI counters
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture provides measurements of the Ring-to-QPI (R3QPI) interface in the uncore. The description from Intel&reg;:<BR>
 <I>R3QPI is the interface between the Intel&reg; QPI Link Layer, which packetizes requests,
 and the Ring.
@@ -963,7 +1020,9 @@ Intel&reg; QPI LL, the remote Intel&reg; QPI LL and other agents on the local ri
 </I>
 
 The Ring-to-QPI performance counters are exposed to the operating system through PCI interfaces. Since the RBOXes manage the traffic from the LLC-connecting ring interface on the socket with the QPI interfaces (SBOXes), the amount is similar to the amount of SBOXes. See at SBOXes how many are available for which system configuration. The name RBOX originates from the Nehalem EX uncore monitoring.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -984,6 +1043,7 @@ The Ring-to-QPI performance counters are exposed to the operating system through
 </TABLE>
 
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -1012,11 +1072,14 @@ The Ring-to-QPI performance counters are exposed to the operating system through
 </TABLE>
 
 #### Ring-to-PCIe counters
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture provides measurements of the Ring-to-PCIe (R2PCIe) interface in the uncore. The description from Intel&reg;:<BR>
 <I>R2PCIe represents the interface between the Ring and IIO traffic to/from PCIe.</I>
 
 The Ring-to-PCIe performance counters are exposed to the operating system through a PCI interface. Independent of the system's configuration, there is only one Ring-to-PCIe interface per CPU socket.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -1041,6 +1104,7 @@ The Ring-to-PCIe performance counters are exposed to the operating system throug
 </TABLE>
 
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -1070,12 +1134,15 @@ The Ring-to-PCIe performance counters are exposed to the operating system throug
 
 
 #### IRP box counters
+
 The Intel&reg; Broadwell EP/EN/EX microarchitecture provides measurements of the IRP box in the uncore. The description from Intel&reg;:<BR>
 <I>IRP is responsible for maintaining coherency for IIO traffic that needs to be coherent (e.g. cross-socket P2P).
 </I>
 
 The IRP box counters are exposed to the operating system through the PCI interface. The IBOX was introduced with the Intel&reg; IvyBridge EP/EN/EX microarchitecture.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -1092,6 +1159,7 @@ The IRP box counters are exposed to the operating system through the PCI interfa
 </TABLE>
 
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
