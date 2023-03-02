@@ -6,9 +6,11 @@
 [Intel&reg; Broadwell Performance groups](https://github.com/RRZE-HPC/likwid/tree/master/groups/broadwell)
 
 ## Events
+
 The input file for the events on Intel&reg; Broadwell can be found [here](https://github.com/RRZE-HPC/likwid/blob/master/src/includes/perfmon_broadwell_events.txt). 
 
 ## Counters
+
 - [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/Broadwell#core-local-counter)
     - [Fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Broadwell#fixed-purpose-counters)
     - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Broadwell#general-purpose-counters)
@@ -19,8 +21,11 @@ The input file for the events on Intel&reg; Broadwell can be found [here](https:
     - [Last level cache counters](https://github.com/RRZE-HPC/likwid/wiki/Broadwell#last-level-cache-counters)
 
 ### Core-local counters
+
 #### Fixed-purpose counters
+
 Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose counters. Each can measure only one specific event.
+
 ##### Counters
 <TABLE>
 <TR>
@@ -40,7 +45,9 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
   <TD>CPU_CLK_UNHALTED_REF</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -63,8 +70,11 @@ Since the Core2 microarchitecture, Intel&reg; provides a set of fixed-purpose co
 </TABLE>
 
 #### General-purpose counters
+
 The Intel&reg; Broadwell microarchitecture provides 4 general-purpose counters consisting of a config and a counter register.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -104,9 +114,10 @@ The Intel&reg; Broadwell microarchitecture provides 4 general-purpose counters c
 </TR>
 </TABLE>
 
-**WARNING**: Counters PMC4-7 can only be measured if the 'kernel' option is set. LIKWID does that automatically for these counters. Be aware that the registers are incremented in user- as well as in kernel-space and thus probably have much higher counts. For comparisons with on event in PMC0-3 it is recommended to add the 'kernel' option there as well.
+**WARNING**: Counters PMC4-7 can only be measured if the 'kernel' option is set. LIKWID does that automatically for these counters. Be aware that the registers are incremented in user- as well as in kernel-space and thus probably have much higher counts. For comparisons with on event in PMC0-3 it is recommended to add the 'kernel' option there as well. (src: [Intel® Xeon® E7-8800/4800 v4 Processor Product Family Spec Update](https://www.intel.com/content/www/us/en/processors/xeon/xeon-e7-v4-spec-update.html))
 
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -159,6 +170,7 @@ The Intel&reg; Broadwell microarchitecture provides 4 general-purpose counters c
 </TABLE>
 
 ##### Special handling for events
+
 The Intel&reg; Broadwell microarchitecture provides measureing of offcore events in PMC counters. Therefore the stream of offcore events must be filtered using the OFFCORE_RESPONSE registers. The Intel&reg; Broadwell microarchitecture has two of those registers. LIKWID defines some events that perform the filtering according to the event name. Although there are many bitmasks possible, LIKWID natively provides only the ones with response type ANY. Own filtering can be applied with the OFFCORE_RESPONSE_0_OPTIONS and OFFCORE_RESPONSE_1_OPTIONS events. Only for those events two more counter options are available:
 <TABLE>
 <TR>
@@ -184,7 +196,9 @@ The event MEM_TRANS_RETIRED_LOAD_LATENCY is not available because it needs progr
 
 
 #### Thermal counter
+
 The Intel&reg; Broadwell microarchitecture provides one register for the current core temperature.
+
 ##### Counters
 <TABLE>
 <TR>
@@ -198,9 +212,13 @@ The Intel&reg; Broadwell microarchitecture provides one register for the current
 </TABLE>
 
 ### Socket-wide counters
+
 #### Energy counters
+
 The Intel&reg; Broadwell microarchitecture provides measurements of the current energy consumption through the RAPL interface.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -225,8 +243,11 @@ The Intel&reg; Broadwell microarchitecture provides measurements of the current 
 </TABLE>
 
 #### Uncore global counters
+
 The Intel&reg; Broadwell microarchitecture provides measurements for the global uncore management unit.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -245,7 +266,9 @@ The Intel&reg; Broadwell microarchitecture provides measurements for the global 
   <TD>UNCORE_CLOCK</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
@@ -274,8 +297,11 @@ The Intel&reg; Broadwell microarchitecture provides measurements for the global 
 </TABLE>
 
 #### Last level cache counters
+
 The Intel&reg; Broadwell microarchitecture provides measurements for the last level cache segments.
+
 ##### Counters
+
 <TABLE>
 <TR>
   <TH>Counter name</TH>
@@ -290,7 +316,9 @@ The Intel&reg; Broadwell microarchitecture provides measurements for the last le
   <TD>*</TD>
 </TR>
 </TABLE>
+
 ##### Available Options
+
 <TABLE>
 <TR>
   <TH>Option</TH>
