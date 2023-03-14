@@ -652,6 +652,10 @@ Compile the code with `-DLIKWID_NVMON` and proper include `-I` and library path 
 
 [Example code](https://github.com/RRZE-HPC/likwid/blob/master/examples/C-nvMarkerAPI.c)
 
+## Permissions
+The Nvidia libraries provide an option to allow profiling as a user. If you try out `likwid-perfctr` and it tells error 35 (`CUPTI_ERROR_INSUFFICIENT_PRIVILEGES`) in the output, see [this page](https://developer.nvidia.com/CUPTI_ERROR_INSUFFICIENT_PRIVILEGES) and follow the instructions [here](https://developer.nvidia.com/nvidia-development-tools-solutions-err_nvgpuctrperm-permission-issue-performance-counters#SolnAdminTag).
+
+
 
 # Using the GENERIC_EVENT
 
