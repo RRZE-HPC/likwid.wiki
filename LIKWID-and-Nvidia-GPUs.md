@@ -2,6 +2,9 @@
 
 LIKWID 5.0 was extended to support Nvidia GPUs in LIKWID. The tasks was challenging because LIKWID focused on CPUs and there was no "other device" logic. In order to simplify the transition from CPUs to GPUs for the users, the LIKWID API for GPUs is basically a copy of the LIKWID API for CPUs with a few differences. For the command line applications, new CLI options are introduced.
 
+# Permissions
+The Nvidia libraries provide an option to allow profiling as a user. If you try out `likwid-perfctr` and it tells error 35 (`CUPTI_ERROR_INSUFFICIENT_PRIVILEGES`) in the output, see [this page](https://developer.nvidia.com/CUPTI_ERROR_INSUFFICIENT_PRIVILEGES) and follow the instructions [here](https://developer.nvidia.com/nvidia-development-tools-solutions-err_nvgpuctrperm-permission-issue-performance-counters#SolnAdminTag).
+
 # CLI tools
 
 ## likwid-topology
