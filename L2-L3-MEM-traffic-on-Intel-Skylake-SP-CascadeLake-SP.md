@@ -40,7 +40,7 @@ For the CPU architectures before Intel Skylake SP, LIKWID uses two events for lo
 |L2_LINES_OUT_SILENT| - | Counts the number of lines that are silently dropped by L2 cache when triggered by an L2 cache fill. These lines are typically in Shared or Exclusive state. A non-threaded event. |
 |L2_LINES_OUT_NON_SILENT| - |Counts the number of lines that are evicted by L2 cache when triggered by an L2 cache fill. Those lines can be either in modified state or clean state. Modified lines may either be written back to L3 or directly written to memory and not allocated in L3.  Clean lines may either be allocated in L3 or dropped|
 
-Source: [BDX](https://download.01.org/perfmon/BDX/broadwellx_core_v14.json), [SKX](https://download.01.org/perfmon/SKX/skylakex_core_v1.12.json)
+Source: [BDX](https://github.com/intel/perfmon/BDX), [SKX](https://github.com/intel/perfmon/SKX)
 
 
 
@@ -138,7 +138,7 @@ These events don't provide any further insight. The counts raise for some benchm
 
 
 ## Changes with Cascadelake SP/AP
-When releasing the Intel Cascadelake SP/AP chips, Intel published two new events `IDI_MISC.WB_UPGRADE` (Description: Counts number of cache lines that are allocated and written back to L3 with the intention that they are more likely to be reused shortly) and `IDI_MISC.WB_DOWNGRADE` (Description: Counts number of cache lines that are dropped and not written back to L3 as they are deemed to be less likely to be reused shortly). Whole list of Cascadelake SP/AP events [here](https://download.01.org/perfmon/CLX/cascadelakex_core_v1.04.json). One of the problems is, that these events are already mentioned in the errata section of the [specification update document for Intel Cascadelake SP/AP](https://www.intel.com/content/dam/www/public/us/en/documents/specification-updates/2nd-gen-xeon-scalable-spec-update.pdf):
+When releasing the Intel Cascadelake SP/AP chips, Intel published two new events `IDI_MISC.WB_UPGRADE` (Description: Counts number of cache lines that are allocated and written back to L3 with the intention that they are more likely to be reused shortly) and `IDI_MISC.WB_DOWNGRADE` (Description: Counts number of cache lines that are dropped and not written back to L3 as they are deemed to be less likely to be reused shortly). Whole list of Cascadelake SP/AP events [here](https://github.com/intel/perfmon/CLX). One of the problems is, that these events are already mentioned in the errata section of the [specification update document for Intel Cascadelake SP/AP](https://www.intel.com/content/dam/www/public/us/en/documents/specification-updates/2nd-gen-xeon-scalable-spec-update.pdf):
 > CLX3. IDI_MISC Performance Monitoring Events May be Inaccurate<br>
 > Problem: The IDI_MISC.WB_UPGRADE and IDI_MISC.WB_DOWNGRADE performance monitoring events (Event FEH; UMask 02H and 04H) counts cache lines evicted from the L2 cache. Due to this erratum, the per logical processor count may be incorrect when both logical processors on the same physical core are active. The aggregate count of both logical processors is not affected by this erratum.<br>
 > Implication: IDI_MISC performance monitoring events may be inaccurate.<br>
