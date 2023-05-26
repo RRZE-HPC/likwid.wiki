@@ -630,6 +630,8 @@ Options are currently not supported because a translation table for LIKWID optio
 
 If you want to measure some different application, you can use the command line option `--perfpid`.
 
+For more information, see the ["LIKWID and perf_event"](https://github.com/RRZE-HPC/likwid/wiki/TutorialLikwidPerf) page. 
+
 # Using the Nvidia GPU backend
 
 With LIKWID 5.0 the Nvidia GPU backend is introduced. It allows measurements of single kernels using the GPU MarkerAPI (and later for all kernels in an application). In order to work, the library paths of CUDA and CUPTI must be in $LD_LIBRARY_PATH. In order to check whether it works, you can run [[likwid-topology|likwid-topology]] whether it lists your GPU.
