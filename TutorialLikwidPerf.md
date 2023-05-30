@@ -62,6 +62,32 @@ $ likwid-perfctr -c 0-7 -g MEM --perfpid 12345 -S 10s
 With `--perfflags <FLAGS>` you can specific additional flags handed over to the
 perf_event backend (see `flags` field for perf_event_open syscall).
 
+### Why do I get zero when measuring memory bandwidth and memory data volume?
+In order to measure memory volume and memory bandwidth, LIKWID must be able to access the Uncore events via the performance counters from `/sys/devices`.
+
+For example on an AMD-based systems, you will need both a `/sys/devices/amd_df` and `/sys/devices/amd_l3` to be available. 
+
+These are normally created by the Linux kernel at boot time if perf events is compiled into the kernel, but sometimes they are available as kernel module instead and may not be available by default.
+
+One can get a sense of whether the perf functionality is compiled into the kernel or available as a module by doing a `grep -i perf_events /boot/$(uname -r)`. You will see something like this:
+```
+# Performance monitoring
+#
+CONFIG_PERF_EVENTS_INTEL_UNCORE=y
+CONFIG_PERF_EVENTS_INTEL_RAPL=m
+CONFIG_PERF_EVENTS_INTEL_CSTATE=m
+# CONFIG_PERF_EVENTS_AMD_POWER is not set
+CONFIG_PERF_EVENTS_AMD_UNCORE=m
+# end of Performance monitoring
+```
+
+In this example taken from an Ubuntu Linux with an AMD Zen3 processor, one can see the perf events for the AMD Uncore counter are available as module. In order to have access to the Uncore counter, a system administrator will need to do:
+```
+insmod /lib/modules/$(uname -r)/kernel/arch/x86/events/amd/amd-uncore.ko
+```
+
+Finding the specific kernel module (*.ko) will involve some amount of guesswork. But after the module is loaded. the missing perf counters in `/sys/devices/amd_df` and `/sys/devices/amd_l3` will be available and the memory bandwidth and memory data volume will yield a non-zero result.
+
 ### Feature limitations
 
 LIKWID does more than reading just the performance counter registers. There are
