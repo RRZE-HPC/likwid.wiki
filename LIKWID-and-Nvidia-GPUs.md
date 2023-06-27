@@ -173,12 +173,12 @@ If you want to create own performance groups, put them in `$HOME/.likwid/groups/
 
 Internally, LIKWID uses different backends to access the performance events on Nvidia GPUs. For GPUs with compute capability `< 7.0`, LIKWID uses the CUPTI Event API (Metrics API upcoming) while for GPUs with compute capability `>= 7.0`, it uses the CUpti Profiling API in combination with the PerfWorks API. Which backend is used for a GPU is determined once in the initialization phase. The PerfWorks API is not published yet (no documentation) but there is some example code which was the basis for the LIKWID backend.
 
-# Know problems
+# Known problems
 
 General:
 * No CUPTI Metrics API for GPUs with compute capability `< 7.0`.
 
-CUpti Profiling backend:
+CUPTI Profiling backend:
 * Only works if GPU 0 is part of the GPU list. Only measuring on GPU 1 does not work.
 * Some metrics require multi-pass kernel execution. It's not detectable in the setup phase whether an event requires multiple passes, so the error is thrown at the first counter starting.
-* On some occasions, the CUpti Profiling API returns error 999 which is "Unknown CUPTI error"
+* On some occasions, the CUPTI Profiling API returns error 999 which is "Unknown CUPTI error"
