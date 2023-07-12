@@ -485,6 +485,7 @@ When the instrumented code closes the Marker API it writes a file with the resul
 <regionID_n> <groupID> <cpuID_L-1> <callCount> <regionTime> <nrEvents> <event1> <event2> ... <eventM_g>
 <regionID_n> <groupID> <cpuID_L> <callCount> <regionTime> <nrEvents> <event1> <event2> ... <eventM_g>
 ```
+where `<regionName_1>` is the actual user-provided string suffixed with `-<groupId>`.
 
 For parsing this file the LIKWID library provides helper functions:
 
