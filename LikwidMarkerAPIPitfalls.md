@@ -39,6 +39,7 @@ If you use only the 4 basic calls, those are the rules:
 * [Resetting the results of a region](https://github.com/RRZE-HPC/likwid/wiki/LikwidMarkerAPIPitfalls#resetting-the-results-of-a-region)
 * [LIKWID measures FP operations with MarkerAPI for non-FP code](https://github.com/RRZE-HPC/likwid/wiki/LikwidMarkerAPIPitfalls#likwid-measures-fp-operations-with-markerapi-for-non-fp-code)
 * [My application _hangs_ when using the MarkerAPI](https://github.com/RRZE-HPC/likwid/wiki/LikwidMarkerAPIPitfalls#my-application-hangs-when-using-the-markerapi)
+* [My application calls a function in a library that does the threading](https://github.com/RRZE-HPC/likwid/wiki/LikwidMarkerAPIPitfalls#my-application-calls-a-function-in-a-library-that-does-the-threading)
 
 # **Recommended** usage of `LIKWID_MARKER_REGISTER`
 
