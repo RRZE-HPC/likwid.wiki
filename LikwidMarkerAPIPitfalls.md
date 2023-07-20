@@ -373,3 +373,18 @@ When you have an application that does not perform any FP operations, like an ar
 # My application _hangs_ when using the MarkerAPI
 
 This might happen with more recent Intel compilers. With the first OpenMP call, the Intel OpenMP runtime changes some memory allocator. This memory allocator does not like some operations. When calling `LIKWID_MARKER_INIT` after the first OpenMP call, this allocator causes the application to hang. Move `LIKWID_MARKER_INIT` in front of that call and it should work.
+
+# My application calls a function in a library that does the threading
+
+In case of libraries like the MKL and other, the threading might be hidden in the library. In order to measure functions like this, you have to call `LIKWID_MARKER_START` and `LIKWID_MARKER_STOP` yourself in a threaded way:
+```
+                                                            #pragma omp parallel
+                                                            {
+                                                                LIKWID_MARKER_START("parallel_f");
+                                                            }
+some_parallel_f()                                           some_parallel_f()
+                                                            #pragma omp parallel
+                                                            {
+                                                                LIKWID_MARKER_STOP("parallel_f");
+                                                            }
+```
