@@ -637,7 +637,7 @@ For more information, see the ["LIKWID and perf_event"](https://github.com/RRZE-
 
 With LIKWID 5.0 the Nvidia GPU backend is introduced. It allows measurements of single kernels using the GPU MarkerAPI (and later for all kernels in an application). In order to work, the library paths of CUDA and CUPTI must be in $LD_LIBRARY_PATH. In order to check whether it works, you can run [[likwid-topology|likwid-topology]] whether it lists your GPU.
 
-**Notice:** Currently, LIKWID uses the CUPTI Event API which is deprecated and cannot be used on GPU chip generations more recent than Nvidia Volta. For Volta, Turing and newer, there should be the Nvidia PerfWorks API but it is not released to the public yet.
+In the meantime, support for CUPTI as well as PerfWorks got implemented. You should be able to use LIKWID with any Nvidia GPU now.
 
 For measurements, you have to specify which GPUs should be measured with `-G <gpulist>` like `-G 0,2` or `-G 0-1`. Moreover, you need to specify an event set with `-W <eventset>` where the events can be comma-separated. In order to see the available events, call `likwid-perfctr -e` and pipe the output to a pager like `less`. In contrast to CPUs, the number of available counters for a GPU and its subdomains is unclear. You still need to specify a counter for LIKWID like `GPU0`, `GPU1`, etc. as LIKWID used them in the metric formulas of the performance groups. So an example evenset could be `WRAPS_ACTIVE:GPU0,INST_ISSUED:GPU1`. For most handy use, the NVIDIA GPU backend also provides performance groups which are listed at `likwid-perfctr -a` below the ones for CPUs. They can be used as an event set and define a list of events and derived metrics.
 
