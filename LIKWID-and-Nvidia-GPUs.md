@@ -79,7 +79,8 @@ $ likwid-perfctr -h
 **Notice:** At the moment LIKWID for Nvidia GPUs is only supported for instrumented code, so you always need `-m`!
 
 ```
-$ likwid-perfctr -G 0 -W FLOPS_DP -m likwid-nvidia/test/triadCU 
+$ make -C test triadCU
+$ likwid-perfctr -G 0 -W FLOPS_DP -m test/triadCU 
 --------------------------------------------------------------------------------
 CPU name:	POWER9, altivec supported
 CPU type:	POWER9 architecture
