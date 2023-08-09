@@ -657,7 +657,7 @@ Compile the code with `-DLIKWID_NVMON` and proper include `-I` and library path 
 
 
 
-## Permissions
+## Nvidia GPU Permissions
 The Nvidia libraries provide an option to allow profiling as a user. If you try out `likwid-perfctr` and it tells error 35 (`CUPTI_ERROR_INSUFFICIENT_PRIVILEGES`) in the output, see [this page](https://developer.nvidia.com/CUPTI_ERROR_INSUFFICIENT_PRIVILEGES) and follow the instructions [here](https://developer.nvidia.com/nvidia-development-tools-solutions-err_nvgpuctrperm-permission-issue-performance-counters#SolnAdminTag).
 
 There is a temporary method using `sudo` but it has it's difficulties and therefore is **not** recommended. The LIKWID code loads the Nvidia libraries at runtime (`dlopen`) and thus requires common environment variables like `LD_LIBRARY_PATH` to be available. But some of these environment variables are rightfully deleted when using `sudo` for security reasons. In order to override this behavior, you have to forward all required variables into the `sudo` execution like this:
