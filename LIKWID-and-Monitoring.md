@@ -25,3 +25,16 @@ Disable PCP's hardware performance counting just for the command:
 ```
 perfalloc <command>
 ```
+
+## Using LIKWID in your monitoring tool
+
+There are many node agents available and some of them have LIKWID support, thus read hardware performance counters through LIKWID and not perf_event or PAPI. Lately, we got reports that sometimes, the values gathered with LIKWID are wrong/off/physically impossible. We did some investigation and still don't know the exact reason but it is caused by high system call times when the system is under load. The `startCounters()` function is non critical as all counter accesses (and therefore system calls) are performed before the timer is started but the `stopCounters()` function is problematic. The first operation of `stopCounters()` is to stop the timer and then read out the counters (system calls). If each system call is taking longer, it might happen that the last system call is issues **X seconds** after stopping the timer. In this time, the counter keeps incrementing because there is load in the system (memory access, FP operations, ...). So the counter might be much higher as expected and deriving time-based metrics like bandwidths fails.
+
+There is a possible solution to fix this. The monitoring agent (with LIKWID) needs a higher scheduling priority than the other applications:
+```
+# chrt --rr 99 ./my-monitong-daemon
+or
+# chrt --fifo 99 ./my-monitoring-daemon
+```
+
+Just changing the niceness is commonly not enough. We got reports for this issue from different centers using official RHEL as well as RockyLinux on their HPC systems. Interestingly, NHR@FAU uses AlmaLinux, another RHEL-derived distribution, and does not see these issues.
