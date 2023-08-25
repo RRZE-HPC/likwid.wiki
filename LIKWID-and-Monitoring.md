@@ -36,4 +36,6 @@ There is a possible solution to fix this. The monitoring agent (with LIKWID) nee
 ```
 According to tests, the priority does not matter, something between 1 and 99 works.
 
+Another solution would be to increase the measurement time to reduce the effect of the slow system calls.
+
 Just changing the niceness is commonly not enough. We got reports for this issue from different centers using official RHEL as well as RockyLinux on their HPC systems. Interestingly, NHR@FAU uses AlmaLinux, another RHEL-derived distribution, and does not see these issues ... yet.
