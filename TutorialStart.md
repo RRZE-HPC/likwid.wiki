@@ -4,13 +4,15 @@ LIKWID is a tool suite developed by the HPC group of the computing center at the
 # What is hardware performance monitoring?
 Starting with the Intel Pentium platform in the early 90's, Intel offers hardware registers that can be configured to count specific events. AMD followed this trend in the late 90's. The events correspond to one or more operation(s) performed by the hardware like fetching data, storing data or calculations. Since then, the number of events as well as the number of available counter registers per CPU core have increased. This reflects also the evolution of CPU micro architectures.
 In contrast to software running in parallel to the real application, the hardware counters do not affect the runtime of the application because they are incremented transparently to the other instructions performed by the CPU. This makes HPM a good starting point for performance analysis.
-As a downside, the events and their configuration changes between micro-architectures, so it is tedious for application developers to do it themselves. 
+As a downside, the events and their configuration changes between micro-architectures, so it is tedious for application developers to do it themselves.
+
+**Note**: All outputs shown in this tutorial are for the Intel SandyBridge EP architecture. If you run `likwid-perfctr` on a system with a different micro-architecture, the outputs will be different.
 
 # What can be measured on my system (with LIKWID)?
 The `likwid-perfctr` tool is used for anything regarding hardware performance counters. It also provides lists of available events, a list of available counter registers and a list of available performance groups.
 
 ## Native HPM events and counters
-List available counters and events (taken from Intel SandyBridge EP):
+List available counters and events (only Intel SandyBridge EP):
 ```
 $ likwid-perfctr -e
 This architecture has 97 counters.
@@ -84,16 +86,14 @@ CPU 5: UOPS_ISSUED_ANY/INSTR_RETIRED_ANY = 2.05
 Since deriving all values by hand is tedious and multiple metrics can be derived of the measured event set, LIKWID offers performance groups.
 
 ## Performance groups
-Performance groups combine pre-defined event sets, corresponding derivable metrics and some description. For usability, instead of writing down the whole event-counter-combinations on the command line, you write down the name of the performance group.
+Performance groups combine pre-defined event sets, corresponding derivable metrics and some description. For usability, instead of writing down the whole event-counter-combinations on the command line, you write down the name of the performance group. Performance groups are architecture-dependent, some architectures provide more groups than others.
 
-List of all available performance groups (on Intel SandyBridge EP):
+List of all available performance groups (output is only an excerpt, check on your system):
 ```
 $ likwid-perfctr -a
     BRANCH	Branch prediction miss rate/ratio
-    CACHES	Some data from the CBOXes
-     CLOCK	Power and Energy consumption
+     CLOCK	Clock frequencies
       DATA	Load to store ratio
-    ENERGY	Power and Energy consumption
 [...]
 ```
 
