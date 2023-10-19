@@ -29,4 +29,4 @@ Some functionality of the LIKWID library can be changed by setting environment v
 * `LIKWID_MPI_CONNECT`: Connection method for Intel MPI. Default is `ssh`, see option `-r` of `mpdboot` or similar
 
 ## Environment variables for underlying libraries
-* `HWLOC_ROOT`: In case you have saved the system topology with `hwloc-gather-topology`, you can use this topology for LIKWID. The HWLOC tool creates tarballs, you can use the tarball directly, no need to unpack it first. `HWLOC_ROOT=system.tar.bz2 likwid-topology` shows the topology. Be careful when using this environment variable for anything else than topology lookups, it is **not** the system topology of the current node.
+* `HWLOC_FSROOT`: In case you have saved the system topology with `hwloc-gather-topology`, you can use this topology for LIKWID. The HWLOC tool creates tarballs, you can use the tarball directly, no need to unpack it first. `HWLOC_FSROOT=system.tar.bz2 likwid-topology` shows the topology. Be careful when using this environment variable for anything else than topology lookups, it is **not** the system topology of the current node.
