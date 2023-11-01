@@ -63,6 +63,7 @@
         - [[Intel Tigerlake|Tigerlake]]
         - [[Intel Icelake|Icelake]]
         - [[Intel Icelake X|IcelakeSP]]
+        - [[Intel SappireRapids|SapphireRapids]]
     - ARM
         - [[ARM A15|ARM A15]]
         - [[ARM A57|ARM A57]]
