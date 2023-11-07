@@ -14,7 +14,7 @@
  
  \begin{mybox}[frametitle={\textbf{Introduction} \hfill }]
  \footnotesize{\RaggedRight
-   LIKWID is a simple to install and simple to use tool suite of command line applications for performance-oriented programming. It currently works for Intel, AMD, ARM and POWER processors on the Linux OS.}
+   LIKWID is simple to use tool suite of command line applications for performance-oriented programming. It currently works for Intel, AMD, ARM and POWER processors and Nvidia/Rocm GPUs on the Linux OS.}
  \hspace*{0.001cm}
  \begin{description}\RaggedRight
   \item[likwid-topology] Print the node topology, including cache information, NUMA structure, and the mapping of hardware threads to resources
@@ -109,14 +109,14 @@
  %\end{center}
 \end{mybox}
 
-\begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Memsweeper}{likwid-memsweeper}} }]
+%\begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Memsweeper}{likwid-memsweeper}} }]
 % \footnotesize{sweep OS buffer cache from memory and evict LLC}\\
- \rowcolors{1}{tcA}{}
- \begin{smalltabular}{p{1.8cm}L{6.4cm}}
-\textbf{Syntax}: & \lstinline!likwid-memsweeper [options]! \\
-\lstinline! -c <list>!	& Specify NUMA domain ID(s) to sweep (default: all)
- \end{smalltabular}
-\end{mybox}\vspace*{-2mm}
+% \rowcolors{1}{tcA}{}
+% \begin{smalltabular}{p{1.8cm}L{6.4cm}}
+%\textbf{Syntax}: & \lstinline!likwid-memsweeper [options]! \\
+%\lstinline! -c <list>!	& Specify NUMA domain ID(s) to sweep (default: all)
+% \end{smalltabular}
+%\end{mybox}\vspace*{-2mm}
 
 \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr}{likwid-perfctr}} \hfill }]
  %\footnotesize{Count hardware performance events. Can be used as wrapper application without modifying the source of the monitored code or with a marker API to restrict counting to parts of the code.}
@@ -126,9 +126,11 @@
  \lstinline!-V, --verbose <level> ! & Verbose output\\
  \lstinline!-c <list>! &  Core ids to count events on.\\
  \lstinline!-C <list>! &  Like \verb.-c. but also pin threads\\
- \lstinline!-G <list>! &  GPU ids to count events on\\
+ \lstinline!-G <list>! &  List of CUDA GPUs to monitor\\
+ \lstinline!-G <list>! &  List of ROCm GPUs to monitor\\
  \lstinline!-g, --group <string>! & CPU performance group or custom event\\
- \lstinline!-W, --gpugroup!\par\lstinline!<string>! & GPU performance group or custom event\\
+ \lstinline!-W, --gpugroup!\par\lstinline!<string>! & CUDA performance group or custom event\\
+ \lstinline!-R, --rocmgroup!\par\lstinline!<string>! & ROCM performance group or custom event\\
  \lstinline!-H! &  Get group help\\
  \lstinline!-s, --skip <hex>! &	 Bitmask with threads to skip for pinning\\
  \lstinline!-M <0|1>! &  Set how MSR registers are accessed\\
@@ -186,7 +188,7 @@
 \lstinline!-l!	& List available frequencies\\
 \lstinline!-m!	& List available governors\\
 \lstinline!-reset!	& Reset CPUs to min/max frequencies with disabled Turbo\\
-\lstinline!-reset!	& Reset Uncore to min/max frequencies\\
+\lstinline!-ureset!	& Reset Uncore to min/max frequencies\\
 \end{smalltabular}
 \end{mybox}\vspace*{-2mm}
 
@@ -243,7 +245,7 @@
  \footnotesize{
    {}$^*$~must be called in a serial region\\[1mm]
    Markers are recognized if the application is wrapped by \textbf{likwid-perfctr} with
-   the \textbf{-m} option. For Nvidia GPUs, use \lstinline!LIKWID_NVMARKER...! and \lstinline!-DLIKWID_NVMON!}
+   the \textbf{-m} option. For Nvidia GPUs, use \lstinline!LIKWID_NVMARKER...! and \lstinline!-DLIKWID_NVMON!. For AMD GPUS, use \lstinline!ROCMON_MARKER...! and \lstinline!-DLIKWID_ROCMON! }
  \end{mybox}
  
 \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Powermeter}{likwid-powermeter}} }]
