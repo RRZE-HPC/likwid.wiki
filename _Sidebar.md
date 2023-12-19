@@ -34,6 +34,7 @@
         - [[AMD Zen|Zen]]
         - [[AMD Zen2|Zen2]]
         - [[AMD Zen3|Zen3]]
+        - [[AMD Zen4|Zen4]]
     - Intel
         - [[Intel Atom|Atom]]
         - [[Intel Pentium M|PentiumM]]
@@ -63,12 +64,15 @@
         - [[Intel Tigerlake|Tigerlake]]
         - [[Intel Icelake|Icelake]]
         - [[Intel Icelake X|IcelakeSP]]
+        - [[Intel SappireRapids|SapphireRapids]]
     - ARM
         - [[ARM A15|ARM A15]]
         - [[ARM A57|ARM A57]]
         - [[Marvell Thunder X2|Marvell Thunder X2]]
         - [[Fujitsu A64FX|A64FX]]
         - [[ARM Neoverse N1|ARM-NEON-N1]]
+        - [[ARM Neoverse V1|ARM-NEON-V1]]
+        - [[Apple M1|Apple-M1]]
     - POWER
         - [[IBM POWER8|POWER8]]
         - [[IBM POWER9|POWER9]]

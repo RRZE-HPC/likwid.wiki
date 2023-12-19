@@ -70,34 +70,40 @@ on the executables. This is only possible on local file systems.
 
 # Acknowledgement
 
-If you use LIKWID for scientific work you can cite us as:
+If you use LIKWID for scientific work you can cite us through Zenodo: https://zenodo.org/doi/10.5281/zenodo.4275676 . There are individual DOIs for each LIKWID release.
 
+The initial paper introducing LIKWID:
 J. Treibig, G. Hager and G. Wellein: LIKWID: A lightweight performance-oriented tool suite for x86 multicore environments. Proceedings of PSTI2010, the First International Workshop on Parallel Software Tools and Tool Infrastructures, San Diego CA, September 13, 2010. DOI: 10.1109/ICPPW.2010.38 Preprint: http://arxiv.org/abs/1004.4431
 
-Bibtex:<BR>
-@inproceedings{psti,<BR>
-author               = {Treibig, J. and Hager, G. and Wellein, G.},<BR>
-booktitle            = {Proceedings of PSTI2010, the First International Workshop on Parallel Software Tools and Tool Infrastructures},<BR>
-title                = {LIKWID: A lightweight performance-oriented tool suite for x86 multicore environments},<BR>
-year                 = {2010},<BR>
-address = {San Diego CA},<BR>
+Bibtex:
+```BibTeX
+@inproceedings{psti,
+author               = {Treibig, J. and Hager, G. and Wellein, G.},
+booktitle            = {Proceedings of PSTI2010, the First International Workshop on Parallel Software Tools and Tool Infrastructures},
+title                = {LIKWID: A lightweight performance-oriented tool suite for x86 multicore environments},
+year                 = {2010},
+address = {San Diego CA},
 }
+```
+
 
 Moreover, we did some tests regarding the overhead of LIKWID and other performance monitoring interfaces:
 
 Roehl, T.; Treibig, J.; Hager, G.; Wellein, G.: "Overhead Analysis of Performance Counter Measurements," 43rd International Conference on Parallel Processing Workshops (ICCPW), 2014, pp.176,185, 9-12 Sept. 2014, DOI: 10.1109/ICPPW.2014.34 URL: http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7103452&isnumber=7103416
 
-Bibtex:<BR>
-@inproceedings{7103452,<BR>
-author={Roehl, T. and Treibig, J. and Hager, G. and Wellein, G.},<BR>
-booktitle={43rd International Conference on Parallel Processing Workshops (ICCPW)},<BR>
-title={Overhead Analysis of Performance Counter Measurements},<BR>
-year={2014},<BR>
-month={Sept},<BR>
-pages={176-185},<BR>
-doi={10.1109/ICPPW.2014.34},<BR>
-ISSN={1530-2016},<BR>
+Bibtex:
+```BibTeX
+@inproceedings{7103452,
+author={Roehl, T. and Treibig, J. and Hager, G. and Wellein, G.},
+booktitle={43rd International Conference on Parallel Processing Workshops (ICCPW)},
+title={Overhead Analysis of Performance Counter Measurements},
+year={2014},
+month={Sept},
+pages={176-185},
+doi={10.1109/ICPPW.2014.34},
+ISSN={1530-2016},
 }
+```
 
 # Funding
 

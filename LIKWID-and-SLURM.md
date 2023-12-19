@@ -40,16 +40,13 @@ Accessing hardware performance counters should only be allowed in user-exclusive
 
 ```lua
 -- all jobs with constraint hwperf need to allocate node exclusively
-if ( job_desc.shared ~= 0 ) then
-    for feature in string.gmatch(job_desc.features or "", "[^,]*") do
-        if ( job_desc.features == "hwperf" and job_desc.shared ~= 0 ) then
-            slurm.log_info("slurm_job_submit: job from uid %u with constraint hwperf but not exclusive", job_desc.user_id )
-            slurm.user_msg("--constraint=hwperf only available for node-exclusive jobs with --exclusive")
-            return 2029 --- slurm.ERROR ESLURM_INVALID_FEATURE
-        end
+for feature in string.gmatch(job_desc.features or "", "[^,]*") do
+    if ( feature == "hwperf" and job_desc.shared ~= 0 ) then
+        slurm.log_info("slurm_job_submit: job from uid %u with constraint hwperf but not exclusive", job_desc.user_id )
+        slurm.user_msg("--constraint=hwperf only available for node-exclusive jobs with --exclusive")
+        return 2029 --- slurm.ERROR ESLURM_INVALID_FEATURE
     end
 end
-
 ```
 
 

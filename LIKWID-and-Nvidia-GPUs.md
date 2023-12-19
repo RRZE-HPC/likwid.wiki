@@ -2,6 +2,9 @@
 
 LIKWID 5.0 was extended to support Nvidia GPUs in LIKWID. The tasks was challenging because LIKWID focused on CPUs and there was no "other device" logic. In order to simplify the transition from CPUs to GPUs for the users, the LIKWID API for GPUs is basically a copy of the LIKWID API for CPUs with a few differences. For the command line applications, new CLI options are introduced.
 
+# Permissions
+The Nvidia libraries provide an option to allow profiling as a user. If you try out `likwid-perfctr` and it tells error 35 (`CUPTI_ERROR_INSUFFICIENT_PRIVILEGES`) in the output, see [this page](https://developer.nvidia.com/CUPTI_ERROR_INSUFFICIENT_PRIVILEGES) and follow the instructions [here](https://developer.nvidia.com/nvidia-development-tools-solutions-err_nvgpuctrperm-permission-issue-performance-counters#SolnAdminTag).
+
 # CLI tools
 
 ## likwid-topology
@@ -76,7 +79,8 @@ $ likwid-perfctr -h
 **Notice:** At the moment LIKWID for Nvidia GPUs is only supported for instrumented code, so you always need `-m`!
 
 ```
-$ likwid-perfctr -G 0 -W FLOPS_DP -m likwid-nvidia/test/triadCU 
+$ make -C test triadCU
+$ likwid-perfctr -G 0 -W FLOPS_DP -m test/triadCU 
 --------------------------------------------------------------------------------
 CPU name:	POWER9, altivec supported
 CPU type:	POWER9 architecture
@@ -170,12 +174,12 @@ If you want to create own performance groups, put them in `$HOME/.likwid/groups/
 
 Internally, LIKWID uses different backends to access the performance events on Nvidia GPUs. For GPUs with compute capability `< 7.0`, LIKWID uses the CUPTI Event API (Metrics API upcoming) while for GPUs with compute capability `>= 7.0`, it uses the CUpti Profiling API in combination with the PerfWorks API. Which backend is used for a GPU is determined once in the initialization phase. The PerfWorks API is not published yet (no documentation) but there is some example code which was the basis for the LIKWID backend.
 
-# Know problems
+# Known problems
 
 General:
 * No CUPTI Metrics API for GPUs with compute capability `< 7.0`.
 
-CUpti Profiling backend:
+CUPTI Profiling backend:
 * Only works if GPU 0 is part of the GPU list. Only measuring on GPU 1 does not work.
 * Some metrics require multi-pass kernel execution. It's not detectable in the setup phase whether an event requires multiple passes, so the error is thrown at the first counter starting.
-* On some occasions, the CUpti Profiling API returns error 999 which is "Unknown CUPTI error"
+* On some occasions, the CUPTI Profiling API returns error 999 which is "Unknown CUPTI error"

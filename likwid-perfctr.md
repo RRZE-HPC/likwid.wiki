@@ -224,7 +224,7 @@ Group 1: BRANCH
 The output will always consist of a table with the raw event counts and another table with derived metrics. The columns are the processor ids measured. If you measure more than one core, there is another table with statistical data like sum, minimum, maximum and average of all measured cores.
 
 In general, the events have the same naming as in the official processor manuals (substituted "." by "_"). The
-relevant manuals are the [Intel Software Development Manual 3B Appendix A](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html) and for AMD the [BIOS and Kernel Developers Guides (BKDG)](http://developer.amd.com/resources/documentation-articles/developer-guides-manuals/) of the appropriate processor. You can also have a look in the optimization manuals provided by the vendors for interesting event sets or at Intel's Performance monitoring database (https://download.01.org/perfmon/).
+relevant manuals are the [Intel Software Development Manual 3B Appendix A](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html) and for AMD the [BIOS and Kernel Developers Guides (BKDG)](http://developer.amd.com/resources/documentation-articles/developer-guides-manuals/) of the appropriate processor. You can also have a look in the optimization manuals provided by the vendors for interesting event sets or at Intel's Performance monitoring database (https://github.com/intel/perfmon, https://github.com/TomTheBear/perfmondb).
 There are the `OFFCORE_RESPONSE` events on Intel systems that don't follow the Intel notation. You have to specify the bits for the filter registers yourself using the `OFFCORE_RESPONSE_0/1_OPTIONS` event with the event options `match0` (lower register part) and `match1` (higher register part).
 LIKWID also introduces some events that cannot be found in the official documentation. They are commonly known events with pre-configured event options.
 
@@ -399,7 +399,7 @@ If you use the Marker API together with [[likwid-accessD|likwid-accessD]], it is
 ```
 LIKWID_MARKER_REGISTER(string);
 ```
-for each code region you want to measure with the used identifier strings. This creates basic structures and establishes the connection to the access daemon. If you don't do it and your code runs only for a short time, the values of the first region in the code will be off/lower.
+for each code region and application thread you want to measure with the used identifier strings. This creates basic structures and establishes the connection to the access daemon. If you don't do it and your code runs only for a short time, the values of the first region in the code will be off/lower.
 
 For convenience there is also a simple API to pin your code or process or get
 the processor id.
@@ -485,6 +485,7 @@ When the instrumented code closes the Marker API it writes a file with the resul
 <regionID_n> <groupID> <cpuID_L-1> <callCount> <regionTime> <nrEvents> <event1> <event2> ... <eventM_g>
 <regionID_n> <groupID> <cpuID_L> <callCount> <regionTime> <nrEvents> <event1> <event2> ... <eventM_g>
 ```
+where `<regionName_1>` is the actual user-provided string suffixed with `-<groupId>`.
 
 For parsing this file the LIKWID library provides helper functions:
 
@@ -630,11 +631,13 @@ Options are currently not supported because a translation table for LIKWID optio
 
 If you want to measure some different application, you can use the command line option `--perfpid`.
 
+For more information, see the ["LIKWID and perf_event"](https://github.com/RRZE-HPC/likwid/wiki/TutorialLikwidPerf) page. 
+
 # Using the Nvidia GPU backend
 
 With LIKWID 5.0 the Nvidia GPU backend is introduced. It allows measurements of single kernels using the GPU MarkerAPI (and later for all kernels in an application). In order to work, the library paths of CUDA and CUPTI must be in $LD_LIBRARY_PATH. In order to check whether it works, you can run [[likwid-topology|likwid-topology]] whether it lists your GPU.
 
-**Notice:** Currently, LIKWID uses the CUPTI Event API which is deprecated and cannot be used on GPU chip generations more recent than Nvidia Volta. For Volta, Turing and newer, there should be the Nvidia PerfWorks API but it is not released to the public yet.
+In the meantime, support for CUPTI as well as PerfWorks got implemented. You should be able to use LIKWID with any Nvidia GPU now.
 
 For measurements, you have to specify which GPUs should be measured with `-G <gpulist>` like `-G 0,2` or `-G 0-1`. Moreover, you need to specify an event set with `-W <eventset>` where the events can be comma-separated. In order to see the available events, call `likwid-perfctr -e` and pipe the output to a pager like `less`. In contrast to CPUs, the number of available counters for a GPU and its subdomains is unclear. You still need to specify a counter for LIKWID like `GPU0`, `GPU1`, etc. as LIKWID used them in the metric formulas of the performance groups. So an example evenset could be `WRAPS_ACTIVE:GPU0,INST_ISSUED:GPU1`. For most handy use, the NVIDIA GPU backend also provides performance groups which are listed at `likwid-perfctr -a` below the ones for CPUs. They can be used as an event set and define a list of events and derived metrics.
 
@@ -651,6 +654,21 @@ As noted above, the NVIDIA GPU backend currently supports only measurements of k
 Compile the code with `-DLIKWID_NVMON` and proper include `-I` and library path `-L` settings.
 
 [Example code](https://github.com/RRZE-HPC/likwid/blob/master/examples/C-nvMarkerAPI.c)
+
+
+
+## Nvidia GPU Permissions
+The Nvidia libraries provide an option to allow profiling as a user. If you try out `likwid-perfctr` and it tells error 35 (`CUPTI_ERROR_INSUFFICIENT_PRIVILEGES`) in the output, see [this page](https://developer.nvidia.com/CUPTI_ERROR_INSUFFICIENT_PRIVILEGES) and follow the instructions [here](https://developer.nvidia.com/nvidia-development-tools-solutions-err_nvgpuctrperm-permission-issue-performance-counters#SolnAdminTag).
+
+There is a temporary method using `sudo` but it has it's difficulties and therefore is **not** recommended. The LIKWID code loads the Nvidia libraries at runtime (`dlopen`) and thus requires common environment variables like `LD_LIBRARY_PATH` to be available. But some of these environment variables are rightfully deleted when using `sudo` for security reasons. In order to override this behavior, you have to forward all required variables into the `sudo` execution like this:
+```
+sudo PATH="$PATH" HOME="$HOME" LD_LIBRARY_PATH="$LD_LIBRARY_PATH" CUDA_HOME="$CUDA_HOME" likwid-perfctr ...
+```
+(This is not an exhausive list of environment variables required, just an example)
+
+
+
+
 
 
 # Using the GENERIC_EVENT
