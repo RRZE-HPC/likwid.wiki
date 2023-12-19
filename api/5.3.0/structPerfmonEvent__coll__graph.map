@@ -1,0 +1,12 @@
+<map id="PerfmonEvent" name="PerfmonEvent">
+<area shape="rect" id="node1" title="Structure specifying an performance monitoring event." alt="" coords="359,5,464,32"/>
+<area shape="rect" id="node2" href="$structPerfmonEventSetEntry.html" title="Structure specifying an performance monitoring event." alt="" coords="137,95,293,121"/>
+<area shape="rect" id="node10" href="$structPerfmonEventOption.html" title="Structure specifying event/counter options and their value." alt="" coords="437,95,580,121"/>
+<area shape="rect" id="node3" href="$structPerfmonEventSet.html" title="Structure specifying an performance monitoring event group." alt="" coords="47,199,173,225"/>
+<area shape="rect" id="node9" href="$structPerfmonCounter.html" title="Structure describing performance monitoring counter data." alt="" coords="197,199,314,225"/>
+<area shape="rect" id="node4" href="$structPerfmonGroupSet.html" title="Structure specifying all performance monitoring event groups." alt="" coords="47,288,173,315"/>
+<area shape="rect" id="node5" href="$structPerfmonThread.html" title="Structure specifying thread to CPU relation." alt="" coords="55,377,165,404"/>
+<area shape="rect" id="node6" href="$structGroupInfo.html" title="The groupInfo data structure describes a performance group." alt="" coords="5,95,84,121"/>
+<area shape="rect" id="node7" href="$structTimerData.html" title="Struct defining the start and stop time of a time interval." alt="" coords="330,95,413,121"/>
+<area shape="rect" id="node8" href="$unionTscCounter.html" title="Struct defining the start and stop time of a time interval." alt="" coords="415,199,503,225"/>
+</map>

@@ -1,0 +1,4 @@
+<map id="CudaTopology" name="CudaTopology">
+<area shape="rect" id="node1" title="Structure holding information of all GPUs." alt="" coords="5,95,111,121"/>
+<area shape="rect" id="node2" href="$structCudaDevice.html" title="Structure with general GPU information for each device." alt="" coords="11,5,105,32"/>
+</map>

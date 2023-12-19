@@ -1,0 +1,22 @@
+var searchData=
+[
+  ['maphostmem_1094',['mapHostMem',['../group__Performance.html#ga67147a511e5395678a4841d458e92388',1,'CudaDevice']]],
+  ['maxblockregs_1095',['maxBlockRegs',['../group__Performance.html#ga88ecf236a43896f57834c7d2ee5a2843',1,'CudaDevice']]],
+  ['maxgridsize_1096',['maxGridSize',['../group__Performance.html#gaf12d9a425e407ee4d84030229f0e43c1',1,'CudaDevice']]],
+  ['maxnumnodes_1097',['maxNumNodes',['../group__Performance.html#ga8a4985646be54569f5402b592737c5a8',1,'Likwid_Configuration']]],
+  ['maxnumthreads_1098',['maxNumThreads',['../group__Performance.html#ga5132753593b2acb795d6ba1711a1425a',1,'Likwid_Configuration']]],
+  ['maxpower_1099',['maxPower',['../group__Performance.html#ga00f471917b6861fdc94f3f4bb43c47bf',1,'PowerDomain']]],
+  ['maxthreadpermultiproc_1100',['maxThreadPerMultiProc',['../group__Performance.html#ga2a30bb161250b9bebf67540dbd8602ba',1,'CudaDevice']]],
+  ['maxthreadsdim_1101',['maxThreadsDim',['../group__Performance.html#ga6451054de53b9cf32e1e1004b08fe0a0',1,'CudaDevice']]],
+  ['maxthreadsperblock_1102',['maxThreadsPerBlock',['../group__Performance.html#gafd269c7967f0144a38baf21b3f9c7757',1,'CudaDevice']]],
+  ['maxtimewindow_1103',['maxTimeWindow',['../group__Performance.html#gac27b77f66c6d8f5c002d54665b3a1b06',1,'PowerDomain']]],
+  ['mem_1104',['mem',['../group__Performance.html#ga4599a7422aff91cbafa56d38d3dc834a',1,'CudaDevice']]],
+  ['membuswidth_1105',['memBusWidth',['../group__Performance.html#gabed631f3c210e9d6195c63f608483303',1,'CudaDevice']]],
+  ['memclockratekhz_1106',['memClockRatekHz',['../group__Performance.html#gad08329c0d72eb8cd498cd7a3618dcb52',1,'CudaDevice']]],
+  ['mempitch_1107',['memPitch',['../group__Performance.html#ga5c1f9ab4745407aecd443f416dd037d4',1,'CudaDevice']]],
+  ['metricformulas_1108',['metricformulas',['../group__Performance.html#gaa299ffb440f4eb0d520fd0ecca4248ff',1,'GroupInfo']]],
+  ['metricnames_1109',['metricnames',['../group__Performance.html#gab84cac6b6d3d3c5fa937e50afb8716ef',1,'GroupInfo']]],
+  ['minfrequency_1110',['minFrequency',['../group__Performance.html#gaaad45943f01f3e3b0f7b35325ad2a305',1,'PowerInfo']]],
+  ['minpower_1111',['minPower',['../group__Performance.html#ga951c077a138e8866961711e444732c32',1,'PowerDomain']]],
+  ['model_1112',['model',['../group__Performance.html#ga503a90e822acc0b588e20f43ae1b2f73',1,'CpuInfo']]]
+];

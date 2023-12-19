@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['likwid_5fgetbugfixversion_843',['likwid_getBugfixVersion',['../group__LibInfo.html#ga5c33297285585f5c8d43587c528fc320',1,'likwid.h']]],
+  ['likwid_5fgetmajorversion_844',['likwid_getMajorVersion',['../group__LibInfo.html#ga2a49f0b4555f7bbb1dccb1e01ebe941b',1,'likwid.h']]],
+  ['likwid_5fgetmaxsupportedsockets_845',['likwid_getMaxSupportedSockets',['../group__LibInfo.html#ga1076859a7c9fe73059e5c994ce3b5629',1,'likwid.h']]],
+  ['likwid_5fgetmaxsupportedthreads_846',['likwid_getMaxSupportedThreads',['../group__LibInfo.html#ga65a7a3bb2aff92de2761d3febbbfa0a9',1,'likwid.h']]],
+  ['likwid_5fgetminorversion_847',['likwid_getMinorVersion',['../group__LibInfo.html#ga9635489ce170f9f357bc0b2e748a3bc3',1,'likwid.h']]],
+  ['likwid_5fgetnumberofnodes_848',['likwid_getNumberOfNodes',['../group__NumaTopology.html#ga404f2e53a21e26f13147e606ae1ec046',1,'likwid.h']]],
+  ['likwid_5fgetnvidiasupport_849',['likwid_getNvidiaSupport',['../group__LibInfo.html#ga67d0f102cc901e80830659a4ea0e7d95',1,'likwid.h']]],
+  ['likwid_5fgetprocessorid_850',['likwid_getProcessorId',['../group__MarkerAPI.html#ga31c45e7479eef68442dcf4c0e09d6edc',1,'likwid.h']]],
+  ['likwid_5fgetrocmsupport_851',['likwid_getRocmSupport',['../group__LibInfo.html#ga0ab5ddfff6b26d2fd6ca1e8376b7faf6',1,'likwid.h']]],
+  ['likwid_5fgetsysfeaturessupport_852',['likwid_getSysFeaturesSupport',['../group__LibInfo.html#ga8a2e1196d2499804e4db8a6e9645cc1a',1,'likwid.h']]],
+  ['likwid_5fmarkerclose_853',['likwid_markerClose',['../group__MarkerAPI.html#gae4ec565bfb63fa6e3ab7a6ec429206e8',1,'likwid.h']]],
+  ['likwid_5fmarkergetregion_854',['likwid_markergetregion',['../interfacelikwid_1_1likwid__markerGetRegion.html#a1649137bc2083da18895871782d4e1cb',1,'likwid::likwid_markerGetRegion::likwid_markergetregion()'],['../group__MarkerAPI.html#gae2ea0e66d6e5586c341570f0946109b8',1,'likwid_markerGetRegion():&#160;likwid.h']]],
+  ['likwid_5fmarkerinit_855',['likwid_markerInit',['../group__MarkerAPI.html#gafb8724ed253f3a592c853fb1a660fa8c',1,'likwid.h']]],
+  ['likwid_5fmarkernextgroup_856',['likwid_markerNextGroup',['../group__MarkerAPI.html#gaeaba86bf606c2f0044ece3600c5657a9',1,'likwid.h']]],
+  ['likwid_5fmarkerregisterregion_857',['likwid_markerregisterregion',['../interfacelikwid_1_1likwid__markerRegisterRegion.html#aebc8f642e2ea3c75834b3d111cba27b1',1,'likwid::likwid_markerRegisterRegion::likwid_markerregisterregion()'],['../group__MarkerAPI.html#ga201bbfc8fc83d5a757f721c4ebe68286',1,'likwid_markerRegisterRegion():&#160;likwid.h']]],
+  ['likwid_5fmarkerresetregion_858',['likwid_markerresetregion',['../interfacelikwid_1_1likwid__markerResetRegion.html#ad81eec92922c700878d4128792655220',1,'likwid::likwid_markerResetRegion::likwid_markerresetregion()'],['../group__MarkerAPI.html#gaa00aaa4f5e3888be567a39314c244569',1,'likwid_markerResetRegion():&#160;likwid.h']]],
+  ['likwid_5fmarkerstartregion_859',['likwid_markerstartregion',['../interfacelikwid_1_1likwid__markerStartRegion.html#a8ba743fa44af12d0a271045004ec5223',1,'likwid::likwid_markerStartRegion::likwid_markerstartregion()'],['../group__MarkerAPI.html#ga950b4192cd9d0e878d342b0fdb46929a',1,'likwid_markerStartRegion():&#160;likwid.h']]],
+  ['likwid_5fmarkerstopregion_860',['likwid_markerstopregion',['../interfacelikwid_1_1likwid__markerStopRegion.html#ad122f6a7963cb0bd1e7568274419da37',1,'likwid::likwid_markerStopRegion::likwid_markerstopregion()'],['../group__MarkerAPI.html#ga764b2d6a28ba0b2d7874ddb46ee7de41',1,'likwid_markerStopRegion():&#160;likwid.h']]],
+  ['likwid_5fmarkerthreadinit_861',['likwid_markerThreadInit',['../group__MarkerAPI.html#gaceecf748ff29a3ec481105a0e63a3afe',1,'likwid.h']]],
+  ['likwid_5fnvmarkerregisterregion_862',['likwid_nvmarkerregisterregion',['../interfacelikwid_1_1likwid__NvMarkerRegisterRegion.html#a7dc9ec53f53b5fc6ed786b6250739a25',1,'likwid::likwid_NvMarkerRegisterRegion']]],
+  ['likwid_5fnvmarkerresetregion_863',['likwid_nvmarkerresetregion',['../interfacelikwid_1_1likwid__NvMarkerResetRegion.html#ada619096c11317ea7a61906179ff6e41',1,'likwid::likwid_NvMarkerResetRegion']]],
+  ['likwid_5fnvmarkerstartregion_864',['likwid_nvmarkerstartregion',['../interfacelikwid_1_1likwid__NvMarkerStartRegion.html#a87eed7b83e7e3ece88384ea55e2bafae',1,'likwid::likwid_NvMarkerStartRegion']]],
+  ['likwid_5fnvmarkerstopregion_865',['likwid_nvmarkerstopregion',['../interfacelikwid_1_1likwid__NvMarkerStopRegion.html#adff270b2e0d2414166f3115fe9c3bb6b',1,'likwid::likwid_NvMarkerStopRegion']]],
+  ['likwid_5fpinprocess_866',['likwid_pinProcess',['../group__MarkerAPI.html#gaa844840d03192c3670049ccb0bcae482',1,'likwid.h']]],
+  ['likwid_5fpinthread_867',['likwid_pinThread',['../group__MarkerAPI.html#gaeb7dff76d241db0d36998ef7aa2ba198',1,'likwid.h']]]
+];

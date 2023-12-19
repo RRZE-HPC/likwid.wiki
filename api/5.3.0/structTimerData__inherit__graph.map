@@ -1,0 +1,4 @@
+<map id="TimerData" name="TimerData">
+<area shape="rect" id="node1" title="Struct defining the start and stop time of a time interval." alt="" coords="8,5,91,32"/>
+<area shape="rect" id="node2" href="$unionTscCounter.html" title="Struct defining the start and stop time of a time interval." alt="" coords="5,80,93,107"/>
+</map>

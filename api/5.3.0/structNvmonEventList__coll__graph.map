@@ -1,0 +1,4 @@
+<map id="NvmonEventList" name="NvmonEventList">
+<area shape="rect" id="node1" title="Output list from nvmon_getEventsOfGpu with all supported events." alt="" coords="21,95,140,121"/>
+<area shape="rect" id="node2" href="$structNvmonEventListEntry.html" title="Element in the output list from nvmon_getEventsOfGpu." alt="" coords="5,5,156,32"/>
+</map>

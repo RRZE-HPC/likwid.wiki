@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['sets_1176',['sets',['../group__Performance.html#ga2ac1a0018e7d125f71d7c904df975f7c',1,'CacheLevel']]],
+  ['sharedmemperblock_1177',['sharedMemPerBlock',['../group__Performance.html#ga0e882de824a4ec2a0af9beb4eef99ed4',1,'CudaDevice']]],
+  ['short_5fname_1178',['short_name',['../group__Performance.html#gad030a7059ab746b2113d800fbd0ae1a6',1,'CpuInfo::short_name()'],['../group__Performance.html#ga4e6cd92fb14d1475c6ce5b5ed8672578',1,'CudaDevice::short_name()']]],
+  ['shortinfo_1179',['shortinfo',['../group__Performance.html#ga783d78d5acf3063eb297c106a672b858',1,'GroupInfo']]],
+  ['simdwidth_1180',['simdWidth',['../group__Performance.html#ga67504396487483fff12be6eeaf4244f4',1,'CudaDevice']]],
+  ['size_1181',['size',['../group__Performance.html#gace614342ef4f6fb0e38adb7b9e80f148',1,'CacheLevel']]],
+  ['start_1182',['start',['../group__Performance.html#ga650591ee87a95e28f960c1e843f88ae4',1,'TimerData']]],
+  ['startdata_1183',['startData',['../structPerfmonCounter.html#ac5c1f0ac0e1003d45a7e3f045556c032',1,'PerfmonCounter']]],
+  ['state_1184',['state',['../structPerfmonEventSet.html#a15f37861509bbab823dde6b8e193f52c',1,'PerfmonEventSet']]],
+  ['stepping_1185',['stepping',['../group__Performance.html#ga8c9e120e6cdffd673e0daf8361acf384',1,'CpuInfo']]],
+  ['steps_1186',['steps',['../group__Performance.html#gafaaabf2434f246884d9b3843a5659114',1,'TurboBoost']]],
+  ['stop_1187',['stop',['../group__Performance.html#gabfcf33df4cb9d2a4487c08c7624be611',1,'TimerData']]],
+  ['supportclientmem_1188',['supportClientmem',['../group__Performance.html#gaee04c22b6256418b077ed0c755b7c63c',1,'CpuInfo']]],
+  ['supportflags_1189',['supportFlags',['../group__Performance.html#gac0f13f15054a4c9f9e74fa4de6dce2fa',1,'PowerDomain']]],
+  ['supportuncore_1190',['supportUncore',['../group__Performance.html#ga9a8dff412cb6fead84c205c1ff2833fc',1,'CpuInfo']]],
+  ['surfacealign_1191',['surfaceAlign',['../group__Performance.html#gaba3efc12ef11eaf7b644f60d7ba90ec8',1,'CudaDevice']]]
+];

@@ -1,0 +1,4 @@
+<map id="NumaTopology" name="NumaTopology">
+<area shape="rect" id="node1" title="The NumaTopology structure describes all NUMA nodes in the current system." alt="" coords="5,5,115,32"/>
+<area shape="rect" id="node2" href="$structNumaNode.html" title="CPUs in NUMA node and general information about a NUMA domain." alt="" coords="16,80,104,107"/>
+</map>

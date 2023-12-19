@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['packageid_1150',['packageId',['../group__Performance.html#ga4ba5e94d50ba66b4c0748b7f8254446f',1,'HWThread']]],
+  ['part_1151',['part',['../group__Performance.html#gafee012a69ea2bf4bb2929805d6515250',1,'CpuInfo']]],
+  ['pci_5fdevices_1152',['pci_devices',['../group__PerfMon.html#gabf2e50b9aed17480fe73e54bb33311e3',1,'perfmon_types.h']]],
+  ['pcibus_1153',['pciBus',['../group__Performance.html#gab2123ecc075c88d1dbb45ee76f16a113',1,'CudaDevice']]],
+  ['pcidev_1154',['pciDev',['../group__Performance.html#ga48df3262583e53370854f1a0ecde03ce',1,'CudaDevice']]],
+  ['pcidom_1155',['pciDom',['../group__Performance.html#gab73b7421589f2f52102376987a56dc10',1,'CudaDevice']]],
+  ['perf_5fnum_5fctr_1156',['perf_num_ctr',['../group__Performance.html#ga2d0c0326d610193b126a5b8d28effeff',1,'CpuInfo']]],
+  ['perf_5fnum_5ffixed_5fctr_1157',['perf_num_fixed_ctr',['../group__Performance.html#ga671589d5a52e53cafb051f0a3ecf6d5e',1,'CpuInfo']]],
+  ['perf_5fversion_1158',['perf_version',['../group__Performance.html#gaa60b91b0e908bfc19c6439fad9f209c1',1,'CpuInfo']]],
+  ['perf_5fwidth_5fctr_1159',['perf_width_ctr',['../group__Performance.html#ga8af4f163d287e145f969a0b6f69aed98',1,'CpuInfo']]],
+  ['perfbias_1160',['perfBias',['../group__Performance.html#gac004dd333c9771118d86301e26300552',1,'PowerInfo']]],
+  ['power_5finfo_1161',['power_info',['../group__PowerMon.html#ga3656c9cde236d7d27fcb1f024d798a32',1,'likwid.h']]],
+  ['powerunit_1162',['powerUnit',['../group__Performance.html#gabfe0c4cc8ce6e828ac28f559afc0b0bb',1,'PowerInfo']]],
+  ['processorid_1163',['processorId',['../structPerfmonThread.html#a90414dceb3aaa7832dc9b99e0fd3518f',1,'PerfmonThread']]],
+  ['processorlist_1164',['processorList',['../group__Performance.html#ga254dedb17ced288444223665244a9340',1,'AffinityDomain']]],
+  ['processors_1165',['processors',['../group__Performance.html#ga255fd421476ffd5e5879e47997000804',1,'NumaNode']]]
+];

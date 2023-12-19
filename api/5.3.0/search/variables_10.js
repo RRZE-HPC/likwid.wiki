@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['tag_1192',['tag',['../group__Performance.html#ga52e4e5648eb22883ac2a2a9d2ebec3ee',1,'AffinityDomain']]],
+  ['tdp_1193',['tdp',['../group__Performance.html#ga6df58aeb2c3e557d7e6b22c38170546e',1,'PowerDomain']]],
+  ['texturealign_1194',['textureAlign',['../group__Performance.html#ga14c6dd1a98365a4deb385c6aaacb4cba',1,'CudaDevice']]],
+  ['thread_5fid_1195',['thread_id',['../structPerfmonThread.html#a6a73befd896befcfa4936a2b0f53caf3',1,'PerfmonThread']]],
+  ['threadcounter_1196',['threadCounter',['../structPerfmonEventSetEntry.html#a0f96d0aa54d0052d52c17bf17f60d083',1,'PerfmonEventSetEntry']]],
+  ['threadid_1197',['threadId',['../group__Performance.html#ga4d91f92af439809926d8c595d0366120',1,'HWThread']]],
+  ['threadpool_1198',['threadPool',['../group__Performance.html#gad3617418aabe270261f1e11bd6666882',1,'CpuTopology']]],
+  ['threads_1199',['threads',['../group__Performance.html#gac384f0d3af08b1b1a32a1dda824fe2e7',1,'CacheLevel::threads()'],['../structPerfmonGroupSet.html#a4a421f233dbda97a3459f43737b1bb3d',1,'PerfmonGroupSet::threads()']]],
+  ['timer_1200',['timer',['../structPerfmonEventSet.html#af9457b077ab9a3d596b22cb4a53c355b',1,'PerfmonEventSet']]],
+  ['timeunit_1201',['timeUnit',['../group__Performance.html#gacfc689d5f9f6b2190f70361cd9c9ad78',1,'PowerInfo']]],
+  ['topologycfgfilename_1202',['topologyCfgFileName',['../group__Performance.html#gae69b2497ff4846fa16c8dcceffbe3829',1,'Likwid_Configuration']]],
+  ['topologytree_1203',['topologyTree',['../group__Performance.html#gaf29bfc54cd2d39d7905938d1f300b72d',1,'CpuTopology']]],
+  ['totalconstantmemory_1204',['totalConstantMemory',['../group__Performance.html#gac4e4713cbe9b5f08dc7216e7ba712ba6',1,'CudaDevice']]],
+  ['totalmemory_1205',['totalMemory',['../group__Performance.html#gae225574177a914d76f3f4048ab06c55a',1,'NumaNode']]],
+  ['turbo_1206',['turbo',['../group__Performance.html#ga49f56fda0a0f364baec9b855148b7920',1,'CpuInfo::turbo()'],['../group__Performance.html#gab25a7ac4caad308abc84262c01380769',1,'PowerInfo::turbo()']]],
+  ['type_1207',['type',['../group__Performance.html#gaf102c3383e1c2702aeb4a605bba76a2d',1,'CacheLevel::type()'],['../group__Performance.html#ga99e0de40f248008fb974e58a67309fee',1,'PowerDomain::type()'],['../structPerfmonEventOption.html#a191b9cdd7c9c7739e711cae82fa4ffa8',1,'PerfmonEventOption::type()'],['../structPerfmonEventSetEntry.html#a76074a9ae6563442ddb205e5a94c3240',1,'PerfmonEventSetEntry::type()']]]
+];
