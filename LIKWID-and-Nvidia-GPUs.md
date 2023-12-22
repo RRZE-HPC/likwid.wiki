@@ -183,3 +183,6 @@ CUPTI Profiling backend:
 * Only works if GPU 0 is part of the GPU list. Only measuring on GPU 1 does not work.
 * Some metrics require multi-pass kernel execution. It's not detectable in the setup phase whether an event requires multiple passes, so the error is thrown at the first counter starting.
 * On some occasions, the CUPTI Profiling API returns error 999 which is "Unknown CUPTI error"
+
+General:
+* Nvidia changes data structures also in minor releases. LIKWID uses some `#ifdef`s in the code to switch between the data structures. It might be that you need to recompile LIKWID to make it work.
