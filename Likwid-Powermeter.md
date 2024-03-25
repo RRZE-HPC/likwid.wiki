@@ -4,9 +4,9 @@
 ## Introduction
 
 Intel introduced with the SandyBridge architecture an interface to configure and readout energy
-consumption of processors and memory. This so called RAPL interface is
+consumption of different domains like processors and memory. This so called RAPL interface is
 controlled through MSR registers. likwid-powermeter is a small tool which
-allows you to query the energy consumed within a package for a given time
+allows you to query the energy consumed within domains for a given time
 period and computes the resulting power consumption.
 
 Additionally you can query the supported Turbo Mode steps of all Turbo mode
@@ -16,8 +16,9 @@ from MSR registers.
 The RAPL counters are also available as events in [[likwid-perfctr|likwid-perfctr]]. There is a ENERGY
 group on recent Intel systems to measure common metrics.
 
-**NOTICE** You have to setup access to the msr device files to use
-likwid-powermeter.
+**NOTICE** You have to setup access to the msr device files to use `likwid-powermeter`.
+
+
 
 ## Options
 ```
@@ -32,6 +33,24 @@ likwid-powermeter.
 -t		 Print current temperatures of all CPU cores
 -f		 Print current temperatures in Fahrenheit
 ```
+## Common domains
+### Intel
+| Domain | Description |
+|------|-------|
+|`PKG` | all CPU cores of a socket |
+| `DRAM`| memory DIMMs attached to a socket|
+
+More details can be found in [Intel's Architectures Software Developer Manuals](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html) in chapter 'Power And Thermal Management'.
+
+### AMD
+| Domain | Description |
+|--------|-------------|
+| `CORE` | CPU core |
+|`PKG` | all CPU cores of a socket |
+| `DRAM`| memory DIMMs attached to a socket|
+| `L3` | all CPU cores of a L3 segment | 
+
+Further details can be found in the [AMD Documentation Hub](https://www.amd.com/de/search/documentation/hub.html) in the architecture-specific Programmer Reference manuals. 
 
 ## Examples
 
@@ -175,7 +194,7 @@ Power consumed: 14.1149 Watts
 --------------------------------------------------------------------------------
 ```
 
-Next you can use likwid-powermeter as a wrapper:
+Next you can use likwid-powermeter as a wrapper to output the energy consumed by all sockets for the runtime of an application:
 ```
 $ likwid-powermeter  ./a.out
 ```
