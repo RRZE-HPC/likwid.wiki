@@ -194,7 +194,7 @@ Power consumed: 14.1149 Watts
 --------------------------------------------------------------------------------
 ```
 
-Next you can use likwid-powermeter as a wrapper to output the energy consumed by all sockets for the runtime of an application:
+Next you can use likwid-powermeter as a wrapper to output the energy consumed by all domains for the runtime of an application:
 ```
 $ likwid-powermeter  ./a.out
 ```
