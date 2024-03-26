@@ -170,34 +170,52 @@ $ likwid-powermeter -s 3s
 which gives you something like
 ```
 --------------------------------------------------------------------------------
-CPU name:	Intel(R) Xeon(R) CPU E5-2690 v2 @ 3.00GHz
-CPU type:	Intel Xeon IvyBridge EN/EP/EX processor
-CPU clock:	3.00 GHz
+CPU name:	Intel(R) Xeon(R) Platinum 8360Y CPU @ 2.40GHz
+CPU type:	Intel Icelake SP processor
+CPU clock:	2.39 GHz
 --------------------------------------------------------------------------------
 --------------------------------------------------------------------------------
-Runtime: 3.0001 s
+Runtime: 3.00012 s
 Measure for socket 0 on CPU 0
-Energy consumed: 51.6108 Joules
-Power consumed: 17.203 Watts
-Energy consumed: 13.0334 Joules
-Power consumed: 4.34432 Watts
-Energy consumed: 52.5634 Joules
-Power consumed: 17.5206 Watts
+Domain PKG:
+Energy consumed: 128.384 Joules
+Power consumed: 42.7928 Watt
+Domain PP0:
+Energy consumed: 0 Joules
+Power consumed: 0 Watt
+Domain DRAM:
+Energy consumed: 13.5585 Joules
+Power consumed: 4.51931 Watt
+Domain PLATFORM:
+Energy consumed: 0 Joules
+Power consumed: 0 Watt
 
-Measure for socket 1 on CPU 10
-Energy consumed: 50.9223 Joules
-Power consumed: 16.9735 Watts
-Energy consumed: 12.5721 Joules
-Power consumed: 4.19057 Watts
-Energy consumed: 42.3462 Joules
-Power consumed: 14.1149 Watts
+Measure for socket 1 on CPU 36
+Domain PKG:
+Energy consumed: 124.495 Joules
+Power consumed: 41.4966 Watt
+Domain PP0:
+Energy consumed: 0 Joules
+Power consumed: 0 Watt
+Domain DRAM:
+Energy consumed: 14.1665 Joules
+Power consumed: 4.72197 Watt
+Domain PLATFORM:
+Energy consumed: 0 Joules
+Power consumed: 0 Watt
 --------------------------------------------------------------------------------
 ```
+The output starts with a header describing the current system. Afterwards, it tells you the exact measurement time. The system has two CPU sockets. Each socket is measured individually by one CPU (in this case 0 and 36) and prints one block of output. Each block lists the RAPL domains provided by the platform with the vendor-specified names (`PKG`, `DRAM`, `PP0`, ...) with the corresponding energy and power measurements.
+
+In summary: All cores of socket 0 (`PKG` domain) consumed during the 3s measurement time 128.384 J. All cores of socket 1 consumed 124.495 J in the same time. Moreover, the memory DIMMs (`DRAM` domain) attached to socket 0 consumed 13.5585 J while the DIMMs at socket 1 consumed 14.1665 J. 
+
+
 
 Next you can use likwid-powermeter as a wrapper to output the energy consumed by all domains for the runtime of an application:
 ```
 $ likwid-powermeter  ./a.out
 ```
+It gives you similar output as above for `likwid-powermeter -s 3s` but measures as long as `./a.out` is running.
 
 Finally you can also output the clock and CPI values for the socket you are
 currently measuring:
