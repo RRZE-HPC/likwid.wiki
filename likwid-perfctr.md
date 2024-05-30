@@ -67,6 +67,11 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[Intel Xeon Phi (KNC)|KNC]] : Intel Xeon Phi KNC, support for energy counters. Full support for Uncore.
  - [[Intel Xeon Phi (KNL, KNM)|KNL]] : Intel Xeon Phi KNL and KNM, support for energy counters. Full support for Uncore.
  - [[Cascadelake X|SkylakeSP]] : Support for energy counters. Full support for Uncore.
+ - [[Tigerlake|Tigerlake]] : Full support for core-local, energy and Uncore counters.
+ - [[Icelake|Icelake]] : Full support for core-local, energy and Uncore counters.
+ - [[Icelake SP|IcelakeSP]] : Full support for core-local, energy and Uncore counters.
+ - [[SapphireRapids|SapphireRapids]] : Full support for core-local, energy and Uncore counters.
+
 
 ### AMD:
 
@@ -76,11 +81,15 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[Kabini|Kabini]] : Full support including L2 and NorthBridge counters
  - [[Zen|Zen]]: Full support for core-local, L3, data fabric and energy counters.
  - [[Zen2|Zen2]]: Full support for core-local, L3, data fabric and energy counters.
+ - [[Zen3|Zen3]]: Full support for core-local, L3, data fabric and energy counters.
+ - [[Zen4|Zen4]]: Full support for core-local, L3, data fabric and energy counters.
 
 ### ARM:
  - [[ARM A15|ARM-A15]]: ARM A15 core
  - [[ARM A57|ARM-A57]]: ARM A57 core
  - [[Marvell Thunder X2|Marvell-Thunder-X2]]: Marvell Thunder X2. With uncore support
+ - [[Fujitsu A64FX|A64FX]]: A64FX core
+ - [[ARM Neoverse N1|ARM-NEON-N1]]: Neoverse N1 core
 
 ### IBM:
  - [[POWER8|POWER8]]: IBM POWER8
