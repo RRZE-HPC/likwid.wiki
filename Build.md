@@ -21,7 +21,7 @@ All build products are generated in the directory *./TAG*, where *TAG* is the co
 
 # Configuration
 
-Usually the only thing you have to configure is the `PREFIX` install path in the build config file `config.mk` in the top directory. (**Note**: No `+` signs in the prefix path)
+Usually the only thing you have to configure is the `PREFIX` install path in the build config file `config.mk` in the top directory. (**Note**: No `+` signs in the prefix path and it has to be an absolute path)
 
 ## Changing color of [[likwid-pin|likwid-pin]] output
 
