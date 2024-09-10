@@ -30,3 +30,17 @@ Some functionality of the LIKWID library can be changed by setting environment v
 
 ## Environment variables for underlying libraries
 * `HWLOC_FSROOT`: In case you have saved the system topology with `hwloc-gather-topology`, you can use this topology for LIKWID. The HWLOC tool creates tarballs, you can use the tarball directly, no need to unpack it first. `HWLOC_FSROOT=system.tar.bz2 likwid-topology` shows the topology. Be careful when using this environment variable for anything else than topology lookups, it is **not** the system topology of the current node.
+
+## Environment variables used by the Nvidia GPU MarkerAPI (Nvmon)
+* `LIKWID_NVMON_FILEPATH`: Filepath for the result file of the Nvidia GPU MarkerAPI.
+* `LIKWID_NVMON_VERBOSITY`: Verbosity settings for the Nvmon module of the LIKWID library
+* `LIKWID_NVMON_EVENTS`: Event string or performance group name. Multiple event strings or performance group names can be separated by `|`
+* `LIKWID_NVMON_GPUS`: The Nvidia GPUs LIKWID is configured to run on (comma-separated list)
+
+In 5.2.x - 5.3.x, the environment variables had been named `LIKWID_GPUFILEPATH`, `LIKWID_GEVENTS` and `LIKWID_GPUS`.
+
+## Environment variables used by the AMD GPU MarkerAPI (Rocmon)
+* `LIKWID_ROCMON_FILEPATH`: Filepath for the result file of the AMD GPU MarkerAPI.
+* `LIKWID_ROCMON_VERBOSITY`: Verbosity settings for the Rocmon module of the LIKWID library
+* `LIKWID_ROCMON_EVENTS`: Event string or performance group name. Multiple event strings or performance group names can be separated by `|`
+* `LIKWID_ROCMON_GPUS`: The AMD GPUs LIKWID is configured to run on (comma-separated list)
