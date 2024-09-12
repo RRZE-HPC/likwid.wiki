@@ -237,6 +237,8 @@ relevant manuals are the [Intel Software Development Manual 3B Appendix A](http:
 There are the `OFFCORE_RESPONSE` events on Intel systems that don't follow the Intel notation. You have to specify the bits for the filter registers yourself using the `OFFCORE_RESPONSE_0/1_OPTIONS` event with the event options `match0` (lower register part) and `match1` (higher register part).
 LIKWID also introduces some events that cannot be found in the official documentation. They are commonly known events with pre-configured event options.
 
+LIKWID counts all events in user-space by default. Kernel-space counting is deactivated but for some architectures, it can be enabled by adding the `KERNEL` counter option. See [[description of counter options|DescOptions]] for more details. It is not possible to count only kernel-space.
+
 ## Basic threaded usage
 
 For threaded use nothing changes apart from the `-C` command line argument.
