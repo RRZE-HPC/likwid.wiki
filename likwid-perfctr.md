@@ -111,11 +111,14 @@ The direct access mode has less overhead compared to the access daemon way but i
 - The MSR device files are strongly protected to avoid security vulnerabilites. To overcome these protections do either one of the following:
     - You can set the capabilities of the LIKWID's Lua interpreter: `sudo setcap cap_sys_rawio+ep <PREFIX>/bin/likwid-lua` where `<PREFIX>` is the installation path. Since the capabilities system is kind of strange and operating system dependent, this might not be enough for your system. This provides access only to core-local counters, no Uncore support.
     - You can set the Lua interpreter setuid root. This is **not recommended** since this allows anybody who uses LIKWID's Lua interpreter to execute code with root privileges.
+- For Uncore support read/write access to `/dev/mem` is required. For example, you can set `sudo setfacl -m:yourusername:rw /dev/mem`. This allows access to ALL memory on the system. Do not do this unless you absolutely do not care about the machine's security.
 
 ### Prerequisites for access daemon mode
 
 In order to provide common users access to the hardware performance registers, you can use the access daemon. It is written with security in mind. It restricts accesses to hardware performance related registers, so users cannot read or write system related registers.
-When you select `ACCESSMODE=accessdaemon` in `config.mk` you only need install LIKWID with `sudo make install`. This sets the proper rights for the access daemon. Do not change the `CHOWN` variables in `config.mk` unless you want to use different permissions (group that is allowed to access the MSR device files, different name of the root user, etc.)
+When you select `ACCESSMODE=accessdaemon` in `config.mk` you only need install LIKWID with `sudo make install`. This sets the proper rights for the access daemon. Do not change the `CHOWN` variables in `config.mk` unless you want to use different permissions (group that is allowed to access the MSR device files, different name of the root user, etc.).
+If you need access to Uncore counters, make sure that for non-root users, that user has permissions to read/write to `/dev/mem`.
+Because being able to read and write to the entire memory allows you to take over the system, there is not much point in trying to make the access daemon run as non-root user.
 
 **Update for Linux kernel 5.9 and newer:**
 With Linux 5.9, the `msr` kernel module got some security fixes. The major change for LIKWID is, that now all MSR are non-writable by default. In order to change that, you have to change the boot options of your operating system to contain `msr.allow_writes=on` to enable writes again. This affects only `ACCESSMODE=direct` and `ACCESSMODE=accessdaemon`. If you use the `perf_event` backend, you don't have to change anything.

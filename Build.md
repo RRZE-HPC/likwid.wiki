@@ -121,6 +121,7 @@ Per default only root has read/write access to these MSR device files. In order 
     - Check if the `msr` module is loaded with `lsmod | grep msr`. There should be an output.
     - It the module is not loaded, load it with `modprobe msr`. For automatic loading at startup consult your distros documentation how to do so.
     - Adopt access rights on the MSR device files for normal user. To grant access to anyone,  you can use `chmod o+rw /dev/cpu/*/msr`. This is only recommended on single user desktop systems.
+    - For Uncore, make sure to grant access rights to `/dev/mem` as well. Be aware that this let's the user easily exploit the entire machine. Use the access daemon for higher security.
 
 As in general access to MSRs is not desired on security sensitive systems, you can either implement a more sophisticated access rights settings with e.g. setgid. A common solution used on many other device files, e.g. for audio, is to introduce a group and make a `chown` on the MSR device files to that group. Now if you execute [[likwid-perfctr|likwid-perfctr]] with setgid on that group, the executing user can use the tool but cannot directly write or read the MSR device files.
 
