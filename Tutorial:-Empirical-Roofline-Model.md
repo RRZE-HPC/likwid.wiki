@@ -96,7 +96,7 @@ The only required values in the output of `likwid-perfctr -g MEM_*` are the FLOP
 
 **Disclaimer**: The way LIKWID calculates the operational intensity causes that the value differs from manual calculation. This is caused by summing the division of FLOPs and Memory bandwidth of each sockets individually. It should sum up the FLOPs and memory bandwidth of the node first before the division.
 
-For multi-socket systems, it is recommended to measure MEM_DP but calculate the operational intensity manually using `xP [MFLOP/s] STAT` and `Memory bandwidth [MByte/s] STAT`, each the SUM value. 
+**For multi-socket systems**, it is recommended to measure MEM_DP but calculate the operational intensity manually using `xP [MFLOP/s] STAT` and `Memory bandwidth [MByte/s] STAT`, each the SUM value. 
 
 ```
 $ likwid-perfctr -C E:N:36 -g MEM_DP -m ./a.out
@@ -105,6 +105,7 @@ $ likwid-perfctr -C E:N:36 -g MEM_DP -m ./a.out
 |                 Metric                 |     Sum     |    Min    |     Max    |    Avg    |
 +----------------------------------------+-------------+-----------+------------+-----------+
 |              MFLOP/s STAT              |   3782.7741 |  103.9862 |   118.6109 |  105.0771 |
+|     Memory bandwidth [MByte/s] STAT    |  12002.4521 |    0.0000 |  6002.4521 |   10.1223 |
 |       Operational intensity STAT       |      0.0666 |    0.0018 |     0.0019 |    0.0019 |
 [...]
 ```
