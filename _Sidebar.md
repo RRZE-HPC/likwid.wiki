@@ -18,12 +18,15 @@
     - [[likwid-setFrequencies|likwid-setFrequencies]]
     - [[likwid-genTopoCfg|likwid-genTopoCfg]]
     - [[likwid-features|likwid-features]]
+    - [[likwid-sysfeatures|likwid-sysfeatures]]
 - Config files
     - [[likwid.cfg|likwid.cfg]]
     - [[likwid_topo.cfg|likwid_topo.cfg]]
 - Daemons
     - [[likwid-accessD|likwid-accessD]]
     - [[likwid-setFreq|likwid-setFreq]]
+    - [[likwid-appDaemon|likwid-appDaemon]]
+    - [[likwid-bridge|likwid-bridge]]
 - Architectures
     - [[Available counter options|DescOptions]]
     - AMD
@@ -35,6 +38,7 @@
         - [[AMD Zen2|Zen2]]
         - [[AMD Zen3|Zen3]]
         - [[AMD Zen4|Zen4]]
+        - [[AMD Zen4c|Zen4c]]
     - Intel
         - [[Intel Atom|Atom]]
         - [[Intel Pentium M|PentiumM]]
@@ -65,6 +69,8 @@
         - [[Intel Icelake|Icelake]]
         - [[Intel Icelake X|IcelakeSP]]
         - [[Intel SappireRapids|SapphireRapids]]
+        - [[Intel GraniteRapids|GraniteRapids]]
+        - [[Intel SierraForrest|SierraForrest]]
     - ARM
         - [[ARM A15|ARM A15]]
         - [[ARM A57|ARM A57]]
@@ -73,6 +79,7 @@
         - [[ARM Neoverse N1|ARM-NEON-N1]]
         - [[ARM Neoverse V1|ARM-NEON-V1]]
         - [[Apple M1|Apple-M1]]
+        - [[Nvidia Grace|Nvidia-Grace]]
     - POWER
         - [[IBM POWER8|POWER8]]
         - [[IBM POWER9|POWER9]]
