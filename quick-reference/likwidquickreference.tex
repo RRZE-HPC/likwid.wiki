@@ -45,8 +45,8 @@
   If you have any questions about LIKWID, please open a topic at
   \href{https://groups.google.com/forum/\#!forum/likwid-users}{https://groups.google.com/forum/\#!forum/likwid-users}.
   \\
-
- If you think you found a bug, please open an issue with as much information as possible:  \href{https://github.com/RRZE-HPC/likwid/issues}{https://github.com/RRZE-HPC/likwid/issues}. 
+ If you think you found a bug, please open an issue with as much information as possible:\\\href{https://github.com/RRZE-HPC/likwid/issues}{https://github.com/RRZE-HPC/likwid/issues}.\\
+ We also provide support in a Matrix chat:\\\href{https://matrix.to/#/#likwid:matrix.org}{https://matrix.to/\#/\#likwid:matrix.org}
 
  \end{mybox}
 
@@ -229,22 +229,22 @@
  \begin{smalltabular}{p{4.2cm}L{4.0cm}}
  \textbf{Macro}: & Comment \\
  \lstinline!LIKWID_MARKER_INIT!$^*$ & Initialize LIKWID Marker API.\\
- \lstinline!LIKWID_MARKER_THREADINIT! & Add thread to Marker API\\
  \lstinline!LIKWID_MARKER_START(tag)! & Start code region named \lstinline!tag! (string)\\
  \lstinline!LIKWID_MARKER_STOP(tag)! & Stop code region named \lstinline!tag!\\
  \lstinline!LIKWID_MARKER_CLOSE!$^*$ & Finalize LIKWID Marker API.\\
  \end{smalltabular}
  \begin{smalltabular}{p{4.2cm}p{4.0cm}}
  \textbf{Optional Macro}: & Comment \\
- \lstinline!LIKWID_MARKER_REGISTER(tag)! & Register code region identifier \lstinline!tag! (less \lstinline!START! overhead)\\
+ \lstinline!LIKWID_MARKER_REGISTER(tag)! & Register code region identifier \lstinline!tag! (recommended, less \lstinline!START! overhead)\\
  \lstinline!LIKWID_MARKER_GET(tag)! & Get results for code region \lstinline!tag!\\
  \lstinline!LIKWID_MARKER_SWITCH!$^*$ & Switch to next event set\\
+ \lstinline!LIKWID_MARKER_THREADINIT! & Add thread to Marker API\\
  \end{smalltabular}
 % \end{center}
  \footnotesize{
    {}$^*$~must be called in a serial region\\[1mm]
    Markers are recognized if the application is wrapped by \textbf{likwid-perfctr} with
-   the \textbf{-m} option. For Nvidia GPUs, use \lstinline!LIKWID_NVMARKER...! and \lstinline!-DLIKWID_NVMON!. For AMD GPUS, use \lstinline!ROCMON_MARKER...! and \lstinline!-DLIKWID_ROCMON! }
+   the \textbf{-m} option. For Nvidia GPUs, use \lstinline!NVMON_MARKER...! and \lstinline!-DLIKWID_NVMON!. For AMD GPUS, use \lstinline!ROCMON_MARKER...! and \lstinline!-DLIKWID_ROCMON! }
  \end{mybox}
  
 \begin{mybox}[frametitle={\textbf{\href{https://github.com/RRZE-HPC/likwid/wiki/Likwid-Powermeter}{likwid-powermeter}} }]

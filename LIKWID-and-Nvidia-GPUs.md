@@ -113,6 +113,7 @@ Region triad, Group 1: FLOPS_DP
 
 The NvMarkerAPI is also quite similar to the MarkerAPI:
 
+For LIKWID < 5.4:
 * `LIKWID_NVMARKER_INIT`: Initialize the LIKWID library for Nvidia GPUs
 * `LIKWID_NVMARKER_CLOSE`: Close the LIKWID library and write result file
 * `LIKWID_NVMARKER_REGISTER(name)`: Register a region with the name `name`
@@ -122,30 +123,40 @@ The NvMarkerAPI is also quite similar to the MarkerAPI:
 * `LIKWID_NVMARKER_SWITCH`: Switch to next group if any (round-robin fashion)
 * `LIKWID_NVMARKER_GET(name, ngpu, nevents, eventlist, time, count)`: Get the current results of a region.
 
+For LIKWID >= 5.4:
+* `NVMON_MARKER_INIT`: Initialize the LIKWID library for Nvidia GPUs
+* `NVMON_MARKER_CLOSE`: Close the LIKWID library and write result file
+* `NVMON_MARKER_REGISTER(name)`: Register a region with the name `name`
+* `NVMON_MARKER_START(name)`: Start a region with the name `name`
+* `NVMON_MARKER_STOP(name)`: Stop a region with the name `name`
+* `NVMON_MARKER_RESET(name)`: Reset counter data for the region with the name `name`
+* `NVMON_MARKER_SWITCH`: Switch to next group if any (round-robin fashion)
+* `NVMON_MARKER_GET(name, ngpu, nevents, eventlist, time, count)`: Get the current results of a region.
+
 In order to activate the macros, you have to compile with `-DLIKWID_NVMON` and proper include and library paths. Finally you have to link with the LIKWID library.
 
-Example code how to use the NvMarkerAPI:
+Example code how to use the NvMarkerAPI (5.4+):
 
 ```
 #include <likwid-marker.h>
 
 int main(int argc, char **argv) {
-  LIKWID_NVMARKER_INIT;
-  LIKWID_NVMARKER_REGISTER("triad");
+  NVMON_MARKER_INIT;
+  NVMON_MARKER_REGISTER("triad");
   for (int i = 0; i < iters; i++) {
-    LIKWID_NVMARKER_START("triad");
+    NVMON_MARKER_START("triad");
     sch_triad_kernel<double>
         <<<max_blocks, block_size>>>(dA, dB, dC, dD, buffer_size);
-    LIKWID_NVMARKER_STOP("triad");
+    NVMON_MARKER_STOP("triad");
   }
-  LIKWID_NVMARKER_CLOSE;
+  NVMON_MARKER_CLOSE;
 }
 ```
 
 Compilation step:
 `nvcc -O3 -I. -Xcompiler -mno-float128 -I$LIKWID_HOME/include -DLIKWID_NVMON triad.cu -o triadCU -lm -L$LIKWID_HOME/lib -llikwid`
 
-One difference is that the NvMarkerAPI is not bound to the threads executing the calls. So `LIKWID_NVMARKER_START` starts the counters on **all** GPUs supplied to `likwid-perfctr`. If you compare with the CPU-related MarkerAPI, there each thread has to execute the macros itself.
+One difference is that the NvMarkerAPI is not bound to the threads executing the calls. So `NVMON_MARKER_START`/`LIKWID_NVMARKER_START` starts the counters on **all** GPUs supplied to `likwid-perfctr`. If you compare with the CPU-related MarkerAPI, there each thread has to execute the macros itself.
 
 
 # LIKWID library

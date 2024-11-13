@@ -3,7 +3,7 @@
 Starting with version 5.0, LIKWID supports Nvidia GPUs for topology and
 performance monitoring.
 
-For build instructions see [here](www.wasd.de).
+For build instructions see [here](https://github.com/RRZE-HPC/likwid/wiki/Build).
 
 # How is it implemented
 LIKWID uses the libraries in the Nvidia CUDA toolkit to determine all required
@@ -21,17 +21,18 @@ Similar to the LIKWID MarkerAPI for CPUs, the NvMarker API consists of a set of
 macros. The macros can be activated during compilation (`-DLIKWID_NVMON`). All
 macros need to be in a serial region or be called by only a single thread.
 
-- `LIKWID_NVMARKER_INIT`: Initialize the library and configure measurements
-- `LIKWID_NVMARKER_START("compute")`: Start the measurement and name the output `"compute"`
-- `LIKWID_NVMARKER_STOP("compute")`: Stop the measurements for code region `"compute"`
-- `LIKWID_NVMARKER_CLOSE`: Write out results and finalize library
+- `NVMON_MARKER_INIT`: Initialize the library and configure measurements
+- `NVMON_MARKER_START("compute")`: Start the measurement and name the output `"compute"`
+- `NVMON_MARKER_STOP("compute")`: Stop the measurements for code region `"compute"`
+- `NVMON_MARKER_CLOSE`: Write out results and finalize library
 
 Furthermore, there are some optional calls:
 
-- `LIKWID_NVMARKER_REGION("compute")`: Register code region `"compute"` to reduce startup overhead at first invocation of `LIKWID_NVMARKER_START`.
-- `LIKWID_NVMARKER_SWITCH`: Switch round-robin to next eventset if multiple are given on the command line.
-- `LIKWID_NVMARKER_GET("compute", ...)`: Get the current result for code region `"compute"`
+- `NVMON_MARKER_REGISTER("compute")`: Register code region `"compute"` to reduce startup overhead at first invocation of `LIKWID_NVMARKER_START`.
+- `NVMON_MARKER_SWITCH`: Switch round-robin to next eventset if multiple are given on the command line.
+- `NVMON_MARKER_GET("compute", ...)`: Get the current result for code region `"compute"`
 
+LIKWID version < 5.4.0 uses `LIKWID_NVMARKER_` as prefix for the Nvidia GPU related MarkerAPI.
 
 # Measurement
 For measurements, you call likwid-perfctr with the appropriate command line

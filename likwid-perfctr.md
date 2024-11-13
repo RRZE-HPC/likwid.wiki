@@ -649,23 +649,23 @@ For more information, see the ["LIKWID and perf_event"](https://github.com/RRZE-
 
 # Using the Nvidia GPU backend
 
-With LIKWID 5.0 the Nvidia GPU backend is introduced. It allows measurements of single kernels using the GPU MarkerAPI (and later for all kernels in an application). In order to work, the library paths of CUDA and CUPTI must be in $LD_LIBRARY_PATH. In order to check whether it works, you can run [[likwid-topology|likwid-topology]] whether it lists your GPU.
+With LIKWID 5.0 the Nvidia GPU backend is introduced. It allows measurements of single kernels using the Nvmon MarkerAPI (and later for all kernels in an application). In order to work, the library paths of CUDA and CUPTI must be in $LD_LIBRARY_PATH. In order to check whether it works, you can run [[likwid-topology|likwid-topology]] whether it lists your GPU.
 
 In the meantime, support for CUPTI as well as PerfWorks got implemented. You should be able to use LIKWID with any Nvidia GPU now.
 
 For measurements, you have to specify which GPUs should be measured with `-G <gpulist>` like `-G 0,2` or `-G 0-1`. Moreover, you need to specify an event set with `-W <eventset>` where the events can be comma-separated. In order to see the available events, call `likwid-perfctr -e` and pipe the output to a pager like `less`. In contrast to CPUs, the number of available counters for a GPU and its subdomains is unclear. You still need to specify a counter for LIKWID like `GPU0`, `GPU1`, etc. as LIKWID used them in the metric formulas of the performance groups. So an example evenset could be `WRAPS_ACTIVE:GPU0,INST_ISSUED:GPU1`. For most handy use, the NVIDIA GPU backend also provides performance groups which are listed at `likwid-perfctr -a` below the ones for CPUs. They can be used as an event set and define a list of events and derived metrics.
 
-As noted above, the NVIDIA GPU backend currently supports only measurements of kernels thus marked regions with the NvMarkerAPI. The NvMarkerAPI is very similar to the CPU instrumentation API MarkerAPI. Here are the calls for C:
+As noted above, the NVIDIA GPU backend currently supports only measurements of kernels thus marked regions with the Nvmon MarkerAPI. The Nvmon MarkerAPI is very similar to the CPU instrumentation API MarkerAPI. Here are the calls for C:
 
-- `LIKWID_NVMARKER_INIT`: Initialize the library and set up event set for counting
-- `LIKWID_NVMARKER_REGISTER(str)`: Register a code region. Reduces the overhead but _optional_
-- `LIKWID_NVMARKER_START(str)`: Start a code region. The NvMarkerAPI measures only GPU activity, so CPU code in the region is not covered as long as no interaction with the GPU happens (data copy from memory to/from GPU, ...)
-- `LIKWID_NVMARKER_STOP(str)`: Stop a code region. Counter results are summed up for each traversal of the code region
-- `LIKWID_NVMARKER_CLOSE`: Close the library and write out results
-- `LIKWID_NVMARKER_SWITCH`: Switch to next event set in a round-robin fashion (experimental)
-- `LIKWID_NVMARKER_GET(regionTag, ngpus, nevents, events, time, count)`: Get the current results of a code region (not implemented yet)
+- `NVMON_MARKER_INIT`: Initialize the library and set up event set for counting
+- `NVMON_MARKER_REGISTER(str)`: Register a code region. Reduces the overhead but _optional_
+- `NVMON_MARKER_START(str)`: Start a code region. The NvMarkerAPI measures only GPU activity, so CPU code in the region is not covered as long as no interaction with the GPU happens (data copy from memory to/from GPU, ...)
+- `NVMON_MARKER_STOP(str)`: Stop a code region. Counter results are summed up for each traversal of the code region
+- `NVMON_MARKER_CLOSE`: Close the library and write out results
+- `NVMON_MARKER_SWITCH`: Switch to next event set in a round-robin fashion (experimental)
+- `NVMON_MARKER_GET(regionTag, ngpus, nevents, events, time, count)`: Get the current results of a code region (not implemented yet)
 
-Compile the code with `-DLIKWID_NVMON` and proper include `-I` and library path `-L` settings.
+Compile the code with `-DLIKWID_NVMON` and proper include `-I` and library path `-L` settings. LIKWID version < 5.4.0 uses `LIKWID_NVMARKER_` as prefix for the Nvidia GPU related MarkerAPI.
 
 [Example code](https://github.com/RRZE-HPC/likwid/blob/master/examples/C-nvMarkerAPI.c)
 
@@ -681,8 +681,23 @@ sudo PATH="$PATH" HOME="$HOME" LD_LIBRARY_PATH="$LD_LIBRARY_PATH" CUDA_HOME="$CU
 (This is not an exhausive list of environment variables required, just an example)
 
 
+# Using the AMD GPU backend
 
+With LIKWID 5.3 the AMD GPU backend is introduced. It allows measurements of single kernels using the Rocmon MarkerAPI (and later for all kernels in an application). In order to work, the library paths of ROCm must be in $LD_LIBRARY_PATH. In order to check whether it works, you can run [[likwid-topology|likwid-topology]] whether it lists your AMD GPUs. It is also recommended to set the environment variable `ROCM_HOME=/path/to/rocm/installation`.
 
+For measurements, you have to specify which GPUs should be measured with `-I <gpulist>` like `-I 0,2` or `-I 0-1`. Moreover, you need to specify an event set with `-R <eventset>` where the events can be comma-separated. In order to see the available events, call `likwid-perfctr -e` and pipe the output to a pager like `less`. In contrast to CPUs, the number of available counters for a GPU and its subdomains is unclear. You still need to specify a counter for LIKWID like `ROCM0`, `ROCM1`, etc. as LIKWID used them in the metric formulas of the performance groups. So an example evenset could be `ROCP_SQ_WAVES:ROCM0`. For most handy use, the AMD GPU backend also provides performance groups which are listed at `likwid-perfctr -a` below the ones for CPUs. They can be used as an event set and define a list of events and derived metrics.
+
+As noted above, the AMD GPU backend currently supports only measurements of kernels thus marked regions with the Rocmon MarkerAPI. The Rocmon MarkerAPI is very similar to the CPU instrumentation API MarkerAPI. Here are the calls for C:
+
+- `ROCMON_MARKER_INIT`: Initialize the library and set up event set for counting
+- `ROCMON_MARKER_REGISTER(str)`: Register a code region. Reduces the overhead but _optional_
+- `ROCMON_MARKER_START(str)`: Start a code region. The NvMarkerAPI measures only GPU activity, so CPU code in the region is not covered as long as no interaction with the GPU happens (data copy from memory to/from GPU, ...)
+- `ROCMON_MARKER_STOP(str)`: Stop a code region. Counter results are summed up for each traversal of the code region
+- `ROCMON_MARKER_CLOSE`: Close the library and write out results
+- `ROCMON_MARKER_SWITCH`: Switch to next event set in a round-robin fashion (experimental)
+- `ROCMON_MARKER_GET(regionTag, ngpus, nevents, events, time, count)`: Get the current results of a code region (not implemented yet)
+
+Compile the code with `-DLIKWID_ROCMON` and proper include `-I` and library path `-L` settings.
 
 
 # Using the GENERIC_EVENT
