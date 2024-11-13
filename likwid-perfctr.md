@@ -71,6 +71,8 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[Icelake|Icelake]] : Full support for core-local, energy and Uncore counters.
  - [[Icelake SP|IcelakeSP]] : Full support for core-local, energy and Uncore counters.
  - [[SapphireRapids|SapphireRapids]] : Full support for core-local, energy and Uncore counters.
+ - [[GraniteRapids|GraniteRapids]] : Full support for core-local, energy and Uncore counters.
+ - [[SierraForrest|SierraForrest]] : Full support for core-local, energy and Uncore counters.
 
 
 ### AMD:
@@ -79,17 +81,21 @@ For architecture specific information for `likwid-perfctr` about available count
  - [[K10|K10]] : Barcelona, Shanghai, Istanbul and MagnyCours
  - [[Interlagos|Interlagos]] : Full support including NorthBridge counters
  - [[Kabini|Kabini]] : Full support including L2 and NorthBridge counters
- - [[Zen|Zen]]: Full support for core-local, L3, data fabric and energy counters.
- - [[Zen2|Zen2]]: Full support for core-local, L3, data fabric and energy counters.
- - [[Zen3|Zen3]]: Full support for core-local, L3, data fabric and energy counters.
- - [[Zen4|Zen4]]: Full support for core-local, L3, data fabric and energy counters.
+ - [[Zen|Zen]] : Full support for core-local, L3, data fabric and energy counters.
+ - [[Zen2|Zen2]] : Full support for core-local, L3, data fabric and energy counters.
+ - [[Zen3|Zen3]] : Full support for core-local, L3, data fabric and energy counters.
+ - [[Zen4|Zen4]] : Full support for core-local, L3, data fabric and energy counters.
+ - [[Zen4c|Zen4c]] : Full support for core-local, L3, data fabric and energy counters.
 
 ### ARM:
- - [[ARM A15|ARM-A15]]: ARM A15 core
- - [[ARM A57|ARM-A57]]: ARM A57 core
- - [[Marvell Thunder X2|Marvell-Thunder-X2]]: Marvell Thunder X2. With uncore support
- - [[Fujitsu A64FX|A64FX]]: A64FX core
- - [[ARM Neoverse N1|ARM-NEON-N1]]: Neoverse N1 core
+ - [[ARM A15|ARM-A15]] : ARM A15 core
+ - [[ARM A57|ARM-A57]] : ARM A57 core
+ - [[Marvell Thunder X2|Marvell-Thunder-X2]] : Marvell Thunder X2. With uncore support
+ - [[Fujitsu A64FX|A64FX]] : A64FX core
+ - [[ARM Neoverse N1|ARM-NEON-N1]] : Neoverse N1 core
+ - [[ARM Neoverse V1|ARM-NEON-V1]] : Neoverse V1 core
+ - [[Apple M1|Apple-M1]] : Core counters (only with Linux-based OS)
+ - [[Nvidia Grace|Nvidia-Grace]] : Full support for core-local and Uncore counters.
 
 ### IBM:
  - [[POWER8|POWER8]]: IBM POWER8
