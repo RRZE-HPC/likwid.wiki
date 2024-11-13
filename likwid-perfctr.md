@@ -699,6 +699,7 @@ As noted above, the AMD GPU backend currently supports only measurements of kern
 
 Compile the code with `-DLIKWID_ROCMON` and proper include `-I` and library path `-L` settings.
 
+[Example code](https://github.com/RRZE-HPC/likwid/blob/master/examples/C-rocmon-markerAPI.c)
 
 # Using the GENERIC_EVENT
 
