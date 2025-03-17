@@ -430,6 +430,9 @@ Intel (since SandyBridge) and AMD (since Zen) support the so-called RAPL interfa
 ## Thermal module
 The thermal module is currently provided only by Intel architectures although the feature should be available for AMD as well. You don't have to change anything in `src/thermal.c`, just set the `initialize_power` flag in `src/perfmon.c:perfmon_init_funcs()`.
 
+## SysFeatures module
+SysFeatures allows access to hardware and software knobs of the system. There are lists in `src/sysfeatures_<intel/amd>.c` which tell for each architecture which knobs are available. If there are new knobs, copy a list of suitable backends and add the new one. Commonly you need a `test`, `getter` and if writable a `setter` function for a new knob. If there is a group of new knobs, add a new backend for it. Backends have their own `test` function.
+
 # Finalization
 ## Internal list of supported chip architectures
 
