@@ -69,8 +69,10 @@
         - [[Intel Icelake|Icelake]]
         - [[Intel Icelake X|IcelakeSP]]
         - [[Intel SappireRapids|SapphireRapids]]
+        - [[Intel EmeraldRapids|EmeraldRapids]]
         - [[Intel GraniteRapids|GraniteRapids]]
         - [[Intel SierraForrest|SierraForrest]]
+
     - ARM
         - [[ARM A15|ARM A15]]
         - [[ARM A57|ARM A57]]
