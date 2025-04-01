@@ -113,6 +113,9 @@ likwid-mpirun is intelligent enough to measure socket-wide performance counters 
 
 When measuring is activated, no overloading of the hosts is allowed. Multiple processes would read the hardware performance counters so that the final results wouldn't be valid anymore. There are plans to substitute [[likwid-perfctr|likwid-perfctr]] with [[likwid-pin|likwid-pin]] for the overloaded processes.
 
+If MarkerAPI regions are defined in the code, add `-m` to the command line. Make sure the region names do not contain any whitespaces.
+
+
 ## Using likwid-mpirun with SLURM job scheduler
 likwid-mpirun is able to run applications through SLURM.
 ```
