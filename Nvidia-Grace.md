@@ -1,6 +1,6 @@
 # Architecture specific notes for Nvidia Grace
 
-All event and counter handling is managed by perf_event.
+All event and counter handling is managed by perf_event. Nvidia uses a different approach to provide the available perf_event units. If you have a GraceGrace system, there are, for example, two SCF units, one for each socket. This is different to other system where you commonly have one unit covering both sockets. LIKWID handles that internally in its perf_event backend by selecting the right unit for the socket.
 
 ## Performance groups
 
