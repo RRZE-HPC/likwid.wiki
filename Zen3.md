@@ -11,11 +11,11 @@ The input file for the events on AMD Zen3 can be found [here](https://github.com
     - [Fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#fixed-purpose-counters)
     - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#general-purpose-counters)
 - [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#core-local-counters)
-    - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#core-energy-counters)
+    - [Core energy counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#core-energy-counters)
 - [Cache-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#cache-wide-counters)
     - [L3 general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#l3-general-purpose-counters)
 - [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#socket-wide-counters)
-    - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#socket-energy-counters)
+    - [Socket energy counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#socket-energy-counters)
     - [Data fabric counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#data-fabric-counters)
 
 ### HWthread-local counters
