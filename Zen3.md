@@ -7,16 +7,17 @@
 The input file for the events on AMD Zen3 can be found [here](https://github.com/RRZE-HPC/likwid/blob/master/src/includes/perfmon_zen3_events.txt). 
 
 ## Counters
-- [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#core-local-counters)
+- [HWthread-local counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#HWthread-local-counters)
     - [Fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#fixed-purpose-counters)
     - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#general-purpose-counters)
+- [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#core-local-counters)
 - [Cache-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#cache-wide-counters)
     - [L3 general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#l3-general-purpose-counters)
 - [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#socket-wide-counters)
     - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#energy-counters)
     - [Data fabric counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#data-fabric-counters)
 
-### Core-local counters
+### HWthread-local counters
 
 #### Fixed-purpose counters
 The AMD&reg; Zen3 microarchitecture provides three fixed-purpose counters for
@@ -57,6 +58,19 @@ Option | Argument | Operation | Comment
 [kernel](https://github.com/RRZE-HPC/likwid/wiki/DescOptions#kernel)|N|Set bit 17 in config register|
 [threshold](https://github.com/RRZE-HPC/likwid/wiki/DescOptions#threshold0xxxxx)|8 bit hex value|Set bits 24-31 in config register|The value for threshold can range between 0x0 and 0x7F|
 
+### Core-local counters
+
+#### Energy counters
+The AMD&reg; Zen3 microarchitecture provides 2 energy counters (RAPL) for CPU core
+and package energy.
+
+##### Counters
+
+Counter name | Event name
+-------------|-----------
+PWR0 | RAPL_CORE_ENERGY
+
+
 ### Cache-wide counters
 
 #### L3 general-purpose counters
@@ -95,7 +109,6 @@ per CPU core, the package counter once per CPU socket.
 
 Counter name | Event name
 -------------|-----------
-PWR0 | RAPL_CORE_ENERGY
 PWR1 | RAPL_PKG_ENERGY
 
 
