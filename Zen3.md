@@ -11,10 +11,11 @@ The input file for the events on AMD Zen3 can be found [here](https://github.com
     - [Fixed-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#fixed-purpose-counters)
     - [General-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#general-purpose-counters)
 - [Core-local counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#core-local-counters)
+    - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#core-energy-counters)
 - [Cache-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#cache-wide-counters)
     - [L3 general-purpose counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#l3-general-purpose-counters)
 - [Socket-wide counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#socket-wide-counters)
-    - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#energy-counters)
+    - [Energy counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#socket-energy-counters)
     - [Data fabric counters](https://github.com/RRZE-HPC/likwid/wiki/Zen3#data-fabric-counters)
 
 ### HWthread-local counters
@@ -60,7 +61,7 @@ Option | Argument | Operation | Comment
 
 ### Core-local counters
 
-#### Energy counters
+#### Core energy counters
 The AMD&reg; Zen3 microarchitecture provides 2 energy counters (RAPL) for CPU core
 and package energy.
 
@@ -100,10 +101,9 @@ Option | Argument | Operation | Comment
 
 ### Socket-wide counters
 
-#### Energy counters
+#### Socket energy counters
 The AMD&reg; Zen3 microarchitecture provides 2 energy counters (RAPL) for CPU core
-and package energy. Keep in mind, that the CPU core counter returns one value
-per CPU core, the package counter once per CPU socket.
+and package energy.
 
 ##### Counters
 
