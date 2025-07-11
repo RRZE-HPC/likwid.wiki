@@ -19,31 +19,31 @@ Because likwid-perfctr performs simple end-to-end measurements and does not know
 
 ## Content
 
-* [Supported architectures](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr-architectures)
+* [Supported architectures](https://github.com/RRZE-HPC/likwid/wiki/likwid%E2%80%90perfctr%E2%80%90architectures)
 * [Prerequisites](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#prerequisites)
 * [Options](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#options)
 * [Basic Usage (Wrapper mode)](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#basic-usage-wrapper-mode)
 * [Basic threaded usage](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#basic-threaded-usage)
-* [Using custom event sets](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr-extra#using-custom-event-sets)
+* [Using custom event sets](https://github.com/RRZE-HPC/likwid/wiki/likwid%E2%80%90perfctr%E2%80%90extra#using-custom-event-sets)
 * [Performance groups](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#performance-groups)
 * [Using the Marker API](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-marker-api)
 * [Using the Marker API with Fortran 90](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-marker-api-with-fortran-90)
 * [Marker API in other programming languages](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#marker-api-in-other-programming-languages)
-* [Defining custom performance groups](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr-extra#defining-custom-performance-groups)
-* [Using multiple event sets or performance groups in a single run](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr-extra#using-multiple-event-sets-or-performance-groups-in-a-single-run)
+* [Defining custom performance groups](https://github.com/RRZE-HPC/likwid/wiki/likwid%E2%80%90perfctr%E2%80%90extra#defining-custom-performance-groups)
+* [Using multiple event sets or performance groups in a single run](https://github.com/RRZE-HPC/likwid/wiki/likwid%E2%80%90perfctr%E2%80%90extra#using-multiple-event-sets-or-performance-groups-in-a-single-run)
 * [The timeline mode](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#the-timeline-mode)
 * [The stethoscope mode](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#the-stethoscope-mode)
-* [Output filters](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr-extra#output-filters)
-* [Using likwid-perfctr for MPI programs](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr-extra#using-likwid-perfctr-for-mpi-programs)
+* [Output filters](https://github.com/RRZE-HPC/likwid/wiki/likwid%E2%80%90perfctr%E2%80%90extra#output-filters)
+* [Using likwid-perfctr for MPI programs](https://github.com/RRZE-HPC/likwid/wiki/likwid%E2%80%90perfctr%E2%80%90extra#using-likwid-perfctr-for-mpi-programs)
 * [Using the perf_event backend with likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr-backends#using-the-perf_event-backend-with-likwid-perfctr)
 * [Using the Nvidia GPU backend](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr-backends#using-the-nvidia-gpu-backend)
 * [Using the AMD GPU backend](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr-backends#using-the-amd-gpu-backend)
-* [Using the generic event](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr-extra#using-the-generic_event)
-* [Using custom event or counter related options](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr-extra#using-custom-event-or-counter-related-options)
+* [Using the generic event](https://github.com/RRZE-HPC/likwid/wiki/likwid%E2%80%90perfctr%E2%80%90extra#using-the-generic_event)
+* [Using custom event or counter related options](https://github.com/RRZE-HPC/likwid/wiki/likwid%E2%80%90perfctr%E2%80%90extra#using-custom-event-or-counter-related-options)
 
 ## Supported architectures
 
-See [this page](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr-architectures) for supported architectures
+See [this page](https://github.com/RRZE-HPC/likwid/wiki/likwid%E2%80%90perfctr%E2%80%90architectures) for supported architectures
 
 ## Prerequisites
 
