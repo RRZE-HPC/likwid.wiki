@@ -4,7 +4,7 @@
 
 The Marker API consists of a bunch of function calls and defines that enable the measuring of code regions to get a better insight of the system's activities executing the code region. In scientific programming the interesting code regions are often calculation loops.
 
-The instrumentation is done inside your application but the setup of the performance counters is performed by [[likwid-perfctr|likwid-perfctr]]. After the application run, the results are evaluated by [[likwid-perfctr|likwid-perfctr]].
+The instrumentation is done inside your application but the setup of the performance counters is performed by [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr). After the application run, the results are evaluated by [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr).
 
 # Available functions
 The functions are defined in the header file `likwid-marker.h`. Each function can be either called directly or through some defines. Using the defines is recommended because it enables the (dis)activating of the Marker API at build time. The defines are only resolved to the functions if `-DLIKWID_PERFMON` is set as compiler flag.
@@ -23,7 +23,7 @@ If you want to process a code regions measurement results in the instrumented ap
 - `LIKWID_MARKER_SWITCH` or `likwid_markerNextGroup()`<BR>
 Switch to the next eventset. If only a single eventset is given, the function performs no operation. If multiple eventsets are configured, this function switches through the eventsets in a round-robin fashion. <BR>**Notice:** This function creates the biggest overhead of all Marker API functions as it has to setup the register to the next eventset.
 - `LIKWID_MARKER_CLOSE` or `likwid_markerClose()`<BR>
-Finalize the Marker API and write the aggregated results of all regions to a file that is picked up by [[likwid-perfctr|likwid-perfctr]] for evaulation.
+Finalize the Marker API and write the aggregated results of all regions to a file that is picked up by [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) for evaulation.
 
 # Instrumenting the code
 Let's assume we have a C code with a interesting code region, like:
@@ -106,7 +106,7 @@ $ gcc -fopenmp -DLIKWID_PERFMON -L$LIKWID_LIB -I$LIKWID_INCLUDE <SRC> -o <EXEC> 
 ```
 You can (de)activate the Marker API integration with the define `-DLIKWID_PERFMON`. If you omit it, the calls resolve to an empty string causing no overhead.
 
-By now, we have not defined which performance counters should be measured and which metrics be derived for our application. This is done using [[likwid-perfctr|likwid-perfctr]] which also performs the pinning of threads and the validity checking of the given eventsets.
+By now, we have not defined which performance counters should be measured and which metrics be derived for our application. This is done using [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) which also performs the pinning of threads and the validity checking of the given eventsets.
 
 Run the application serially:
 ```
@@ -188,4 +188,4 @@ Group 1 L3: Region foo
 At first the group (eventset) and region name is printed followed by an information table listing the number of region calls and the measurement time for each CPU. Since our instrumented code runs the named region only once, the call count is 1. The next table contains the raw aggregated counter values of the region calls. If we use more than one CPU, a table with a few statistics (MIN, MAX, SUM, AVG) is printed. After that we have a table of derived metrics as defined by the performance group `L3` for each thread/CPU. Similar to the raw values, the last table contains some statistics of the derived metrics. It is only printed if more than one CPU is used.
 
 # Problems
-At the moment it is not possible to place multiple threads on a single CPU. You could use [[likwid-pin|likwid-pin]] after [[likwid-perfctr|likwid-perfctr]] but the access to the hash table entries (one per CPU and named region) is not thread-safe.
+At the moment it is not possible to place multiple threads on a single CPU. You could use [likwid-pin](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin) after [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) but the access to the hash table entries (one per CPU and named region) is not thread-safe.

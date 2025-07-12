@@ -14,8 +14,8 @@ Like all shared libraries, the LIKWID library exposes a set of functions that ca
 
 ## Helpful links
 
-* [[Embed LIKWID into a C/C++ application|TutorialLikwidC]]
-* [[Embed LIKWID into a Lua application|TutorialLikwidLua]]
+* [Embed LIKWID into a C/C++ application](https://github.com/RRZE-HPC/likwid/wiki/TutorialLikwidC)
+* [Embed LIKWID into a Lua application](https://github.com/RRZE-HPC/likwid/wiki/TutorialLikwidLua)
 * [LikwidAPI documentation](https://rrze-hpc.github.io/likwid/Doxygen/index.html)
 
 # MarkerAPI
@@ -27,7 +27,7 @@ The code instrumentation API _MarkerAPI_ is one possible use case of the LikwidA
 
 ## Helpful links
 
-* [[Marker API with C/C++|TutorialMarkerC]] and [API docs](https://rrze-hpc.github.io/likwid/Doxygen/group__MarkerAPI.html)
-* [[Marker API with Fortran 90|TutorialMarkerF90]] and [API docs](https://rrze-hpc.github.io/likwid/Doxygen/group__Fortran__Interface.html)
-* [[likwid-perfctr and the MarkerAPI|https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-marker-api]]
-* [[MarkerAPI Pitfalls|LikwidMarkerAPIPitfalls]]
+* [Marker API with C/C++](https://github.com/RRZE-HPC/likwid/wiki/TutorialMarkerC) and [API docs](https://rrze-hpc.github.io/likwid/Doxygen/group__MarkerAPI.html)
+* [Marker API with Fortran 90](https://github.com/RRZE-HPC/likwid/wiki/TutorialMarkerF90) and [API docs](https://rrze-hpc.github.io/likwid/Doxygen/group__Fortran__Interface.html)
+* [likwid-perfctr and the MarkerAPI](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr#using-the-marker-api)
+* [MarkerAPI Pitfalls](https://github.com/RRZE-HPC/likwid/wiki/LikwidMarkerAPIPitfalls)

@@ -1,6 +1,5 @@
 # Introduction
-Adding new x86_64 architectures to LIKWID is more work than for [[ARM|AddARMSupport]]. The reason is
-that LIKWID provides multiple counter access backends for x86_64: direct access, daemon access and
+Adding new x86_64 architectures to LIKWID is more work than for [ARM](https://github.com/RRZE-HPC/likwid/wiki/AddARMSupport). The reason is that LIKWID provides multiple counter access backends for x86_64: direct access, daemon access and
 perf_event.
 
 # Add hardware topology information

@@ -3,7 +3,7 @@ MPI (Message Passing Interface) is probably the most prominent communication sol
 For the use with LIKWID it is kind of tricky because the configuration of each process running on the same host has to be different. So, for example you want to have one MPI process per CPU socket of a machine, LIKWID needs to know for each process which CPUs it should measure. If you further use the MarkerAPI inside your MPI processes, some more configuration is needed. But let's start simple.
 
 # Using likwid-mpirun
-[[likwid-mpirun|likwid-mpirun]] is a Lua script that wraps default MPI calls to insert the proper configuration for each MPI process. It performs no measurements itself but inserts calls to [[likwid-perfctr|likwid-perfctr]] and [[likwid-pin|likwid-pin]] into the execution path. I'm more interested in node-local stuff, so likwid-mpirun is not as well tested as the other LIKWID tools. That's why I write this tutorial.
+[likwid-mpirun](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Mpirun) is a Lua script that wraps default MPI calls to insert the proper configuration for each MPI process. It performs no measurements itself but inserts calls to [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) and [likwid-pin](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin) into the execution path. I'm more interested in node-local stuff, so likwid-mpirun is not as well tested as the other LIKWID tools. That's why I write this tutorial.
 
 # Getting started
 We first want to execute LIKWID without the MarkerAPI, so end-to-end measurements of our whole application. Moreover, we assume that we want to pin the MPI processes to the CPUs.
@@ -29,11 +29,11 @@ We added `-o output_%h_%r.txt` to the commandline. The `%h` is a variable that i
 ```
 mpiexec -np 1 likwid-perfctr -C S0:20 -g ENERGY -o output_%h_%r.txt <mpi-program> : -np 1 likwid-perfctr -C S1:20 -g ENERGY -o output_%h_%r.txt <mpi-program>
 ```
-With this commandline, you start two processes, one is measuring 20 CPUs on CPU socket 0 (`S0`) and the other one 20 CPUs on CPU socket 1 (`S1`). This works fine but it is not very handy. [[likwid-mpirun|likwid-mpirun]] builds commandlines like this but provides a much simpler interface and prints out the results combined for all processes. An example call would be:
+With this commandline, you start two processes, one is measuring 20 CPUs on CPU socket 0 (`S0`) and the other one 20 CPUs on CPU socket 1 (`S1`). This works fine but it is not very handy. [likwid-mpirun](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Mpirun) builds commandlines like this but provides a much simpler interface and prints out the results combined for all processes. An example call would be:
 ```
 likwid-mpirun -pin S0:20_S1:20 -g ENERGY <mpi-program>
 ```
-Due to the `_` in the pin statement, likwid-mpirun knows that we need 2 MPI processes, each may run on 20 CPUs (caused by threading). The page [[likwid-mpirun|likwid-mpirun]] lists some more options.
+Due to the `_` in the pin statement, likwid-mpirun knows that we need 2 MPI processes, each may run on 20 CPUs (caused by threading). The page [likwid-mpirun](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Mpirun) lists some more options.
 
 # Using the MarkerAPI in MPI applications
 A little more complex thing is to use the MarkerAPI because the measuring is not performed by likwid-perfctr anymore but by the MarkerAPI calls in the application. likwid-perfctr is only used to export some configuration like CPU list, event set and intermediate result file path.
@@ -54,7 +54,7 @@ The `%h` is substituted by the hostname executing likwid-perctr, so we can diffe
 ```
 mpiexec -np 1 likwid-perfctr -C S0:20 -g ENERGY -m -o output_%h_%r.txt <mpi-program> : -np 1 likwid-perfctr -C S1:20 -g ENERGY -m -o output_%h_%r.txt <mpi-program>
 ```
-So this is a long commandline but it does the job. Using [[likwid-mpirun|likwid-mpirun]] the same call looks like this:
+So this is a long commandline but it does the job. Using [likwid-mpirun](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Mpirun) the same call looks like this:
 ```
 likwid-mpirun -pin S0:20_S1:20 -g ENERGY -m <mpi-program>
 ```
@@ -70,10 +70,10 @@ A proper call for this purpose is:
 ```
 mpiexec -np 1 likwid-perfctr -c S0:0-9 -g ENERGY -m <mpi-program> : -np 1 likwid-perfctr -c S0:10-19 -g ENERGY -m <mpi-program>
 ```
-Or use [[likwid-mpirun|likwid-mpirun]]:
+Or use [likwid-mpirun](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Mpirun):
 ```
 likwid-mpirun -pin S0:0-9_S0:10-19 -g ENERGY -m <mpi-program>
 ```
 Although the option is named pin, you can pin your application yourself. The processes and threads are only measuring on the selected CPUs, if you pin outside of this range, there won't be any results for the process/thread. If you need the CPUs for the thread, you can use the environment variable `LIKWID_THREADS`.
 
-Although [[likwid-perfctr|likwid-perfctr]] supports region names with whitespaces, `likwid-mpirun` does not. It uses a regular expression which matches only region names without spaces.
+Although [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) supports region names with whitespaces, `likwid-mpirun` does not. It uses a regular expression which matches only region names without spaces.

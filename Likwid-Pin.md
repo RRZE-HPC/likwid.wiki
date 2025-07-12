@@ -113,7 +113,7 @@ or:
 $ likwid-pin  -c S0:0-3  ./myApp parameters
 ```
 If you want the ccNUMA domains your threads are running to be cleaned up
-before your code running like with [[likwid-memsweeper|likwid-memsweeper]] you can use the `-S` flag:
+before your code running like with [likwid-memsweeper](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Memsweeper) you can use the `-S` flag:
 ```
 $ likwid-pin -S -c S0:0-3  ./myApp parameters
 ```

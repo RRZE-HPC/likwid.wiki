@@ -23,14 +23,14 @@ All build products are generated in the directory *./TAG*, where *TAG* is the co
 
 Usually the only thing you have to configure is the `PREFIX` install path in the build config file `config.mk` in the top directory. (**Note**: No `+` signs in the prefix path and it has to be an absolute path)
 
-## Changing color of [[likwid-pin|likwid-pin]] output
+## Changing color of [likwid-pin](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin) output
 
 Depending on the background of your terminal window you can choose a color 
-for [[likwid-pin|likwid-pin]] output. It can be set in the build config file `config.mk` at the variable `COLOR`. Possible colors are: `NONE`, `BLACK`, `RED`, `GREEN`, `YELLOW`, `BLUE`, `MAGENTA`, `CYAN` or `WHITE`.
+for [likwid-pin](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin) output. It can be set in the build config file `config.mk` at the variable `COLOR`. Possible colors are: `NONE`, `BLACK`, `RED`, `GREEN`, `YELLOW`, `BLUE`, `MAGENTA`, `CYAN` or `WHITE`.
 
-## Usage of access daemon [[likwid-accessD|likwid-accessD]]
+## Usage of access daemon [likwid-accessD](https://github.com/RRZE-HPC/likwid/wiki/likwid-accessD)
 
-Usually on your own system, you can use LIKWID with direct access to the MSR files. If you install LIKWID on a shared system as a HPC compute cluster you may consider to use the access daemon [[likwid-accessD|likwid-accessD]]. This is a proxy application which was implemented with security in mind and performs address checks for allowed access. Using the access daemon, the measurements involve more overhead, especially if you use [[likwid-perfctr|likwid-perfctr]] in timeline mode or with the marker API.
+Usually on your own system, you can use LIKWID with direct access to the MSR files. If you install LIKWID on a shared system as a HPC compute cluster you may consider to use the access daemon [likwid-accessD](https://github.com/RRZE-HPC/likwid/wiki/likwid-accessD). This is a proxy application which was implemented with security in mind and performs address checks for allowed access. Using the access daemon, the measurements involve more overhead, especially if you use [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) in timeline mode or with the marker API.
 
 To enable using the access daemon, configure in `config.mk`:
 
@@ -43,16 +43,16 @@ You can overwrite the default setting on the command line with the `-M` commandl
 
 If you want to access Uncore performance counters that are located in the PCI memory range, like they are implemented in Intel SandyBridge EP and IvyBridge EP and newer architectures, you have to use the access daemon or have root privileges because access to the PCI space is only permitted for high privileged users.
 
-## Usage of frequency daemon [[likwid-setFreq|likwid-setFreq]]
-The application [[likwid-setFrequencies|likwid-setFrequencies]] uses another daemon to modify the frequency of CPUs. The daemon is build and later installed if `BUILDFREQ` is set to `true` in `config.mk`.
+## Usage of frequency daemon [likwid-setFreq](https://github.com/RRZE-HPC/likwid/wiki/likwid-setFreq)
+The application [likwid-setFrequencies](https://github.com/RRZE-HPC/likwid/wiki/likwid-setFrequencies) uses another daemon to modify the frequency of CPUs. The daemon is build and later installed if `BUILDFREQ` is set to `true` in `config.mk`.
 
 ## Build LIKWID as shared library
 
 Per default the LIKWID library is build as a shared library. You need the library if you want to use the Marker API. You can also use the LIKWID modules like `perfmon` directly. In some settings it is necessary to build LIKWID as a shared library. To do so set `SHARED_LIBRARY` to `true` in `config.mk`.
 
-## Instrument [[likwid-bench|likwid-bench]] for usage with [[likwid-perfctr|likwid-perfctr]]
+## Instrument [likwid-bench](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Bench) for usage with [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr)
 
-[[likwid-bench|likwid-bench]] is instrumented for use with [[likwid-perfctr|likwid-perfctr]]. This allows you to measure various metrics of your [[likwid-bench|likwid-bench]] kernels. Enable instrumentation by setting `INSTRUMENT_BENCH` to `true` in `config.mk`.
+[likwid-bench](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Bench) is instrumented for use with [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr). This allows you to measure various metrics of your [likwid-bench](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Bench) kernels. Enable instrumentation by setting `INSTRUMENT_BENCH` to `true` in `config.mk`.
 
 ## Build LIKWID with perf_event backend instead of native access
 LIKWID can be built to run on top of `perf_event` (`config.mk`: `USE_PERF_EVENT` in 4.2 and `ACCESSMODE=perf_event` in 4.3), an interface of the Linux kernel to the hardware performance monitors. The events and counters are the same but not all might be supported. LIKWID supports the Uncore and RAPL (energy) units provided by perf. The thermal module is currently not supported with perf_event as perf_event does not provide thermal information.
@@ -64,15 +64,15 @@ If you have no root permissions for `make install`, please set `BUILDFREQ=false`
 
 ## Enabling Fortran interface for Marker API
 
-If you want to use the Marker API in Fortran programs, LIKWID offers a native Fortran90 interface. To enable it, set `FORTRAN_INTERFACE`  to `true` in `config.mk`. More information using LIKWID with Fortran look at [[Marker API with Fortran90|TutorialMarkerF90]]. 
+If you want to use the Marker API in Fortran programs, LIKWID offers a native Fortran90 interface. To enable it, set `FORTRAN_INTERFACE`  to `true` in `config.mk`. More information using LIKWID with Fortran look at [Marker API with Fortran90](https://github.com/RRZE-HPC/likwid/wiki/TutorialMarkerF90). 
 
 # Use system Lua instead of internal Lua
 By setting the variables `LUA_INCLUDE_DIR`, `LUA_LIB_DIR`, `LUA_LIB_NAME` (Lua interpreter has to use the same name, e.g. lua5.1) and `LUA_BIN` (directory of the Lua interpreter) in `config.mk`, the internal Lua library and interpreter are deactivated. The LIKWID library is linked against the provided Lua library and the Shebang of all Lua scripts is changed to the system Lua interpreter. LIKWID's Lua interface was patched to support Lua 5.1, 5.2 and 5.3. It is still recommended to use the internal Lua and only basic tests are done before a release. Lua 5.1 was not usable with LIKWID 5.0.x, fixed in 5.1.x.
 
 # Dependencies
 Although we tried to minimize the external dependencies of LIKWID, some advanced tools or only specific tool options require external packages.
-- [[likwid-perfscope|likwid-perfscope]] uses the Perl script [feedGnuplot](https://github.com/dkogan/feedgnuplot) to forward the real-time data to [gnuplot](http://www.gnuplot.info/). [feedGnuplot](https://github.com/dkogan/feedgnuplot) is included into LIKWID, but [gnuplot](http://www.gnuplot.info/) itself is not.
-- [[likwid-agent|likwid-agent]] provided multiple backends to output the periodically measured data. The syslog backend requires the shell tool `logger` to be installed. The [RRD](https://oss.oetiker.ch/rrdtool/) backend requires `rrdtool` and the GMetric backend the `gmetric` tool, part of the [Ganglia Monitoring System](http://ganglia.sourceforge.net/).
+- [likwid-perfscope](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfscope) uses the Perl script [feedGnuplot](https://github.com/dkogan/feedgnuplot) to forward the real-time data to [gnuplot](http://www.gnuplot.info/). [feedGnuplot](https://github.com/dkogan/feedgnuplot) is included into LIKWID, but [gnuplot](http://www.gnuplot.info/) itself is not.
+- [likwid-agent](https://github.com/RRZE-HPC/likwid/wiki/likwid-agent) provided multiple backends to output the periodically measured data. The syslog backend requires the shell tool `logger` to be installed. The [RRD](https://oss.oetiker.ch/rrdtool/) backend requires `rrdtool` and the GMetric backend the `gmetric` tool, part of the [Ganglia Monitoring System](http://ganglia.sourceforge.net/).
 - In order to create the HTML documentation of LIKWID, the tool [Doxygen](www.doxygen.org) is required.
 
 
@@ -114,20 +114,20 @@ Normal configuration in config.mk sets `INSTALLED_PREFIX` = `PREFIX`, so in most
 
 Hardware performance monitoring on x86 is enabled using model-specific registers (MSR). MSR registers are special registers not part of the instruction set architecture. To read and write to these registers the x86 ISA provides special instructions. These instructions can only be executed in protected mode or in other words only kernel code can execute these instructions. Fortunately, any Linux kernel 2.6 or newer provides access to these registers via a set of device files. This allows to implement all of the functionality in user space. Still it does not allow to use those more advanced features of hardware performance monitoring which require to setup interrupt service routines or kernel located memory.
 
-Per default only root has read/write access to these MSR device files. In order to use the LIKWID tools, which need access to these files ([[likwid-perfctr|likwid-perfctr]], [[likwid-powermeter|likwid-powermeter]] and [[likwid-agent|likwid-agent]]) as standard user, you need to setup access rights to these files.
+Per default only root has read/write access to these MSR device files. In order to use the LIKWID tools, which need access to these files ([likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr), [likwid-powermeter](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Powermeter) and [likwid-agent](https://github.com/RRZE-HPC/likwid/wiki/likwid-agent)) as standard user, you need to setup access rights to these files.
 
-[[likwid-perfctr|likwid-perfctr]], [[likwid-powermeter|likwid-powermeter]] and [[likwid-agent|likwid-agent]] require the Linux `msr` kernel module. This module is part of most standard distro kernels. You have to be root to do the initial setup.
+[likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr), [likwid-powermeter](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Powermeter) and [likwid-agent](https://github.com/RRZE-HPC/likwid/wiki/likwid-agent) require the Linux `msr` kernel module. This module is part of most standard distro kernels. You have to be root to do the initial setup.
 
     - Check if the `msr` module is loaded with `lsmod | grep msr`. There should be an output.
     - It the module is not loaded, load it with `modprobe msr`. For automatic loading at startup consult your distros documentation how to do so.
     - Adopt access rights on the MSR device files for normal user. To grant access to anyone,  you can use `chmod o+rw /dev/cpu/*/msr`. This is only recommended on single user desktop systems.
     - For Uncore, make sure to grant access rights to `/dev/mem` as well. Be aware that this let's the user easily exploit the entire machine. Use the access daemon for higher security.
 
-As in general access to MSRs is not desired on security sensitive systems, you can either implement a more sophisticated access rights settings with e.g. setgid. A common solution used on many other device files, e.g. for audio, is to introduce a group and make a `chown` on the MSR device files to that group. Now if you execute [[likwid-perfctr|likwid-perfctr]] with setgid on that group, the executing user can use the tool but cannot directly write or read the MSR device files.
+As in general access to MSRs is not desired on security sensitive systems, you can either implement a more sophisticated access rights settings with e.g. setgid. A common solution used on many other device files, e.g. for audio, is to introduce a group and make a `chown` on the MSR device files to that group. Now if you execute [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) with setgid on that group, the executing user can use the tool but cannot directly write or read the MSR device files.
 
 Some distributions backported the capabilities check for the MSR device to older kernels. If there are problems with accessing the MSR devices for older kernels with file system permissions set to read&write, please check your kernel code (`arch/x86/kernel/msr.c`) for the backport and set the MSR capabilities in case.
 
-A secure solution is to use the access daemon [[likwid-accessD|likwid-accessD]], which encapsulates the access to the MSR device files and performs a address check for allowed registers.
+A secure solution is to use the access daemon [likwid-accessD](https://github.com/RRZE-HPC/likwid/wiki/likwid-accessD), which encapsulates the access to the MSR device files and performs a address check for allowed registers.
 
 Some newer kernels implement the so-called capabilities, a fine-grained permission system that can allow access to the MSR files for common users. On the downside, it may be not enough anymore to set the suid-root flag for the access daemon, the executable must be registerd at the `libcap`.
 
@@ -135,7 +135,7 @@ Some newer kernels implement the so-called capabilities, a fine-grained permissi
 sudo setcap cap_sys_rawio+ep EXECUTABLE
 ```
 
-This is only possible on local file systems. A feasible way is to use the [[likwid-accessD|likwid-accessD]] for all accesses and just enable the capabilities for this one binary. This will enable the usage for all LIKWID tools and also for all instrumented binaries. If the [[likwid-perfctr|likwid-perfctr]] utility should only be used in wrapper mode, it is suitable to set the capabilities for [[likwid-perfctr|likwid-perfctr]] only. Please remember to set the file permission of the MSR device file to read/write for all users, even if capabilites are configured correctly.
+This is only possible on local file systems. A feasible way is to use the [likwid-accessD](https://github.com/RRZE-HPC/likwid/wiki/likwid-accessD) for all accesses and just enable the capabilities for this one binary. This will enable the usage for all LIKWID tools and also for all instrumented binaries. If the [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) utility should only be used in wrapper mode, it is suitable to set the capabilities for [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) only. Please remember to set the file permission of the MSR device file to read/write for all users, even if capabilites are configured correctly.
 
 If you are using cgroups and access is not allowed although you tried all the steps above, check whether access to the `msr` device files is denied by cgroup's `devices.deny` or not explicitly allowed in `devices.allow`.
 

@@ -13,7 +13,7 @@ Additionally you can query the supported Turbo Mode steps of all Turbo mode
 equipped processors (except the EX variants). This information is also queried
 from MSR registers. 
 
-The RAPL counters are also available as events in [[likwid-perfctr|likwid-perfctr]]. There is a ENERGY
+The RAPL counters are also available as events in [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr). There is a ENERGY
 group on recent Intel systems to measure common metrics.
 
 **NOTICE** You have to setup access to the msr device files to use `likwid-powermeter`.
@@ -104,7 +104,7 @@ This means the processor has a TDP of 130 Watt, the memory modules have a TDP of
 overclock up to 3.6 GHz. With all cores active it still may overclock to
 3.3 GHz.
 
-LIKWID offers no stand-alone tool to get the temperature of the CPU cores. The functionality is embedded into likwid-powermeter but can also be retrieved through [[likwid-perfctr|likwid-perfctr]]. In order to print the temperatures call:
+LIKWID offers no stand-alone tool to get the temperature of the CPU cores. The functionality is embedded into likwid-powermeter but can also be retrieved through [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr). In order to print the temperatures call:
 ```
 $ likwid-powermeter -t
 ```
@@ -224,7 +224,7 @@ currently measuring:
 $ likwid-powermeter -c 0 -p ./a.out
 ```
 
-It uses [[likwid-perfctr|likwid-perfctr]] to get the clock and CPI values (performance group CLOCK):
+It uses [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) to get the clock and CPI values (performance group CLOCK):
 
 ```
 --------------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 # likwid-perfscope: Tool to perform live plotting of performance data
 
 ## Introduction
-likwid-perfscope is a command line application written in Lua that uses the timeline mode of [[likwid-perfctr|likwid-perfctr]] to create on-the-fly pictures with the current measurements. It uses the [feedGnuplot](https://github.com/dkogan/feedgnuplot) Perl script to send the current data to [gnuplot](http://www.gnuplot.info/). In order to make it more convenient for users, preconfigured plots of interesting metrics are embedded into likwid-perfscope. Since the plot windows are normally closed directly after the execution of the monitored applications, likwid-perfscope waits until Ctrl+c is pressed.
+likwid-perfscope is a command line application written in Lua that uses the timeline mode of [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) to create on-the-fly pictures with the current measurements. It uses the [feedGnuplot](https://github.com/dkogan/feedgnuplot) Perl script to send the current data to [gnuplot](http://www.gnuplot.info/). In order to make it more convenient for users, preconfigured plots of interesting metrics are embedded into likwid-perfscope. Since the plot windows are normally closed directly after the execution of the monitored applications, likwid-perfscope waits until Ctrl+c is pressed.
 
 ## Options
 ```
@@ -96,7 +96,7 @@ Group QPI_BAND
 	Title of y2-axis: Bandwidth [MBytes/s]
 ```
 
-You can run these groups in a similar manner as with [[likwid-perfctr|likwid-perfctr]] like:
+You can run these groups in a similar manner as with [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) like:
 ```
 $ likwid-perfscope -C S0:0 -g L3_BAND ./a.out
 ```
@@ -122,7 +122,7 @@ If you want to plot a metric that is not available as preconfigured plot, you ca
 ```
 $ likwid-perfscope -C S0:0 -g INSTR_RETIRED_ANY:FIXC0,CPU_CLK_UNHALTED_CORE:FIXC1,CPI=FIXC1/FIXC0:TITLE="CPI of application a.out":XTITLE="Time":YTITLE="CPI" ./a.out
 ```
-At first, you need to set all the events that are handed over to [[likwid-perfctr|likwid-perfctr]]. As last element, you can define the plot configuration and the plotting function separated by colon. You can use the counter names as variables in the formula. Moreover, the variables "time" for the current runtime and "inverseClock" for the inverted clock frequency are available.
+At first, you need to set all the events that are handed over to [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr). As last element, you can define the plot configuration and the plotting function separated by colon. You can use the counter names as variables in the formula. Moreover, the variables "time" for the current runtime and "inverseClock" for the inverted clock frequency are available.
 The resulting plot will have the title "CPI of application a.out" and the y-axis label "CPI".
 You can specify multiple formulas using the format `<NAME>=<FORMULA>` where `<NAME>` cannot be `TITLE`,`XTITLE`,`YTITLE`,`Y2TITLE`.
 An example using both y-axis:

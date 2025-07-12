@@ -95,7 +95,7 @@ monitoring backend.
 
 # Using likwid-perfctr for MPI programs
 
-**Notice:** [[likwid-mpirun|likwid-mpirun]] offers an easier interface to measure hardware performance counters for MPI and hybrid applications.
+**Notice:** [likwid-mpirun](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Mpirun) offers an easier interface to measure hardware performance counters for MPI and hybrid applications.
 
 To use likwid-perfctr for a MPI program, the most important issue is to care for the pinning of the processes to cores and to instruct likwid-perfctr which core belong to which process. The current solution to this problem is to pin the MPI process with a taskset and call likwid-perfctr with `-c N:0` notation to
 enable logical pinning inside this cpuset. In order to distinguish the output for multiple processes the `-o` option allows to output all results to a file.
@@ -112,7 +112,7 @@ The output filename is specified as:
 ```
 $ mpiexec -np <numberofProcesses> likwid-perfctr -c L:N:0 -g BRANCH -o test_%h_%p.txt  ./a.out
 ```
-A more detailed explanation of the combination LIKWID and MPI can be found at [[this page|TutorialMPI]].
+A more detailed explanation of the combination LIKWID and MPI can be found at [this page](https://github.com/RRZE-HPC/likwid/wiki/TutorialMPI).
 
 # Using the GENERIC_EVENT
 
@@ -132,9 +132,9 @@ The `<COUNTER>` tells LIKWID which unit and counter to use and how to write the 
 
 
 # Using custom event or counter-related options
-Some events or counters provide additional [[configuration options|DescOptions]] which can be used to filter or extend the measurement. Some events require specific options to be set by default which is handled by LIKWID. The options are listed in the event and counter list `likwid-perfctr -e` and if you search for a substring in an event `likwid-perfctr -E <str>`:
+Some events or counters provide additional [configuration options](https://github.com/RRZE-HPC/likwid/wiki/DescOptions) which can be used to filter or extend the measurement. Some events require specific options to be set by default which is handled by LIKWID. The options are listed in the event and counter list `likwid-perfctr -e` and if you search for a substring in an event `likwid-perfctr -E <str>`:
 
-The options for the counters. Those can be used with every event that is programmable on the counter but setting an option might not make sense for the event. The following counters and events are for [[Intel Skylake Desktop|Skylake]]
+The options for the counters. Those can be used with every event that is programmable on the counter but setting an option might not make sense for the event. The following counters and events are for [Intel Skylake Desktop](https://github.com/RRZE-HPC/likwid/wiki/Skylake)
 ```
 FIXC0, Fixed counters, KERNEL|ANYTHREAD
 FIXC1, Fixed counters, KERNEL|ANYTHREAD

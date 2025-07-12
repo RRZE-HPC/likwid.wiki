@@ -7,4 +7,4 @@ Performance patterns help to idenitfy performance-limitating effects. On this pa
 # Links:
 Please be aware that the events listed in the linked tables are conform to the Intel notation, not to the LIKWID notation. For most events, the conversation is simple by replacing the '.' with '_'. But for especially e.g. the OFFCORE_RESPONSE events, the notation is completely different.
 
-- [[Intel Haswell EP/EN/EX|PatternsHaswellEP]]
+- [Intel Haswell EP/EN/EX](https://github.com/RRZE-HPC/likwid/wiki/PatternsHaswellEP)

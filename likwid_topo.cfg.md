@@ -1,5 +1,5 @@
 # `likwid_topo.cfg`
-The topology configuration file for LIKWID is basically a structured output of the topology and NUMA module of LIKWID. It is recommended to create it with [[likwid-genTopoCfg]] but you can also create it manually. The file is system specific, thus copying it to another machine can cause undefined behavior.
+The topology configuration file for LIKWID is basically a structured output of the topology and NUMA module of LIKWID. It is recommended to create it with [likwid-genTopoCfg](https://github.com/RRZE-HPC/likwid/wiki/likwid-genTopoCfg) but you can also create it manually. The file is system specific, thus copying it to another machine can cause undefined behavior.
 
 The startup of LIKWID will be slightly faster with the topology configuration file because it has everything LIKWID needs in one file instead of multiple files that are traversed by the internal HWLOC library.
 

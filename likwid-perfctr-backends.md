@@ -19,7 +19,7 @@ For more information, see the ["LIKWID and perf_event"](https://github.com/RRZE-
 
 # Using the Nvidia GPU backend
 
-With LIKWID 5.0 the Nvidia GPU backend is introduced. It allows measurements of single kernels using the Nvmon MarkerAPI (and later for all kernels in an application). In order to work, the library paths of CUDA and CUPTI must be in $LD_LIBRARY_PATH. In order to check whether it works, you can run [[likwid-topology|likwid-topology]] whether it lists your GPU.
+With LIKWID 5.0 the Nvidia GPU backend is introduced. It allows measurements of single kernels using the Nvmon MarkerAPI (and later for all kernels in an application). In order to work, the library paths of CUDA and CUPTI must be in $LD_LIBRARY_PATH. In order to check whether it works, you can run [likwid-topology](https://github.com/RRZE-HPC/likwid/wiki/likwid-topology) whether it lists your GPU.
 
 In the meantime, support for CUPTI as well as PerfWorks got implemented. You should be able to use LIKWID with any Nvidia GPU now.
 
@@ -53,7 +53,7 @@ sudo PATH="$PATH" HOME="$HOME" LD_LIBRARY_PATH="$LD_LIBRARY_PATH" CUDA_HOME="$CU
 
 # Using the AMD GPU backend
 
-With LIKWID 5.3 the AMD GPU backend is introduced. It allows measurements of single kernels using the Rocmon MarkerAPI (and later for all kernels in an application). In order to work, the library paths of ROCm must be in $LD_LIBRARY_PATH. In order to check whether it works, you can run [[likwid-topology|likwid-topology]] whether it lists your AMD GPUs. It is also recommended to set the environment variable `ROCM_HOME=/path/to/rocm/installation`.
+With LIKWID 5.3 the AMD GPU backend is introduced. It allows measurements of single kernels using the Rocmon MarkerAPI (and later for all kernels in an application). In order to work, the library paths of ROCm must be in $LD_LIBRARY_PATH. In order to check whether it works, you can run [likwid-topology](https://github.com/RRZE-HPC/likwid/wiki/likwid-topology) whether it lists your AMD GPUs. It is also recommended to set the environment variable `ROCM_HOME=/path/to/rocm/installation`.
 
 For measurements, you have to specify which GPUs should be measured with `-I <gpulist>` like `-I 0,2` or `-I 0-1`. Moreover, you need to specify an event set with `-R <eventset>` where the events can be comma-separated. In order to see the available events, call `likwid-perfctr -e` and pipe the output to a pager like `less`. In contrast to CPUs, the number of available counters for a GPU and its subdomains is unclear. You still need to specify a counter for LIKWID like `ROCM0`, `ROCM1`, etc. as LIKWID used them in the metric formulas of the performance groups. So an example evenset could be `ROCP_SQ_WAVES:ROCM0`. For most handy use, the AMD GPU backend also provides performance groups which are listed at `likwid-perfctr -a` below the ones for CPUs. They can be used as an event set and define a list of events and derived metrics.
 

@@ -6,6 +6,7 @@
 2. Are all hardware events supported?
 > LIKWID offers almost all events that are defined in the [Intel&reg; Software Developer System Programming Manual](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html), the Intel&reg; Uncore programming guides and the [AMD&reg; BIOS and Kernel Developer’s Guides](http://developer.amd.com/resources/documentation-articles/developer-guides-manuals/), the ARM documentation and the documentation of IBM POWER processors. Some may be missing caused by special handling likely with additional registers or PEBS/IBS usage. But, LIKWID also provides some events that are not documented, either derived from previous architectures which are close to each other (Intel SandyBridge and IvyBridge for example). Sometimes they provide even more accurate results as the documented ones but there is no guarantee that they work. Others are events combining multiple sub-events, like all valid umask bits enabled (.e.g. *_ALL events).
 
+
 3. Does LIKWID support Intel's PEBS, AMD's IBS or other special sampling interfaces?
 > No, PEBS is an interface that must be initialized at kernel level. Same for IBS. Since LIKWID is a user-space tool, there is no possibility to maintain PEBS. **Update**: With the perf_event backend, it would be possible but there are currently no plans to support it.
 
@@ -30,8 +31,8 @@
 10. Do you plan to introduce a graphical frontend for LIKWID?
 > No, we do not! That's out of scope of LIKWID.
 
-11. Why does the startup of [[likwid-perfctr|likwid-perfctr]] take so long?
-> In order to get reliable time measurements, LIKWID must determine the base clock frequency of your CPU. This is done by a measurement loop that takes about 1 second. You can avoid the measurement loop by creating a topology configuration file with [[likwid-genTopoCfg|likwid-genTopoCfg]].
+11. Why does the startup of [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) take so long?
+> In order to get reliable time measurements, LIKWID must determine the base clock frequency of your CPU. This is done by a measurement loop that takes about 1 second. You can avoid the measurement loop by creating a topology configuration file with [likwid-genTopoCfg](https://github.com/RRZE-HPC/likwid/wiki/likwid-genTopoCfg).
 
 12. What about the security issue found with the MSR device files (CVE-2013-0268)? Can someone use the access daemon to exploit this
 > No it is not possible. At the current state, the access daemon only allows accesses to performance counter MSRs and not to MSRs like SYSENTER_EIP_MSR that are used in the exploit. Consequently, the access daemon cannot be used to exploit the security issue CVE-2013-0268.

@@ -25,7 +25,7 @@ You can also allocate almost all of the physical memory and write to it which
 will also cause the file buffer cache to be dropped. This is exactly what
 likwid-memsweeper is doing. It allows you to clean up all or some of the ccNUMA
 domains on a compute node in a safe and convenient way. This functionality is
-also available as an option (`-S`) to [[likwid-pin|likwid-pin]].
+also available as an option (`-S`) to [likwid-pin](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin).
 
 An advantage of likwid-memsweeper compared to numactl or other tools is the cleaning of the last level cache. This reduces the number of cache misses caused by cache lines loaded by other applications.
 

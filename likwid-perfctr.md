@@ -13,7 +13,7 @@ While there are already a bunch of tools around to measure hardware performance 
 There are pre-configured event sets, called performance groups, with useful pre-selected event sets and derived metrics. Alternatively, you can specify a custom event set. In a single event set, you can measure as many events as there are physical counters on a given CPU respectively socket. See in the architecture specific pages for more details. `likwid-perfctr` will validate at startup if an event can be measured
 on a configured counter.
 
-Because likwid-perfctr performs simple end-to-end measurements and does not know anything about the code which gets executed, it is crucial to pin your application. The relation between the measurement and your code is solely through pinning. As LIKWID works in user-space there is no possibility to measure only a single process, LIKWID always measures CPUs or sockets. `likwid-perfctr` has all pinning functionality of [[likwid-pin|likwid-pin]] builtin. You need no additional tool for the pinning. Still you can control affinity yourself if you prefer.
+Because likwid-perfctr performs simple end-to-end measurements and does not know anything about the code which gets executed, it is crucial to pin your application. The relation between the measurement and your code is solely through pinning. As LIKWID works in user-space there is no possibility to measure only a single process, LIKWID always measures CPUs or sockets. `likwid-perfctr` has all pinning functionality of [likwid-pin](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin) builtin. You need no additional tool for the pinning. Still you can control affinity yourself if you prefer.
 
 `likwid-perfctr`'s performance groups are simple text files and can be easily changed or extended. It is simple to create your own performance groups with custom derived metrics. In contrast to previous versions of LIKWID, no recompilation is needed anymore after changing a performance group.
 
@@ -77,7 +77,7 @@ With Linux 5.9, the `msr` kernel module got some security fixes. The major chang
 We got reports, that with Linux 5.10 the PCI accesses are also restricted by security mechanisms. In order to fix this, the access daemon requires an additinal capabilities flag: `sudo setcap cap_sys_admin,cap_sys_rawio=ep EXECUTABLE`
 
 
-See also the file `INSTALL` for further details. In security sensitive areas, as on multi user systems or HPC clusters the uncontrolled access to all MSR registers is a security problem. For solutions to this issue have a look at [[Build]] and [[likwid-accessD]].
+See also the file `INSTALL` for further details. In security sensitive areas, as on multi user systems or HPC clusters the uncontrolled access to all MSR registers is a security problem. For solutions to this issue have a look at the [build instructions](https://github.com/RRZE-HPC/likwid/wiki/Build) and [likwid-accessD](https://github.com/RRZE-HPC/likwid/wiki/likwid-accessD).
 
 ## Options
 
@@ -116,8 +116,8 @@ Output help text with
 $ likwid-perfctr -h
 ```
 
-There are two required flags: -c to configure for which cores the counters should be measured and -g to specify which group or event set you want to measure. The core id list is a comma separated list which can also contain ranges, e.g `1,2,4-7`. This list can be specified in all variants supported by [[likwid-pin|likwid-pin]], from physical processor ids to different logical variants. To figure out the thread
-and cache topology you can use [[likwid-topology|likwid-topology]]. As `likwid-perfctr` measures processors and has no knowledge about your process or threads, you have to ensure that your code you want to measure really runs on the processors you sense with `likwid-perfctr`. `likwid-perfctr` includes all functionality of [[likwid-pin|likwid-pin]] for pinning a threaded application. Alternatively you can also care yourself for the pinning with another tool or from within the code.
+There are two required flags: -c to configure for which cores the counters should be measured and -g to specify which group or event set you want to measure. The core id list is a comma separated list which can also contain ranges, e.g `1,2,4-7`. This list can be specified in all variants supported by [likwid-pin](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin), from physical processor ids to different logical variants. To figure out the thread
+and cache topology you can use [likwid-topology](https://github.com/RRZE-HPC/likwid/wiki/likwid-topology). As `likwid-perfctr` measures processors and has no knowledge about your process or threads, you have to ensure that your code you want to measure really runs on the processors you sense with `likwid-perfctr`. `likwid-perfctr` includes all functionality of [likwid-pin](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin) for pinning a threaded application. Alternatively you can also care yourself for the pinning with another tool or from within the code.
 
 For gathering information about hardware performance capabilities and
 performance groups use the `-a`, `-g` and `-H` switches.
@@ -148,7 +148,7 @@ To use likwid-perfctr for a serial application execute:
 $ likwid-perfctr  -C S0:1  -g BRANCH  ./a.out
 ```
 
-This will pin the application to the second core (index `1`) on socket zero (`S0`) and measure the performance group `BRANCH` on this core. A explanation for the CPU string notation can be found on the page [[likwid-pin|likwid-pin]]. The output for the serial application looks like this:
+This will pin the application to the second core (index `1`) on socket zero (`S0`) and measure the performance group `BRANCH` on this core. A explanation for the CPU string notation can be found on the page [likwid-pin](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin). The output for the serial application looks like this:
 ```
 --------------------------------------------------------------------------------
 CPU name:	Intel(R) Core(TM) i7-4770 CPU @ 3.40GHz
@@ -190,7 +190,7 @@ relevant manuals are the [Intel Software Development Manual 3B Appendix A](http:
 There are the `OFFCORE_RESPONSE` events on Intel systems that don't follow the Intel notation. You have to specify the bits for the filter registers yourself using the `OFFCORE_RESPONSE_0/1_OPTIONS` event with the event options `match0` (lower register part) and `match1` (higher register part).
 LIKWID also introduces some events that cannot be found in the official documentation. They are commonly known events with pre-configured event options.
 
-LIKWID counts all events in user-space by default. Kernel-space counting is deactivated but for some architectures, it can be enabled by adding the `KERNEL` counter option. See [[description of counter options|DescOptions]] for more details. It is not possible to count only kernel-space.
+LIKWID counts all events in user-space by default. Kernel-space counting is deactivated but for some architectures, it can be enabled by adding the `KERNEL` counter option. See [description of counter options](https://github.com/RRZE-HPC/likwid/wiki/DescOptions) for more details. It is not possible to count only kernel-space.
 
 ## Basic threaded usage
 
@@ -313,7 +313,7 @@ LIKWID_MARKER_INIT;
 LIKWID_MARKER_CLOSE;
 ```
 
-If you use the Marker API together with [[likwid-accessD|likwid-accessD]], it is **highly** recommended to call
+If you use the Marker API together with [likwid-accessD](https://github.com/RRZE-HPC/likwid/wiki/likwid-accessD), it is **highly** recommended to call
 
 ```
 LIKWID_MARKER_REGISTER(string);
@@ -456,7 +456,7 @@ If you want to cancel the measurement, you can send a `SIGINT` signal to the `li
 
 ## The stethoscope mode
 
-likwid-perfctr allows you to listen for a specific time what is happening on a node. This is useful if you want to look what a long running application currently makes in terms of performance. We use it to profile MPI codes, where we probably do not have access to the code. Stethoscope mode is also suited to be used for monitoring like it is used by [[likwid-agent|likwid-agent]]. Be careful not to rely too much on these measurements. Because you do not know what your code is actually doing it may happen that the result is volatile depending which time period you were measuring. Still it can give you a first idea what is going on with regard to basic performance properties.
+likwid-perfctr allows you to listen for a specific time what is happening on a node. This is useful if you want to look what a long running application currently makes in terms of performance. We use it to profile MPI codes, where we probably do not have access to the code. Stethoscope mode is also suited to be used for monitoring. Be careful not to rely too much on these measurements. Because you do not know what your code is actually doing it may happen that the result is volatile depending which time period you were measuring. Still it can give you a first idea what is going on with regard to basic performance properties.
 
 Monitor branching behavior on the first eight processors for 10 seconds:
 ```

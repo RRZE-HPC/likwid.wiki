@@ -363,7 +363,7 @@ Apart from these standard benchmarks there are special cache line versions for t
 To measure hardware performance counter events, likwid-bench can be build to be
 instrumented with the LIKWID Marker API allowing to measure additional events.
 
-To build likwid-bench for use with [[likwid-perfctr|likwid-perfctr]] set the following switch
+To build likwid-bench for use with [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) set the following switch
 in `config.mk` to true:
 
 ```
@@ -371,9 +371,9 @@ INSTRUMENT_BENCH = true
 ```
 
 Call `make distclean` and rebuild. Now you can use both tools together. Of
-course in [[likwid-perfctr|likwid-perfctr]] you still have to specify the cores you want to
+course in [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) you still have to specify the cores you want to
 measure explicitly with `-c`. To indicate that likwid-bench was build with
-instrumentation it will output a message like `Have you set -m for likwid-perfctr` when running stand-alone. If wrapped by [[likwid-perfctr|likwid-perfctr]], there is a message like `Using LIKWID`.
+instrumentation it will output a message like `Have you set -m for likwid-perfctr` when running stand-alone. If wrapped by [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr), there is a message like `Using LIKWID`.
 
 The following measurements shows a multi socket Uncore measurement for the L3
 cache with 2 threads running on each socket:
@@ -436,7 +436,7 @@ Cycles per cacheline:	19.037758
 +-----------------+------------+--------+------------+--------+
 ```
 
-For Uncore events [[likwid-perfctr|likwid-perfctr]] will only measure on one core per socket.
+For Uncore events [likwid-perfctr](https://github.com/RRZE-HPC/likwid/wiki/likwid-perfctr) will only measure on one core per socket.
 
 # Activating thread-local initialization
 

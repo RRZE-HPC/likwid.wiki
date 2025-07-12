@@ -58,7 +58,7 @@ DYN_ACCEL             off	off	off	off
 TURBO_MODE            on	on	on	on	
 TM2                   off	off	off	off
 ```
-This lists all features for the CPUs 0,1,2 and 3. You can also put a CPU selection string here as accepted by [[likwid-pin|likwid-pin]] like `S0:0-3`.
+This lists all features for the CPUs 0,1,2 and 3. You can also put a CPU selection string here as accepted by [likwid-pin](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin) like `S0:0-3`.
 
 In order to enable a _modifiable_ CPU feature:
 ```

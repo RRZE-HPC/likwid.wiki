@@ -78,11 +78,11 @@ The common governors are **performance** (setting the core to the maximal freque
 ```
 $ likwid-setFrequencies -c C0 -g performance
 ```
-Sets the scaling governor of all CPU cores in the cache group 0 to the performance governor. In order to get all affinity domains that are supported by the system, you can use the [[likwid-pin|likwid-pin]] tool:
+Sets the scaling governor of all CPU cores in the cache group 0 to the performance governor. In order to get all affinity domains that are supported by the system, you can use the [likwid-pin](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin) tool:
 ```
 $ likwid-pin -p
 ```
-Prints all available affinity domains, see [[likwid-pin|likwid-pin]] Wiki page.
+Prints all available affinity domains, see [likwid-pin](https://github.com/RRZE-HPC/likwid/wiki/Likwid-Pin) Wiki page.
 
 ### Manipulating Uncore frequency on Intel CPUs
 Some Intel CPUs provide the possibility to change the Uncore frequency. You can use the `--umin` and `--umax` command line options to set it. One problem with the Uncore frequency is that the minimal and maximal frequency limits are not readable in all system configurations. Therefore LIKWID defines a range of supported frequencies. To be sure that the frequency you adjusted as requested, measure the `UNCORE_CLOCK` event using `likwid-perfctr`.

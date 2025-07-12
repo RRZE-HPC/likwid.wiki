@@ -20,6 +20,6 @@ The following fields are valid in the configuration file. The basic syntax is al
 - `max_threads = <MAX_THREADS>` (default: `MAX_NUM_THREADS`  in `config.mk`)
 - `max_nodes = <MAX_NUMA_NODES>` (default: `MAX_NUM_NODES`  in `config.mk`)
 
-**Note**: The topology file can be created with [[likwid-genTopoCfg]]
+**Note**: The topology file can be created with [likwid-genTopoCfg](https://github.com/RRZE-HPC/likwid/wiki/likwid-genTopoCfg)
 
 **Note**: The groupPath points not directly to the folder with the performance group files but one level up, so that it contains folders for each architecture
