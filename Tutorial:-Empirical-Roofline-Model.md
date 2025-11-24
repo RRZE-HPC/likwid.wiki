@@ -39,6 +39,11 @@ Sockets:        2
 Cores per socket:   18
 Threads per core:   1
 [...]
+********************************************************************************
+Cache Topology
+********************************************************************************
+Level:			1
+Size:			32 kB
 ```
 
 So we have 2 x 18 hardware threads on this machine (SMT disabled). We use a stream size of 360kB, 10kB for each of the 36 hardware threads so that each vector chunk fits into the L1 cache of one core.
@@ -60,6 +65,8 @@ If you use above formula, you get:
 * SSE: `36 * 2 * 2 * 1 * 2.3GHz = 331200 MFlops/s`
 * AVX: `36 * 4 * 2 * 1 * 2.3GHz = 662400 MFlops/s`
 * AVX (FMA): `36 * 4 * 2 * 2 * 2.3GHz = 1324800 MFlops/s`
+
+**Note**: Using the base frequency is not really correct. Systems have different frequencies limits depending on the number of active hardware threads, instructions "hottness" and other factors. Some frequencies go even below this base frequency limit, e.g., AVX512 instructions. In order to get the actual frequency, you should use `likwid-perfctr -C N:0-35 -g CLOCK -m likwid-bench -t peakflops_avx_fma -W N:360kB:36` for the system used in this example.
 
 ## Maximum/Peak data throughput
 The bandwidth the Roofline model referes to is commonly the memory bandwidth but you could also use the bandwidth of some other data path. You can calculate the peak based on the data sheet (something like that: `<num_sockets> * <num_mem_channels> * <mem_frequency> * <num_mem_controllers> * <data_transfer_unit_size>`) or you can measure it. The common way is to measure it with benchmarks like [STREAM](https://www.cs.virginia.edu/stream/), [TheBandwidthBenchmark](https://github.com/RRZE-HPC/TheBandwidthBenchmark) or `likwid-bench`.
