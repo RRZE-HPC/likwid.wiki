@@ -37,8 +37,8 @@ All documentation regarding in-core performance monitoring and uncore performanc
 | `ZEN3_FAMILY` | 0x19 | `ZEN4_RYZEN_PRO` | 0x08 | * |  |
 | `ZEN3_FAMILY` | 0x19 | `ZEN4_RYZEN2` | 0x74 | * |  |
 | `ZEN3_FAMILY` | 0x19 | `ZEN4_RYZEN3` | 0x75 | * |  |
-| `ZEN3_FAMILY` | 0x19 | `ZEN4_EPYC` | 0x11 | * | https://www.amd.com/content/dam/amd/en/documents/processor-tech-docs/programmer-references/55901_B1_pub_053.zip , https://www.amd.com/content/dam/amd/en/documents/epyc-technical-docs/programmer-references/55901.zip |
+| `ZEN3_FAMILY` | 0x19 | `ZEN4_EPYC` | 0x11 | * | https://docs.amd.com/v/u/en-US/55901 |
 | `ZEN3_FAMILY` | 0x19 | `ZEN4_EPYC_BERGAMO` | 0xA0 | * |  |
-| `ZEN5_FAMILY` | 0x1A | `ZEN5_EPYC` | 0x02 | * | https://www.amd.com/content/dam/amd/en/documents/epyc-technical-docs/programmer-references/57238.zip , https://www.amd.com/content/dam/amd/en/documents/epyc-technical-docs/programmer-references/58550-0.01.pdf |
+| `ZEN5_FAMILY` | 0x1A | `ZEN5_EPYC` | 0x02 | * | https://docs.amd.com/v/u/en-US/57238 , https://docs.amd.com/v/u/en-US/58550-0.01 |
 | `ZEN5_FAMILY` | 0x1A | `ZEN5C_EPYC` | 0x11 | * |  |
 | `ZEN5_FAMILY` | 0x1A | Zen6 | 0x50-0x57| * | https://docs.amd.com/v/u/en-US/69163-VenicePMC-pub |
