@@ -78,7 +78,12 @@ At the moment all pinning uses block distribution, round robin variants for node
 -hostfile                Use custom hostfile instead of searching the environment
 -g/-group <perf>	 Set a likwid-perfctr conform event set for measuring on nodes
 -m/-marker               Activate marker API mode
+-O                       Output easily parsable CSV instead of fancy tables
+-f                       Force execution (and measurements). You can also use environment variable LIKWID_FORCE
+-e, --env <key=value>    Set environment variables for MPI processes
+--mpiopts <str>          Hand over options to underlying MPI. Please use proper quoting.
 ```
+
 ## MPI not recognized
 likwid-mpirun checks for some known MPI implementations (OpenMPI, IntelMPI and Mvapich2) in the file system and the [module system](http://modules.sourceforge.net/). It searches for the executables like `mpiexec` in the path that can be either in the environment variable `MPIHOME`, `MPI_ROOT` or `MPI_BASE`. If it does not find it, try to set it on the command line with `-mpi [openmpi, intelmpi, mvapich2 or slurm]`.
 
